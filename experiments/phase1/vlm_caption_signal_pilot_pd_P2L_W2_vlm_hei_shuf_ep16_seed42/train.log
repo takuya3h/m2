@@ -1,0 +1,173 @@
+/home/ubuntu/slocal2/m2/.venv-relation-detr/lib/python3.11/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+/home/ubuntu/slocal2/m2/third_party/Relation-DETR/transforms/presets.py:109: UserWarning: Argument(s) 'value' are not valid for transform ShiftScaleRotate
+  A.ShiftScaleRotate(
+/home/ubuntu/slocal2/m2/third_party/Relation-DETR/transforms/presets.py:140: UserWarning: Argument(s) 'quality_lower, quality_upper' are not valid for transform ImageCompression
+  A.ImageCompression(quality_lower=85, quality_upper=95, p=0.2),
+/home/ubuntu/slocal2/m2/third_party/Relation-DETR/transforms/presets.py:195: UserWarning: Argument(s) 'value' are not valid for transform ShiftScaleRotate
+  A.ShiftScaleRotate(
+/home/ubuntu/slocal2/m2/third_party/Relation-DETR/transforms/presets.py:226: UserWarning: Argument(s) 'quality_lower, quality_upper' are not valid for transform ImageCompression
+  A.ImageCompression(quality_lower=85, quality_upper=95, p=0.2),
+Using /home/ubuntu/.cache/torch_extensions/py311_cu118 as PyTorch extensions root...
+Detected CUDA files, patching ldflags
+Emitting ninja build file /home/ubuntu/.cache/torch_extensions/py311_cu118/MultiScaleDeformableAttention/build.ninja...
+Building extension module MultiScaleDeformableAttention...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+loading annotations into memory...
+Done (t=0.24s)
+creating index...
+index created!
+Using [0, 0.5, 0.6299605249474365, 0.7937005259840997, 1.0, 1.259921049894873, 1.5874010519681991, 2.0, inf] as bins for aspect ratio quantization
+Count of instances per bin: [9618]
+loading annotations into memory...
+Done (t=0.01s)
+creating index...
+index created!
+ninja: no work to do.
+Loading extension module MultiScaleDeformableAttention...
+/home/ubuntu/slocal2/m2/.venv-relation-detr/lib/python3.11/site-packages/torch/overrides.py:110: UserWarning: 'has_cuda' is deprecated, please use 'torch.backends.cuda.is_built()'
+  torch.has_cuda,
+/home/ubuntu/slocal2/m2/.venv-relation-detr/lib/python3.11/site-packages/torch/overrides.py:111: UserWarning: 'has_cudnn' is deprecated, please use 'torch.backends.cudnn.is_available()'
+  torch.has_cudnn,
+/home/ubuntu/slocal2/m2/.venv-relation-detr/lib/python3.11/site-packages/torch/overrides.py:117: UserWarning: 'has_mps' is deprecated, please use 'torch.backends.mps.is_built()'
+  torch.has_mps,
+/home/ubuntu/slocal2/m2/.venv-relation-detr/lib/python3.11/site-packages/torch/overrides.py:118: UserWarning: 'has_mkldnn' is deprecated, please use 'torch.backends.mkldnn.is_available()'
+  torch.has_mkldnn,
+The model and loaded state dict do not match exactly
+Missing keys: phase_iface.weight, phase_iface.bias
+
+[t1b] warm-start from /home/ubuntu/slocal2/m2/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth
+[t1b] seed=42 inject=film trainable=w2 zero_ctx=False det_steps/ep=4809 phase_params=46935 total_trainable=1729258 miss_ctx(tr/va)=0/0 work=/home/ubuntu/slocal2/m2/experiments/phase1/vlm_caption_signal_pilot_pd_P2L_W2_vlm_hei_shuf_ep16_seed42
+Accumulating evaluation results...
+DONE (t=2.51s).
+[t1b] warm-start init mAP=0.7273 (S0-frozen 水準なら warm-start+恒等 OK)
+[t1b][ep0 0/4809] L=19.785 1.7it/s eta_ep=47m
+[t1b][ep0 1000/4809] L=14.026 2.7it/s eta_ep=24m
+[t1b][ep0 2000/4809] L=11.877 2.7it/s eta_ep=17m
+[t1b][ep0 3000/4809] L=14.668 2.7it/s eta_ep=11m
+[t1b][ep0 4000/4809] L=25.047 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.42s).
+[t1b][ep0] val mAP=0.7258
+[t1b][ep1 0/4809] L=15.376 2.5it/s eta_ep=32m
+[t1b][ep1 1000/4809] L=17.476 2.7it/s eta_ep=24m
+[t1b][ep1 2000/4809] L=18.208 2.7it/s eta_ep=17m
+[t1b][ep1 3000/4809] L=12.608 2.7it/s eta_ep=11m
+[t1b][ep1 4000/4809] L=11.276 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.12s).
+[t1b][ep1] val mAP=0.7264
+[t1b][ep2 0/4809] L=23.514 2.2it/s eta_ep=37m
+[t1b][ep2 1000/4809] L=9.992 2.7it/s eta_ep=24m
+[t1b][ep2 2000/4809] L=30.854 2.7it/s eta_ep=17m
+[t1b][ep2 3000/4809] L=6.620 2.7it/s eta_ep=11m
+[t1b][ep2 4000/4809] L=15.516 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.84s).
+[t1b][ep2] val mAP=0.7211
+[t1b][ep3 0/4809] L=26.258 2.8it/s eta_ep=28m
+[t1b][ep3 1000/4809] L=19.532 2.7it/s eta_ep=24m
+[t1b][ep3 2000/4809] L=18.857 2.7it/s eta_ep=17m
+[t1b][ep3 3000/4809] L=8.661 2.7it/s eta_ep=11m
+[t1b][ep3 4000/4809] L=4.822 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=1.97s).
+[t1b][ep3] val mAP=0.7218
+[t1b][ep4 0/4809] L=15.553 2.3it/s eta_ep=35m
+[t1b][ep4 1000/4809] L=15.820 2.7it/s eta_ep=24m
+[t1b][ep4 2000/4809] L=11.854 2.7it/s eta_ep=17m
+[t1b][ep4 3000/4809] L=9.960 2.7it/s eta_ep=11m
+[t1b][ep4 4000/4809] L=7.796 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=1.96s).
+[t1b][ep4] val mAP=0.7248
+[t1b][ep5 0/4809] L=7.538 2.5it/s eta_ep=33m
+[t1b][ep5 1000/4809] L=32.247 2.7it/s eta_ep=24m
+[t1b][ep5 2000/4809] L=11.647 2.7it/s eta_ep=18m
+[t1b][ep5 3000/4809] L=16.813 2.7it/s eta_ep=11m
+[t1b][ep5 4000/4809] L=12.623 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.07s).
+[t1b][ep5] val mAP=0.7233
+[t1b][ep6 0/4809] L=17.261 2.2it/s eta_ep=36m
+[t1b][ep6 1000/4809] L=9.203 2.7it/s eta_ep=24m
+[t1b][ep6 2000/4809] L=17.525 2.7it/s eta_ep=18m
+[t1b][ep6 3000/4809] L=15.760 2.7it/s eta_ep=11m
+[t1b][ep6 4000/4809] L=14.936 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.07s).
+[t1b][ep6] val mAP=0.7237
+[t1b][ep7 0/4809] L=16.048 2.0it/s eta_ep=41m
+[t1b][ep7 1000/4809] L=14.476 2.7it/s eta_ep=24m
+[t1b][ep7 2000/4809] L=16.751 2.7it/s eta_ep=18m
+[t1b][ep7 3000/4809] L=7.730 2.7it/s eta_ep=11m
+[t1b][ep7 4000/4809] L=9.924 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.17s).
+[t1b][ep7] val mAP=0.7158
+[t1b][ep8 0/4809] L=25.726 2.3it/s eta_ep=36m
+[t1b][ep8 1000/4809] L=20.356 2.7it/s eta_ep=24m
+[t1b][ep8 2000/4809] L=10.186 2.7it/s eta_ep=18m
+[t1b][ep8 3000/4809] L=11.940 2.7it/s eta_ep=11m
+[t1b][ep8 4000/4809] L=18.359 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.27s).
+[t1b][ep8] val mAP=0.7208
+[t1b][ep9 0/4809] L=12.499 2.2it/s eta_ep=36m
+[t1b][ep9 1000/4809] L=14.408 2.7it/s eta_ep=24m
+[t1b][ep9 2000/4809] L=11.812 2.7it/s eta_ep=18m
+[t1b][ep9 3000/4809] L=8.199 2.6it/s eta_ep=12m
+[t1b][ep9 4000/4809] L=8.938 2.6it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=8.89s).
+[t1b][ep9] val mAP=0.7143
+[t1b][ep10 0/4809] L=20.003 1.2it/s eta_ep=70m
+[t1b][ep10 1000/4809] L=15.068 2.0it/s eta_ep=32m
+[t1b][ep10 2000/4809] L=12.944 1.8it/s eta_ep=26m
+[t1b][ep10 3000/4809] L=14.321 1.9it/s eta_ep=16m
+[t1b][ep10 4000/4809] L=24.363 2.1it/s eta_ep=6m
+Accumulating evaluation results...
+DONE (t=2.04s).
+[t1b][ep10] val mAP=0.7146
+[t1b][ep11 0/4809] L=7.973 2.1it/s eta_ep=39m
+[t1b][ep11 1000/4809] L=7.709 2.7it/s eta_ep=24m
+[t1b][ep11 2000/4809] L=8.006 2.7it/s eta_ep=18m
+[t1b][ep11 3000/4809] L=16.228 2.7it/s eta_ep=11m
+[t1b][ep11 4000/4809] L=17.005 2.6it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.12s).
+[t1b][ep11] val mAP=0.7216
+[t1b][ep12 0/4809] L=22.629 2.1it/s eta_ep=38m
+[t1b][ep12 1000/4809] L=16.687 2.6it/s eta_ep=24m
+[t1b][ep12 2000/4809] L=10.294 2.7it/s eta_ep=18m
+[t1b][ep12 3000/4809] L=10.866 2.7it/s eta_ep=11m
+[t1b][ep12 4000/4809] L=13.299 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=2.13s).
+[t1b][ep12] val mAP=0.7180
+[t1b][ep13 0/4809] L=12.376 2.1it/s eta_ep=38m
+[t1b][ep13 1000/4809] L=9.395 2.7it/s eta_ep=24m
+[t1b][ep13 2000/4809] L=14.733 2.7it/s eta_ep=18m
+[t1b][ep13 3000/4809] L=13.683 2.7it/s eta_ep=11m
+[t1b][ep13 4000/4809] L=11.929 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=1.98s).
+[t1b][ep13] val mAP=0.7159
+[t1b][ep14 0/4809] L=15.693 2.1it/s eta_ep=38m
+[t1b][ep14 1000/4809] L=16.006 2.7it/s eta_ep=24m
+[t1b][ep14 2000/4809] L=27.106 2.7it/s eta_ep=18m
+[t1b][ep14 3000/4809] L=10.831 2.7it/s eta_ep=11m
+[t1b][ep14 4000/4809] L=7.693 2.7it/s eta_ep=5m
+Accumulating evaluation results...
+DONE (t=1.89s).
+[t1b][ep14] val mAP=0.7202
+[t1b][ep15 0/4809] L=15.587 2.1it/s eta_ep=39m
+[t1b][ep15 1000/4809] L=24.346 2.2it/s eta_ep=29m
+[t1b][ep15 2000/4809] L=14.088 2.3it/s eta_ep=21m
+[t1b][ep15 3000/4809] L=20.670 2.3it/s eta_ep=13m
+[t1b][ep15 4000/4809] L=15.070 2.3it/s eta_ep=6m
+Accumulating evaluation results...
+DONE (t=1.83s).
+[t1b][ep15] val mAP=0.7181
+git_autosync: ok=True action=skipped branch=None commit=None staged=0 reason=current branch is not exp/* (branch=feat/vlm-caption-signal-pilot)
+[t1b] DONE best@ep15 mAP=0.7181 (init 0.7273) -> /home/ubuntu/slocal2/m2/experiments/phase1/vlm_caption_signal_pilot_pd_P2L_W2_vlm_hei_shuf_ep16_seed42
