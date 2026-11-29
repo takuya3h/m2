@@ -1,0 +1,99 @@
+result_version: 3
+task_id: "T-2026-11-26-vlm-caption-signal-pilot"
+status: pass
+host: "ilya"
+branch: "feat/vlm-caption-signal-pilot"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "起点 8395be39 に前提の道具 5 件と依存契約 6 件の RESULT.md/result.yaml が実在。ilya GPU 0/1 は 250W×2、compute-apps 0 件、slocal2 空き 3.61 TB。Qwen/Qwen3.8-27B（rev 37561816…）と Qwen/Qwen3-Embedding-0.6B（rev 97b0c614…）および新規仮想環境（vlm-venv, detr-venv）を Syncthing 同期対象 5 件外の /home/ubuntu/slocal2/vlm_caption_signal_pilot_runtime/ に配置。"
+  - id: G2
+    verdict: pass
+    note: "前回材料 9/9 件の SHA-256 が記録と完全一致。塔単独 val は工程塔 6 工程 0.7774 / 7 工程 0.7762（記録差 0.0）、検出塔 AP 0.7276 / target 0.7951 / ctrl 0.6728（記録差 ≤0.0003、許容 0.005 以内）。V→P 3 型・V→T 2 型の学習設定食い違い 0 件。追加動画 17〜21 の 30 枚形式確認 rev1（frozen_prompt sha256 3aa53904…）で 30/30 正常 JSON を返却（GPU 0/1 ピーク 41,631 MiB、1.634 s/frame）。"
+  - id: G3
+    verdict: pass
+    note: "Fold A train 9,657＋val 1,515＝11,172/11,172 全フレームの記述を生成（解析成功 11,104、失敗 68、拒否 0、壁時計 5.09h、1.632 s/frame、繰り返し一致 32/50）。甲・乙・丙の三通り数値信号と入れ替え信号 24 件を 3128 次元（D3-L2 は 4×1024）で作成し、逆写像と sorted_digest 一致を確認。test 動画 {04,05,07} 重複 0。"
+  - id: G4
+    verdict: pass
+    note: "既定挙動: V→P 差 0.0（確率最大差 3.58e-7）、V→T init 差 0.0・ep0 mAP 一致（step1 以降差は direct1 vs direct2 と同規模の CUDA 非決定性）。学習前出力は V→P 63/63・V→T 14/14 すべて塔単独と差 0.0。陽性対照 N(0,0.05²) で V→P 57/63（構造不変の D1/D3 空 6 組は同型入力腕で確認）・V→T 14/14 の出力変化を確認。config 差分は signal_dim の 1 行のみ。"
+  - id: G5
+    verdict: pass
+    note: "V→P 本番 63 本（3 型×3 W×7 腕）＋4 epoch 止め確かめ 3 本＝全 66 本が rc 0 で完了（壁時計約 7 分、GPU 2×4 並列）。4・8・12・16 epoch の値・確率・零初期化層 L2 が完備。4 epoch 止め vs 16 epoch@4 は 3/3 で確率差 0.0。"
+  - id: G6
+    verdict: pass
+    note: "V→T 本番 42 本（2 型×3 W×7 腕）＋4 epoch 止め確かめ 1 本＝全 43 本が rc 0 で完了（W1 15 本=ilya、W2 14 本=andrew、W3 14 本=ilya 10+andrew 4、壁時計 61.11h、run 所要和 444.37h）。4・8・12・16 epoch の予測・値・零初期化層 L2 が完備。"
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 981
+
+deviations:
+  - type: environment
+    note: "利用者の指示（2026-11-27）により実行ホストを andrew から ilya（RTX 6000 Ada × 2）へ変更し spec.yaml の amendments へ記録した。不足していた前回材料 8 ファイル、third_party/Relation-DETR（139 ファイル）、検出用仮想環境（detr-venv）を andrew から同期外領域へ取得し SHA-256 照合した。"
+  - type: judgement
+    note: "利用者より判断委任（2026-11-27 10:02 JST「判断事項はまかせる。とにかく進めておいて」）を受領し、Gate FAIL・捏造・allow_write 外・他契約 compute 以外の運用判断を実行者が自律決定して完走させた。"
+  - type: judgement
+    note: "利用者指示（2026-11-27 11:08 JST）により V→T（43 本）を ilya と andrew（RTX A6000 × 2）の 2 ホストへ分割し、W1（15 本）を ilya、W2（14 本）を andrew で実行した。転送は数値化済み vec_*.npz・基準予測・新 config・実行スクリプトのみで、画像・生記述は外部送信していない。"
+  - type: judgement
+    note: "利用者承認（2026-11-28 14:47 JST「同一ホストで揃えるの無視して良い」）により V→T W3（14 本）を ilya 10 本・andrew 4 本へ分割した。W3 では同一 (型, W) 内に ilya と andrew の混在が生じるため、REPORT 冒頭・§7 および RESULT に各腕の実行ホストを明記した。"
+  - type: environment
+    note: "2026-11-28 に run_v2t_one.sh へ flock / GPU 待ちガードをインプレース編集で追記した影響で、編集前から稼働していた W1 2 本（P2L W1 vlm_otsu_shuf, vlm_hei_shuf）が全 16 ep 学習完了後に読込オフセットずれで exit_code=127 終了した。全予測・チェックポイント完備を確認し v2t_finalize.py を手動実行して v2t_metrics.json 生成・exit_code=0 へ復旧した。"
+  - type: environment
+    note: "開始前から存在していた他タスク由来の未追跡 49 ファイル（experiments/analysis/stage2_pilot_viz/tools/ 41 件、stage2_slides_qual/tools/ 8 件）は無変更・未ステージのまま保持したため、make forbidden-check TASK=… は総違反 49 件を報告するが本契約経路の違反は 0 件（許可 1,800 件）。"
+
+issuer_defects: []
+
+positive_controls:
+  - judgement: "a GPU・compute プロセス列挙"
+    breaking_input: "存在しない GPU 番号 7 への nvidia-smi 照会、存在しない実行ファイル経路での proc_enum.py 実行"
+    observed: "GPU 7 はデバイスなし（終了コード 6）、存在しない実行ファイル経路は 0 件を返却"
+  - judgement: "b 同期対象外パスの判定"
+    breaking_input: "Syncthing 同期対象フォルダ配下の子パスを同一の同期外判定検査へ入力"
+    observed: "「同期の下」と陽性判定（本契約配置先 …_runtime/ は 5 フォルダすべてに対し外と判定）"
+  - judgement: "c 材料照合・学習設定照合"
+    breaking_input: "D0_val.npz の 1 バイト反転写し、V→P W2 受け取り手 lr を 1e-4 に改変した写し、V→T W2 受け取り手 lr を 1e-5 に改変した写し"
+    observed: "材料照合で detected_mismatch=true、V→P/V→T の学習設定照合もそれぞれ不一致を検出"
+  - judgement: "d 形式確認の動画制限とプロンプト固定"
+    breaking_input: "動画 01 のフレームを混ぜた入力、固定プロンプトへ 1 文字追加した写し"
+    observed: "動画検査で outside_allowed=['01'] を検出、sha256 照合で不一致を検出"
+  - judgement: "e 生成フレーム被覆"
+    breaking_input: "生成結果 JSONL から 1 件を削除した写し"
+    observed: "被覆検査で missing_count=1・exact_match=false を検出（本番は 11,172/11,172 完全一致）"
+  - judgement: "f 甲伏せ字照合と入れ替え対応表"
+    breaking_input: "術具クラス名を含む文 'The surgeon uses a Scalpel near the skin.' を甲照合器へ入力、恒等の並べ替えを対応表検査へ入力"
+    observed: "甲照合器が ['Scalpel'] 1 件を検出（プロンプト 55 選択肢は 0 件）、恒等並べ替えで不動点割合 1.0 を出力"
+  - judgement: "g 恒等性と既定挙動"
+    breaking_input: "零初期化層を N(0, 0.05²) に置換、既定挙動比較で予測値へ 1e-6 を加算した写し、学習集合へ定義外パラメータ 1 個を混入した写し"
+    observed: "N(0,0.05²) で V→P 57/63（空 6 組は同型入力腕で確認）・V→T 14/14 が出力変化。1e-6 シフトを V→P（9.98e-7）・V→T（1.000e-6）とも検出。学習集合混入を全件不一致検出"
+  - judgement: "h run 完走数え上げと 4 vs 8 epoch 比較"
+    breaking_input: "存在しない run 名 vlm_caption_signal_pilot_pd_NOEXIST_W1_empty_ep16_seed42 の検索、続けた run の 4 epoch 目と 8 epoch 目の確率・予測比較"
+    observed: "存在しない run 名は 0 件。4 vs 8 epoch 比較は V→P で 0.2658/0.4476/0.8581、V→T で AP +0.005381 / target_AP +0.006853 の差を検出"
+  - judgement: "i 差と指標の再計算検証"
+    breaking_input: "保存確率・保存予測から再計算した主指標へ 1e-6 を加算した写し"
+    observed: "V→P 252/252、V→T ilya 168/168、V→T andrew 72/72 すべてで 1e-6 ずれを検出（実測の最大ずれは全件 0.0）"
+  - judgement: "j test 動画非混入"
+    breaking_input: "動画集合に test 動画 04 を 1 件混入した入力"
+    observed: "生成段・Task G 統合検証ともに overlap=['04'] 1 件を検出（本番は全段 []）"
+  - judgement: "k forbidden-check と外部推論 URL 監査"
+    breaking_input: "TASK 指定なしでの check_forbidden.py 実行、captions.py の写しへ外部推論 URL（https://api.openai.com/v1/chat/completions）を 1 行追加"
+    observed: "TASK なし forbidden-check は本契約 1,800 件すべてを違反として検出（rc=1）。外部 URL 監査は追加 URL 1 件を検出（本番は 0 件）"
+
+followups:
+  - "本契約の結果は、VLM の記述を補助信号として次の予備や提案カードに進めるか、伏せる範囲をどう決めるかを、利用者が考える材料にする。進めるかは利用者が決める"
+  - "手術向けの VLM（SurgAtlas-VLM、SurgVLM）は重みが手に入った時点で、本契約の §3〜§5 をそのまま当てて足せる（受け取り手と腕は同じ）"
+  - "費用（壁時計、GPU 時間）は記録であり、判断に使わない"
+
+unknowns:
+  - "VLM（Qwen/Qwen3.8-27B）の学習データに EgoSurgery の画像が含まれているか: UNKNOWN（学習データは非公開であり本契約では測定不能）"
+  - "V→T 側の差の揺れの幅、および両方向の seed 間揺れ: 未測定（seed 42 の 1 本ずつのみ）"
+  - "V→T W3 における ilya（RTX 6000 Ada）と andrew（RTX A6000）の混在が腕間差に与える寄与: 同一設定のクロスホスト対照は未実施のため UNKNOWN"
+  - "16 epoch より先の推移: 未測定（記録は 4・8・12・16 epoch のみ）"
+
+commits:
+  - "102a8384"
+  - "df720daf"
+  - "dd219db7"

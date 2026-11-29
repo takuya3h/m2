@@ -417,3 +417,28 @@ Fold A の対象動画ディレクトリで画像名を列挙した。train は 
   - 陽性対照（4 epoch vs 8 epoch）の差は `AP +0.005381`, `target_AP +0.006853`, `control_AP +0.004038` と約 6〜10 倍大きく、epoch 差を確実に検出。
 - **W1 完了時点途中版レポート**: `aggregate_report.py --stage-label "V→T W1 完了時点（途中版）"` で `REPORT.md`（150 行）・`diffs.csv`（484 行）を更新（SPEC §7.1 予測 4「V→T W1 の 2 型で `予測-甲−入替-甲 < 前回 P→T`」は 2/2）。同時に ilya で `run_v2t_stage.py --w W3 --workers-per-gpu 2`（10 本サブセット）を `setsid nohup` 起動（全 4 スロット稼働）。
 - **W2 全 14 本完了（2026-11-29 07:20 JST、andrew）**: andrew（RTX A6000 × 2）上で V→T W2 全 14 本（P1・P2L × 7 腕）がすべて `exit_code=0`・`v2t_metrics.json` 生成済みで完了。軽量成果物（`predictions/`・`checkpoints/`・`.run.lock` 除外）を `rsync` で ilya へ回収し、`aggregate_report.py --stage-label "V→T W1・W2 完了時点（途中版）"` で `REPORT.md`（150 行）・`diffs.csv`（576 行）を更新。同時に andrew GPU 1 空きスロットへ最終担当本 `P2L W3 empty` を並走起動し、andrew 担当 W3 4 本すべてを同時稼働へ移行した。
+- **W3 全 14 本完了（andrew 4 本: 2026-11-29 22:34 JST、ilya 10 本: 2026-11-30 00:37 JST）**:
+  - andrew 担当 W3 4 本（P1 `vlm_ko_shuf`, `vlm_otsu_shuf`, `vlm_hei_shuf`, P2L `empty`）はすべて `exit_code=0` で完了（各 15.21〜15.57 時間、計 61.84 run-h）。`rsync` で ilya へ回収済み（`predictions/` も Syncthing 経由で同期）。
+  - andrew 側全 18 本（W2 14 本＋W3 4 本）の保存予測からの独立再計算検証（`$S/task_g/recompute_andrew.json`、2026-11-29 23:16 JST）: 72/72 組で `max_dev=0.0`、`1e-6` シフト陽性対照 72/72 検出（`control_all_detected=true`）。
+  - ilya 担当 W3 10 本（P1 `empty`, `vlm_ko`, `vlm_otsu`, `vlm_hei`、P2L `vlm_ko`, `vlm_otsu`, `vlm_hei`, `vlm_ko_shuf`, `vlm_otsu_shuf`, `vlm_hei_shuf`）はすべて `exit_code=0` で完了（各 10.82〜11.38 時間、計 111.87 run-h）。
+  - V→T 全 43 本（本番 42 本＋ep4 止め確かめ 1 本）所要: 壁時計 61.11 時間（2026-11-27 11:30 JST〜2026-11-30 00:37 JST、2 ホスト × GPU 2 枚 × 各 2 並列）、全 43 本の run 所要和 444.37 時間（W1 ilya 15 本 113.44h、W2 andrew 14 本 157.23h、W3 ilya 10 本 111.87h、W3 andrew 4 本 61.84h）。起票者の単一ホスト外挿（5〜8 日 = 120〜192 時間）の 1.5 倍未満に収まった。
+- Gate G6: PASS（V→T 42/42 本＋4 epoch 止め確かめ 1 本＝計 43/43 本が `exit_code=0` で完了、4・8・12・16 epoch の予測・値・零初期化層 L2 がすべて揃う）。
+
+## Task G: 最終集計・整合性検証・pytest・forbidden-check・送出
+
+- **最終集計・再計算検証（`aggregate_report.py --stage-label "最終版（V→P 63 本・V→T 42 本 全本完了）" --verify-v2t`、2026-11-30 01:28 JST）**:
+  - 出力: `experiments/analysis/vlm_caption_signal_pilot/REPORT.md`（353 行）、`experiments/analysis/vlm_caption_signal_pilot/diffs.csv`（660 差分、UTF-8 BOM）、`$S/summary_final.json`。手転記 0。
+  - V→P 再計算（ilya）: 63 本 × 4 epoch = 252/252 組で `max_dev=0.0`、`1e-6` シフト陽性対照 252/252 検出。
+  - V→T 再計算（ilya、16 並列、`$S/task_g/recompute_ilya.json`）: 全 42 本 × 4 epoch = 168/168 組で `max_dev=0.0`、`1e-6` シフト陽性対照 168/168 検出。
+  - V→T 再計算（andrew、`$S/task_g/recompute_andrew.json`）: 18 本 × 4 epoch = 72/72 組で `max_dev=0.0`、`1e-6` シフト陽性対照 72/72 検出。
+  - SPEC §7.1 予測（4 epoch 目）: 1) `5/9`（過半・当たり）、2) `5/9`（過半・当たり）、3) `3/3`（当たり）、4) `2/2`（当たり）。全 4 件当たり。
+- **SPEC §9 h・j・k 整合性検証（`task_g_verify.py`、`$S/task_g/verify_hjk.json`、exit 0、`all_pass=true`）**:
+  - h: V→P 本番 63/63 + ep4 確かめ 3/3 + 既定挙動確かめ 2（`001`, `002`）、V→T 本番 42/42 + ep4 確かめ 1/1（計 111 ディレクトリ、SPEC §5.2 の全 110 本を満たし `v2p_bad=[]`, `v2p_nonzero_rc=[]`, `v2t_bad=[]`）。陽性対照: 存在しない run 名 `vlm_caption_signal_pilot_pd_NOEXIST_W1_empty_ep16_seed42` で 0 件。
+  - j: test 動画 `{04, 05, 07}` との共通は `caption_gen=[]`, `signals=[]`, `v2p_runs=[]`, `v2t_runs=[]`（全段 0 件）。陽性対照: `04` 混入で `["04"]` 1 件を検出。
+  - k: 保護対象 239,407/239,407 件で変更 0・欠落 0。既存 `.venv` の `uv pip list --format=freeze` SHA-256 は開始時 `9c7be5c99d6b768ab3cfa5a0c2f479520b7486cffbd866de0f3759a6682f94c0` と完全一致。`captions.py`/`redact.py`/`build_signals.py` の外部推論 URL 検出 0 件（陽性対照: `https://api.openai.com/v1/chat/completions` を足した写しで 1 件検出）。全実行スクリプト（`run_v2p_all.py`, `run_v2t_one.sh`, `run_v2t_one_andrew.sh`）で `WANDB_MODE=offline` を確認。
+- **pytest 回帰確認（`.venv/bin/pytest -q --tb=no --continue-on-collection-errors`）**:
+  - `6 failed, 981 passed, 27 warnings, 1 error in 39.61s`（開始時は 976 passed / 5 skipped / 6 failed / 1 error。GPU 解放により skip 5 件が pass へ移行）。
+  - 失敗 6 件と収集エラー 1 件のテスト名は開始時（L307-L313）と完全一致（新規失敗 0 件）。
+- **forbidden-check（`make forbidden-check TASK=T-2026-11-26-vlm-caption-signal-pilot` および陽性対照 TASK なし）**:
+  - TASK 指定あり: `changed=1,856`、`permitted=1,800`（本契約の `allow_write` 2 接頭辞配下の全ファイル）、**本契約経路の違反 `0` 件**。残る違反 49 件はすべて開始前未追跡の他タスク由来ファイル（`experiments/analysis/stage2_pilot_viz/tools/` 41 件・`stage2_slides_qual/tools/` 8 件、L9 記録済み・無変更）。
+  - 陽性対照（TASK 指定なし、`tools/check_forbidden.py`）: `changed=1,856`、`permitted=0`、`total_violations=1,849`、うち本契約経路 `1,800` 件すべてが違反として検出された（rc=1）。
