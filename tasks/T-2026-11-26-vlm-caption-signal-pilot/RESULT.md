@@ -77,4 +77,4 @@
 ## 7. 送出
 
 - PR: takuya3h/m2#323（base `phase0`, head `feat/vlm-caption-signal-pilot`, `isDraft: false`, `state: OPEN`、`gh pr view` で確認、audit.md:445-446）
-- `make task-report`: 送出後に終了コードを記録
+- `make task-report`: 終了コード 0（verdict `pass`、`report_sha256` `dc1ba14a…`、14,507 B、`replaced_blocks` 0、commit `fc5c1d15` の後に送出、audit.md:447-448）
