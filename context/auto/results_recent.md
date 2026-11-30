@@ -6,8 +6,47 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 167 件）。
-ここに出ない 162 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 168 件）。
+ここに出ない 163 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-11-26-vlm-caption-signal-pilot
+
+状態 `pass` / ホスト `ilya` / 起票 `323` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — 起点 8395be39 に前提の道具 5 件と依存契約 6 件の RESULT.md/result.yaml が実在。ilya GPU 0/1 は 250W×2、compute-apps 0 件、slocal2 空き 3.61 TB。Qwen/Qwen3.8-27B（rev 37561816…）と Qwen/Qwen3-Embedding-0.6B（rev 97b0c614…）および新規仮想環境（vlm-venv, detr-venv）を Syncthing 同期対象 5 件外の /home/ubuntu/slocal2/vlm_caption_signal_pilot_runtime/ に配置。
+- `G2` pass — 前回材料 9/9 件の SHA-256 が記録と完全一致。塔単独 val は工程塔 6 工程 0.7774 / 7 工程 0.7762（記録差 0.0）、検出塔 AP 0.7276 / target 0.7951 / ctrl 0.6728（記録差 ≤0.0003、許容 0.005 以内）。V→P 3 型・V→T 2 型の学習設定食い違い 0 件。追加動画 17〜21 の 30 枚形式確認 rev1（frozen_prompt sha256 3aa53904…）で 30/30 正常 JSON を返却（GPU 0/1 ピーク 41,631 MiB、1.634 s/frame）。
+- `G3` pass — Fold A train 9,657＋val 1,515＝11,172/11,172 全フレームの記述を生成（解析成功 11,104、失敗 68、拒否 0、壁時計 5.09h、1.632 s/frame、繰り返し一致 32/50）。甲・乙・丙の三通り数値信号と入れ替え信号 24 件を 3128 次元（D3-L2 は 4×1024）で作成し、逆写像と sorted_digest 一致を確認。test 動画 {04,05,07} 重複 0。
+- `G4` pass — 既定挙動: V→P 差 0.0（確率最大差 3.58e-7）、V→T init 差 0.0・ep0 mAP 一致（step1 以降差は direct1 vs direct2 と同規模の CUDA 非決定性）。学習前出力は V→P 63/63・V→T 14/14 すべて塔単独と差 0.0。陽性対照 N(0,0.05²) で V→P 57/63（構造不変の D1/D3 空 6 組は同型入力腕で確認）・V→T 14/14 の出力変化を確認。config 差分は signal_dim の 1 行のみ。
+- `G5` pass — V→P 本番 63 本（3 型×3 W×7 腕）＋4 epoch 止め確かめ 3 本＝全 66 本が rc 0 で完了（壁時計約 7 分、GPU 2×4 並列）。4・8・12・16 epoch の値・確率・零初期化層 L2 が完備。4 epoch 止め vs 16 epoch@4 は 3/3 で確率差 0.0。
+- `G6` pass — V→T 本番 42 本（2 型×3 W×7 腕）＋4 epoch 止め確かめ 1 本＝全 43 本が rc 0 で完了（W1 15 本=ilya、W2 14 本=andrew、W3 14 本=ilya 10+andrew 4、壁時計 61.11h、run 所要和 444.37h）。4・8・12・16 epoch の予測・値・零初期化層 L2 が完備。
+
+### 起票者の誤り
+
+（なし）
+
+### 逸脱
+
+- `environment` — 利用者の指示（2026-11-27）により実行ホストを andrew から ilya（RTX 6000 Ada × 2）へ変更し spec.yaml の amendments へ記録した。不足していた前回材料 8 ファイル、third_party/Relation-DETR（139 ファイル）、検出用仮想環境（detr-venv）を andrew から同期外領域へ取得し SHA-256 照合した。
+- `judgement` — 利用者より判断委任（2026-11-27 10:02 JST「判断事項はまかせる。とにかく進めておいて」）を受領し、Gate FAIL・捏造・allow_write 外・他契約 compute 以外の運用判断を実行者が自律決定して完走させた。
+- `judgement` — 利用者指示（2026-11-27 11:08 JST）により V→T（43 本）を ilya と andrew（RTX A6000 × 2）の 2 ホストへ分割し、W1（15 本）を ilya、W2（14 本）を andrew で実行した。転送は数値化済み vec_*.npz・基準予測・新 config・実行スクリプトのみで、画像・生記述は外部送信していない。
+- `judgement` — 利用者承認（2026-11-28 14:47 JST「同一ホストで揃えるの無視して良い」）により V→T W3（14 本）を ilya 10 本・andrew 4 本へ分割した。W3 では同一 (型, W) 内に ilya と andrew の混在が生じるため、REPORT 冒頭・§7 および RESULT に各腕の実行ホストを明記した。
+- `environment` — 2026-11-28 に run_v2t_one.sh へ flock / GPU 待ちガードをインプレース編集で追記した影響で、編集前から稼働していた W1 2 本（P2L W1 vlm_otsu_shuf, vlm_hei_shuf）が全 16 ep 学習完了後に読込オフセットずれで exit_code=127 終了した。全予測・チェックポイント完備を確認し v2t_finalize.py を手動実行して v2t_metrics.json 生成・exit_code=0 へ復旧した。
+- `environment` — 開始前から存在していた他タスク由来の未追跡 49 ファイル（experiments/analysis/stage2_pilot_viz/tools/ 41 件、stage2_slides_qual/tools/ 8 件）は無変更・未ステージのまま保持したため、make forbidden-check TASK=… は総違反 49 件を報告するが本契約経路の違反は 0 件（許可 1,800 件）。
+
+### 申し送り
+
+- 本契約の結果は、VLM の記述を補助信号として次の予備や提案カードに進めるか、伏せる範囲をどう決めるかを、利用者が考える材料にする。進めるかは利用者が決める
+- 手術向けの VLM（SurgAtlas-VLM、SurgVLM）は重みが手に入った時点で、本契約の §3〜§5 をそのまま当てて足せる（受け取り手と腕は同じ）
+- 費用（壁時計、GPU 時間）は記録であり、判断に使わない
+
+### 断定できなかったこと
+
+- VLM（Qwen/Qwen3.8-27B）の学習データに EgoSurgery の画像が含まれているか: UNKNOWN（学習データは非公開であり本契約では測定不能）
+- V→T 側の差の揺れの幅、および両方向の seed 間揺れ: 未測定（seed 42 の 1 本ずつのみ）
+- V→T W3 における ilya（RTX 6000 Ada）と andrew（RTX A6000）の混在が腕間差に与える寄与: 同一設定のクロスホスト対照は未実施のため UNKNOWN
+- 16 epoch より先の推移: 未測定（記録は 4・8・12・16 epoch のみ）
 
 ## T-2026-11-22-dtower-class-error-breakdown
 
@@ -156,40 +195,4 @@
 - seed を変えたときの差の揺れ: 測っていない（seed 42 の 1 本ずつ）
 - 16 epoch 目より先で差がどう動くか: 測っていない（記録したのは 4・8・12・16）
 - W2 の DGH-GT が 4 設定（N10・N30 × L1・L2）とも 4 epoch 目の値が同じになった理由: 調べていない
-
-## T-2026-11-20-grasp-hand-graph-pilot
-
-状態 `pass` / ホスト `andrew` / 起票 `312` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 前提の道具 7 件が起点 89b9406d に在り、本契約以外の compute は 0 件（容器の中。GPU 全体の使用量と一覧の差 0）、空き 1,578,110,177,280 B。SPEC §1.3 の $S/inputs/（G の入力の写し）が andrew に無く停止して諮った。利用者の選択で COCO の重みの原本を 10-31 の保存先から $O/inputs/coco/ へ写し、sha256 41b088b62838c986…de06879 が原本と一致。塔の注釈は本契約で組み直した
-- `G2` pass — 塔 7 本（G3 確定・H1・H2、H4 確定・H1・H2、G5r）が early stopping の patience 4 で止まり（止まった回 6〜15、上限 36 に届かず）、選んだ回の val の mask mAP 0.4955〜0.6560 が学習前 0.0050〜0.0060 を上回る。学習後の反転の整合（左右のクラスの soft IoU）は入れ替え 0.650・0.736・0.795、入れ替えない写し 0.022・0.193・0.019（G3・H4・G5r）。反転の取り出しは三種とも 24/24 でラベルが入れ替わる
-- `G3` pass — 正解の腕の持ち手の argmax と注釈の把持の一致 train 20,433/21,021（0.972）・val 3,610/3,807（0.948）。腕ごとの節・持ち手・手・辺の在否の外れ 0（7 腕 × 2 part）。学習前の出力が 4 設定 × W1・W2・W3 × 8 腕の 96 組み合わせで塔単独と一致（ロジットの差の最大 0.0、J 0.7762185528074379）。W2・W3 の学ぶ範囲の名前が定義と一致
-- `G4` pass — 腕 96 本が rc 0 で、すべて収束規則の打ち切りで止まった（総 epoch 17〜51、上限 120 に届いた本 0）。96 本とも config.yaml・command.sh・git_commit.txt・metrics.json・metrics_last.json・per_class_ap.json・notes.md・history・val_probs_best/last が在り、config の task_id は本契約、git_commit は 096d56b9
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — SPEC §1.3 は保存先 $S に G の入力の写し（$S/inputs/）が在るとするが、andrew には $S/inputs も $S/T-2026-11-05-grasp-tower-rebuild/inputs も無く、11-05 の保存先に G の重みと信号も無かった。指示どおり Task A を行うと G1 で止まる。g5_train.py も COCO の重みを 11-05 の inputs/coco/ に決め打ちしており、andrew ではそのままでは塔を学べない。利用者の選択で 10-31 の保存先の原本を写して進めた
-
-### 逸脱
-
-- `judgement` — 利用者の決定（2026-11-20）: 開始時の作業ツリーの汚れ（同期で届いた他の作業の出力 2 フォルダ 782 件、すべて experiments/ の下で phase0 に無い）を、選択「1 で除外に足す」で .git/info/exclude に注記つきで足して task-start を通した。消さず移していない
-- `judgement` — 利用者の決定（2026-11-20）: preflight P6 の未回答 2 件に「両方その都度諮る」。G1 で COCO の重みを本契約の保存先へ写す。§4 の読み 3 点（辺は左・右・両手の 3 種で重みを分ける、DGH-U の持ち手は [u, u, u] で辺も 3 種とも u、正解の手の節は同じ側の複数のマスクの和集合）。meta.amendments に記録した
-- `judgement` — G3 のインスタンスの無いフレーム（train 192・val 6。把持の注釈は在り器具のクラスが無い）は「持つ器具なし」として学ぶ。H4 は hand_tool_seg の欠落の印のフレーム（train 271・val 1）も学ぶ（README §4 は印を hand_tool_seg タスクの loss=0 とする）。正解の枠が N を超える train の 1 フレーム（11 個）は得点がすべて 1 で順が決まらないので注釈の順に先頭 N 個を取る
-- `judgement` — 確かめの run（grasp_hand_graph_chk_001・002、repro_001、cmp_old_001・cmp_new_001）は腕に数えない。cmp の 2 本は界面の重みを本契約の保存先の下へ置くため、識別子を grasp_hand_graph/repro_cmp にして回した。契約の版と created_from は実測と一致し差し替えていない。split_files は参照していない
-- `judgement` — G3・H4 の推論は、その塔の 3 本の G2 の部分（打ち切り・学習前を上回る・学習後の反転の整合）を確かめてから、残りの塔の学習と並行して始めた。G5r の学習後の反転の整合は SPEC §3.4（G3・H4）の外だが、G2 の「三種の塔」に合わせて同じ道具で測った
-- `judgement` — 実行者の道具 ghg_graph.py assemble の誤り 2 件を直して回し直した。1 つは一致の関数が正解の器具の枠が 0 個のフレーム（02_1_0141）で KeyError を出した。もう 1 つは試験の動画の検査にフレームの識別子を渡しており、動画と照らさないため働いていなかった（対照も同じ経路を通っていなかった）。グラフの 14 の出力は直す前後で sha256 が一致
-- `environment` — ruff の指摘が新しい道具に 4 件（import の並び 3、変数名 O 1）残る。学習中の塔の記録に要約値が入っている ghg_tower.py は書き換えていない
-
-### 申し送り
-
-- 辺の無い腕（A0・D・DG・DH）は L1 と L2 で val の確率まで一致し、A0 は W ごとに 4 設定とも同じ値になった。§4 の伝播の層は辺の在る腕（DGH・DGH-U・DGH-noCF・DGH-GT）にしか効かないので、次に設定を掃引する契約では辺の無い腕の L の掃引を省けるかを起票者が決める
-- W2 の差は W1・W3 より大きく出た（DGH − A0 +0.0176〜+0.0521、DGH-GT − A0 +0.0745〜+0.0801。W1 の DGH-GT − A0 は +0.0193〜+0.0235、W3 は +0.0110〜+0.0233）。受け取り手が自分の train 動画でほぼ誤らない問題（SPEC §11）の材料として記録する。seed 42 の 1 本ずつで揺れは測っていない
-- G3 の器具 3 クラスの平均 0.5737 は目標 0.80 に −0.2263。G5r の器具 3 クラスの平均 0.5907 との差 −0.0170（予測 3 の ±0.03 の中）
-
-### 断定できなかったこと
-
-- seed を変えたとき・GPU の並行を変えたときの腕の差の揺れ: 測っていない（seed 42 の 1 本ずつ）
-- 空のマスクのインスタンス（枠 0）と得点の関係: 測っていない
 
