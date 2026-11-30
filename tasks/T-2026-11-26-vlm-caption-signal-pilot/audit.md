@@ -442,3 +442,5 @@ Fold A の対象動画ディレクトリで画像名を列挙した。train は 
 - **forbidden-check（`make forbidden-check TASK=T-2026-11-26-vlm-caption-signal-pilot` および陽性対照 TASK なし）**:
   - TASK 指定あり: `changed=1,856`、`permitted=1,800`（本契約の `allow_write` 2 接頭辞配下の全ファイル）、**本契約経路の違反 `0` 件**。残る違反 49 件はすべて開始前未追跡の他タスク由来ファイル（`experiments/analysis/stage2_pilot_viz/tools/` 41 件・`stage2_slides_qual/tools/` 8 件、L9 記録済み・無変更）。
   - 陽性対照（TASK 指定なし、`tools/check_forbidden.py`）: `changed=1,856`、`permitted=0`、`total_violations=1,849`、うち本契約経路 `1,800` 件すべてが違反として検出された（rc=1）。
+- **PR 起票・確認（`gh pr create` / `gh pr view --json number,url,state,isDraft,baseRefName,headRefName`、2026-11-30 16:27 JST）**:
+  - `{"baseRefName": "phase0", "headRefName": "feat/vlm-caption-signal-pilot", "isDraft": false, "number": 323, "state": "OPEN", "url": "https://github.com/takuya3h/m2/pull/323"}`

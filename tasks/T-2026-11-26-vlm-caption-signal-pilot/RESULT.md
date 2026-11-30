@@ -30,7 +30,7 @@
 | i | §7 の差 11 種を全型×全 W×4 ep 計 660 差分で表・CSV 出力、前回 T→P/P→T 参考列と W1 塔単独差・argmax 一致率を併記（REPORT §2〜§7、`diffs.csv`） | 再計算最大ずれ 0.0（V→P 252/252、V→T ilya 168/168・andrew 72/72）、`1e-6` ずらし 100% 検出（audit.md:431-433） |
 | j | 生成・信号・V→P・V→T の全段で動画集合と `{04,05,07}` の共通 0 件（audit.md:360,437） | `04` 混入入力で共通 `["04"]` 1 件検出（audit.md:360,437） |
 | k | 保護対象 239,407 件無変更、`.venv` sha256 一致、pytest 失敗 6+error 1 名一致（pass 981）。forbidden-check 本契約違反 0（許可 1,800、残り 49 は開始前未追跡）。外部 URL 0、W&B offline（audit.md:438-444） | TASK なし forbidden-check で本契約 1,800 件が違反検出。外部 URL 1 行追加写しで 1 件検出（audit.md:438,444） |
-| l | 本ファイル §7（PR 作成後に記載） | `gh pr view` の出力で分岐名と base を確認（audit.md 末尾） |
+| l | 本ファイル §7（PR #323、非 Draft、base `phase0`、head `feat/vlm-caption-signal-pilot`） | `gh pr view` の出力で分岐名・base・`isDraft: false` を確認（audit.md:445-446） |
 
 ## 3. 実測
 
@@ -76,5 +76,5 @@
 
 ## 7. 送出
 
-- PR: 起票後に更新（base `phase0`, head `feat/vlm-caption-signal-pilot`, 非 Draft）
+- PR: takuya3h/m2#323（base `phase0`, head `feat/vlm-caption-signal-pilot`, `isDraft: false`, `state: OPEN`、`gh pr view` で確認、audit.md:445-446）
 - `make task-report`: 送出後に終了コードを記録
