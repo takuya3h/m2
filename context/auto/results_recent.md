@@ -6,8 +6,8 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 166 件）。
-ここに出ない 161 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 167 件）。
+ここに出ない 162 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
 
 ## T-2026-11-22-dtower-class-error-breakdown
 
@@ -44,6 +44,42 @@
 - seed の間の揺れ: 測っていない（seed 1 本）
 - (a) 重複を除くで全クラスの平均 AP が 6 対象とも下がった（−0.0054〜−0.0033）理由: 定義から直接言えるのは score 最大の一つを残すこと（AP50 は上がり AP75 が下がる対象がある）まで。それ以上は調べていない
 - (e) で Fold E の平均 AP が下がった（−0.0040）ことの、除いた組に当たる val の GT（Hook 49・Forceps 34・Bipolar Forceps 5）以外の寄与: 調べていない
+
+## T-2026-11-22-conv-epoch-history-extract
+
+状態 `pass` / ホスト `andrew` / 起票 `321` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — config.yaml の task_id・metrics.json の converge（固定の長さは metrics_ep4.json）・command.sh の --exp-prefix で作った集合が、三つの契約の run の一覧の道具の（接頭辞, 名前）の集合と RESULT の本数に一致（GP 96・IHH 248・T2P グラフ 147・T→P 36、差 0）。収束規則の 344 本すべてに logs/history.json が在り、epoch の数・結果の回と最後の回の J と acc・学習率を下げた回が metrics.json・metrics_last.json と 344/344 で一致
+- `G2` pass — 信号の sha256・型・W・N・L で作った対 72 組（config の違いは長さの規則と識別子・経路の欄だけ）の全対で、4・8 epoch 目の 7 工程の Jaccard と frame accuracy が 72/72 ちょうど同じ、最大の差 0.0。12・16 epoch 目は下げる前の対が 62/62・49/49 で同じ、下げた後の対は 0/10・2/23 で同じ
+
+### 起票者の誤り
+
+- `asserted_without_measuring` — SPEC §3 は収束規則の集合を metrics.json に converge を持つ腕と確かめの run、固定の長さの集合を metrics_ep4.json を持つ run として作り、本数が記録（248・147+36）と一致すると書いた。欄だけで集めると irn-hice-htt-pilot は回し直しの repro_gr も収束規則なので 249 本、固定の長さは 4 epoch で止める確かめ 6 本も metrics_ep4.json を持つので 189 本になり、指示どおりでは G1 の本数の比べが一致しない
+- `check_does_not_check` — SPEC §8 の完了判定 a の対照「存在しない実行ファイルの経路で、列挙が 0 件になることを示す」は、a が求める記録の項目（分岐・起点・未追跡・試験の失敗の名前・仮想環境の hash）のどれも検査しない。前の契約の compute の列挙の対照が残ったものと読み、その道具（proc_enum.py）で回したが、a の項目そのものが空振りしていないことはこの対照では確かめられない
+
+### 逸脱
+
+- `judgement` — SPEC §3 の集合の作り方（converge の欄、metrics_ep4.json の在否）に command.sh の --exp-prefix の条件を足した。欄だけでは irn-hice-htt-pilot の回し直し repro_gr（収束規則）と graph-t2p-match の 4 epoch で止める確かめ 6 本が入り、249 本・189 本になるため。除いた 16 本と理由は audit に列挙
+- `judgement` — 学習率を下げる前・後の境は dp_train.py の学習の繰り返しを読んで決めた: 下げた回 E（metrics.json の lr_drop_epoch）の評価までが前、E+1 から後。history の lr・lr_after の欄と lr_drop_epoch の食い違いは 344/344 本で無い
+- `judgement` — 流用の確かめ（完了判定 g）に、irn-hice-htt-pilot の流用の根拠の 5 組に加えて、同じ契約の参考の 9 組（3 型の A0 とグラフの型の A0）と、graph-t2p-match の流用の確かめ 6 組（空の s4 と s1、D-noCF の s2 と s1）を入れた。80 行すべて一致
+- `judgement` — 追加の確かめとして、固定の長さの run の logs/history.json の 4・8・12・16 epoch 目が metrics_ep*.json と一致することを見た（72/72）。主の比べは SPEC のとおり metrics_ep*.json を使った
+- `judgement` — 開始時の記録（試験の出力・失敗の名前・仮想環境の一覧・読む記録の目録・予測の写し）は保存先ではなく allow_write の experiments/analysis/conv_epoch_history_extract/start/ に置いた。終了時の目録は scratchpad に置いて比べた
+- `judgement` — CLAUDE.md の求めで README.md と docs/experiment_log.md に短く書いた（allow_write の外だが禁止領域の外。前回までの契約と同じ扱い）。tasks/<id>/ の RESULT.md・result.yaml・audit.md、spec.yaml の amendments、tasks/inbox.d/ も同じ
+- `judgement` — preflight P6 の未回答 2 件を利用者に選択式で示し、回答（停止条件は「当たったら止めて尋ねる」、不一致の読み方は「SPEC §5.5 のとおり」）を spec.yaml の meta.amendments に写して decisions_required を空にした。実行者は決めていない
+
+### 申し送り
+
+- 一致の確かめが通ったので、収束規則の集合の 1〜8 epoch 目は固定の長さの run と同じ学び方の値として読める（72/72 組、4・8 epoch 目）。12・16 epoch 目は学習率を下げた後の run（80 本・145 本）が混じり、その対は一致しない
+- 入れ替えの腕との差（信号の中身の差）と 6 工程の値は本契約では作れない。要るなら、irn-hice-htt-pilot の型を graph-t2p-match と同じ条件（固定の長さ、--record-epochs、入れ替えの腕あり）で回す。回すかは利用者が決める（SPEC §10）
+- 契約の集合を記録の欄で作るときは、回し直しや確かめの run が同じ欄を持つかを起票の時点で測っておく（本契約は --exp-prefix を足した）
+
+### 断定できなかったこと
+
+- ±0.015 の幅は 6 工程の平均で測った値の流用で、7 工程の Jaccard と frame accuracy の幅は測っていない。seed は 1 本で揺れは分からない
+- 16 epoch 目に学習率を下げた後なのに固定の長さと値が同じだった W1 の A0 の 2 対の理由: 調べていない
+- 常駐の同期処理が本契約の間に回ったか: 確かめていない（記録の最後の「一時停止中」は 2026-11-21）
 
 ## T-2026-11-21-grasp-hand-irn-hice-htt-pilot
 
@@ -156,46 +192,4 @@
 
 - seed を変えたとき・GPU の並行を変えたときの腕の差の揺れ: 測っていない（seed 42 の 1 本ずつ）
 - 空のマスクのインスタンス（枠 0）と得点の関係: 測っていない
-
-## T-2026-11-09-stage2-pd-w3-lowlr-andrew
-
-状態 `pass` / ホスト `andrew` / 起票 `311` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 分岐 feat/stage2-pd-w3-lowlr-andrew、起点 origin/phase0 129e79b0 に tasks/T-2026-11-01-stage2-w23-bengio・tasks/T-2026-11-01-stage2-w23-andrew・scripts/w23 が在る。proc_enum で本契約以外の compute プロセス 0 件（zsh で 5 件、存在しない経路で 0 件）、空き 1,600,333,713,408 B、試験の失敗 6 件、.venv 108 行 9c7be5c9…・.venv-relation-detr 72 行 a74c9c78…、GPU 0・1 は RTX A6000・電力の上限 300 W。conventions_rev は実測と一致、created_from は食い違い差し替えた
-- `G2` pass — 信号 6・検出塔 2・設定 4・コード 2 の 14 本の sha256 が前回の記録と全件一致。塔単独の val は overall 0.7273450・標的群 0.7950748・陰性対照群 0.6726632 で記録との差 0.0。試走で受け取り手の群 1e-5・比 0.1 の群 1e-6・界面 5e-4。学ぶ名前の集合は P1 376・P2L 374・P3 374・DX 413 で前回の W3 と一致。16 腕とも学習前の出力が塔単独と score・box・ラベルで差 0
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — meta.created_from は d3e319ac・{index 2623, experiments 1305, verdicts 1947} だったが、起点 129e79b0 での実測は runindex を最後に変えた commit b524173e・{2647, 1327, 1977}。差し替えて meta.amendments に記録した
-- `asserted_without_measuring` — SPEC §9 の停止条件は「bengio に本契約以外の compute プロセスがある（Task A-3）」とするが、本契約のホストは andrew で、Task A-3 も andrew の compute プロセスを列挙させる。andrew の列挙で読み替えた
-- `asserted_without_measuring` — meta.created_at 2026-11-09T01:30:00Z（10:30 JST）は、本契約を取り込んだ task-start の完了（2026-11-09 10:02 JST 前後、audit.md §0）より約 28 分後の時刻であり、起票の時刻として成り立たない。内容の判断には使わない値なので差し替えず、記録だけした
-- `self_contradiction` — Task D-2 は README.md と docs/experiment_log.md に書かせるが、contract.allow_write は experiments/analysis/stage2_pd_w3_lowlr_andrew・experiments/phase1/w3lra_・runindex/ だけでこの二つを含まない。D-2 に従い、二つのファイルの末尾に本契約の節を足した
-
-### 逸脱
-
-- `judgement` — task-start の分類が、同期で届いた別の契約のファイル experiments/analysis/grasp_roitoken_transition_pilot/tools/digests.py（起点に無い）で止めた。利用者の指示（/task の引数「bengio の生成物のせいで止まったら .git/info/exclude において」）と SPEC A-2 に従い、.git/info/exclude の 22 行目にフォルダで足した。ファイルは消していない・動かしていない
-- `judgement` — train_t1b.py は optimizer の群の学習率を記録に出さず、既存のファイルは変えられないため、読み込んだ後の関数を元を呼んでから記録するものに差し替える包み tools/w3lra_lrwrap.py を通して全 run を起動した。学習の計算は変えていない（学習前の出力が 16 腕とも塔単独と差 0、学習の経路の中でも 16 本とも差 0）
-- `judgement` — allow_write が scripts/ を含まないため、前回の台本と道具の写し（run_w3lra.sh・w3lra_identity.py・w3lra_finalize.py・w3lra_aggregate.py・w3lra_report.py ほか）を experiments/analysis/stage2_pd_w3_lowlr_andrew/tools/ に置いた。既存のスクリプトは変えていない
-- `judgement` — 設定 P1・P2L・P3 と seed 123 の検出塔は前回の記録に sha256 が無かった（bengio の run の git_commit.txt は unknown、code_sha256.txt は設定を含まない）。前回の andrew の W3 の run の版 6edae0e9 の版管理の中身と、前の契約（grasp_pilot_arms・grasp_pilot_d）の repro の sha256 の記録を照合の記録に足した
-- `judgement` — 前回の W3 の値は SPEC §1 から写さず、前回の各 run の記録（w23b_pd_<型>-W3_<腕>/w23_metrics.json、w23a_pd_DX_W3_<腕>/w23a_metrics.json）から同じ関数で計算した。SPEC §1 の表と小数 4 桁で全件一致した
-- `environment` — 作業ツリーの make forbidden-check は、同期で届いた別の契約の出力 experiments/analysis/grasp_pilot_converge/tools/ の 9 件を違反として fail を返す。本契約の経路の違反は 0 件で、届いたファイルには触れていない。分岐の HEAD の写しで同じ検査器を回して違反 0 件を確かめた
-- `environment` — train_t1b.py は W&B を配線していない（既存のファイルは変えない）。後処理 w3lra_finalize.py が epoch ごとの val を wandb.init(mode=offline, dir=$S/wandb) で手元に記録した（16 件）。資格情報は読み込んでいない
-
-### 申し送り
-
-- 受け取り手の学習率を 1e-4 から 1e-5 にすると、W3 の空の腕の Δ塔（overall）は P1 −0.0578 → −0.0135、P2L −0.0372 → −0.0112、P3 −0.0292 → −0.0082、DX −0.0327 → −0.0025 になり、同じ型の 4 腕の幅も縮んだ（P1 0.0333 → 0.0125、DX 0.0224 → 0.0019）。受け取り手の動いた量（相対の L2）は 16 本とも 0.0074 で、前回の DX の 0.0552 より小さい。差が小さいのは動ける幅が小さいためとも読める（SPEC §6.4）
-- 正解の腕の Δ空（overall / 標的群）は P1 +0.0125 / +0.0301、P2L +0.0077 / +0.0187、P3 −0.0005 / +0.0010、DX −0.0018 / −0.0012。P1・P2L では正解と予測-noCF の腕が空と入れ替えの両方より高い。P3・DX では overall の Δ空・Δ入替 がどの腕も ±0.004 以内
-- 事前登録の予測は 1・2 が当たり、3 は外れた（P2L の正解の Δ空 は −0.0066 → +0.0077、P3 は −0.0062 → −0.0005 で負のまま）
-- P1 は 4 腕とも epoch 3 → 4 で overall が −0.0100〜−0.0116 下がった（正解 0.7363 → 0.7263）。ほかの型は ±0.0023 以内。学習率は一定。4 epoch 目の状態を結果にする規則のため、P1 の値はこの下がりを含む
-- 前回の P1・P2L・P3 は bengio、本契約は andrew で回した。並べた差には、学習率のほかにホストの違いが入りうる
-- 1e-5 で学習を長くする、1e-4 と 1e-5 の間の学習率、seed を増やすことは、本契約の表に無い。検出塔の選び直しが進んでいるため、塔が替われば本契約の値は旧い塔での測定になる
-
-### 断定できなかったこと
-
-- PR #311 は GitHub の判定で CONFLICTING（README.md と docs/experiment_log.md の末尾で、起点の後に phase0 へ入った #307・#309 の節と衝突）。契約は分岐への統合を禁じるため解消していない。解消するかは利用者の判断
-- P1 の 4 腕が epoch 3 → 4 で約 0.01 下がった理由（非数 0 件、学習率は一定、ほかの型には出ていない）
-- 前回の bengio の 3 型の受け取り手の動いた量（前回の記録に無い）
-- 前回との差のうち、ホストの違い（bengio 1 枚 4 本と andrew 1 枚 3 本）の寄与
 
