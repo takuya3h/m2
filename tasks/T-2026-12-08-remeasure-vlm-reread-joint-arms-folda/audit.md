@@ -173,3 +173,14 @@ RESULT.md はこのファイルを行番号で指す。`$A` = `experiments/analy
     $ … rr_report.py --out $A/REPORT.md        → 193 行
 
 - 完了: Task D 85/85 本、Task C 16/20 本。再判定 1 の選択は未定（R-HC・R-V・R-all の seed 123 が無い）。並べても値が変わらないことの確かめ（SPEC §3）は未測定
+
+### 試験と送出（08:44〜08:52 JST）
+
+- 変更前の版の試験（`scratchpad/phase0_tree`、起点 01d7cfce の写し）は 2 回目も 69% の分散の試験で止まった（作業者 2 つが R 状態で 3 分以上）。止めて `NCCL_P2P_DISABLE=1` で前後を順に回し直した
+
+    $ export NCCL_P2P_DISABLE=1; cd scratchpad/phase0_tree && PYTHONPATH=src python -m pytest tests/ -q -p no:cacheprovider → 11 failed, 999 passed, 20 skipped
+    $ export NCCL_P2P_DISABLE=1; PYTHONPATH=src .venv/bin/python -m pytest tests/ -q -p no:cacheprovider                  → 6 failed, 1024 passed
+
+  変更後の 6 件は変更前でも落ちる（test_engines 1・test_fetch_task 1・test_research_logger 4）。変更前だけの 5 件は git を使う試験と stage1_ptower_r3 の stem（写しの木に .git が無い、と見られる。確かめていない）
+- `make task-validate` → OK。`make forbidden-check` → status pass、violations 0、changed 34
+- commit 789e0648、push、PR #332（base phase0、OPEN、isDraft false）

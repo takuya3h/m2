@@ -3,7 +3,7 @@ task_id: "T-2026-12-08-remeasure-vlm-reread-joint-arms-folda"
 status: partial
 host: "andrew"
 branch: "feat/remeasure-vlm-reread-joint-arms-folda"
-pr: null
+pr: 332
 merged: false
 
 gates:
@@ -15,9 +15,9 @@ gates:
     note: "完了判定 a〜f を対照とともに測った。a 新たに読めた 1,895 行・新たな失敗 0（合成の空白つきの鍵は v0 で keys、v1 で読める）。b 9,737 行で答えの差 0（一行書き換えで 1）。c 17 腕の学習前の出力の差 0.0（最後の層を乱数で 0.0046〜0.0224）。d 既定の経路 3 本が前の契約と val の確率で全て一致。e 入れ替えの hash が元と同じ、恒等で変化 0。f a = 0 で 0.7273450248398429（a = 0.05 で 0.7297）。"
 
 tests:
-  before_failed: 0
-  after_failed: 0
-  after_passed: 0
+  before_failed: 11
+  after_failed: 6
+  after_passed: 1024
 
 deviations:
   - type: judgement
@@ -33,7 +33,7 @@ deviations:
   - type: environment
     note: "実行の道具の 1 回目の起動（06:55:10 JST）は記録のファイル events.jsonl が無い場合を扱っておらず、run を 1 本も起動せずに落ちた。記録を failed_start_0655 の名前へ退け（消していない）、直して 06:55:57 に起動し直した。T0 はこの起動の最初の run。"
   - type: environment
-    note: "変更前の版の試験は 1 回目、分散の試験 test_stage1_ptower_r3_dist で 16 分止まった（GPU 2 枚の NCCL、作業者 2 つが R 状態）。止めて、GPU が空いた状態で変更前と変更後を順に回し直した。"
+    note: "変更前の版の試験は、分散の試験 test_stage1_ptower_r3_dist で 2 回とも止まった（GPU 2 枚の NCCL、作業者 2 つが R 状態で 3〜16 分）。止めて、NCCL_P2P_DISABLE=1 で変更前と変更後を順に回し直した（変更前 11 failed・999 passed・20 skipped、変更後 6 failed・1024 passed）。変更後の 6 件は変更前でも落ちる。変更前の余分の 5 件（stglobalignore・sync_pause_ignore 2・validate_task の履歴・stage1_ptower_r3 の stem）は .git の無い写しの木で回したためと見られるが確かめていない。本契約は src/ と tests/ を変えていない。"
   - type: judgement
     note: "README.md と docs/experiment_log.md は allow_write の外だが、プロジェクトの規約（CLAUDE.md のドキュメント更新）が求めるので書いた（前の契約と同じ扱い）。"
 

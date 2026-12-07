@@ -28,8 +28,8 @@ run の証拠は版管理の外 `$O` = `/home/ubuntu/slocal2/stage2pilot_store/r
 | g | run の config 117・解析の JSON 10・答えのファイル 12 から集めた動画は 01・02・03・06・08・09・10・11・12・13・14・15 だけ（`g_videos.json`） | 一覧に 04 を混ぜた写しで同じ検査が落ちる |
 | h | **未達**。始めた群と Task C の計画 105 本のうち完了 101 本。完了していない 4 本は利用者の指示で止めた再判定 1 の seed 123。始めなかった群は無い | 記録を一件外した写しで未完了が 5 本になる |
 | i | 上限の判定 5 回は全て実測の所要の中央値から見込みを出した（群 2〜5: 390.1・310.1・579.2・476.2 秒）。記録から判定し直すと同じ | 上限を 1 分にした写しでは群 2 以降を全て始めない |
-| j | `make forbidden-check` の結果は 8 節 | 道具の対照は道具の側にある |
-| k | PR は 8 節 | — |
+| j | `make forbidden-check` status pass、violations 0（8 節） | permitted 26 件が全て本契約の出力先 |
+| k | PR #332、base phase0、OPEN（8 節） | `gh pr view 332` の応答で baseRefName phase0・isDraft false を読んだ |
 
 ## 3. 実測
 
@@ -74,11 +74,11 @@ VLM の腕は seed 42 だけで R-V 0.72899・R-Vs 0.72839・R-all 0.73080（前
 
 ## 7. 想定外・UNKNOWN
 
-- 変更前の版の試験は 1 回目、分散の試験 `test_stage1_ptower_r3_dist` で 16 分止まった（GPU 2 枚の NCCL）。GPU が空いた状態で前後とも回し直した。件数は result.yaml の tests
+- 試験: 変更前の版は分散の試験 `test_stage1_ptower_r3_dist` で 2 回とも止まった（GPU 2 枚の NCCL）。`NCCL_P2P_DISABLE=1` で前後とも回し直し、変更前 11 failed・999 passed・20 skipped、変更後 6 failed・1024 passed。変更後の 6 件（test_engines 1・test_fetch_task 1・test_research_logger 4）は変更前でも落ちる。変更前の余分の 5 件は .git の無い写しの木で回したためと見られるが確かめていない（UNKNOWN）。本契約は `src/` と `tests/` を変えていない
 - 空の腕のうち d3_empty だけが TO 単独と全桁で一致し、他の空の腕（vlm・all-L1・gr-L1）は確率が全桁では一致しない。理由は調べていない（UNKNOWN）。完了判定 c は学習前の出力の一致だけを求める
 - 再判定 1 の R-HC・R-V・R-Vs・R-all の seed 123、選択、R-all と R-HC の比較、予測 6 は UNKNOWN
 
 ## 8. 送出
 
 - `make forbidden-check TASK=T-2026-12-08-remeasure-vlm-reread-joint-arms-folda`: status pass、violations 0、変更 34 件（permitted 26 件は全て本契約の出力先。残りは tasks/・README.md・docs/）
-- PR: 下に追記
+- PR #332（https://github.com/takuya3h/m2/pull/332）、base phase0、head feat/remeasure-vlm-reread-joint-arms-folda、OPEN、isDraft false（`gh pr view 332` の応答で読んだ）
