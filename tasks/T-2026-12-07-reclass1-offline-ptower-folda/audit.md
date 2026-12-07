@@ -401,3 +401,13 @@ lecun で自分が作った空のフォルダ（`~/slocal2/stage2pilot_store`・
 
     $ make forbidden-check TASK=T-2026-12-07-reclass1-offline-ptower-folda
     → status pass、changed 51、violations 0、permitted 43（全て experiments/analysis/reclass1_offline_ptower_folda/ の allow_write による）、excluded 0
+
+### 試験（pytest）
+
+    $ python -m pytest tests/ -q（作業ツリー、fcc342a0 の前の状態）                    → 7 failed, 989 passed（25 分）
+    $ git worktree add --detach <scratchpad>/wt_phase0 origin/phase0（third_party・outputs・.venv-relation-detr をリンク、PYTHONPATH=<wt>/src）
+      python -m pytest tests/ -q                                                       → 8 failed, 972 passed, 16 skipped（25 分）
+    共通の失敗 7 件（名前まで同じ）: test_engines::test_mmdet_trainer_eval_recipe_in_metrics、test_fetch_task::test_rejects_unknown_file_name、
+      test_research_logger の 4 件、test_stage1_ptower_r3_dist::test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail
+    変更前だけの失敗 test_stage1_ptower_r3::test_only_the_stem_is_frozen_in_both_chains は、作業ツリーに版管理の外の COCO の重みが無い FileNotFoundError。
+    作業ツリーは測った後に git worktree remove で消した

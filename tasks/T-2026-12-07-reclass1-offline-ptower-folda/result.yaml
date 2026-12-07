@@ -1,0 +1,105 @@
+result_version: 3
+task_id: "T-2026-12-07-reclass1-offline-ptower-folda"
+status: pass
+host: "andrew"
+branch: "feat/reclass1-offline-ptower-folda"
+pr: 327
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "a_materials.py で材料 36 項目（検出塔の上位の枠と後処理後の出力の確定・交差適合、G3・H4 の出力、グラフの材料、入れ替えの対応表、工程塔の特徴と時間ヘッド、画像、COCO の重み）の在りかと件数を測り、Fold A の train 9,657・val 1,515 フレームとの集合差が両方向 0、test の動画 0。実在する動画で件数 ≥ 1、動画番号 99 で 0（36/36）。"
+  - id: G2
+    verdict: pass
+    note: "完了判定 b〜g を両方向で測った。b 既定の 4 経路の確率の差 0.0（TO で読むと 0.861・0.903）。c 未来だけを変えると TO 0.0218・0.0525、TC 0.0。d 学習対象 397,138 = 397,138（層を減らすと 364,114）。e 20 件とも学習前の出力の差 0.0（本物の VLM で回し直し、乱数にすると入力のある腕は全て変わる）。f 入れ替えの値の集まりの要約値が一致し値が変わった割合 0.93〜1.0（恒等で 0.0）。g a = 0 で 0.7273450248398429 と一致、a = 1 で 0.0204。"
+  - id: G3
+    verdict: pass
+    note: "利用者の決定（spec.yaml の amendments 3）どおり vlm_signals.py check で測った。こちらの集合 11,172 件のうち答えに無いもの 0、答えの test の動画 0、余分 1,312 件（train 923・val 389）が DONE.json の件数からの差と利用者の示した値の両方と一致、DONE.json の CSV 12 本・questions.json の sha256 と全体の件数 12,484 が一致。実在する動画 09 で 672 行、動画 99 で 0 行。"
+
+tests:
+  before_failed: 8
+  after_failed: 7
+  after_passed: 989
+
+deviations:
+  - type: judgement
+    note: "SPEC §4 の G3 の集合差を、こちらの集合から VLM の答えへの片方向で読んだ（利用者の決定 2026-12-07 19:1x JST、amendments 3）。test の動画が無いこと、余分の件数が生成の側の記録と合うこと、DONE.json の hash と件数の照合は残し、余分のフレームは数値化で読まず件数だけを記録した。vlm_signals.py check の判定を直した。"
+  - type: judgement
+    note: "SPEC §2.2 の未収束の印の「最後の一割」を、利用者の決定（2026-12-07 22:0x JST、amendments 4）で切り上げ（最良の epoch > L − ceil(L/10)）にした。L = 50・100 では以前と同じで、L = 12 の切り出しの画像モデルでは 11・12 epoch 目。延長は二倍ではなく 12 ＋ 3 = 15 epoch（学習率を下げる位置は 10 のまま、利用者の選択）。15 epoch の run は 1〜12 epoch が元と全て一致し最良 0.6720 のままで、群は 12 epoch のまま。"
+  - type: judgement
+    note: "利用者の決定（2026-12-07 22:4x JST、amendments 5）で、切り出しの画像モデルの群の回し直しに lecun・bengio（RTX A6000 × 2 ずつ）も使う準備をした（SPEC の実行ホスト andrew と表 1〜3 のホストの行からの逸脱）。延長が上回らず使わなかった。利用者の指示で両台の GPU 4 枚に VRAM の約 8 割を確保する処理を置き、利用者の回答で残している。写したコード・仮想環境・切り出しの画像は利用者の回答で消した。"
+  - type: judgement
+    note: "早く終えるため、seed 123・456 の選ばなかった学習率の水準の run（42 本）を先回りで回した。選定は seed 42 の三水準だけで行い、先回りの run は使っていない。R-all の 3.3 の交差適合の分類器 2 本も先回りで起動し、rc 137 で止まった。R-all が R-HC を上回らず不要になった。"
+  - type: judgement
+    note: "再判定 1 の分類器に --batch-eval（全 epoch を学んでから (epoch, a) を 24 並列で評価）を足した。3 epoch の試走で epoch ごとの評価と損失・全指標が全桁一致することを確かめてから使った。未収束の印の「同じ群」は §5.2 の群（D3-L2 の 4 腕）と読み、二倍の run は印の付いた seed で一本にした。"
+  - type: judgement
+    note: "Task F の R-all と R-HC の比較（上回れば付け直した点数を作り直す）は §9 の同点の規則（小数第 4 位）に合わせた。R-all 0.729600、R-HC 0.729638 で上回らず作り直していない。再判定 1 の予測は検出結果の一覧ではなく付け直した点数 val_q_best.npy で保存した（a と rc1_data の対応から作り直せる）。"
+  - type: environment
+    note: "開始時に task-start が分類器（実行権を比べない）の通した未追跡 2 件の実行権のずれで止まり、利用者の選択で chmod 644 にした。未追跡の退避（~/m2-evacuated/）、利用者の許しで GPU 上の本契約以外の負荷生成の処理 28 本を停止、同期で届いた別の契約の統合前の道具を .git/info/exclude に足した（phase0 に無いことを確かめて）。"
+
+issuer_defects:
+  - type: asserted_without_measuring
+    note: "SPEC §4 の G3 は VLM の答えのフレームが Fold A の train と val の集合と同じだと見なし、集合差で揃いを確かめるとしていた。実際の答えは工程の注釈だけのフレームも含み 1,312 件多い。両方向の集合差で読むと、全フレームが揃っていても G3 で止まり、Task F に進めなかった。"
+  - type: asserted_without_measuring
+    note: "SPEC §2.2 の未収束の印の「最後の一割」と「二倍」は長さ 50 を前提に書かれ、長さ 12 の切り出しの画像モデルでは 1.2 epoch・24 epoch になるのに丸め方が無い。実装の切り捨てでは印が付かず、利用者の読み（切り上げ）では最良が 11 epoch 目の 3 本に印が付き、扱いを利用者に諮る必要があった。"
+  - type: asserted_without_measuring
+    note: "SPEC §5.2 はグラフの型の空と D の腕を伝播の段数 L1・L2 の両方で置いたが、手の節が無いと辺の重みが 0 で段数が効かない。指示どおり回すと L1 と L2 で値が全桁同じ run が二組でき、計算が無駄になり、揺れの幅の平均に同じ構成が二度入る。"
+
+positive_controls:
+  - judgement: "a 材料の件数が Fold A の集合と合う"
+    breaking_input: "存在しない動画番号 99 を同じ数え方で数える"
+    observed: "36 項目とも件数 0（実在する動画では 36 項目とも ≥ 1）"
+  - judgement: "b 既定の経路の出力が変更の前後で一致する"
+    breaking_input: "同じ重みを offline の時間ヘッド（TO）の構造で読む"
+    observed: "val の確率の差 0.861・0.903（既定の経路は 0.0）"
+  - judgement: "c offline の時間ヘッドだけが未来に応答する"
+    breaking_input: "t0 より前の特徴を変える"
+    observed: "TC 0.0224・0.0209、TO 0.0205・0.0083 で両方とも変わる"
+  - judgement: "d TC と TO の学習対象の数が一致する"
+    breaking_input: "TO の層を一つ減らす"
+    observed: "364,114（TC・TO は 397,138）"
+  - judgement: "e 零で初期化した interface を足した学習前の出力が TO 単独と一致する"
+    breaking_input: "零で初期化した最後の層を N(0, 0.05²) の乱数にする"
+    observed: "入力のある腕は全て変わる（本物の VLM で VLM 予測 0.176、全部 L2 予測 0.595 など）"
+  - judgement: "f 入れ替えが対応だけを壊している"
+    breaking_input: "恒等の並べ替え"
+    observed: "値が変わった割合 0.0（入れ替えでは 0.931〜1.0）"
+  - judgement: "g 付け直しの重みが零のとき元の値になる"
+    breaking_input: "a を 1 にする"
+    observed: "overall mAP 0.0204（a = 0 では 0.7273450248398429 で元と一致）"
+  - judgement: "h 読んだ動画が train と val だけである"
+    breaking_input: "集めた動画の一覧に test の 04 を混ぜる"
+    observed: "train と val の和に含まれる検査と common.assert_no_test の両方が落ちる"
+  - judgement: "i 計画と完了が合う"
+    breaking_input: "完了の記録を一件（R-C ×1/3 seed 42）外す"
+    observed: "計画にあって完了していないものが 0 から 1 になる"
+  - judgement: "j 選定をやり直せる"
+    breaking_input: "選んだ構成の主指標を 1 下げた写しで選び直す"
+    observed: "再判定 1 は R-HC から R-all、工程塔は TO 単独から vlm_pred に変わる"
+  - judgement: "G3 の集合差の検査"
+    breaking_input: "最初の 4 本だけの答えと仮の完了の印で回す（こちらの集合の 8,283 件が無い）"
+    observed: "終了コード 3（通らない）。余分の件数は動画ごとに利用者の示した値と一致"
+  - judgement: "k 禁止領域の違反が無い"
+    breaking_input: "UNKNOWN（違反を含む写しで検査を回していない）"
+    observed: "UNKNOWN。本契約の 43 件が permitted に現れることだけを確かめた"
+
+followups:
+  - "工程塔の W2 の腕は全て TO 単独を下回り、集計に使った 57 本中 35 本が最良 epoch 1 だった。出発点（TO 単独の checkpoint、学習前の出力は一致）は epoch 0 で選定の候補に入らない。W2 で渡す腕を残すなら、出発点を候補に入れるか、学習率と学習範囲（W1）を見直す契約が test の採点より先に要る。"
+  - "再判定 1 の a は集計に使った 16 本全てで格子の下限 0.25 だった。0.25 より小さい a は測っていない。"
+  - "task-start の分類器 scripts/task_start_classify.py は中身だけを比べ実行権を比べない（手元 755・phase0 100644 の同じ中身で「通す」になり、切り替えで止まった）。比較を足すかは利用者が決める。"
+  - "lecun（PID 141236・141237、~/gpu_hold/hold_cudart.py）と bengio（PID 656189・656190、~/gpu_hold/hold.py）の GPU 4 枚で VRAM の約 8 割を確保する処理が稼働している（利用者の回答で残した）。不要になったら止める。"
+  - "andrew に統合済みの vlm 契約（T-2026-11-26-vlm-caption-signal-pilot）の目印 .sync-pause が残っている。本契約は触っていない。外すかは利用者が決める。開始時に退避した未追跡は ~/m2-evacuated/T-2026-12-07-reclass1-offline-ptower-folda/ にある。"
+
+unknowns:
+  - "先回りの交差適合の分類器 2 本（rc1_cls_037・038）が rc 137（SIGKILL）で止まった原因。カーネルの記録は権限で読めない。メモリの逼迫による OOM とみるが断定しない。"
+  - "a < 0.25 と、W2 で出発点を候補に入れた場合の値は測っていない。"
+  - "試験の変更前（before_failed 8）は origin/phase0 の一時的な作業ツリー（third_party・outputs をリンク）で測った。版管理の外の COCO の重みが無く test_stage1_ptower_r3.py::test_only_the_stem_is_frozen_in_both_chains が FileNotFoundError で落ち、16 件が skip になった。残る 7 件の失敗は変更後（7 failed・989 passed）と名前まで同じ。"
+
+commits:
+  - "947044d1"
+  - "56342b43"
+  - "bd44b6b0"
+  - "8a754799"
+  - "23d1d17b"
+  - "fcc342a0"
