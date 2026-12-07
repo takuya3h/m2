@@ -1,0 +1,74 @@
+{
+  "target": {
+    "train": {
+      "frames": 10580,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "per_video": {
+        "01": 999,
+        "02": 529,
+        "03": 1363,
+        "06": 1447,
+        "08": 1591,
+        "11": 865,
+        "12": 619,
+        "13": 843,
+        "14": 1858,
+        "15": 466
+      },
+      "images_exist": 10580
+    },
+    "val": {
+      "frames": 1904,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "per_video": {
+        "09": 672,
+        "10": 1232
+      },
+      "images_exist": 1904
+    }
+  },
+  "diff_vs_phase_csv": {
+    "train": {
+      "target_minus_csv": 0,
+      "csv_minus_target": 0,
+      "csv_frames": 10580
+    },
+    "val": {
+      "target_minus_csv": 0,
+      "csv_minus_target": 0,
+      "csv_frames": 1904
+    }
+  },
+  "p15ctl": {
+    "train": {
+      "frames": 9657,
+      "p15_minus_target": 0,
+      "target_minus_p15": 923
+    },
+    "val": {
+      "frames": 1515,
+      "p15_minus_target": 0,
+      "target_minus_p15": 389
+    }
+  },
+  "controls": {
+    "count_video_09": 672,
+    "count_video_99_nonexistent": 0,
+    "test_videos_in_target": [],
+    "drop_one_target_minus_csv_diff": 1
+  }
+}

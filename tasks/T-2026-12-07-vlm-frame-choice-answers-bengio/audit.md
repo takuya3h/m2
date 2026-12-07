@@ -1,0 +1,76 @@
+# 監査記録 — T-2026-12-07-vlm-frame-choice-answers-bengio
+
+時刻は JST（記録の UTC は UTC と書く）。ホスト bengio（`.servername` = bengio、`hostname` = Bengio）。
+
+## 0. 開始
+
+- 開始時の分岐は `feat/grasp-pilot-converge`。追跡下の変更 0 件。`feat/vlm-frame-choice-answers-bengio` は手元にも遠隔にも無く、`tasks/<task_id>` の履歴も無く、`.sync-pause` も無かった
+- `scripts/task_start_classify.py`（比較先 origin/phase0 8f3c0aac）: 未追跡・起点に在り中身が同じ 133 件（通す）、未追跡・起点に無い 49 件で「分類: 止める」
+  - 49 件はすべて禁止領域 `experiments/` の下: `experiments/analysis/stage2_pilot_viz/tools/*.py` 41 件、`experiments/analysis/stage2_slides_qual/tools/*.py` 8 件。合計 420K、更新は 2026-11-10 23:33〜11-11 00:08、どの分岐の履歴にも無い
+  - 利用者に選択肢 1〜3 を示した。利用者の回答「2. 自分で片付ける」の後、「片付けやってほしい」
+  - 消さず移さず（禁止領域で、同期が削除を配りうる）、`.git/info/exclude` へ 49 経路を足した → `.gitignore:217` の `!experiments/analysis/**/*.py` が優先されて効かず、分類は「止める」のまま。追記は控え（scratchpad の `exclude.bak`）から戻した
+  - 前例 `T-2026-11-26-vlm-caption-signal-pilot/audit.md:9` と同じく、task-start の間だけ 2 ディレクトリを除外した（`experiments/analysis/stage2_pilot_viz/`、`experiments/analysis/stage2_slides_qual/`。HEAD と origin/phase0 の追跡はどちらも 0 件）。前に 49 件の SHA-256 を記録した
+  - 再分類: 未追跡・起点に無い 0 件で「分類: 通す」
+- `source .venv/bin/activate && source scripts/load_env.sh && make task-start TASK=...`: `[task-start] 分岐を作成: feat/vlm-frame-choice-answers-bengio（起点 origin/phase0）`、`[task-start] .sync-pause を作成`、`[task-start] 完了。`。取り込み時に `WARN [L2-6] conventions.md が 4e67202c 以降に変更されています`
+- 取り込みの直後に除外を外した（`.git/info/exclude` は元の 30 行）。49/49 件の SHA-256 が取り込み前と一致し、49 件は再び未追跡として見える
+- `.sync-pause` の中身: `task_id=T-2026-12-07-vlm-frame-choice-answers-bengio` / `branch=feat/vlm-frame-choice-answers-bengio`（この契約が置いた目印）
+
+## 1. 検証とプリフライト
+
+- `make task-validate`（1 回目）: OK、0 failed、WARN L2-6。`git log 4e67202c..HEAD -- context/conventions.md` は `2d946b07` の 1 件で、差分は変更履歴の表へ 4e67202c 自身を説明する 1 行を足しただけ（本文は同じ）。利用者に示し「続ける」
+- `make task-preflight`（1 回目）: 6 PASS / 0 WARN / 7 SKIP / 1 FAIL。P6 decisions_answered が未回答 3 件で FAIL
+  - 利用者の回答（選択式）: (1) 受け取りの場所「ssh andrewで」(2)「公開の重みは取得してよい」(3)「止まって確かめる」
+  - `spec.yaml` の `meta.amendments` 1 件目に回答の読みを記録し、`decisions_required` を [] にした
+- 起点の実測で差し替え（amendments 2 件目）: `git log -1 -- runindex/` → 036d6a60（2026-11-09 17:59 UTC）、csv.DictReader の行数 index 2,668・experiments 1,347・verdicts 2,067、`git log -1 -- context/conventions.md` → 2d946b07
+- `make task-validate`（2 回目）: OK、WARN なし。`make task-preflight`（2 回目）: 7 PASS / 0 WARN / 7 SKIP / 0 FAIL
+  - SKIP（実行されなかった）: P2 cuda_ext_loaded・P3 deterministic_flags（plan.env.preflight に記載なし）、P4 prereg_committed・P5 frozen_source_hash・P13 symmetry_table_complete・P14 proposal_card_checked（kind=analysis のため対象外）、P12 refs_resolved（解決前提の参照なし）
+  - P11 gpu_free: GPU を占有する compute プロセスは 0 件
+
+## 2. Task A — 材料と環境
+
+### 2.1 bengio の装置と材料
+
+- `nvidia-smi`: GPU 0・1 とも NVIDIA RTX A6000、49,140 MiB、使用 37〜39 MiB、利用率 0%。compute-apps 0 行。driver 595.84（CUDA 13.2 まで）
+- `/home/ubuntu/slocal2` の空き 895G（`df -h`）
+- bengio に Qwen3.8-27B の重みは無い（`/home/ubuntu` の深さ 6 までの探索で 0 件、HF の hub に無い）。repo の `.venv` に vllm は無い
+- uv の Python: `/home/ubuntu/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu` → `cpython-3.11.16-linux-x86_64-gnu`（ilya と同じ解決先）
+- 前回の生成の道具 `experiments/analysis/vlm_caption_signal_pilot/tools/captions.py` は **origin/phase0 に在る**（PR #323 の統合 2ee5f7bd）。SPEC 0.3 の 2 の「phase0 には統合されていない」は実測と違う。土台として読み、本契約の道具は `experiments/analysis/vlm_frame_choice_answers/tools/` に新しく書いた
+
+### 2.2 ilya と andrew への到達（known_hosts を変えない形）
+
+- 命令: `ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ConnectTimeout=10 <host> ...`
+- ilya: `hostname` aolab、`.servername` ilya、GPU RTX 6000 Ada × 2（使用 6,671 / 7,351 MiB）。andrew: `hostname` Andrew、`.servername` andrew、GPU RTX A6000 × 2（使用 16 MiB）。どちらも rc 0
+- ilya の `/home/ubuntu/slocal2/vlm_caption_signal_pilot_runtime/`: `models/Qwen3.8-27B`（52G）、`vlm-venv`（9.0G、vllm 0.34.0、torch 2.14.0+cu130、transformers 5.22.2）。driver 595.99.02
+- andrew: rsync `/home/linuxbrew/.linuxbrew/bin/rsync`、sha256sum `/usr/bin/sha256sum`
+- andrew の受け取りの場所: andrew は分岐 `feat/reclass1-offline-ptower-folda` に居り、`tasks/T-2026-12-07-reclass1-offline-ptower-folda/` には SPEC.md と spec.yaml だけ（2026-12-07 06:50 UTC）。SPEC 4 節「受け取りの場所は、Task A で実行者が repo の外に決め、経路を報告と利用者への知らせに書く」。**経路は未定**。SPEC 5 節のとおり生成を進め、送り出しを保留する
+- 観察（触れていない）: andrew の `.sync-pause` の中身は `task_id=T-2026-11-26-vlm-caption-signal-pilot` / `branch=feat/vlm-caption-signal-pilot` で、現在の分岐と違う
+
+### 2.3 写し（ilya → bengio、ilya の側は読むだけ）
+
+- 置き場 `/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/`。bengio の同期対象（syncthing の folder の path だけを読んだ）は `~/.claude`、`~/.codex`、`~/.agents`、`~/claude-sync`、`~/slocal2/m2` の 5 件で、置き場はどれの下にも無い。陽性対照 `~/slocal2/m2/x` は「同期の下」と判定
+- `rsync -a -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no"`: 目録 `stage2pilot_store/vlm_caption_signal_pilot/start/Qwen3.8-27B-manifest.json`、`vlm-venv/`、`models/Qwen3.8-27B/`。2026-12-07 07:00:35 UTC〜07:11:06 UTC、rc 0
+- 重みの照合: 目録（source `Qwen/Qwen3.8-27B`、revision `37561816e66b5b9153b1b64c10968c18c1e6f4a0`、license apache-2.0）の 32 ファイルすべてで SHA-256 とバイト数が一致（ok 32 / bad 0 / missing 0、55,586,107,015 バイト）。目録に無い 33 件は `.cache/huggingface/` の取得の付帯ファイルだけ
+- 環境の確かめ: `vlm-venv/bin/python` で torch 2.14.0+cu130、`cuda True`、2 台（RTX A6000 × 2）、vllm 0.34.0、transformers 5.22.2、PIL 13.0.0、bf16 の行列積が動いた
+- 研究室の外からの取得は 0 件
+
+### 2.4 対象のフレームの集合（完了判定 a）
+
+- 読みの選択（amendments 3 件目）: 甲（p15ctl の特徴 `all_gap.npz` の frame_ids、15,437）と乙（`data/processed/phase_manifest_all_phase`、17,233）を利用者に示し、回答「乙の 12,484 枚（甲を包含）」
+- `tools/a_check.py`（出力 `experiments/analysis/vlm_frame_choice_answers/results/task_a_frames.json`）
+  - 乙: train 10,580（01:999 02:529 03:1,363 06:1,447 08:1,591 11:865 12:619 13:843 14:1,858 15:466）、val 1,904（09:672 10:1,232）。画像の実在 10,580/10,580、1,904/1,904
+  - 異質な数え方（工程 CSV `data/annotations/egosurgery_phase/*.csv`）との集合差: train 0 / 0、val 0 / 0（両方向）
+  - 甲: train 9,657、val 1,515。甲 − 乙 = 0、乙 − 甲 = 923（train）/ 389（val）
+  - 対照: 同じ数え方で動画 09 は 672、存在しない動画 99 は 0。乙から 1 件抜いた写しで工程 CSV との差 1。乙の中の test 動画 0 件
+- manifest の画像の経路は `data/raw/OpenSurgery_Dataset/01_frames/initial_videos/<clip>/`。ego の画像 11,172 枚はすべて manifest に在り、無作為の 40 枚で ego と OpenSurgery の画像のバイト列が一致（40/40）。画像はどちらも 1920×1080
+- `test.json` は読んでいない。`inputs.data.split_files`（`data/splits/ego_train.txt`、`ego_val.txt`）も参照しなかった
+
+## 3. 道具
+
+- `tools/common.py`: 質問と選択肢（SPEC 4 節。各質問の末尾に「見えない、判断できない」）、プロンプトの組み立て、読み取り、対象の集合
+- `tools/answers.py`: 段 format / freeze / generate / repeat。vLLM 0.34.0、BF16、TP=2、seed 42、temperature 0、max_tokens 256、enable_thinking False、guided decoding なし
+- `tools/send.py`: 受け取りの場所の目印ファイル `STORE/delivery_target.txt` があるときだけ送る。送った後に andrew の側の sha256sum と行数を照合
+- `tools/run_stage.sh`: 開始の直前に GPU の compute プロセスを `/proc/PID/exe` で数え、0 件でなければ止まる。GPU の記憶量を 2 秒ごとに記録
+- 読み取りの規則: 失敗は `json`（JSON でない、コードフェンスを含む）、`keys`（鍵の集合が 12 の記号と違う）、`type:<記号>`（整数でない）、`range:<記号>`（範囲の外）。鍵の順序の違いは失敗にせず `key_order_as_asked` に記録する
+- プロンプトの禁止語（工程の名前 9 個と術具 15 クラスの名前の語幹）の該当 0 件。陽性対照「Scalpel」→ `scalpel`、「dressing」→ `dress` を拾う
+- 選択肢の数 A1 4、A2 3、A3〜A9 4、H1・H2 9、H3 4（SPEC 4 節の数と一致）
+- 読み取りの対照: 範囲の外（A1 に 5）→ `range:A1`、コードフェンス → `json`
