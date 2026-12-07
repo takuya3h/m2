@@ -119,9 +119,14 @@ def main():
                   f"一致の割合の分母は {checks_c['frames']} 枚（どちらかが解析の失敗なら不一致）。"
                   f"両方の成功 {checks_c['both_parsed']}、一回目の失敗 {checks_c['first_failed']}、"
                   f"二回目の失敗 {checks_c['second_failed']}。", "",
-                  "| 記号 | 一致の割合 |", "|---|---:|"]
-        lines += [f"| {k} | {fmt(checks_c['agreement'][k], 2)} |" for k in KEYS]
+                  "| 記号 | 一致の割合（分母 50） | 両方の成功の中での一致（参考） |", "|---|---:|---:|"]
+        # 失敗は不一致に数えるので、一致の件数は両方の成功の中の一致の件数に等しい
+        cond = {k: round(checks_c["agreement"][k] * checks_c["frames"]) / checks_c["both_parsed"] for k in KEYS}
+        lines += [f"| {k} | {fmt(checks_c['agreement'][k], 2)} | "
+                  f"{round(checks_c['agreement'][k] * checks_c['frames'])}/{checks_c['both_parsed']} "
+                  f"（{fmt(cond[k], 3)}） |" for k in KEYS]
         agg["repeat_agreement"] = checks_c["agreement"]
+        agg["repeat_agreement_both_parsed"] = cond
     else:
         lines.append("未測定（UNKNOWN）")
     lines.append("")

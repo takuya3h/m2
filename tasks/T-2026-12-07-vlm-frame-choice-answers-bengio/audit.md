@@ -125,3 +125,30 @@
 - ilya の 3 回目（`launch3.sh`、`NCCL_P2P_DISABLE=1` と `VLM_CHOICE_NO_CUSTOM_AR=1`、`--videos 14 15`）
 - andrew: GPU は RTX A6000 × 2、compute プロセス 0 件、GPU 間は PHB。既存の置き場なし。新しい置き場 `/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/`（`vlm-venv` と `models/Qwen3.8-27B` は bengio から rsync、`repo_shadow` は道具の写し 8 件の sha256 が bengio と一致、`data` は andrew の m2 の data への symlink）と `/home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/frozen_prompt.json`。画像は動画 11〜15 の 4,651 枚で sha256 の不一致 0、工程の一覧も一致。送り出しの後に重み 32 ファイルの sha256 を目録と照合し、全件 OK なら `--videos 12 13` で起動する仕掛け（`andrew:…/logs/launch.sh`）。andrew は bengio と同じ型なので既定の設定のまま
 - 取り込みの道具を `pull_ilya.sh` から `pull_parts.sh <台> <動画...>` に改めた（記録は `$S/logs/pull_<台>.log`、目印は `$S/logs/.pull_<台>_<動画>`）。`pull_ilya.sh 15 14 13 12` は取り込み 0 件のまま止めた。`pull_parts.sh ilya 14 15` と `pull_parts.sh andrew 12 13` を常駐
+- ilya の 3 回目（11:02:45 UTC 起動、`Using ['PYNCCL'] all-reduce backends`）は正常に動いた。32 枚のバッチで 47.8〜48.5 s（一枚あたり約 1.5 s）。14 を終えて 11:50:54 UTC に取り込み（1,858 行、part の要約が両台で一致 `cb44dcbe…`）、15 を終えて 12:02:30 UTC に取り込み（466 行、`1a719f96…` 一致）。run_stage rc=0（11:02:45〜12:02:14 UTC）
+- andrew の 1 回目（`launch.sh`）: 送り出し（608 s、モデルを `ls -S` で 3 本に分けて rsync）の後の照合で 31/32。`ls` が隠しファイルを出さないため `.gitattributes` が漏れていた（実行者の誤り）。送り足して照合をやり直したところ、1 回目の照合の `.out` まで照合の対象に入る手順の誤りで「起動しない」になった（ok 32）。途中のファイルを `logs/old_check/` へ移し、3 回目の照合で 32/32 OK（11:13:58 UTC）。11:14:02 UTC に既定の設定で起動したが、ilya の 1 回目と同じく NCCL の初期化で止まった（11:58 UTC 時点で 44 分、GPU 使用率 100%、480 MiB）。起動の直後に最初のバッチを確かめなかったため、気づくのが遅れた
+- 11:58 UTC の分け直し: andrew の処理（作業場所が写しの木であることを確かめた 6 個）を止め、`NCCL_P2P_DISABLE=1`、`VLM_CHOICE_NO_CUSTOM_AR=1` で 12 だけを起動（`launch2.sh`、11:58:51 UTC、`Using ['PYNCCL']`、12 の 32/619 を 12:02 UTC に確認）。13 は ilya へ移した（`launch4.sh`: 14・15 の終わりを待って 12:02:15 UTC に起動）。取り込みは `pull_parts.sh andrew 12` と `pull_parts.sh ilya 13`（andrew の 12・13 の取り込みは 0 件のまま止めた）
+- bengio の止め方（12:02 UTC に決めた）: bengio は 11 の後に 12 へ進み、andrew の 12 が終わる前に自分で 12 を始めるため、11 の答えの送り出しの照合（send_log の 11.csv sent）を待って bengio の generate の処理（python と vLLM の処理。作業場所が m2 で exe が uv の python 3.11 のもの）を止め、空いた GPU で repeat を回す。12 の part を一つも書いていなければ空の 12 の dir を外す（`$S/logs/stop_after_11.log`）。12 と 13 の取り込みの後に bengio で generate を同じ設定で起動し直す（全 part が揃っていれば vLLM を起こさず、答えのファイルを書いて送り、完了の印を送る）
+
+### 5.2 締め
+
+- `stop_after_11_then_repeat.sh`（`$S/logs/ops/`、`$S/logs/stop_after_11.log`）: 12:11:44 UTC に 11.csv の sent を確認し、bengio の generate の python と vLLM の処理 4 個（pid 469546・469653・469724・469725）を止めた。compute 0 件、12 の dir は空で外した（12 の part は一つも書いていない）。`logs/runs.txt` に `stage=generate start=2026-12-07T07:32:06Z end=2026-12-07T12:11:45Z rc=143`
+- repeat: `bash tools/run_stage.sh repeat --batch-size 32`、12:11:52〜12:14:39 UTC、rc 0。val の等間隔 50 枚、二回目の解析の失敗 8/50
+- 取り込み: andrew の 12 を 12:23:42 UTC（619 行、要約 `1408736e…` 両台一致）、ilya の 13 を 12:24:42 UTC（843 行、`8a2a657c…` 一致）。ilya の 13 の実行は 12:02:15〜12:24:21 UTC rc 0、andrew の 12 は 11:58:51〜12:23:41 UTC rc 0
+- `final_pass.sh`（`$S/logs/ops/`、`$S/logs/final_pass.log`）: 12・13 の取り込みと repeat の終わりを確かめて `bash tools/run_stage.sh generate --batch-size 32` を起動し直した。12:24:45〜12:24:48 UTC、rc 0（全 part が揃っていて vLLM は起きない）。12・13・14・15 を書いて送り、全 12 本の照合が通って DONE.json を送った（12:24:48 UTC）
+- 動画ごとの生成の台: bengio 09・10・01・02・03・06・08・11（8,698 枚）、ilya 13・14・15（3,167 枚）、andrew 12（619 枚）。三台の `generation.json`（生成の設定、vLLM と transformers の版、バッチの大きさ、プロンプトの hash を含む）は中身が同じ（`diff`）。ilya の part は 13・14・15、andrew の part は 12 だけ（両台の raw の video の集合）
+- ilya と andrew の記録（`$S/logs` と `RUNTIME/logs` の起動の手順・出力・照合）を bengio の `$S/logs/ilya/`・`$S/logs/andrew/` へ写した（重みの照合の途中のファイルは除く）
+- 12:25 UTC 時点で ilya と andrew の GPU の compute プロセスは 0 件
+
+## 6. Task D と完了判定の検査
+
+- andrew の受け取りの場所の独立の照合（12:26 UTC）: `ls` で 14 件（questions.json、01〜03・06・08〜15 の CSV 12 件、DONE.json）だけ。bengio の `sha256sum` と andrew の `sha256sum` を `join` で突き合わせて 14/14 一致。CSV の行数の和 12,496（データ 12,484 と見出し 12）。DONE.json の frames total 12,484（train 10,580、val 1,904）
+- `checks.py c`（`results/checks_c.json`）: 50 枚、両方の成功 40、一回目の失敗 9、二回目の失敗 8。一致の割合 A4 0.78、ほか 11 問 0.80。対照（二回目の一枚を全質問で書き換え）で 12/12 問が下がった
+- `checks.py b d e f`（`results/checks_b_d_e_f.json`）と `checks.py e`（`results/checks_e.json`）:
+  - b: 12,484 行、欠け 0・余り 0・重複 0・範囲の外 0・印の不整合 0、解析の失敗 2,747。対照（09 の成功の行の A1 を 5 にした写し）で範囲の外 1 を検出して落ちた
+  - d: 読んだ動画 01・02・03・06・08・09・10・11・12・13・14・15・17〜21、範囲の外 0。対照（04 を混ぜる）で `["04"]`
+  - e: 14/14 sent・sha256 と行数が一致、保留の記録 4 件（受け取りの場所が決まる前）。対照（09.csv の一行を欠いた写し）で sha256 が合わない
+  - f: 本契約の変更と新しいファイル 15 件に画像も答えの形の行も無い、追跡下のフレームの画像の名前 0 件（全 40,876 件）。対照の試しのファイルと画像の名前を拾った
+- 解析の失敗の内訳（出力の原文から数えた件数だけ）: `keys` のうち空白つきの鍵で空白を除けば 12 の記号が揃い値も範囲の中 1,895、同じく値に範囲の外あり 19、数字の鍵 236、その他 2。`range:A2` 548、`json` 47。計 2,747
+- `aggregate.py` で `REPORT.md` と `results/aggregate.json`。台の対応は `pull_*.log` の要約と、いまの bengio の part から作り直した要約の一致を確かめて作る（12・13・14・15 とも一致）
+- `make forbidden-check TASK=…`（作業ツリーで）: status fail。violations 67 件はすべて他の契約の未追跡のファイル（`experiments/analysis/reclass1_offline_ptower_folda/tools/` 18 件、`stage2_pilot_viz/tools/` 41 件、`stage2_slides_qual/tools/` 8 件。0 節の汚れと同じ種類で、同期で届いたもの）。道具は追跡外のファイルも変更に数える（`tools/check_forbidden.py:132`）。本契約の permitted はすべて `experiments/analysis/vlm_frame_choice_answers/` の下（集計の後で 15 件）。本契約の成果を commit してから、追跡外のファイルの無い一時の作業ツリー（HEAD）で回し直す（次項）
