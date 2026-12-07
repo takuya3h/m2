@@ -86,3 +86,4 @@ run の証拠は版管理の外 `$R` = `/home/ubuntu/slocal2/stage2pilot_store/r
 
 - PR: #327（https://github.com/takuya3h/m2/pull/327、base phase0、Draft でない）
 - task-report: 終了コード 0（verdict pass、n_issuer_defects 3、report_sha256 fb47b043…、11,033 バイト）
+- task-report（追加の測定の後に送り直し）: 終了コード 0（verdict pass、report_sha256 a1f7463b…、11,837 バイト、replaced_blocks 1）
