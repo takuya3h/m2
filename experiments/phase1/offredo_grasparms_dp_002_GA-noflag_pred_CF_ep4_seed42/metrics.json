@@ -1,0 +1,37 @@
+{
+  "best_epoch": 4,
+  "early_stopped_epoch": null,
+  "elapsed_seconds": 12.453231148421764,
+  "epochs_run": 4,
+  "eval_recipe": {
+    "test_cfg": {
+      "inference_protocol": "offline",
+      "jaccard_mode": "strict",
+      "split": "val",
+      "task": "phase"
+    }
+  },
+  "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/dp_ckpt/offredo_grasparms_dp_002_GA-noflag_pred_CF_ep4_seed42.pth",
+  "iface_ckpt_sha256": "ae2b5897608710a573488171cd4f330233e68f680ba2a6f84c70e98b33758aaf",
+  "iface_params": 1792,
+  "init_phase_accuracy": 0.8996699669966997,
+  "init_phase_jaccard": 0.8478524308761849,
+  "per_video": {
+    "09": {
+      "phase_accuracy": 0.9942084942084942,
+      "phase_jaccard": 0.9873981683023383
+    },
+    "10": {
+      "phase_accuracy": 0.8495486459378134,
+      "phase_jaccard": 0.8150427133553243
+    }
+  },
+  "phase_accuracy": 0.899009900990099,
+  "phase_jaccard": 0.8465826949300741,
+  "phase_macro_f1": 0.9024372173488485,
+  "reached_epoch_cap": true,
+  "receiver_unchanged": true,
+  "result_epoch": 4,
+  "result_selection": "final_epoch",
+  "steps_without_grad": 0
+}
