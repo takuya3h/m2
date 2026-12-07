@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（802 件）
+## 申し送り（807 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1305,13 +1305,21 @@
 - 手術向けの VLM（SurgAtlas-VLM、SurgVLM）は重みが手に入った時点で、本契約の §3〜§5 をそのまま当てて足せる（受け取り手と腕は同じ）
 - 費用（壁時計、GPU 時間）は記録であり、判断に使わない
 
+### T-2026-12-07-reclass1-offline-ptower-folda
+
+- 工程塔の W2 の腕は全て TO 単独を下回り、集計に使った 57 本中 35 本が最良 epoch 1 だった。出発点（TO 単独の checkpoint、学習前の出力は一致）は epoch 0 で選定の候補に入らない。W2 で渡す腕を残すなら、出発点を候補に入れるか、学習率と学習範囲（W1）を見直す契約が test の採点より先に要る。
+- 再判定 1 の a は集計に使った 16 本全てで格子の下限 0.25 だった。0.25 より小さい a は測っていない。
+- task-start の分類器 scripts/task_start_classify.py は中身だけを比べ実行権を比べない（手元 755・phase0 100644 の同じ中身で「通す」になり、切り替えで止まった）。比較を足すかは利用者が決める。
+- lecun（PID 141236・141237、~/gpu_hold/hold_cudart.py）と bengio（PID 656189・656190、~/gpu_hold/hold.py）の GPU 4 枚で VRAM の約 8 割を確保する処理が稼働している（利用者の回答で残した）。不要になったら止める。
+- andrew に統合済みの vlm 契約（T-2026-11-26-vlm-caption-signal-pilot）の目印 .sync-pause が残っている。本契約は触っていない。外すかは利用者が決める。開始時に退避した未追跡は ~/m2-evacuated/T-2026-12-07-reclass1-offline-ptower-folda/ にある。
+
 ### T-2026-12-07-vlm-frame-choice-answers-bengio
 
 - 解析の失敗 2,747 件のうち 1,895 件は鍵の前後の空白だけが崩れ、空白を除けば 12 の記号が揃い値も範囲の中。読み取りの規則を変えて出力の原文（bengio の $S/raw/、ilya・andrew の同名の置き場）から読み直すかは利用者か起票者が決める。変えるなら版を分けた別のファイルにする
 - ilya と andrew に作った置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/ と /home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/。andrew には重み 52 G と環境 9 G、各台の出力の原文と答え）が残っている。消すかは利用者が決める
 - andrew の .sync-pause は別の契約 T-2026-11-26-vlm-caption-signal-pilot の所有の記録を持ち、andrew の分岐は feat/reclass1-offline-ptower-folda。andrew の自動同期が止まったままの可能性がある
 
-## 断定できなかった事項（519 件）
+## 断定できなかった事項（522 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2297,24 +2305,30 @@
 - V→T W3 における ilya（RTX 6000 Ada）と andrew（RTX A6000）の混在が腕間差に与える寄与: 同一設定のクロスホスト対照は未実施のため UNKNOWN
 - 16 epoch より先の推移: 未測定（記録は 4・8・12・16 epoch のみ）
 
+### T-2026-12-07-reclass1-offline-ptower-folda
+
+- 先回りの交差適合の分類器 2 本（rc1_cls_037・038）が rc 137（SIGKILL）で止まった原因。カーネルの記録は権限で読めない。メモリの逼迫による OOM とみるが断定しない。
+- a < 0.25 と、W2 で出発点を候補に入れた場合の値は測っていない。
+- 試験の変更前（before_failed 8）は origin/phase0 の一時的な作業ツリー（third_party・outputs をリンク）で測った。版管理の外の COCO の重みが無く test_stage1_ptower_r3.py::test_only_the_stem_is_frozen_in_both_chains が FileNotFoundError で落ち、16 件が skip になった。残る 7 件の失敗は変更後（7 failed・989 passed）と名前まで同じ。
+
 ### T-2026-12-07-vlm-frame-choice-answers-bengio
 
 - 解析の失敗が形の確かめ（1/30）より大幅に多かった原因は確かめていない
 - 台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い
 - andrew の契約の G3 は本契約では回していない
 
-## 起票者の誤りの型（482 件）
+## 起票者の誤りの型（485 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
 | `check_does_not_check` | 121 |
-| `asserted_without_measuring` | 212 |
+| `asserted_without_measuring` | 215 |
 | `self_contradiction` | 123 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 5 |
 | `rule_read_narrowly` | 2 |
 
-合計 482 件（対を持つ契約 169 件から）
+合計 485 件（対を持つ契約 170 件から）
 
