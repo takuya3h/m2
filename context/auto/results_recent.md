@@ -6,8 +6,47 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 168 件）。
-ここに出ない 163 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 169 件）。
+ここに出ない 164 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-07-vlm-frame-choice-answers-bengio
+
+状態 `pass` / ホスト `bengio` / 起票 `325` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — bengio の画像 12,484/12,484 が実在。重みは ilya から写して 32 ファイルの sha256 が目録と一致、bengio の vLLM 0.34.0 で GPU 2 枚が動き、compute 0 件。andrew へ ssh と rsync で届く。受け取りの場所は起動時に未定で SPEC 5 節のとおり保留
+- `G2` pass — 追加の動画 17〜21 の 30 枚で形の指示の版 0 が 29/30 で決まった形。版 1 は 22/30、版 2 は 0/30（コードフェンス）。版 0 のプロンプト sha256 976c9b20…f599 を固定
+
+### 起票者の誤り
+
+- `asserted_without_measuring` — SPEC 0.3 の 2 は前回の生成の道具（vlm_caption_signal_pilot）が phase0 に統合されていないと書いたが、実測では origin/phase0 に在った（PR #323、2ee5f7bd）。指示どおりなら未統合の分岐から取り込む手順を考えることになるが、土台として読むだけにして害は無かった
+- `self_contradiction` — SPEC 2 節は「現行の工程塔が使うフレームの集合」と言いながら件数 9,657 / 1,515 は術具注釈もある甲の集合の値で、工程注釈の全フレーム（乙 10,580 / 1,904）と食い違った。読みが割れて利用者に尋ね、乙で生成した結果、甲で書かれた andrew の契約の G3 の集合差で余分 543 件（4 本の時点）が出た
+- `check_does_not_check` — 形の確かめを追加の動画 17〜21 の 30 枚だけで行う指定で、その 30 枚では解析の失敗 1/30 だったが、本番の Fold A では 2,747/12,484（22.0%、空白つきの鍵 1,895 件など）になった。確かめが対象のフレームの分布での出力の形を検証していなかった
+
+### 逸脱
+
+- `judgement` — task-start の前の他の契約の未追跡 49 件（experiments/ の下）は、利用者の「片付けやってほしい」を受け、task-start の間だけ 2 ディレクトリを .git/info/exclude で除外して直後に戻した（49/49 の sha256 一致）
+- `judgement` — 形の指示の直しを 2 回使い、どちらも失敗が増えた（8/30、30/30）ため、実測で最良の版 0（1/30）を固定した。読み取りの規則は緩めていない
+- `judgement` — 対象のフレームの集合は利用者の選択で乙（工程注釈のある全フレームの Fold A、train 10,580・val 1,904）。起票者の値の甲（9,657・1,515）を包含する
+- `judgement` — 受け取りの場所への利用者の回答は「~/slocal2」。その下で andrew の契約の道具が読む /home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/vlm_answers を送り先とした
+- `judgement` — 利用者の指示で生成の後半を ilya（13・14・15）と andrew（12）の GPU でも並行して回した。画像は送らず各台の自前の写しを sha256 で照合して使い、ほかの台の出力の原文は終わった動画だけ bengio へ取り込んで bengio から送った（spec.yaml の amendments 4・5 件目）
+- `environment` — ilya と andrew では NCCL の初期化か vLLM の独自の all-reduce で生成が止まった（GPU 間は PHB）。この二台だけ NCCL_P2P_DISABLE=1 と disable_custom_all_reduce で回し、bengio は既定のまま。動画によって台・GPU の型・集計の経路が違う
+- `judgement` — andrew の 12 を無駄にしないため bengio の generate を 11 の送り出しの後で止め（rc 143）、その間に repeat を回し、12・13 の取り込みの後に generate を起動し直して答えのファイルと完了の印を送った
+- `judgement` — 実行者の誤り: andrew への重みの送り出しで ls -S の一覧から .gitattributes が漏れ、照合を 3 回行った。andrew の 1 回目の起動の止まり（NCCL の初期化）に 44 分気づかなかった
+- `environment` — make forbidden-check は追跡外のファイルも数え、他の契約の未追跡 67 件で fail になる。本契約の成果を commit したうえで、追跡外のファイルの無い一時の作業ツリーで回した
+
+### 申し送り
+
+- 解析の失敗 2,747 件のうち 1,895 件は鍵の前後の空白だけが崩れ、空白を除けば 12 の記号が揃い値も範囲の中。読み取りの規則を変えて出力の原文（bengio の $S/raw/、ilya・andrew の同名の置き場）から読み直すかは利用者か起票者が決める。変えるなら版を分けた別のファイルにする
+- ilya と andrew に作った置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/ と /home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/。andrew には重み 52 G と環境 9 G、各台の出力の原文と答え）が残っている。消すかは利用者が決める
+- andrew の .sync-pause は別の契約 T-2026-11-26-vlm-caption-signal-pilot の所有の記録を持ち、andrew の分岐は feat/reclass1-offline-ptower-folda。andrew の自動同期が止まったままの可能性がある
+
+### 断定できなかったこと
+
+- 解析の失敗が形の確かめ（1/30）より大幅に多かった原因は確かめていない
+- 台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い
+- andrew の契約の G3 は本契約では回していない
 
 ## T-2026-11-26-vlm-caption-signal-pilot
 
@@ -158,41 +197,4 @@
 - seed を変えたときの差の揺れ: 測っていない（seed 42 の 1 本ずつ）
 - W1 の IRN・HTT で val の最良が epoch 1 に来る run が多い（IRN 26・HTT 24）理由: 調べていない
 - IRN で手のトークンが学習を長くすると効くか: 測っていない
-
-## T-2026-11-21-grasp-hand-graph-t2p-match
-
-状態 `pass` / ホスト `andrew` / 起票 `315` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 起点 origin/phase0 ce9c4094 に PR 312 の道具（90a12ab0 で統合）と前提の契約 5 件の RESULT.md・result.yaml が在る。本契約以外の compute は 0 件（proc_enum の n_compute 0、nvidia-smi の compute の行 0、全体の使用量 16 MiB × 2 と一覧の差 0）、空き 1,573,500,612,608 B
-- `G2` pass — 前回のグラフの目録 signals_manifest.json（24d9139d…）とそれが名指す 26 ファイル、T→P の元の信号と入れ替えた信号 12、対応表 2、T→P の run 36 本の入力（信号・受け取り手の重み 0d76d446…・特徴のキャッシュ c402e214…）の sha256 がすべて記録と一致。塔単独の val は J 0.7762185528074379・acc 0.8712871287128713 で記録と差 0.0。T→P の学習設定は W ごとに 4 型で食い違い 0（界面 5e-4・0.01、W2・W3 の受け取り手 5e-4・0.01、constant、fixed 4）
-- `G3` pass — 入れ替えたグラフ 5 腕 × train・val で値の集合が元と同じ・逆の並べ替えで元に戻る。15 腕 × 2 part の表と出どころの外れ 0。学習前の出力が 240 組（グラフ 204・T→P 36）で塔単独とロジットの差 0.0。陽性対照で変わるのは 231/240（0.105〜3.135）。変わらない 9 組は T→P の D1・D3 の空の腕で、入力が全部 0 のため構造上変わらず、同じ型の予測-noCF・入れ替えの腕では変わる（0.258〜2.726）
-- `G4` pass — 189 本が rc 0（10:18:11〜10:40:52 JST、GPU 2 枚 × 4 本並行）。189/189 本で記録する epoch（続けた run は 4・8・12・16、確かめは 4）の metrics_ep<E>.json と val_probs_ep<E>.npz、config の optim_groups がそろう
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — SPEC §9 f と G3 は、interface の出力の射影を N(0, 0.05²) にすると全腕（グラフと T→P）で学習前の出力が変わると求めた。しかし T→P の D1 の零初期化の層は bias の無い Conv1d で、D3 の空の腕はトークンが 0 個なので、空の腕では入力が全部 0 になり、その層をどう変えても出力は構造上変わらない。指示どおりに全腕で求めると 9 組（3 型 × 3 W）が必ず落ちる
-
-### 逸脱
-
-- `judgement` — 利用者の回答（2026-11-21）「とにかく進めてくれ しばらく見れないからなんとかしてとにかく実験回して」を判断の委任と読み、preflight P6 の 3 件を前もって決めて meta.amendments に記録した。停止は gate の FAIL・捏造の禁止・allow_write の外・他の契約の compute に限ると決めた。どれにも当たらなかった
-- `judgement` — 利用者の指示「汚れはgit info excludeへ」は、task_start_classify の分類で汚れが 0 件（通す）だったため使っていない。.git/info/exclude は変えていない
-- `judgement` — 恒等性の陽性対照で変わらない 9 組（T→P の D1-L1・D1-L2・D3-L2 の空の腕 × 3 W）は、同じ型の予測-noCF・入れ替えの腕で変わることで検査が空振りでないことを示したと読み、G3 を pass とした
-- `judgement` — 組み直した CF の 5 腕と DGH-noCF が前回の $O/graph の配列と train・val ともビットまで一致したので書き直さず、前回のファイルを指す記号のリンクを $T/graph/ に置いた。新しく書いたのは D・DG・DH・DGH-U の noCF と 5 腕の入れ替えの 18 ファイル
-- `judgement` — 4 epoch で止める確かめ 6 本と続けた run を同時に回した（続けた run は比べの結果によらず副次に要る）。比べは 6/6 で val の確率まで一致し、主の値は続けた run の 4 epoch 目から取った。4 epoch で止める run の全腕（ep4all）は回していない
-- `judgement` — SPEC §7 の差の表では、辺の無い 9 腕の s2・s4 と A0 の s2〜s4 に省いた先の値を使った（§5.3 の確かめで一致）。RESULT §3 の範囲と ±0.015 の外の数は重ならない 14 組で数えた
-- `environment` — ruff の指摘が新しい道具に 2 件残る（tower_alone.py の import の並びは前回の道具の写しのまま、c_graphs.py の変数名 O は前回の ghg_graph の名前に合わせた）。b_check.py は B-1 の後に使っていない変数を 1 行消し、E-3 でやり直して同じ結果を得た
-
-### 申し送り
-
-- 主の差 c-noCF − c-S（4 epoch 目）は W1 で 14 組とも ±0.015 の中、W2 で 1 組・W3 で 3 組が外。同じ条件の T→P の予測-noCF − 入れ替えは D1-L2・D3-L2 が 3 W とも +0.020〜+0.085。16 epoch 目ではグラフの主の差が W1・W2 で 10/14 組外に出た。seed 42 の 1 本ずつで揺れは測っていないので、次に進めるかは利用者が決める
-- T→P の W2・W3 を bengio から andrew に移しても 4 epoch 目の値と val の確率が 36/36 で前回と完全に一致した。同じ処方の run はこの 2 台の間で持ち替えられる
-- 空の腕の陽性対照は、入力が全部 0 になる型（bias の無い D1、トークン 0 個の D3）では構造上働かない。次に恒等性を求める契約では、空の腕の代わりに同じ型の別の腕で示すかを起票者が決める
-
-### 断定できなかったこと
-
-- seed を変えたときの差の揺れ: 測っていない（seed 42 の 1 本ずつ）
-- 16 epoch 目より先で差がどう動くか: 測っていない（記録したのは 4・8・12・16）
-- W2 の DGH-GT が 4 設定（N10・N30 × L1・L2）とも 4 epoch 目の値が同じになった理由: 調べていない
 

@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（799 件）
+## 申し送り（802 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1305,7 +1305,13 @@
 - 手術向けの VLM（SurgAtlas-VLM、SurgVLM）は重みが手に入った時点で、本契約の §3〜§5 をそのまま当てて足せる（受け取り手と腕は同じ）
 - 費用（壁時計、GPU 時間）は記録であり、判断に使わない
 
-## 断定できなかった事項（516 件）
+### T-2026-12-07-vlm-frame-choice-answers-bengio
+
+- 解析の失敗 2,747 件のうち 1,895 件は鍵の前後の空白だけが崩れ、空白を除けば 12 の記号が揃い値も範囲の中。読み取りの規則を変えて出力の原文（bengio の $S/raw/、ilya・andrew の同名の置き場）から読み直すかは利用者か起票者が決める。変えるなら版を分けた別のファイルにする
+- ilya と andrew に作った置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/ と /home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/。andrew には重み 52 G と環境 9 G、各台の出力の原文と答え）が残っている。消すかは利用者が決める
+- andrew の .sync-pause は別の契約 T-2026-11-26-vlm-caption-signal-pilot の所有の記録を持ち、andrew の分岐は feat/reclass1-offline-ptower-folda。andrew の自動同期が止まったままの可能性がある
+
+## 断定できなかった事項（519 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2291,18 +2297,24 @@
 - V→T W3 における ilya（RTX 6000 Ada）と andrew（RTX A6000）の混在が腕間差に与える寄与: 同一設定のクロスホスト対照は未実施のため UNKNOWN
 - 16 epoch より先の推移: 未測定（記録は 4・8・12・16 epoch のみ）
 
-## 起票者の誤りの型（479 件）
+### T-2026-12-07-vlm-frame-choice-answers-bengio
+
+- 解析の失敗が形の確かめ（1/30）より大幅に多かった原因は確かめていない
+- 台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い
+- andrew の契約の G3 は本契約では回していない
+
+## 起票者の誤りの型（482 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
-| `check_does_not_check` | 120 |
-| `asserted_without_measuring` | 211 |
-| `self_contradiction` | 122 |
+| `check_does_not_check` | 121 |
+| `asserted_without_measuring` | 212 |
+| `self_contradiction` | 123 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 5 |
 | `rule_read_narrowly` | 2 |
 
-合計 479 件（対を持つ契約 168 件から）
+合計 482 件（対を持つ契約 169 件から）
 
