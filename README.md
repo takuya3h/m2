@@ -1900,17 +1900,20 @@ GPUの投入判定は、対象ペアに計算プロセスがなく、使用率0�
 - 6 工程・工程別・動画ごとの値と、入れ替えの腕との差（グラフ以外の型）は epoch ごとの記録に無く作っていない
 - 読んだ記録（3,188 ファイル）の hash は開始時と終了時で一致。既存の道具・記録・仮想環境は変えていない
 
-### クラスの再判定 1 と offline の工程塔を Fold A でつなぐ（2026-12-07、andrew、途中）
+### クラスの再判定 1 と offline の工程塔を Fold A でつなぐ（2026-12-07、andrew）
 
-契約 `T-2026-12-07-reclass1-offline-ptower-folda`（analysis。val の値だけ。test は読まない）。**VLM の答えの到着を待って途中で止めている**
-（G3 未達。VLM を使う Task F と集計の Task G が残る）。道具と途中の集計は `experiments/analysis/reclass1_offline_ptower_folda/`、
-run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/`、記録は `tasks/T-2026-12-07-reclass1-offline-ptower-folda/`。
+契約 `T-2026-12-07-reclass1-offline-ptower-folda`（analysis。val の値だけ。test は読まない）。検出塔の上位 10 個の枠のクラスを付け直す小さな分類器（再判定 1）と、
+因果の制約を外した offline の時間ヘッド（TO）を作り、工程塔へ検出塔の出力・手と把持のグラフ・VLM の答えを W2 で渡す腕を、Fold A の val で比べて構成を選んだ。
+結果は `experiments/analysis/reclass1_offline_ptower_folda/REPORT.md`（`tools/report.py` が集計 `aggregate.json` から書く）、記録は `tasks/T-2026-12-07-reclass1-offline-ptower-folda/`、
+run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/`。
 
-- 変更: `src/egosurgery/models/heads/tecno_head.py` の TeCNO に `causal`（既定 True。False で畳み込みの参照範囲を両側にする offline の TO、学習対象の数は同じ）。
+- 変更: `src/egosurgery/models/heads/tecno_head.py` の TeCNO に `causal`（既定 True。False で畳み込みの参照範囲を両側にする TO、学習対象の数は同じ）。
   `scripts/stage2pilot/dp_model.py` に `MultiReceiver`（D3-L2・グラフ・D2 を同時に受ける）。**どちらも足す形で、既定の経路の出力は変更の前後で差 0.0**
-- 途中の値（3 seed の平均 val macro Jaccard）: TO 単独 0.8705、TC 単独 0.7364、W2 の腕はどれも TO 単独を下回る（最高は D3-L2 の付け直した点数 0.8418）。
-  再判定 1（2 seed の平均 val overall mAP）: R-HC 0.7296、R0（付け直さない）0.7273。a は全て格子の下限 0.25
-- 契約の allow_write に `experiments/phase1/` が無いので、run の実験フォルダは版管理の外に置いた
+- 選んだ構成（SPEC §9）: 工程塔は **TO 単独**（3 seed の平均 val macro Jaccard 0.8705、TC 単独 0.7364）。W2 で渡す腕はどれも TO 単独を下回る（最高は VLM の空の腕 0.8513）。
+  再判定 1 は **R-HC**（持つ手と切り出し。2 seed の平均 val overall mAP 0.7296、付け直さない R0 0.7273、差は検出の揺れの幅 0.0014 の外）。R-all（VLM も足す）は 0.7296 で同点、部品の少ない R-HC
+- VLM の答え（別の契約が生成）は 12 本 12,484 フレームで、こちらの集合 11,172 件を全て含む（余分 1,312 件は読まない。利用者の決定）。約 2 割が解析の失敗
+- 未収束の印の「最後の一割」は利用者の決定で切り上げ（L = 12 では 11・12 epoch 目）。切り出しの画像モデルを 12 ＋ 3 epoch で確かめ、上回らないので 12 epoch のまま
+- 道具は `experiments/analysis/reclass1_offline_ptower_folda/tools/`（本体の `.venv`）。契約の allow_write に `experiments/phase1/` が無いので、run の実験フォルダは版管理の外に置いた
 
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 

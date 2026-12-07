@@ -329,3 +329,75 @@ VLM の答えは 5/12 本（09・10・01・02・03）と questions.json。DONE.j
 | h | `h_videos.py --out …/h_videos.json` | run の config 163 件・解析の JSON 16 件・置き場の JSON 4 件から集めた動画は 01・02・03・06・08・09・10・11・12・13・14・15 で、train と val の和に含まれる | 一覧に 04 を混ぜた写しでは同じ検査が落ちる（Task F の run を足した後に最終の集計で回し直す） |
 
 合成の信号で測った G2 の時の e は `b_iface_controls_synthvlm.json` に残した。
+
+### Task F の run（`$R` は C・D・E 節と同じ）
+
+| 段 | 待ち行列 | 本数 | 時刻（JST） | 失敗 |
+|---|---|---|---|---|
+| 再判定 1 の R-V・R-Vs・R-all（3 水準 × seed 42・123、`--batch-eval 24`。R-all の切り出しは seed ごとの crop run） | f_rc1（GPU 0、3 並行） | 18 | 21:27〜22:42 | 0 |
+| W2 の VLM（空・予測・入れ替え）と「全部」（空・予測。§5.2 の規則で D3-L2 は rescored、グラフは L1）、3 水準 × 3 seed | f_w2（GPU 1、6 並行） | 45 | 21:27〜21:58 | 0 |
+| R-all の 3.3 の交差適合の分類器（H1・H2、×1/3、先回り） | f_cf_all（GPU 1、2 並行） | 2 | 22:02〜22:04 | **2（rc 137）** |
+
+- 3 水準 × 3 seed（工程）と 3 水準 × 2 seed（再判定 1）を同時に回した。seed 123・456 の選ばなかった水準の run は先回りで、選定に使わない
+- f_cf_all の 2 本は 22:04 に親の処理が SIGKILL（rc 137）で止まり、評価の子が BrokenPipe で落ちた。f_rc1 の 3 本と合わせて評価の子が 120 本あり、
+  メモリの残りが少なかった（直後の `free -g` で available 23 GB）。カーネルの記録は権限が無く読めないので、OOM による停止とは断定しない。
+  実験フォルダ `rc1_cls_037_R-all_H1_…`・`rc1_cls_038_R-all_H2_…` は metrics.json を持たず、集計に入らない
+- W2 の VLM と「全部」の群、再判定 1 の VLM を使う腕の採った水準の run に未収束の印は無い（`plan.py cmds x2` は切り出しの画像モデルの延長の 1 行だけ）
+- **R-all と R-HC**（Task F の規則「R-all が Task C で選んだ腕を主指標で上回った場合は作り直す」）: R-all 0.729600（0.72808・0.73112）、
+  R-HC 0.729638（0.72790・0.73138）。R-all は上回らない（小数第 4 位まで同じで、§9 の同点の規則でも部品の少ない R-HC）→ 付け直した点数は作り直さない。
+  先回りの交差適合の 2 本は不要になった
+
+### 未収束の印の読み（利用者の決定、spec.yaml の meta.amendments の 4 項目目）
+
+切り出しの画像モデル（L = 12）の「最後の一割」を実装は 12 epoch 目だけで数えていた。最良が 11 epoch 目の run が 3 本
+（rc1_crop_003 ×3 seed 42: 10→11→12 epoch 0.6495→0.6720→0.6633、rc1_crop_004 ×3 seed 123: 0.6716→0.6833→0.6766、
+rc1_crop_006 H2: 0.5604→0.5817→0.5802）。利用者の決定で 11・12 epoch 目を数え（`plan.marked`: 最良の epoch > L − ceil(L/10)）、
+延長は 12 ＋ 3 = 15 epoch、学習率を下げる位置は 10 のまま（`rc1_cropnet.py --milestone 10`）。元の run は最良の重みしか保存していないので最初から回す。
+
+    $ bash tools/run_queue.sh queues/crop_ext3/cmds.txt 1 1 queues/crop_ext3   （22:11 JST、GPU 1）
+      rc1_cropnet.py train --lr-scale 3.0 --seed 42 --epochs 15 --milestone 10   → rc1_crop_007_crop_lr3_E15_seed42
+
+`plan.py cmds x2` が出す命令と同じ。比べる値は rc1_crop_003 の最良 0.6720。
+
+### ほかのホストの準備（利用者の決定、spec.yaml の meta.amendments の 5 項目目）
+
+延長で良くなった場合の切り出しの画像モデルの群の回し直しに備え、lecun と bengio を使えるようにした。
+
+    $ ssh lecun / bengio nvidia-smi   → どちらも RTX A6000 × 2、compute の処理 0 件、VRAM 使用 20〜39 MiB（22:3x JST）
+
+- 利用者の指示で、接続の直後に GPU 4 枚それぞれで VRAM の約 8 割（37.3 GiB）を確保して眠る処理を置いた（計算はしない）。
+  bengio は `~/gpu_hold/hold.py`（bengio の .venv の torch）、lecun は torch が無いので `~/gpu_hold/hold_cudart.py`（/usr/bin/python3 から
+  ctypes で libcudart の cudaMalloc を呼ぶ。何もインストールしていない）。PID: lecun 141236・141237、bengio 656189・656190
+- 同期の対象（syncthing の folder）は両台とも `.claude`・`.codex`・`.agents`・`claude-sync`・repo（lecun `~/slocal/m2`、bengio `~/slocal2/m2`）だけ。
+  写す先 `/home/ubuntu/rc1_remote/m2`（コードと仮想環境）と `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/`（andrew と同じ絶対経路）は同期の外
+- andrew から写したもの: .git・src・scripts・docs/stage0/A1_fold_table.md・本契約の tools・COCO の重み・pyproject.toml（commit 23d1d17b の作業ツリー）、
+  `rc1/data_{train,val}.npz`・`crops_{train,val}.u8`・`crops_*.json`、`.venv`（andrew と同じもの）
+- W&B は offline。資格情報は写さない。`tracking.enabled()` は WANDB_API_KEY が空でないことだけを見るので、秘密ではない仮の値を置いて記録を有効にする（送信はしない）
+
+### 延長の確かめの結果（23:04 JST）
+
+    rc1_crop_007_crop_lr3_E15_seed42: 1〜12 epoch の val の値が rc1_crop_003 と全て一致（決定的に再現）。13・14・15 epoch 0.6602・0.6537・0.6589。
+    最良は epoch 11 の 0.6719778331836407（rc1_crop_003 と同じ値）→ 延長が上回らない → 切り出しの画像モデルの群は 12 epoch のまま（aggregate.json の crop_ext_decision）
+
+lecun・bengio は使わずに済んだ。利用者の回答（23:1x JST）: GPU の確保は「そのまま残す」（4 本とも稼働中、VRAM 38.5 GB 前後）、写したものは「消す」。
+両台で `hostname` が andrew でないことを確かめてから `/home/ubuntu/rc1_remote`（6.5 GB）と `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda`（16 GB）を消し、
+lecun で自分が作った空のフォルダ（`~/slocal2/stage2pilot_store`・`~/slocal2`）を rmdir した。bengio の既存の stage2pilot_store の他の中身と repo には触れていない。
+
+## G. 集計と選定（Task G）
+
+    $ .venv/bin/python …/tools/plan.py results --out …/runs_index.json      → 218 run（試走 _smoke・_verify を含む。metrics の無い rc1_cls_037・038 は入らない）
+    $ .venv/bin/python …/tools/aggregate.py                                  → selection rc1 R-HC・process TO 単独、j True、i 計画 137・完了 137・未完了 0
+    $ .venv/bin/python …/tools/h_videos.py --out …/h_videos.json             → run の config 220・解析の JSON 18・置き場の JSON 4、読んだ動画 12 本、h_pass True、対照（04 を混ぜる）は落ちる
+    $ .venv/bin/python …/tools/report.py                                     → REPORT.md 150 行、predictions_index.json 79 件
+
+- 揺れの幅 w: 工程 0.0224（3 seed の揃った 21 構成）、検出 0.0014（2 seed の揃った 8 構成）。規則は plan_inventory.json（結果の前、16:40 JST）。
+  グラフの空・D の腕は L1 と L2 で値が全く同じで、w の平均に二度ずつ入っている（規則どおり。読みは変わらない）
+- 完了判定 i: 計画に無い完了の run 42 本は全て先回り（seed 123・456 の選ばなかった水準）。対照: 記録を一件（R-C ×1/3 seed 42）外した写しで未完了 1
+- 完了判定 j: 保存した値から §9 をやり直すと同じ（R-HC、TO 単独）。対照: 選んだ構成の値を 1 下げた写しで R-all・vlm_pred に変わる
+- 全 run の工程の値は、保存した確率から §2.1 の定義で計算し直した値と記録の値が一致（aggregate.json の record_matches が全て True）
+- W2 の腕の集計に使った 57 本のうち 35 本は最良の epoch が 1。受け取り手の出発点（TO 単独の選んだ checkpoint、学習前の出力は TO 単独と一致）は epoch 0 で選定の候補に入らない
+
+### 禁止領域の検査（最終、commit の前）
+
+    $ make forbidden-check TASK=T-2026-12-07-reclass1-offline-ptower-folda
+    → status pass、changed 51、violations 0、permitted 43（全て experiments/analysis/reclass1_offline_ptower_folda/ の allow_write による）、excluded 0

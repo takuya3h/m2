@@ -1,6 +1,6 @@
 {
   "task_id": "T-2026-12-07-reclass1-offline-ptower-folda",
-  "partial": true,
+  "partial": false,
   "yardstick": {
     "process_w": 0.022370404946455057,
     "process_configs": 21,
@@ -696,8 +696,39 @@
         "mark": true
       }
     },
-    "ext": {}
+    "ext": {
+      "rc1_crop_007_crop_lr3_E15_seed42": {
+        "exp_id": "rc1_crop_007_crop_lr3_E15_seed42",
+        "scale": 3.0,
+        "seed": 42,
+        "train_half": null,
+        "val_mean_class_ap": 0.6719778331836407,
+        "best_epoch": 11,
+        "epochs": 15,
+        "schedule": "MultiStepLR([10], 0.1)",
+        "mark": false
+      }
+    }
   },
+  "crop_ext_decision": [
+    {
+      "scale": 3.0,
+      "seed": 42,
+      "base_run": "rc1_crop_003_crop_lr3_E12_seed42",
+      "base": 0.6719778331836407,
+      "base_epoch": 11,
+      "ext_run": "rc1_crop_007_crop_lr3_E15_seed42",
+      "ext": 0.6719778331836407,
+      "ext_epoch": 11,
+      "ext_better": false,
+      "same_path_1_12": true,
+      "ext_tail": [
+        0.6601642922689545,
+        0.6537362888228054,
+        0.6589090791238201
+      ]
+    }
+  ],
   "process": {
     "TC 単独": {
       "name": "TC 単独",

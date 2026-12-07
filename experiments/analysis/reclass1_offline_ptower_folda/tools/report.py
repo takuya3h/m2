@@ -36,7 +36,12 @@ def f4(x, n=4):
 
 
 def sc(s):
-    return "—" if s is None else {1 / 3: "×1/3", 1.0: "×1", 3.0: "×3"}.get(s, f"×{s:g}")
+    if s is None:
+        return "—"
+    for v, t in ((1 / 3, "×1/3"), (1.0, "×1"), (3.0, "×3")):
+        if abs(s - v) < 1e-4:
+            return t
+    return f"×{s:g}"
 
 
 def mean(rows, n, k):
@@ -99,6 +104,7 @@ def main():
     w(f"| 検出（overall mAP、2 seed） | {f4(w_d)} | {yd['detection_configs']} | — |")
     w("")
     w("二つの構成の seed の平均の差 d について、d の絶対値 ≤ w を「中」、> w を「外」と読む。工程の側は目安 ±0.015 での読みも併記する。")
+    w("")
     w("")
     w("## 2. 工程塔（val の macro Jaccard。3 seed）")
     w("")
@@ -165,6 +171,19 @@ def main():
         w("")
         w(f"集計に使った run（{len(a_all)} 本）の選んだ a は全て 0.25（SPEC の格子の下限）。格子は SPEC の値のまま広げていない。")
     w("")
+    cr = ag.get("crop") or {}
+    if cr:
+        w("### 4.1 切り出しの画像モデル（val の枠のクラス別 AP の平均。12 epoch、学習率を下げる位置 10）")
+        w("")
+        w(f"採った水準 {sc(cr['chosen_scale'])}。印は利用者の決定（2026-12-07）の読みで、最良の epoch が最後の一割（12 epoch では 11・12 epoch 目）。")
+        w("")
+        w("| run | 水準 | seed | 半分 | 長さ | 最良の epoch | 値 | 印 |")
+        w("|---|---|---|---|---|---|---|---|")
+        for grp in ("runs", "crossfit", "ext"):
+            for r in cr.get(grp, {}).values():
+                w(f"| {r['exp_id']} | {sc(r['scale'])} | {r['seed']} | {r.get('train_half') or '—'} | {r['epochs']} | "
+                  f"{r['best_epoch']} | {f4(r['val_mean_class_ap'])} | {'印' if r['mark'] else ''} |")
+        w("")
     w("## 5. 再判定 1 の差")
     w("")
     w("| 比べたもの | d | d / w | w での読み |")
@@ -220,15 +239,33 @@ def main():
     w("## 7. 未収束の印と二倍の長さ（SPEC §2.2）")
     w("")
     marked = [(n, r) for n, r in list(proc.items()) + list(det.items()) if r.get("unconverged_mark")]
-    w(f"選定に使った run の中の印: {', '.join(n for n, _ in marked) if marked else 'なし'}。")
+    cmk = [r["exp_id"] for g in ("runs", "crossfit") for r in (ag.get("crop") or {}).get(g, {}).values() if r["mark"]]
+    w(f"選定に使った run の中の印: {', '.join(n for n, _ in marked) if marked else 'なし'}。"
+      f"切り出しの画像モデル: {', '.join(cmk) if cmk else 'なし'}。")
     for g, d in ag.get("x2_decisions", {}).items():
         t = d["trigger"]
         w(f"- {g}: 印 {t['config']}（seed {t['seed']}、×{t['scale']:g}）の一倍 {t['1x']:.4f}（epoch {t['1x_best_epoch']}）、"
           f"二倍 {t['2x']:.4f}（epoch {t['2x_best_epoch']}）→ {d['decision']}")
+    for o in ag.get("crop_ext_decision", []):
+        w(f"- 切り出しの画像モデル（{sc(o['scale'])}、seed {o['seed']}）: 12 epoch の最良 {f4(o['base'])}（epoch {o['base_epoch']}、{o['base_run']}）、"
+          f"12 ＋ 3 epoch の最良 {f4(o['ext'])}（epoch {o['ext_epoch']}、{o['ext_run']}）→ "
+          + ("延長が上回った。群を延長の長さで回し直す" if o["ext_better"] else "延長が上回らないので群は 12 epoch のまま")
+          + f"。1〜12 epoch の値は元の run と{'全て一致' if o['same_path_1_12'] else '一致しない'}")
     for o in ag.get("x2_other", []):
         w(f"- {o['config']}（seed {o['seed']}、{sc(o['scale'])}）: 一倍 {f4(o['1x'])}（epoch {o['1x_best_epoch']}、{o['1x_run']}）、"
           f"二倍 {f4(o['2x'])}（epoch {o['2x_best_epoch']}、{o['2x_run']}）→ "
           + ("二倍が上回った" if o["2x_better"] else "二倍が上回らないので群は一倍のまま"))
+    w("")
+    be = {}
+    for n, r in proc.items():
+        if n.endswith("単独"):
+            continue
+        for v in r["runs"].values():
+            be[v["best_epoch"]] = be.get(v["best_epoch"], 0) + 1
+    if be:
+        w(f"W2 の腕の集計に使った run（{sum(be.values())} 本）の最良の epoch: "
+          + "、".join(f"epoch {k} が {v} 本" for k, v in sorted(be.items())) + "。"
+          "受け取り手の出発点（同じ seed の TO 単独の選んだ checkpoint）は epoch 0 にあたり、選定の候補に入らない（2.2 の手続きは epoch ごとの評価から選ぶ）。")
     w("")
     w("## 8. 計画と完了（完了判定 i）")
     w("")

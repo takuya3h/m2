@@ -161,6 +161,25 @@ def crop_rows(t):
     return out
 
 
+def crop_ext_decision(t):
+    """切り出しの画像モデルの延長（12 ＋ 3 epoch、利用者の決定）の run を、同じ水準・seed の 12 epoch の run と並べる。"""
+    base_cell, out = t.get(("rc1-crop", None), {}), []
+    for (sc, seed), r in sorted(P.table("ext").get(("rc1-crop", None), {}).items()):
+        b = base_cell.get((sc, seed))
+        if b is None:
+            continue
+        he = json.loads((Path(r["dir"]) / "logs/history.json").read_text())
+        hb = json.loads((Path(b["dir"]) / "logs/history.json").read_text())
+        he, hb = (x["history"] if isinstance(x, dict) else x for x in (he, hb))
+        same = all(e["val_mean_class_ap"] == o["val_mean_class_ap"] for e, o in zip(he[:len(hb)], hb))
+        me, mb = r["metrics"], b["metrics"]
+        out.append({"scale": sc, "seed": seed, "base_run": b["exp_id"], "base": mb["val_mean_class_ap"], "base_epoch": mb["best_epoch"],
+                    "ext_run": r["exp_id"], "ext": me["val_mean_class_ap"], "ext_epoch": me["best_epoch"],
+                    "ext_better": me["val_mean_class_ap"] > mb["val_mean_class_ap"], "same_path_1_12": same,
+                    "ext_tail": [e["val_mean_class_ap"] for e in he[len(hb):]]})
+    return out
+
+
 def select_rc1(values):
     """§9: 候補 R-E・R-H・R-C・R-HC・R-V・R-all。seed の平均の主指標が最も高い腕。同点（小数第四位まで）は部品が少ない腕、次に並びの早い腕。"""
     cands = [(a, values[a]) for a in RC1_CANDIDATES if a in values and values[a]["complete"]]
@@ -282,6 +301,7 @@ def main():
                                                                        "before_w_process": 0.015},
            "x2_decisions": x2, "x2_other": x2_other, "process_1x_reference": proc_1x,
            "selection": sel, "j": {"reselect_same": reselect == sel, "reselect": reselect, "control": ctl}, "crop": crop_rows(t),
+           "crop_ext_decision": crop_ext_decision(t),
            "process": proc, "detection": det}
     rule = all_rule(proc)
     res["all_rule"] = rule
