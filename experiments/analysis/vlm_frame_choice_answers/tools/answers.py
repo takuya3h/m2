@@ -51,7 +51,9 @@ class Engine:
         self.llm = LLM(model=str(MODEL), dtype="bfloat16", tensor_parallel_size=2, seed=42,
                        max_model_len=8192, max_num_seqs=batch_size, gpu_memory_utilization=0.85,
                        limit_mm_per_prompt={"image": 1, "video": 0}, enforce_eager=True,
-                       disable_log_stats=True)
+                       disable_log_stats=True,
+                       # ilya では GPU 間の直接転送を使う独自の all-reduce が止まった（2026-12-07）。そこでだけ 1 にする
+                       disable_custom_all_reduce=os.environ.get("VLM_CHOICE_NO_CUSTOM_AR") == "1")
         self.sampling = SamplingParams(temperature=0, max_tokens=MAX_TOKENS, seed=42)
         self.grids = {}
 
