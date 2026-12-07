@@ -101,3 +101,19 @@
 - 送る手段: ssh + rsync（`-o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no`、andrew の rsync は `/home/linuxbrew/.linuxbrew/bin/rsync`）。known_hosts は変えない。送った後に andrew の上で `sha256sum` と `wc -l` を取り、送り元と比べる
 - `send.py catchup`（09:40:56〜09:40:58 UTC）: `questions.json` と終わっていた 4 本（09・10・01・02）を送り、5 件とも sha256 と行数が一致（`$S/send_log.jsonl`）。以降は generate が動画の終わるたびに自動で送る
 - 観察: andrew の `.sync-pause` は別の契約 T-2026-11-26-vlm-caption-signal-pilot（分岐 feat/vlm-caption-signal-pilot）の所有の記録を持ち、andrew の現在の分岐は feat/reclass1-offline-ptower-folda。本契約は触れない。報告に含める
+
+### 5.1 ilya での並行の生成（利用者の指示による逸脱）
+
+- 2026-12-07 10:30 UTC 頃（19:30 JST 頃）、利用者の指示「ilyaのGPU使って並行して進めてほしい。ssh接続できるはず。もし向こうに足りないものあればこっちから送ってあげて。早く終わらせる必要がある」。spec.yaml の meta.amendments の 4 件目に記録
+- 指示の時点の bengio: 09・10・01・02・03 が済み、06 が 768/1447。残り 6,921 枚（06 の残り 679、08 1,591、11 865、12 619、13 843、14 1,858、15 466）。bengio だけで約 3.7 時間
+- ilya の GPU: RTX 6000 Ada × 2、compute プロセス 0 件（`nvidia-smi --query-compute-apps` と `/proc/PID/exe`）、使用中の記憶量 15 MiB
+- 禁止の扱い: 「画像を bengio の外へ送らない」は残す。ilya の m2 の作業ツリーの画像を読むだけで使う。動画 11〜15 の 4,651 枚の sha256 を bengio で取り（`xargs sha256sum`）、ilya で `sha256sum --quiet -c` → 不一致 0（`ilya:/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/logs/img_check.txt` が空）。工程の一覧 `data/processed/phase_manifest_all_phase/{train,val}.json` の sha256 も両台で一致（0d25c99f…、fe3da175…）
+- ilya に作ったもの（新しい置き場だけ。ilya の既存のファイル、m2 の作業ツリー、分岐には触れない）:
+  - `/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/`: `vlm-venv`（bengio の同じ経路から rsync、9.0 G、91 秒）、`repo_shadow/`（本分岐の tools の写し。sha256 が bengio と 7 件とも一致。`data` は ilya の `/home/ubuntu/slocal2/m2/data` への symlink）、`models/Qwen3.8-27B`（ilya の既存の写し `/home/ubuntu/slocal2/vlm_caption_signal_pilot_runtime/models/Qwen3.8-27B` への symlink。読むだけ）、`logs/`
+  - `/home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/`: `frozen_prompt.json`（bengio の写し）と生成の出力。受け取りの場所の記録（delivery_target.txt）は置かない（ilya からは andrew へ送らない）
+- ilya の環境: `vlm-venv/bin/python` で torch 2.14.0+cu130、vllm 0.34.0、transformers 5.22.2、GPU 2 枚（RTX 6000 Ada Generation）を確認
+- 重みの照合: 目録（`RUNTIME/logs/ilya_Qwen3.8-27B-manifest.json`、32 ファイル）の sha256 を ilya で 8 並列の `sha256sum -c`。全件 OK になってから起動する仕掛け（`ilya:…/logs/launch.sh`）で generate を `--videos 15 14 13 12` の順に起動
+- 道具の変更: `answers.py` に `--videos`（generate で回す動画と順。既定は従来どおり全部）。`run_stage.sh` の REPO を環境変数 `VLM_CHOICE_REPO` で差し替え可能に（稼働中の bengio の bash が読んでいるため `sed -i` で新しい inode に置き換えた）。`settings()` は変えない（generation.json の照合が通るように）
+- 合流: `tools/pull_ilya.sh 15 14 13 12` を bengio で常駐。ilya の videos_done.txt に載った動画のうち、bengio がまだ始めていないものだけ、part-*.jsonl を bengio の `$S/raw/generate-976c9b20eb12a2fa/<動画>/` へ `--ignore-existing` で取り込み、両台の part の sha256 の要約が一致するかを記録（`$S/logs/ilya_pull.log`）。bengio の稼働中の generate がその動画に来たとき part を読み、答えのファイルを書いて andrew へ送る。bengio が先に始めた動画は取り込まない（動画ごとに生成した台が一つに決まる）
+- 繰り返し（val の 50 枚）は bengio で回す。val は全部 bengio で生成したので、同じ台での比較になる
+- GPU の型が違う（bengio RTX A6000、ilya RTX 6000 Ada）。greedy でも数値の違いで出力が変わりうる。台をまたいだ比較は本契約に無いが、動画ごとの生成の台を報告に書く

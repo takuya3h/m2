@@ -158,6 +158,8 @@ def main():
     ap.add_argument("stage", choices=("format", "freeze", "generate", "repeat"))
     ap.add_argument("--format-rev", type=int, default=0)
     ap.add_argument("--batch-size", type=int, default=32)
+    # 二台で分けて回すときに、generate で回す動画とその順を指定する（利用者の指示 2026-12-07「ilya の GPU も使って並行して」）
+    ap.add_argument("--videos", nargs="+")
     args = ap.parse_args()
     STORE.mkdir(parents=True, exist_ok=True)
 
@@ -179,6 +181,9 @@ def main():
         if args.stage == "generate":
             groups = [(v, [s for s in target[split] if video_of(s[0]) == v])
                       for split, vids in (("val", VAL), ("train", TRAIN)) for v in vids]
+            if args.videos:
+                by_video = dict(groups)
+                groups = [(v, by_video[v]) for v in args.videos]
         else:
             groups = [("repeat", equidistant(target["val"], 50))]
     bad = check_videos({video_of(f) for _, s in groups for f, _ in s})

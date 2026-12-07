@@ -4,7 +4,7 @@
 # GPU の記憶量を 2 秒ごとに記録しながら answers.py を vlm-venv で回す。
 set -euo pipefail
 STAGE="$1"; shift
-REPO=/home/ubuntu/slocal2/m2
+REPO="${VLM_CHOICE_REPO:-/home/ubuntu/slocal2/m2}"  # ilya では写しの木（tools と data への symlink）を渡す
 RT=/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime
 ST=/home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers
 mkdir -p "$ST/logs" "$RT/cache" "$RT/tmp"
