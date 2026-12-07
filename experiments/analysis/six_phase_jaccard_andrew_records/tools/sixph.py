@@ -425,7 +425,7 @@ def report(a, b, present, videos, pr):
     w("")
     w("## 5. PR")
     w("")
-    w(f"- {pr if pr else '（未作成）'}。base と Draft かどうかは `audit.md` の末尾に PR の応答から写した")
+    w(f"- {pr if pr else '（未作成）'}。base と Draft かどうかは PR の応答を `audit.md` §7 に写した")
     return L
 
 

@@ -85,6 +85,15 @@ store の 11 個は同じ時間帯に別の契約（remeasure_vlm_reread_joint_a
 （道具が書くのは本ディレクトリの a.json・b.json・RESULT.md・audit.md だけ）。A の置き場（reclass1_offline_ptower_folda）は 0 個。
 `nvidia-smi` に見える python は同じ別の契約のもので、本分析の命令は CUDA を使わない（numpy の argmax と PhaseEvaluator だけ）。
 
+### 7. PR（完了判定 f）
+
+```
+$ gh pr view feat/six-phase-jaccard-from-records --json number,url,baseRefName,isDraft,headRefName
+{"baseRefName":"phase0","headRefName":"feat/six-phase-jaccard-from-records","isDraft":false,"number":330,"url":"https://github.com/takuya3h/m2/pull/330"}
+```
+
+base は phase0、Draft ではない。
+
 
 ## 生成部（`tools/sixph.py all` が書いた。手で写していない）
 

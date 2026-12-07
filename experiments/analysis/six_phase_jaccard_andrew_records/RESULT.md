@@ -12,7 +12,7 @@ andrew。GPU・学習・推論・評価の回し直しは無し。値と表は�
 | c | 平均の集合 = anesthesia・closure・design・dissection・dressing・hemostasis・incision（`grasp_hand_graph_t2p/REPORT.md` 冒頭の anesthesia・closure・design・dissection・dressing・hemostasis・incision と一致 True） | 正解に無い disinfection を足した集合で 7 工程が記録と不一致 10/10 |
 | d | 在る 52 ＋ 無い 1324 = 1376（run 344 × 4 と等しい True） | 最良の回の記録を探すと 344、存在しない epoch 9999 を探すと 0 |
 | e | 在った分の 7 工程（工程別の値から）が `epochs.csv` の `val_jaccard` と全桁一致 52/52（保存済みの確率から測り直した 7 工程も一致 52/52） | 同じ run の別の epoch の `val_jaccard` と突き合わせると不一致 52/52 |
-| f | PR（未作成） | §5 |
+| f | takuya3h/m2#330（https://github.com/takuya3h/m2/pull/330、base phase0、Draft でない） | §5 |
 
 ## 1. A — 因果（TC）と offline（TO）、各 run の最良の epoch
 
@@ -124,4 +124,4 @@ GP = T-2026-11-20-grasp-hand-graph-pilot、IHH = T-2026-11-21-grasp-hand-irn-hic
 
 ## 5. PR
 
-- （未作成）。base と Draft かどうかは `audit.md` の末尾に PR の応答から写した
+- takuya3h/m2#330（https://github.com/takuya3h/m2/pull/330、base phase0、Draft でない）。base と Draft かどうかは PR の応答を `audit.md` §7 に写した
