@@ -26,7 +26,7 @@
 | e | andrew に 14 件（定義 1、CSV 12、完了の印 1）。sha256 と行数が 14/14 一致。andrew の側を独立に `sha256sum` で取った照合も 14/14（audit.md:145,150） | 一行欠いた写しの sha256 は合わない（audit.md:150） |
 | f | 本契約の変更と新しいファイルに画像も答えの形の行も無い。追跡下のフレームの画像 0 件（audit.md:151） | 答えの形の行を持つ試しのファイル（commit しない）と、画像の名前を拾った（audit.md:151） |
 | g | 一時の作業ツリー（HEAD）で violations 0（audit.md:155）。作業ツリーのままでは他の契約の未追跡 67 件が出る（audit.md:154） | permitted に本契約の出力先 `experiments/analysis/vlm_frame_choice_answers/` が現れた（audit.md:155） |
-| h | 7 節 | 7 節 |
+| h | PR takuya3h/m2#325。base `phase0`、Draft でない（audit.md:156） | `gh pr view` の応答の `baseRefName`・`isDraft` で読んだ（audit.md:156） |
 
 ## 3. 実測
 
@@ -76,8 +76,8 @@
 
 ## 7. 送出
 
-- PR: （未記入）
-- `make task-report`: （未記入）
+- PR: takuya3h/m2#325（base `phase0`、head `feat/vlm-frame-choice-answers-bengio`、`isDraft: false`、audit.md:156）
+- `make task-report`: 送った後に記録する（この版の RESULT は送る前の commit）
 
 ## 8. 申し送り
 
