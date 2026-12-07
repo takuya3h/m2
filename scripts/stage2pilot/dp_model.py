@@ -502,3 +502,66 @@ class DPReceiver(nn.Module):
         if self.iface_type == "tool_hist_nogate":
             return [self.iface.w_o.weight, self.iface.w_o.bias]
         return [self.iface.out.weight, self.iface.out.bias]
+
+
+MULTI_TYPES = ("film", "attn", "graph")                          # 特徴 x を変える型（入力の側）だけを束ねる
+
+
+class MultiReceiver(nn.Module):
+    """複数の界面を同時に受ける（契約 T-2026-12-07-reclass1-offline-ptower-folda、SPEC §5.2 の「全部」）。
+
+    各界面は DPReceiver と同じ作り方・同じ初期化（最後の層は零初期化）。各界面が特徴に足す分 (iface(x, s) − x) を
+    足し合わせて x′ = x + Σ_i (iface_i(x, s_i) − x) とし、時間ヘッドの入力に渡す。学習前の出力は塔単独と一致する。
+    parts は {名前: (界面の型, 信号の次元, DPReceiver へ渡す追加の引数)}。forward の sigs は {名前: (s, mask)}。
+    """
+
+    def __init__(self, head, parts: dict):
+        super().__init__()
+        self.head = head
+        for p in self.head.parameters():
+            p.requires_grad_(False)
+        self.types = {}
+        ifaces = {}
+        for name, (iface_type, sig_dim, kwargs) in parts.items():
+            if iface_type not in MULTI_TYPES:
+                raise ValueError(f"MultiReceiver は {MULTI_TYPES} だけを束ねる: {iface_type}")
+            one = DPReceiver(head, iface_type, sig_dim, **kwargs)
+            ifaces[name] = one.iface
+            self.types[name] = iface_type
+        self.iface = nn.ModuleDict(ifaces)
+        self.iface_type = "multi"
+
+    def train(self, mode: bool = True):
+        super().train(mode)
+        self.head.eval()                          # 受け取り手は凍結（W2・W3 で学ぶ段も dropout は切る。DPReceiver と同じ）
+        return self
+
+    def forward(self, x, sigs):
+        delta = torch.zeros_like(x)
+        for name, iface in self.iface.items():
+            s, m = sigs[name]
+            if self.types[name] == "attn":
+                y = iface(x, s, m)
+            else:
+                y = iface(x, s)
+            delta = delta + (y - x)
+        x = x + delta
+        st = self.head.stage1
+        out = st.conv_in(x.T[None])
+        for layer in st.layers:
+            out = layer(out)
+        out = st.conv_out(out)
+        outputs = [out]
+        for stage in self.head.refine_stages:
+            out = stage(F.softmax(out, dim=1))
+            outputs.append(out)
+        return outputs
+
+    def iface_last_params(self):
+        out = []
+        for name, iface in self.iface.items():
+            if self.types[name] == "film":
+                out += [iface.mlp[-1].weight, iface.mlp[-1].bias]
+            else:
+                out += [iface.out.weight, iface.out.bias]
+        return out

@@ -1,0 +1,47 @@
+{
+  "full_run": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_017_R-HC_lr0.333333_L50_seed42",
+  "a": 0.25,
+  "cf_runs": [
+    "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_023_R-HC_H1_lr0.333333_L50_seed42",
+    "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_024_R-HC_H2_lr0.333333_L50_seed42"
+  ],
+  "parts": {
+    "train": {
+      "frames": 9657,
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/signals/d3/rescored_train.npz",
+      "out_sha256": "21ea9449a315db8cd6b067f766c8ea5308fc69f6079e956a17c68a68f3d93a03",
+      "q_sources": {
+        "H2": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_023_R-HC_H1_lr0.333333_L50_seed42",
+        "H1": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_024_R-HC_H2_lr0.333333_L50_seed42"
+      },
+      "unchanged_box_and_embedding": true,
+      "mean_abs_score_change": 0.00825055211432151
+    },
+    "val": {
+      "frames": 1515,
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/signals/d3/rescored_val.npz",
+      "out_sha256": "0f8e618006f48189d0f14d5a393929855b107cd1def398979a226a860bc927b6",
+      "q_sources": {
+        "val": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_017_R-HC_lr0.333333_L50_seed42/predictions/val_q_best.npy"
+      },
+      "unchanged_box_and_embedding": true,
+      "mean_abs_score_change": 0.007197154900708496
+    }
+  },
+  "train_halves": {
+    "H1": [
+      "01",
+      "06",
+      "11",
+      "12",
+      "15"
+    ],
+    "H2": [
+      "02",
+      "03",
+      "08",
+      "13",
+      "14"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "task_id": "T-2026-12-07-reclass1-offline-ptower-folda",
+  "k": 10,
+  "iou_teacher": 0.5,
+  "parts": {
+    "train": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/rc1/data_train.npz",
+      "sha256": "52e539660457c0794d810c04a07904c10b366682a67bbbac8b098817744156c6",
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+      "source_sha256": "603a1ef90dbb8af219621557fe107bb6496dda0a6c88c909a43013a797d16c79",
+      "frames": 9657,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "boxes": 96570,
+      "boxes_with_teacher": 38546,
+      "teacher_class_counts": [
+        658,
+        1766,
+        1011,
+        5885,
+        1112,
+        4892,
+        4929,
+        749,
+        2182,
+        964,
+        2468,
+        343,
+        3928,
+        511,
+        7148
+      ],
+      "holder_nonzero_boxes": 94840,
+      "left_hand_frames": 9657,
+      "right_hand_frames": 9657,
+      "Hs_frac_rows_changed": 0.999979289634462,
+      "Hs_perm_fixed_points": 2,
+      "G3_H4_source_frames": {
+        "G3": {
+          "H1": 5582,
+          "H2": 4075
+        },
+        "H4": {}
+      }
+    },
+    "val": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/rc1/data_val.npz",
+      "sha256": "92a8902c3a30834141426e747df0c0322277c43da1c82ff6e19f847ba7f53655",
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+      "source_sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+      "frames": 1515,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "boxes": 15150,
+      "boxes_with_teacher": 6765,
+      "teacher_class_counts": [
+        158,
+        169,
+        145,
+        547,
+        151,
+        1275,
+        917,
+        124,
+        0,
+        213,
+        689,
+        363,
+        628,
+        223,
+        1163
+      ],
+      "holder_nonzero_boxes": 14289,
+      "left_hand_frames": 1515,
+      "right_hand_frames": 1515,
+      "Hs_frac_rows_changed": 0.9998679867986798,
+      "Hs_perm_fixed_points": 0,
+      "G3_H4_source_frames": {
+        "G3": {
+          "all": 1515
+        },
+        "H4": {}
+      }
+    }
+  },
+  "val_dets_check": {
+    "dets": 454500,
+    "dets_per_image": [
+      300
+    ],
+    "tokens_without_dets": 0,
+    "max_abs_box_diff_token_vs_det": 8.521256622540108e-08,
+    "max_abs_score_diff_token_vs_det": 0.0,
+    "dets_in_top10_slots": 123985
+  }
+}
