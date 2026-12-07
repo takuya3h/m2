@@ -90,11 +90,16 @@ def main_metric(m):
     raise KeyError("主指標が無い")
 
 
-def table(epochs=R.L_DEFAULT):
+CROP_L = 12                          # 切り出しの画像モデルの長さ（検出塔の設定の既定）
+
+
+def table(mult=1):
+    """長さ（群の既定の長さ × mult）の run だけを拾う。時間ヘッド・W2・再判定 1 は L、切り出しの画像モデルは 12。"""
     t = {}
     for r in runs():
         cfg = r["cfg"]
-        if int(cfg.get("epochs", -1)) != epochs:
+        length = (CROP_L if cfg.get("group") == "rc1-crop" else R.L_DEFAULT) * mult
+        if int(cfg.get("epochs", -1)) != length:
             continue
         t.setdefault(key_of(cfg), {})[(scale_key(cfg["lr_scale"]), int(cfg["seed"]))] = r
     return t
@@ -203,7 +208,7 @@ def cmds(stage, groups=None):
                 lines.append(f"{PY} {TOOLS}/rc1_cropnet.py train --lr-scale {s!r} --seed {seed}")
     elif stage == "x2":
         # 未収束の印（採った水準の run のどれかで最良の epoch が長さの最後の一割）の構成を、二倍の長さで印の付いた seed で一本
-        t2 = {**table(2 * R.L_DEFAULT), **{k: v for k, v in table(24).items() if k[0] == "rc1-crop"}}
+        t2 = table(2)
         for key, cell in t.items():
             s = choose(cell)
             if s is None:
@@ -227,7 +232,7 @@ def cmds(stage, groups=None):
                 cr = f" --crop-run {cfg['crop_run']}" if cfg.get("crop_run") else ""
                 lines.append(f"{PY} {TOOLS}/rc1_train.py --arm {cfg['arm']} --lr-scale {s!r} --seed {seed}{cr} --epochs {2 * R.L_DEFAULT}")
             elif key[0] == "rc1-crop":
-                lines.append(f"{PY} {TOOLS}/rc1_cropnet.py train --lr-scale {s!r} --seed {seed} --epochs 24")
+                lines.append(f"{PY} {TOOLS}/rc1_cropnet.py train --lr-scale {s!r} --seed {seed} --epochs {2 * CROP_L}")
     else:
         sys.exit(f"段 {stage} は未実装")
     return lines

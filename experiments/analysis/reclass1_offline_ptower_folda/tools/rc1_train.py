@@ -91,6 +91,8 @@ def main():
     ap.add_argument("--cf-half", choices=["H1", "H2"], default=None)
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--label", default="")
+    ap.add_argument("--batch-eval", type=int, default=0,
+                    help="N > 0 なら、全 epoch を学んでから (epoch, a) の全てを N 本の処理で一度に評価する（値は同じ。速さのため）")
     a = ap.parse_args()
     parts = ARMS[a.arm]
     if "C" in parts and not a.crop_run:
@@ -110,13 +112,14 @@ def main():
     lr = LR * a.lr_scale
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=WD)
     from rc1_eval import Evaluator
-    ev = Evaluator(procs=a.procs)
+    ev = Evaluator(procs=a.batch_eval or a.procs)
     cfg = {"group": "rc1", "arm": a.arm, "parts": list(parts), "lr_scale": a.lr_scale, "lr": lr, "weight_decay": WD,
            "seed": a.seed, "epochs": a.epochs, "batch": BATCH, "lr_schedule": "constant", "early_stopping": None,
            "a_grid": list(A_GRID), "selection": "best val overall mAP over (epoch, a)", "standardize": "train mean/std per dim",
            "d_in": int(x_tr.shape[1]), "hidden": 512, "cf_half": a.cf_half,
            "learn_videos": sorted(set(v_tr[learn].tolist())), "boxes_learn": int(len(learn)), "boxes_val": int(len(y_va)),
            "inputs_train": rec_tr, "inputs_val": rec_va, "crop_run": a.crop_run,
+           "eval_mode": f"batch after training ({a.batch_eval} procs)" if a.batch_eval else "per epoch",
            "data": {p: {"path": str(R.O / f"rc1/data_{p}.npz"), "sha256": C.sha256(R.O / f"rc1/data_{p}.npz")}
                     for p in ("train", "val")}}
     desc = f"{a.arm}{'_' + a.cf_half if a.cf_half else ''}_lr{a.lr_scale:g}_L{a.epochs}{a.label}"
@@ -125,7 +128,8 @@ def main():
     history, best = [], None
     started = time.monotonic()
     g = torch.Generator(device="cpu").manual_seed(a.seed)
-    for epoch in range(1, a.epochs + 1):
+
+    def train_epoch():
         model.train()
         order = torch.from_numpy(learn)[torch.randperm(len(learn), generator=g)].to(dev)
         total = 0.0
@@ -136,8 +140,23 @@ def main():
             loss.backward()
             opt.step()
             total += float(loss) * len(r)
-        q = scores(model, xv).reshape(len(va_frames), 10, 15)
-        res = ev.evaluate([(q, aa) for aa in A_GRID])
+        return total, scores(model, xv).reshape(len(va_frames), 10, 15)
+
+    pre = None
+    if a.batch_eval:                  # 先に全 epoch を学び、epoch ごとの点数と状態を手元に持ってから一度に評価する
+        pre = []
+        for epoch in range(1, a.epochs + 1):
+            total, q = train_epoch()
+            pre.append((total, q, {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}))
+        flat = ev.evaluate_many([(q, aa) for _, q, _ in pre for aa in A_GRID])
+    for epoch in range(1, a.epochs + 1):
+        if pre is None:
+            total, q = train_epoch()
+            res = ev.evaluate([(q, aa) for aa in A_GRID])
+        else:
+            total, q, state = pre[epoch - 1]
+            res = flat[(epoch - 1) * len(A_GRID):epoch * len(A_GRID)]
+            model.load_state_dict(state)
         row = {"epoch": epoch, "train_loss": total / len(learn),
                "by_a": {str(aa): {k: r[k] for k in ("mAP", "target_AP", "negctl_AP", "confusions")} for aa, r in zip(A_GRID, res)}}
         history.append(row)

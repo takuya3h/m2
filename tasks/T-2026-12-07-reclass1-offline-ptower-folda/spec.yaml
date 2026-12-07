@@ -17,6 +17,9 @@ meta:
     - date: "2026-12-07"
       reason: "SPEC 0.3 の 5 のとおり起点（origin/phase0 8f3c0aac）で測って差し替えた。runindex_commit は git log -1 -- runindex/、件数は csv.DictReader（見出し行を除く）。contract.conventions_rev は git log -1 -- context/conventions.md で 2d946b07。4e67202c からの差分は変更履歴の表の 1 行（4e67202c 自身の説明）だけで、注入するアンカーの本文は同じ。WARN L2-6 を利用者に示し、回答「続ける」"
       diff: "meta.created_from: {runindex_commit: 8395be39, counts: {index: 0, experiments: 0, verdicts: 0}} -> {runindex_commit: 036d6a60, counts: {index: 2668, experiments: 1347, verdicts: 2067}}; contract.conventions_rev: 4e67202c -> 2d946b07"
+    - date: "2026-12-07"
+      reason: "VLM の答えの最初の 4 本（01・02・09・10）で、答えのフレームがこちらの集合（Fold A の train と val、工程のマニフェストのフレーム）を全て含み、さらにこちらの集合に無いフレームを持つ（計 543 件）ことを測り、SPEC §4 の「集合差」の読みを利用者に示した。利用者の決定（2026-12-07 19:1x JST）: 含めば通す。ただし次を残す。(1) こちらの集合から答えへの向きの集合差が 0 件（G3 の本体）。(2) 答えに test の動画（04・05・07）が無い。(3) 余分の件数が生成の側の記録と合う（全部が揃うと 1,312 件、train 923・val 389。最初の 4 本では 09: 154、10: 235、01: 86、02: 68）。(4) DONE.json の hash と件数の照合は厳しく行う。(5) 余分のフレームは数値化で読まず、件数だけを報告に書く。以前の vlm_signals.py check は余分が 0 件でないと通らない作りだったので、判定の条件をこの決定どおりに直した"
+      diff: "SPEC §4 の G3 の集合差: 両方向とも空 -> こちらの集合から答えへの片方向が空 ＋ 上の (2)〜(5)。experiments/analysis/reclass1_offline_ptower_folda/tools/vlm_signals.py の check の判定を変更"
 intent:
   question: "検出塔の枠のクラスを、持つ手と枠の画像の切り出しと VLM の答えを見て付け直すと、Fold A の val の mAP は上がるか。offline の時間ヘッドを持つ工程塔に、検出塔の出力と、手と把持の情報と、VLM の答えを interface で渡すと、val の macro Jaccard は塔単独より上がるか"
   decision_at_stake: "提案側のパイプラインの構成を一つに決めて test の採点の契約へ進むか。工程の結果を検出へ戻す段の契約を、どの材料の上に起票するか"

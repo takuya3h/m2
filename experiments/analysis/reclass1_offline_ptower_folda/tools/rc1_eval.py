@@ -26,6 +26,7 @@ TARGET = ("Skewer", "Bipolar Forceps", "Scalpel", "Syringe", "Raspatory")
 NEGCTL = ("Gauze", "Mouth Gag", "Suction Cannula", "Tweezers")
 TOPN = 300
 _G = {}
+_EV = None                     # evaluate_many の子の処理が fork で受け継ぐ評価器（--batch-eval）
 
 
 def load_val(path=None):
@@ -58,6 +59,11 @@ def _coco(rows):
     return float(ev.stats[0]), per
 
 
+def _job(qa):
+    q, a = qa
+    return _coco(_EV.rows(q, a))
+
+
 class Evaluator:
     def __init__(self, data=None, procs=4):
         self.d = data or load_val()
@@ -77,6 +83,8 @@ class Evaluator:
         for i, im in enumerate(self.img):
             rows = order[bounds[i]:bounds_end[i]]
             self.keep_rows[i] = rows[ds[rows] < 0]
+        global _EV
+        _EV = self
         self.pool = mp.get_context("fork").Pool(procs, initializer=_init_worker, initargs=(self.ann_path,)) if procs else None
         if not procs:
             _init_worker(self.ann_path)
@@ -133,6 +141,11 @@ class Evaluator:
         """jobs = [(q, a), ...]。戻り値は同じ順の要約。"""
         tables = [self.rows(q, a) for q, a in jobs]
         res = self.pool.map(_coco, tables) if self.pool is not None else [_coco(t) for t in tables]
+        return [self.summarize(ap, per, self.confusion(q, a)) for (ap, per), (q, a) in zip(res, jobs)]
+
+    def evaluate_many(self, jobs):
+        """evaluate と同じ値。検出結果の表を子の処理の側で作るので、多くの (q, a) を一度に並列で測れる。"""
+        res = self.pool.map(_job, jobs, chunksize=1)
         return [self.summarize(ap, per, self.confusion(q, a)) for (ap, per), (q, a) in zip(res, jobs)]
 
     def evaluate_original(self):
