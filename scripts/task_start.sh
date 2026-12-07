@@ -31,6 +31,15 @@
 # 載せたファイルは切り替えで書き直されない。巻き戻しでは索引から外してから元の分岐の木へ戻すため、
 # **作業ツリーのファイルを消さず、repo の外へも移さない**（同期処理は削除を他の台へ伝えうる）。
 #
+# 同期の抑止の目印（.sync-pause）が実行前から在るとき:
+#   - 所有の記録（task_id=・branch=feat/…）が別の契約のもので、その契約の result.yaml が起点に在る
+#     （終わって統合された契約の外し忘れ）なら、**この契約の所有へ書き換えて引き継ぐ**。前の所有は
+#     previous_task_id=・previous_branch= に残す。巻き戻しでは控えから元の中身と時刻へ戻す（消さない）
+#   - 別の契約のもので、その契約が起点に無い（続いている可能性）なら、止める（終了コード 3）
+#   - 所有の記録が無い（人が保守で置いた）・壊れた・同じ契約・symlink の目印には触れない
+#   引き継がないと、前の契約の目印は task-release が OWNER_MISMATCH で外さず、その台の同期が止まり続ける
+#   （2026-11-26〜12-07 の andrew で実測）。
+#
 # 終了コード:
 #   0  成功
 #   2  使い方の誤り（識別子が空・形式が不正）
@@ -42,7 +51,7 @@
 set -euo pipefail
 
 BASE_REF="origin/phase0"      # 分岐の起点。契約はここから分岐して作業する
-PAUSE_MARKER=".sync-pause"    # 常駐同期の抑止。既にあれば触れない
+PAUSE_MARKER=".sync-pause"    # 常駐同期の抑止。既にあれば、統合済みの別の契約の目印だけを引き継ぐ
 CLASSIFY="scripts/task_start_classify.py"   # 汚れの分類（task スキルも同じものを呼ぶ）
 
 # 巻き戻しのために控える状態。**実行前の状態を必ず先に記録する。**
@@ -52,6 +61,12 @@ created_pause=0
 branch=""
 adopt_list=""                 # 通した経路（NUL 区切り）。索引へ載せたものを巻き戻しで外す
 adopted=0
+adopt_pause=0                 # 実行前からの目印を引き継ぐか（5 で決める）
+adopted_pause=0               # 目印を書き換えたか（巻き戻しで控えから戻す）
+pause_backup=""               # 引き継ぐ前の目印の控え（中身と時刻）
+keep_pause_backup=0           # 戻せなかったときは控えを残す
+prev_task=""
+prev_branch=""
 
 usage() {
     cat >&2 <<'USAGE'
@@ -74,6 +89,33 @@ cleanup() {
     if [ -n "${adopt_list}" ]; then
         rm -f "${adopt_list}"
     fi
+    if [ -n "${pause_backup}" ] && [ "${keep_pause_backup}" -eq 0 ]; then
+        rm -f "${pause_backup}"
+    fi
+}
+
+marker_fields() {
+    # 目印の task_id と branch を「task_id<TAB>branch」で出す。task_id は task_release.read_owner と
+    # 同じ関数で読み、branch も同じ読み方（最初の key=value、前後の空白を落とす）で読む。
+    python3 - "${PAUSE_MARKER}" <<'PY'
+import sys
+from pathlib import Path
+
+sys.path.insert(0, "scripts")
+from task_release import read_owner  # noqa: E402
+
+marker = Path(sys.argv[1])
+branch = ""
+try:
+    for line in marker.read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key.strip() == "branch" and value.strip():
+            branch = value.strip()
+            break
+except (OSError, UnicodeDecodeError):
+    pass
+print(f"{read_owner(marker) or ''}\t{branch}")
+PY
 }
 trap cleanup EXIT
 
@@ -87,6 +129,13 @@ rollback() {
     # **自分が作ったものだけを消す。** 実行前からあったものには触れない。
     if [ "${created_pause}" -eq 1 ]; then
         rm -f "${PAUSE_MARKER}"
+    fi
+    if [ "${adopted_pause}" -eq 1 ]; then
+        # 引き継いだ目印は消さず、控えから元の中身と時刻へ戻す
+        if ! cp -p "${pause_backup}" "${PAUSE_MARKER}"; then
+            keep_pause_backup=1
+            printf '[task-start] 目印を元の中身へ戻せませんでした。控え: %s\n' "${pause_backup}" >&2
+        fi
     fi
     if [ "${created_branch}" -eq 1 ] && [ -n "${original_branch}" ] && [ "${adopted}" -eq 1 ]; then
         # 通した経路は起点で追跡されている。checkout で戻ると、無視されたものは黙って消され、
@@ -168,6 +217,23 @@ main() {
     fi
     if [ -e "${PAUSE_MARKER}" ]; then
         created_pause=0        # 実行前からある。**巻き戻しで消してはならない**
+        if [ -f "${PAUSE_MARKER}" ] && [ ! -L "${PAUSE_MARKER}" ]; then
+            local fields
+            fields="$(marker_fields)" || fields=""
+            prev_task="${fields%%$'\t'*}"
+            prev_branch="${fields#*$'\t'}"
+        fi
+        if [[ "${prev_task}" =~ ^T-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]{3,60}$ ]] \
+            && [[ "${prev_branch}" == feat/* ]] && [ "${prev_task}" != "${task_id}" ]; then
+            if ! git cat-file -e "${BASE_REF}:tasks/${prev_task}/result.yaml" 2>/dev/null; then
+                die 3 "${PAUSE_MARKER} は別の契約 ${prev_task}（分岐 ${prev_branch}）のもので、その契約の result.yaml が ${BASE_REF} に無い（続いている可能性）。その契約を終えるか、利用者に確かめてから実行してください"
+            fi
+            pause_backup="$(mktemp)"
+            if ! cp -p "${PAUSE_MARKER}" "${pause_backup}"; then
+                die 4 "目印の控えを取れませんでした"
+            fi
+            adopt_pause=1
+        fi
     else
         created_pause=1
     fi
@@ -198,6 +264,16 @@ main() {
         # m2-sync.sh は実在だけを見るため、中身を書いても抑止の挙動は変わらない。
         printf 'task_id=%s\nbranch=%s\n' "${task_id}" "${branch}" > "${PAUSE_MARKER}"
         printf '[task-start] %s を作成（報告まで終えたら make task-release TASK=%s END=complete）\n' "${PAUSE_MARKER}" "${task_id}"
+    elif [ "${adopt_pause}" -eq 1 ]; then
+        adopted_pause=1
+        if ! printf 'task_id=%s\nbranch=%s\nprevious_task_id=%s\nprevious_branch=%s\n' \
+            "${task_id}" "${branch}" "${prev_task}" "${prev_branch}" > "${PAUSE_MARKER}"; then
+            printf '[task-start] 目印を書き換えられませんでした。巻き戻します\n' >&2
+            rollback
+            exit 4
+        fi
+        printf '[task-start] %s を引き継ぎ（前の所有 %s / %s。%s に統合済みの契約の外し忘れ）。報告まで終えたら make task-release TASK=%s END=complete\n' \
+            "${PAUSE_MARKER}" "${prev_task}" "${prev_branch}" "${BASE_REF}" "${task_id}"
     else
         printf '[task-start] %s は実行前から存在するため触れません\n' "${PAUSE_MARKER}"
     fi

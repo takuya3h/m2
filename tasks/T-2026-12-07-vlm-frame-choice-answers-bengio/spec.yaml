@@ -1,0 +1,79 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-07-vlm-frame-choice-answers-bengio"
+  kind: analysis
+  title: "VLM にフレームごとの創と組織の状態と手の動作を選択肢で答えさせ、答えを andrew へ送る"
+  origin: claude-app
+  chat_url: "https://claude.ai/code/session_01Cv1YxoXifbV1rDfPzRwV2c"
+  created_at: "2026-12-07T06:55:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on: []
+  amendments:
+    - date: "2026-12-07"
+      diff: "governance.decisions_required: [andrew の受け取りの場所の経路（andrew の契約の実行者が決めて利用者に知らせたもの）, bengio にも ilya にも VLM の重みか実行環境が無い場合に、研究室の外から取得してよいか, bengio の GPU を本契約以外の処理が使っていた場合に、待つか止めるか] -> []（回答は本項の reason）"
+      reason: "preflight P6 が未回答 3 件で FAIL し、利用者に 3 項目を選択式で示した。利用者の回答（2026-12-07）: (1) 受け取りの場所は「ssh andrewで」= 送る手段は ssh の andrew。経路の文字列は回答に無いため、andrew 側の契約の記述を読むだけで確かめ、決まっていなければ SPEC 5 節のとおり生成は進めて送り出しだけを保留して利用者に知らせる。(2)「公開の重みは取得してよい」= bengio にも ilya にも無い場合に限り、公開配布の重みと実行環境のパッケージを研究室の外から取得してよい。取得元と hash を報告に書く。(3)「止まって確かめる」= bengio の GPU に本契約以外の処理が載っていたら止まって利用者に確かめる"
+    - date: "2026-12-07"
+      diff: "meta.created_from: {runindex_commit: 8395be39, counts: {index: 0, experiments: 0, verdicts: 0}} -> {runindex_commit: 036d6a60, counts: {index: 2668, experiments: 1347, verdicts: 2067}}; contract.conventions_rev: 4e67202c -> 2d946b07"
+      reason: "SPEC 0.3 の 6 のとおり起点（origin/phase0 8f3c0aac）で測って差し替えた。runindex_commit は git log -1 -- runindex/、件数は csv.DictReader（見出し行を除く）。conventions_rev は git log -1 -- context/conventions.md。4e67202c から 2d946b07 の差分は変更履歴の表の 1 行（4e67202c 自身の説明）だけで本文は同じ。task-validate の WARN L2-6 を利用者に示し「続ける」の回答を得た（2026-12-07）"
+    - date: "2026-12-07"
+      diff: "SPEC 2 節の対象のフレーム: 起票者の値 train 9,657 / val 1,515 -> 実測 train 10,580 / val 1,904（工程注釈のある全フレームの manifest data/processed/phase_manifest_all_phase の Fold A）"
+      reason: "「現行の工程塔が使うフレームの集合」に読みが二つあり（conventions#issuer_cautions 14）、利用者に示した。甲は Stage 2 の工程塔 p15ctl の特徴の frame_ids（bengio で実測 15,437。Fold A は 9,657 / 1,515 で起票者の値と一致）、乙は conventions#frame_sets の工程注釈のある全フレーム（17,233。術具注釈の無い 1,796 を含む）。利用者の回答（2026-12-07）「乙の 12,484 枚（甲を包含）」。甲は乙に含まれる（実測で差 0）。完了判定 a は乙で判定し、甲の件数と包含も併記する"
+    - date: "2026-12-07"
+      diff: "SPEC 0.1 と 1 節（生成は bengio、ilya の側のファイルは読むだけ） -> 生成の残りの一部（後ろの動画）を ilya の GPU でも並行して回す。ilya には新しい置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime と stage2pilot_store/vlm_frame_choice_answers）だけを作り、道具の写しと bengio の実行環境（vlm-venv）を送る。画像と答えは送らない"
+      reason: "利用者の指示（2026-12-07 19:30 JST 頃）「ilyaのGPU使って並行して進めてほしい。ssh接続できるはず。もし向こうに足りないものあればこっちから送ってあげて。早く終わらせる必要がある」。画像を bengio の外へ送らない禁止は残す: ilya の自前の画像を、受け持たせる動画 11〜15 の 4,651 枚すべてで bengio と sha256 が一致することを確かめて使う。工程の一覧 train.json・val.json の sha256 も一致。重みは ilya の既存の写しを読むだけで使い（新しい置き場からの symlink）、32 ファイルの sha256 を目録と照合する。ilya の m2 の作業ツリーと分岐には触れない。andrew へ送るのは bengio だけ（ilya に受け取りの場所の記録を置かない）。ilya の出力の原文（part）は、終わった動画だけを bengio の同じ置き場へ取り込み（既存は上書きしない）、bengio の生成の処理がそれを読んで答えのファイルを書いて送る。繰り返しは bengio で回す（val は全部 bengio で生成したため同じ台の比較になる）。GPU の型が違う（bengio RTX A6000、ilya RTX 6000 Ada）ため、greedy でも台によって出力が変わりうる。動画ごとにどちらの台で生成したかを記録して報告する"
+    - date: "2026-12-07"
+      diff: "前項の並行の生成に andrew の GPU も加える。受け持ちを bengio 08・11（稼働中の処理のまま）、ilya 14・15、andrew 12・13 に分け直す。andrew には新しい置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime と stage2pilot_store/vlm_frame_choice_answers）だけを作り、bengio の重みの写しと実行環境と道具の写しを送る。画像と答えは送らない"
+      reason: "利用者の指示（2026-12-07 20:00 JST 頃）「andrewもvlm使わない部分は全部終わったので、andrewのGPUでも並行してvlm回そう うまく分担して」。andrew の GPU（RTX A6000 × 2、bengio と同じ型）は compute プロセス 0 件。画像は andrew の自前の写しを使い、動画 11〜15 の 4,651 枚の sha256 が bengio と一致することを確かめた。工程の一覧の sha256 も一致。andrew の m2 の作業ツリー、分岐、目印（.sync-pause）と、andrew の契約の受け取りの場所には触れない（受け取りの場所へ置くのは従来どおり bengio の送り出しだけ）。重みは送った後に 32 ファイルの sha256 を目録と照合してから使う"
+intent:
+  question: "公開の重みの VLM は、Fold A の train と val の全フレームについて、創と組織の状態と手の動作を、決まった選択肢の番号だけで答えられるか。同じ画像への答えは繰り返しで一致するか"
+  decision_at_stake: "andrew の契約が、VLM の答えを使う腕へ進めるか。質問のうち、一致の低いものを次に外すか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints: ["scripts/make_fold_annotations.py"]
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#folds
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write: ["experiments/analysis/vlm_frame_choice_answers/"]
+plan:
+  phases:
+    - {id: A, name: "材料と環境の実在の測定", gpu: false, est: "未測定"}
+    - {id: B, name: "出力の形の確かめと所要の測定", gpu: true, est: "未測定"}
+    - {id: C, name: "生成と送り出し", gpu: true, est: "未測定"}
+    - {id: D, name: "集計", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "画像、VLM の重み、実行環境、andrew への送り方が揃っている", on_fail: stop}
+    - {id: G2, after: B, check: "出力が決まった形で返り、プロンプトの hash を固定した", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+outputs:
+  must_have: [REPORT.md]
+  destination: "experiments/analysis/vlm_frame_choice_answers/"
+  acceptance:
+    - "a 対象のフレームの集合が Fold A の train と val の集合と合う"
+    - "b 全フレームに答えが在り、選択肢の番号が範囲の中にある"
+    - "c 繰り返しの一致の割合を質問ごとに出した"
+    - "d 読んだ動画が Fold A の train と val と、形の確かめに使う追加の動画だけである"
+    - "e andrew に届いた答えの件数と hash が送り元と一致する"
+    - "f repo の追跡対象に画像と答えが入っていない"
+    - "g 禁止領域の違反が無い"
+    - "h PR が phase0 を base に存在する"
+  report_to: []
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if: []

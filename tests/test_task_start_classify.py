@@ -53,6 +53,7 @@ def sandbox(tmp_path: Path) -> Path:
     (work / "scripts").mkdir()
     shutil.copy2(SCRIPT, work / "scripts" / "task_start.sh")
     shutil.copy2(CLASSIFY, work / "scripts" / "task_start_classify.py")
+    shutil.copy2(CLASSIFY.parent / "task_release.py", work / "scripts" / "task_release.py")
     (work / "Makefile").write_text("task-notion:\n\t@test -z \"$$FAIL_NOTION\"\n", encoding="utf-8")
     (work / ".gitignore").write_text(".sync-pause*\n", encoding="utf-8")
     _git(work, "add", ".")
@@ -156,7 +157,27 @@ def test_row4_untracked_absent_from_base_stops(sandbox: Path) -> None:
     before = _state(sandbox)
     proc = _run(sandbox)
     _stopped(proc, sandbox, before, "未追跡・起点に無い", "p0/new.txt")
-    assert "無視の一覧（.git/info/exclude）に足せば" in proc.stdout
+    assert "親フォルダ単位の追記" in proc.stdout
+    assert "ファイル単位で書いても .gitignore が優先されて効かない" in proc.stdout
+
+
+def test_info_exclude_file_level_loses_to_gitignore_reinclude(tmp_path: Path) -> None:
+    """案内文の主張の裏付け: ファイル単位の info/exclude は .gitignore の再包含に負け、親フォルダ単位なら効く。"""
+    repo = tmp_path / "r"
+    _git(tmp_path, "init", "-q", str(repo))
+    (repo / ".gitignore").write_text("*.py\n!d/**/*.py\n", encoding="utf-8")
+    (repo / "d" / "x").mkdir(parents=True)
+    (repo / "d" / "x" / "t.py").write_text("", encoding="utf-8")
+    exclude = repo / ".git" / "info" / "exclude"
+
+    def ignored() -> bool:
+        return _git(repo, "check-ignore", "-q", "d/x/t.py", check=False).returncode == 0
+
+    assert not ignored()  # 陽性対照: 再包含で追跡の候補になっている
+    exclude.write_text("/d/x/t.py\n", encoding="utf-8")
+    assert not ignored()  # ファイル単位の除外は効かない
+    exclude.write_text("/d/x/\n", encoding="utf-8")
+    assert ignored()  # 親フォルダ単位なら効く
 
 
 def test_row5_ignored_same_content_passes_unchanged(sandbox: Path) -> None:

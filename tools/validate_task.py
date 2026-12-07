@@ -438,7 +438,7 @@ def _csv_rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(file_handle))
 
 
-def validate_l2(spec: dict) -> list[Finding]:
+def validate_l2(spec: dict, *, finished: bool = False) -> list[Finding]:
     findings: list[Finding] = []
     task_id = spec.get("meta", {}).get("task_id", "")
     conflicts = task_id_conflicts(task_id, task_identity_on_refs(task_id))
@@ -498,21 +498,107 @@ def validate_l2(spec: dict) -> list[Finding]:
                 resolved_value = resolved.get(policy_key)
                 if actual_value and resolved_value and actual_value != resolved_value:
                     findings.append(Finding("L2-4", f"inputs.sigma_policy.{policy_key}", f"分母の実値 {actual_value} と解決値 {resolved_value} が不一致"))
-    _warn_conventions_rev(spec)
+    _warn_conventions_rev(spec, finished=finished)
     _warn_population_drift(spec)
     return findings
 
 
-def _warn_conventions_rev(spec: dict) -> None:
-    revision = spec.get("contract", {}).get("conventions_rev")
+_ANCHOR_LINE_RE = re.compile(r'^<a id="([a-z0-9_]+)"></a>\s*$')
+_CONVENTIONS_AT: dict[tuple[str, str], str | None] = {}
+
+
+def conventions_sections(text: str) -> dict[str, str]:
+    """注入の単位の節を切り出す（アンカー名 → 本文）。
+
+    節は `<a id="X"></a>` だけの行から始まり、**その直後の自分の `## ` 見出しを含み**、次のアンカーの行か、
+    自分の見出しの次の `## ` 見出しの手前で終わる。アンカーの無い `## ` 見出し（例 `## 変更履歴`）と
+    その下は、どの節にも入らない。`###` の小見出しは節に含む。
+    """
+    sections: dict[str, str] = {}
+    current: str | None = None
+    seen_heading = False
+    lines: list[str] = []
+    for line in text.splitlines():
+        match = _ANCHOR_LINE_RE.match(line)
+        if match:
+            if current is not None:
+                sections[current] = "\n".join(lines)
+            current, seen_heading, lines = match.group(1), False, [line]
+            continue
+        if current is None:
+            continue
+        if line.startswith("## "):
+            if seen_heading:
+                sections[current] = "\n".join(lines)
+                current, lines = None, []
+                continue
+            seen_heading = True
+        lines.append(line)
+    if current is not None:
+        sections[current] = "\n".join(lines)
+    return sections
+
+
+def conventions_at(revision: str, root: Path | None = None) -> str | None:
+    """`conventions_rev` の版の conventions.md の本文。commit ならその版、blob ならその本文。
+
+    どちらとしても解決できなければ None。rev ごとに結果を覚える。
+    """
+    root = root or REPO_ROOT
+    key = (str(root), revision)
+    if key in _CONVENTIONS_AT:
+        return _CONVENTIONS_AT[key]
+
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=False)
+
+    kind = git("cat-file", "-t", revision)
+    text = None
+    if kind.returncode == 0 and kind.stdout.strip() == "commit":
+        shown = git("show", f"{revision}:context/conventions.md")
+        text = shown.stdout if shown.returncode == 0 else None
+    elif kind.returncode == 0 and kind.stdout.strip() == "blob":
+        shown = git("cat-file", "-p", revision)
+        text = shown.stdout if shown.returncode == 0 else None
+    _CONVENTIONS_AT[key] = text
+    return text
+
+
+def changed_injected_anchors(old_text: str, new_text: str, anchors: Iterable[str]) -> list[str]:
+    """注入する節のうち、古い版と新しい版で本文が違うもの（古い版に無い節も含む）。"""
+    old, new = conventions_sections(old_text), conventions_sections(new_text)
+    changed = []
+    for anchor in anchors:
+        if anchor not in old:
+            changed.append(f"{anchor}（古い版に無い）")
+        elif old[anchor] != new.get(anchor):
+            changed.append(anchor)
+    return changed
+
+
+def _warn_conventions_rev(spec: dict, *, finished: bool = False) -> None:
+    """注入する節（inject_verbatim）が conventions_rev 以降に変わったときだけ警告する。
+
+    変更履歴の表などアンカーの無い部分の変更では警告しない。conventions_rev を解決できないときは、
+    終わっていない契約（result.yaml が無い）にだけ警告する（終わった契約に毎回出しても行動につながらない）。
+    """
+    contract = spec.get("contract", {})
+    revision = contract.get("conventions_rev")
     if not revision:
         return
-    changed = subprocess.run(
-        ["git", "diff", "--name-only", f"{revision}..HEAD", "--", "context/conventions.md"],
-        cwd=REPO_ROOT, capture_output=True, text=True, check=False,
-    ).stdout.strip()
+    old_text = conventions_at(str(revision))
+    if old_text is None:
+        if not finished:
+            print(f"WARN [L2-6] conventions_rev {revision} を commit としても blob としても解決できません。"
+                  "注入する節が変わったかを確かめられません（git fetch origin の後にやり直すか、"
+                  "make task-restamp で測り直す）", file=sys.stderr)
+        return
+    anchors = [ref.split("#", 1)[1] for ref in contract.get("inject_verbatim", []) if "#" in ref]
+    new_text = CONVENTIONS_PATH.read_text(encoding="utf-8") if CONVENTIONS_PATH.exists() else ""
+    changed = changed_injected_anchors(old_text, new_text, anchors)
     if changed:
-        print(f"WARN [L2-6] conventions.md が {revision} 以降に変更されています。差分を確認してください", file=sys.stderr)
+        print(f"WARN [L2-6] 注入する節が {revision} 以降に変わっています: {', '.join(changed)}"
+              f"（git --no-pager diff {revision} HEAD -- context/conventions.md）", file=sys.stderr)
 
 
 def _warn_population_drift(spec: dict) -> None:
@@ -564,7 +650,7 @@ def main() -> int:
             else:
                 findings += validate_result(result, dir_name=task_dir.name)
         if args.level == "l2" and not [f for f in findings if f.check not in _WARN_CHECKS]:
-            findings += validate_l2(spec)
+            findings += validate_l2(spec, finished=result is not None)
         hard = [f for f in findings if f.check not in _WARN_CHECKS]
         warn = [f for f in findings if f.check in _WARN_CHECKS]
         for f in warn:

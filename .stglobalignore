@@ -38,9 +38,22 @@ data/annotations/egosurgery_tool/instances_*.json
 experiments/baselines/_*
 experiments/phase0/_*
 
-// --- 同期対象: gitignore された実験成果物 ---
-!experiments/**/checkpoints
-!experiments/**/logs
+// --- 同期と git の役割を分ける（2026-12-07。tests/test_stglobalignore_git_overlap.py が検査）---
+// 同期してよいのは「git が無視するもの」だけである。git が追跡へ戻すファイル（.gitignore の
+// 「Git 管理する例外」と 217 行の !experiments/analysis/**/*.py）を同期でも運ぶと、別の台で
+// 統合前の契約の同じファイルが全台へ未追跡（??）として届き、task-start の分類と forbidden-check を
+// 止める（2026-12-07 実測: bengio 70 件・ilya 81 件。.git/info/exclude のファイル単位の除外は
+// .gitignore の再包含に負けて効かない）。並びは次の 3 段で、先に一致した行が勝つ。
+//   1. git がディレクトリごと無視する場所と、git が追跡へ戻さないファイル（同期する）
+//   2. git が追跡へ戻すファイル（同期しない）
+//   3. 中に 2 のファイルを含みうる場所（同期する）
+// .gitignore にファイルを追跡へ戻す ! 行を足したら、2 段目を見直す（試験が落ちる）。
+
+// 1 段目の前に: g2 の predictions は git がディレクトリを追跡へ戻し、中の 2 ファイルを追跡する
+experiments/g2_main_*/runs/*/predictions/val_preds.json
+experiments/g2_main_*/runs/*/predictions/test_preds.json
+
+// --- 同期対象 1 段目: git がディレクトリごと無視する場所と、追跡へ戻さないファイル ---
 !experiments/**/predictions
 !experiments/**/visualizations
 !experiments/**/tf_log
@@ -48,9 +61,30 @@ experiments/phase0/_*
 !experiments/**/*.npy
 !experiments/**/*.pt
 !experiments/**/*.pth
-!experiments/**/*.py
 !experiments/**/last_checkpoint
-!experiments/**/20[0-9][0-9][0-9]*
+// mmengine の実時間の記録の dir（例 20260525_155843/）。git は dir としてだけ無視するので、
+// 名前を dir の形に限る（20260528_225228.log.json のようなファイルに当てない）
+!experiments/**/20[0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]
+
+// --- 2 段目: git が追跡へ戻すファイル（git で運ぶ。同期しない）---
+experiments/**/config.yaml
+experiments/**/command.sh
+experiments/**/git_commit.txt
+experiments/**/metrics.json
+experiments/**/per_class_ap.json
+experiments/**/notes.md
+experiments/**/server.txt
+experiments/**/logs/val_metrics_by_epoch.json
+experiments/**/logs/eval_meta_*.json
+experiments/analysis/*.py
+experiments/analysis/**/*.py
+
+// --- 同期対象 3 段目: 中に 2 段目のファイルを含みうる場所 ---
+// checkpoints は .gitignore:25 の後の :30 が logs/ の下のディレクトリを追跡へ戻すため、
+// logs/**/checkpoints/ の中は git から見える。2 段目の後に置く（2026-12-07 実測で中の該当 0 件）
+!experiments/**/checkpoints
+!experiments/**/logs
+!experiments/**/*.py
 !.notion_sync.json
 !data/raw
 !data/external/weights
@@ -59,8 +93,8 @@ experiments/phase0/_*
 // 処理は 1 行を 4 行へ展開し `**/` を前置するため、`!*.pth` や `!logs` のように
 // 範囲を持たない行は repo の全階層へ及ぶ。実測では `!logs` が wandb・.remember・docs の
 // 記録を 1832 件、`!*.pth` が data/external/weights と third_party を 11,293,859,378 バイト
-// 運んでいた。いずれも 33-37 行が「同期しない」と宣言した対象である。
-// 実験成果物は範囲を持つ 43-54 行が受け持つ。
+// 運んでいた。いずれも上の「同期しない判断をしたもの」の節が宣言した対象である。
+// 実験成果物は範囲を持つ上の同期対象の節（1 段目と 3 段目）が受け持つ。
 !data/processed
 !data/annotations/egosurgery_hts
 !data/annotations/egosurgery_hts_bak

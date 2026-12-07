@@ -798,7 +798,9 @@ root でも不可）。そのため論理サーバー名を明示的に設定す
 
 **同期されない:**
 
-- `.git`・`.claude`・git 追跡ファイル全般（→ 層1 の git 経由で同期）
+- `.git`・`.claude`・git 追跡ファイル全般（→ 層1 の git 経由で同期）。上の表の場所の中でも、`.gitignore` が
+  追跡へ戻すファイル（`experiments/analysis/**/*.py`、`config.yaml`・`metrics.json` などの証跡、
+  `logs/val_metrics_by_epoch.json`・`logs/eval_meta_*.json`、g2 の予測）は同期しない（2026-12-07 から）
 - 秘密情報（`.env*` `*.key` `*passphrase*`）・`venv` / `.venv` / `__pycache__` 等の環境依存物
 - `data/raw`・`data/external`（巨大な生データ。各サーバーで個別配置）
 - `third_party`（入れ子 `.git` を含むため。各サーバーで clone）
@@ -813,6 +815,27 @@ root でも不可）。そのため論理サーバー名を明示的に設定す
 内容を変えずに整形し、整形前の12ファイルを `data/annotations/egosurgery_hts_bak/` へ
 同じサブフォルダ構成で退避した。退避先は Git 管理から除外し、Syncthing で同期する。
 設定配布には `phase0` の取得と keeper の反映が必要で、転送完了は各同期先で別途確認する。
+
+**2026-12-07 更新（同期と git の重なり・古い同期停止の目印・L2-6）:**
+契約を始めるたびに出ていた git まわりの異常を、原因から直した。
+
+- **同期と git の重なり**: `.stglobalignore` が `experiments/**/*.py`・`logs`・`predictions` を同期する一方、
+  `.gitignore` はその中の一部を追跡へ戻していた。別の台で統合前の契約の道具や証跡が全台へ未追跡（`??`）として
+  届き、task-start の分類と forbidden-check を止めていた（bengio 70 件・ilya 81 件。`.git/info/exclude` の一時除外で
+  回避した契約が 16〜22 件）。規則を 3 段に並べ替え、git が追跡へ戻すファイルを同期から外した。
+  回帰試験 `tests/test_stglobalignore_git_overlap.py` が「同期対象は git が無視する」を検査する。
+  git が追跡するのに同期も運ぶファイルは 598 → 0 件。git も同期も運ばなくなるのは、`.gitignore` が名指しで無視する
+  試しの実行の記録 4 件（`experiments/transfer/_smoke_*/logs/`）だけである。
+- **古い同期停止の目印**: 前の契約が外し忘れた `.sync-pause` は、task-release が所有者違いで外さないため、
+  andrew の自動同期を 2026-11-26 から 11 日止めていた。task-start は、統合済みの契約の目印を引き継ぎ
+  （`previous_task_id=` を残す）、統合されていない契約の目印では止まる。`m2-sync.sh` の記録に所有者・経過日数・
+  「古い目印の疑い」を添え、停止中も fetch だけは行う（規則と道具が停止中の台にも届く）。ただし効くのは
+  新しい `m2-sync.sh` が届いた後の停止からで、今止まっている台（andrew）には統合の後に一度だけ手で fetch する。
+- **L2-6**: 契約が注入する節が変わったときだけ警告する（変更履歴の表だけの変更では出ない。WARN の契約 154 → 52）。
+- **起票時の値の測り直し**: `make task-restamp TASK=<id> [WRITE=1]` が `meta.created_from` と `conventions_rev` を
+  分岐の起点で測り、amendment を足す（手で測っていた 27 契約の作業を道具にした）。
+- 統合の後に、各台にすでに届いた写しを repo の外（`~/m2-evacuated/2026-12-07-sync-overlap/`）へ退避する
+  （消さない。規則が全台に効いたことを確かめてから）。
 
 ---
 
@@ -1887,6 +1910,18 @@ GPUの投入判定は、対象ペアに計算プロセスがなく、使用率0�
 - 結果: **val の最良を選ぶ規則では、W1 の界面は 1〜2 epoch で選ばれ、学ぶほど val が下がった**（最終 − 最良の中央 −0.020）。checkpoint の界面は前の予備より大きくならない run が 79/127。
   案 5 の W1 の S_W − S_0 は前の処方の 4/4 正から 0/4 に変わった。殺し実験の線形の層は、P の train の特徴だけで train が分け切れるため、正則化を変えても陽性対照が J 0.64〜0.68 で働かない
 - 道具は `experiments/analysis/grasp_pilot_converge/tools/`。前の予備の材料（空間特徴・トークン・窓の列）は読むだけで作り直していない
+
+### VLM にフレームごとの創と組織の状態と手の動作を選択肢で答えさせ、andrew へ送る（2026-12-07、bengio・ilya・andrew）
+
+契約 `T-2026-12-07-vlm-frame-choice-answers-bengio`（analysis）。公開の重みの Qwen3.8-27B（vLLM 0.34.0、BF16、TP 2、greedy）に、Fold A の train 10,580 枚・val 1,904 枚
+（工程注釈のある全フレーム）の一枚ずつについて、創と組織の状態 A1〜A9 と手の動作 H1〜H3 を選択肢の番号だけで答えさせ、動画ごとのファイルを andrew の契約
+`T-2026-12-07-reclass1-offline-ptower-folda` の受け取りの場所へ送った。集計は `experiments/analysis/vlm_frame_choice_answers/REPORT.md`、記録は `tasks/T-2026-12-07-vlm-frame-choice-answers-bengio/`。
+**答えと出力の原文は repo に置かない**（`/home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/`）。
+
+- 結果: 12,484/12,484 枚に答え。andrew へ 14 ファイル（定義・CSV 12・完了の印）を送り sha256 と行数が全件一致。**解析の失敗 2,747 件（22.0%）**、うち 1,895 件は鍵の前後の空白だけの崩れ
+- 繰り返し（val 50 枚）: 一致の割合 0.78〜0.80（不一致はすべてどちらかの回の解析の失敗。両方の成功 40 枚の中では 11 問 40/40、A4 39/40）
+- 利用者の指示で後半を ilya（13〜15）と andrew（12）でも並行して生成した。この二台は GPU 間の直接転送と vLLM の独自の all-reduce を切らないと止まった（`NCCL_P2P_DISABLE=1`、`VLM_CHOICE_NO_CUSTOM_AR=1`）
+- 道具は `experiments/analysis/vlm_frame_choice_answers/tools/`（`answers.py` の `--videos`、`run_stage.sh` の `VLM_CHOICE_REPO`、ほかの台の出力を取り込む `pull_parts.sh`）
 
 ### 収束規則の run の途中の epoch の値の取り出しと、固定の長さの run との並べ（2026-11-25、andrew）
 

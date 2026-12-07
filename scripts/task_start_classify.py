@@ -140,8 +140,12 @@ def report(base: str, result: dict[str, list[str]]) -> bool:
     for name in STOP_CLASSES:
         for path in result[name]:
             print(f"{PREFIX}   止めた理由 [{name}] {path}")
-    print(f"{PREFIX} 起点に無いと分類で確かめた経路は、無視の一覧（.git/info/exclude）に足せば切り替えで触れられない。"
+    print(f"{PREFIX} 起点に無いと分類で確かめた経路は、repo の外への退避か、無視の一覧（.git/info/exclude）への"
+          "親フォルダ単位の追記で切り替えから外せる（そのフォルダに自分の契約の出力が入らないことを先に確かめる）。"
           "起点に在る経路は無視の一覧で隠さない（中身が違うと切り替えで黙って上書きされる）")
+    print(f"{PREFIX} .gitignore の ! 行が追跡へ戻すファイル（experiments/analysis/**/*.py、logs/eval_meta_*.json など）は、"
+          "無視の一覧にファイル単位で書いても .gitignore が優先されて効かない")
+    print(f"{PREFIX} 同期で届いた他の契約のファイルなら、根本の対処は .stglobalignore の「git が追跡へ戻すファイル」の除外である")
     print(f"{PREFIX} 分類: 止める")
     return False
 
