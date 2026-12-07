@@ -122,3 +122,89 @@ preflight の前に選択式で示した。回答と、それを受けた spec.y
     $ csv.DictReader の行数                               → index 2668・experiments 1347・verdicts 2067
 
 spec.yaml の値を差し替えた（`meta.amendments` の 2 項目目）。
+
+## A. 材料の実在と実装の読み取り（Task A、G1）
+
+### A-1 材料の在りかと件数（完了判定 a）
+
+    $ .venv/bin/python experiments/analysis/reclass1_offline_ptower_folda/tools/a_materials.py --out experiments/analysis/reclass1_offline_ptower_folda/a_materials.json
+    → 36 項目とも OK（集合差 両方向 0、test の動画 0）。all_ok True。対照: 実在する動画の件数 ≥ 1（36/36）、動画番号 99 の件数 0（36/36）
+    Fold A のフレームの集合（工程のマニフェストの train・val の動画）: train 9,657・val 1,515
+
+| 材料 | 在りか（`$S` = /home/ubuntu/slocal2/stage2pilot_store） | 件数 |
+|---|---|---|
+| 検出塔の上位の枠（D0-INST-UQ、K 11 × 275） | 確定 `$S/T-2026-10-18-stage2-pilot-folda/signals/final/`、交差適合 `…/signals/cf/`（`cf_det_from_H1`・`H2` を合わせたもの） | val 1,515・train 9,657（H1→H2 5,582・H2→H1 4,075） |
+| 検出塔の後処理後の出力（上位 300、COCO の検出結果の形） | `…/signals/final/pred_val_top300.json`、`…/cf_det_from_H{1,2}/pred_train_top300.json` | 一枚 300 件 |
+| 把持塔 G3・手の塔 H4 の出力（確定 = val、交差適合 = train の半分ずつ） | `$S/grasp_hand_graph/signals/raw/{G3,H4}_{all_val,H1_train,H2_train,all_train}.npz` | val 1,515、train 5,582 + 4,075 |
+| グラフの型の材料（CF の腕、t2p の契約が組んだもの） | `$S/grasp_hand_graph_t2p/graph/{D-CF,DGH-U-CF,DGH-CF,D}_{train,val}.npz` | 9,657・1,515 |
+| 入れ替えの対応表（seed 42） | `$S/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_{train,val}.json` | 9,657・1,515 |
+| 工程塔の backbone の保存済みの特徴（all_gap、2048） | `common.PT_CACHE`（sha256 c402e214…、記録の値と一致） | 9,657・1,515（test のフレームは読まない） |
+| 工程塔の時間ヘッド（TC の現行の重み） | `common.PT_HEAD_CKPT`（sha256 0d76d446…） | — |
+| フレームの画像（元の解像度、検出の注釈の file_name） | `data/raw/ego/{train,val}/…` | 9,657・1,515（全て 1920×1080） |
+| 切り出しの画像モデルの初期化（検出塔と同じ COCO の重み） | `data/external/weights/relation_detr_resnet50_800_1333_coco_1x.pth` | — |
+
+交差適合の二分割は検出・G3・H4 で共通: H1 = 01・06・11・12・15、H2 = 02・03・08・13・14
+（`experiments/analysis/stage2_pilot_folda/crossfit/split.json` の chosen、`scripts/grasppilot/ghg_graph.py` の HALVES）。
+
+### A-2 実装の読み取り
+
+- 時間ヘッド（TC）: `src/egosurgery/models/heads/tecno_head.py` の TeCNO（2 段・8 層・64 チャネル・kernel 3・膨張 2^i・dropout 0.5、
+  左だけ 2×膨張の pad で因果）。学習は `scripts/stage1_ptower.py` の train（確定塔の config `stage1_ptower_20_009_P15_C_L8_w0.3_h30`）:
+  AdamW lr 5e-4・wd 0.01、LinearLR（0.5→1、2 epoch）の後に cosine（T_max 48）、epochs 50・patience 10、一動画が一 batch、
+  各段の逆頻度の重みつき交差エントロピー ＋ 平滑化 0.3。**L = 50**（schedule の終点）
+- W2 の定義: `scripts/stage2pilot/dp_train.py` の apply_scope と scope_report（契約 T-2026-11-01-stage2-w23-bengio）= 界面 ＋
+  `head.refine_stages` の最後の要素の全体。受け取り手は eval（dropout なし）。起票者の読み（interface と時間ヘッドの最終段）と一致
+- D3-L2: dp_train の TYPES = attn（SetAttention、d 64・4 head、零初期化の出力射影）、トークン = 15 クラスの点数・枠 4・埋め込み 256 ＋ 出所の印 1。
+  D2: film（S → 64 → 2 × 2048、最後の層を零初期化）。グラフの型: graph（ToolHandGraph、K 64、N は x の先頭 N 行）
+- 複数の interface の同時の受け口: 既存の実装に無い（DPReceiver は一つの界面）→ Task B で足す
+- 学習率の既定: 時間ヘッド 5e-4、界面と受け取り手（dp_train の STOP・RECEIVER）5e-4、検出塔 1e-4（backbone は 0.1 倍）。
+  再判定 1 の分類器は既存の経路が無い（Task B の判断を参照）
+- 工程の評価器: `src/egosurgery/metrics/phase.py` の PhaseEvaluator。動画ごとに update し、compute は全動画を連結して
+  クラスごとの Jaccard（TP / (TP + FP + FN)）を出し、**正解に在るクラスだけで平均**。SPEC §2.1 の定義と同じ
+- 検出の評価器: pycocotools の bbox。保存済みの val の上位 300 件をそのまま評価すると 0.7273450248398429（5.9 秒）で、
+  record_val.json の check_map_AP と common.DET_RECORD と一致
+
+### A-3 VLM の答えの受け取りの場所
+
+`/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/vlm_answers/`（andrew、repo の外・同期の外）を作った（2026-12-07 16:01 JST）。
+同期で届いた生成の側の道具（`experiments/analysis/vlm_frame_choice_answers/tools/`、契約 T-2026-12-07-vlm-frame-choice-answers-bengio。
+本契約は commit しない）を読むと、生成の側は bengio の `STORE/delivery_target.txt` に書かれた andrew の経路へ `<動画>.csv`・
+`questions.json`・`DONE.json` を送る。経路は利用者に知らせた。
+
+### A-4 GPU
+
+0-6 の処理を止めた後、`nvidia-smi --query-compute-apps` 0 件。preflight P11 gpu_free PASS。
+
+### G1
+
+材料は全て在り、件数は Fold A の train と val の集合と合う（A-1）。→ **pass**
+
+## B. 実装と対照（Task B、G2）
+
+### B-1 足したもの（既定の挙動は変えない）
+
+| 経路 | 足したもの |
+|---|---|
+| `src/egosurgery/models/heads/tecno_head.py` | `causal` 引数（既定 True）。False で pad を (膨張, 膨張) の両側にする（TO）。重みの名前と形は同じ |
+| `scripts/stage2pilot/dp_model.py` | `MultiReceiver`（film・attn・graph を束ね、各界面が足す分の和を特徴に足す）。既存のクラスは不変 |
+| `experiments/analysis/reclass1_offline_ptower_folda/tools/` | 時間ヘッド単独（head_train）、W2 の腕（w2_train）、再判定 1（rc1_data・rc1_crops・rc1_cropnet・rc1_train・rc1_eval・rc1_rescore）、VLM の答え（vlm_signals）、入れ替え（b_signals）、計画と集計（plan・aggregate・run_queue） |
+
+dp_train.py は変えていない（新しい手続きは道具の側に置き、dp_train の Signals・apply_scope・scope_report を読むだけ）。
+
+### B-2 対照（状態を変えない対照は commit の前に取った）
+
+| # | 命令 | 結果 | 逆向きの対照 |
+|---|---|---|---|
+| b | `b_default_path.py snapshot`（変更前、8f3c0aac）→ `compare`（変更後） | 既定の 4 経路（TC の時間ヘッド、dp_train の D3-L2・D2・GR）の val の確率・ロジットの差が全て 0.0 | 同じ重みを TO で読むと差 0.861・0.903（一致しない） |
+| c | `b_head_controls.py` | t0 より後の特徴だけを変えると TO の t0 の出力が 0.0218・0.0525 変わり、TC は 0.0 | t0 より前を変えると TC 0.0224・0.0209、TO 0.0205・0.0083 で両方とも変わる |
+| d | 同上 | 学習対象の数 TC 397,138 = TO 397,138、名前と形も同じ | 層を 1 減らした TO は 364,114 |
+| e | `b_iface_controls.py --synthetic-vlm` | 20 件（D3-L2 3 腕、グラフ L1・L2 × 5 腕、D2 3 腕、全部 L1・L2 × 2 腕）全てで学習前の出力と TO 単独の差 0.0 | 零初期化の層を乱数にすると、入力のある腕は全て変わる（0.077〜1.156）。VLM と全部は合成の信号（形の確認だけ）。本物の答えで G3 の後に回し直す |
+| f | `b_signals.py` | D3-L2 と DGH の入れ替え（train・val）: 値の集まりの要約値が元と一致、対応表どおり、値が変わった割合 train 1.0・val 0.9987 | 恒等の並べ替えでは値が変わった割合 0.0 |
+| g | `b_rc1_controls.py` | a = 0（付け直した点数は乱数）で overall mAP 0.7273450248398429、クラス別まで元と一致（= common.DET_RECORD） | a = 1 で 0.0204、a = 0.5 で 0.5748（変わる） |
+
+再判定 1 の評価の対応づけ（rc1_data の val_dets_check）: 上位 300 件 454,500 件のうち上位 10 個の枠から出た件 123,985。
+枠の位置の差の最大 8.5e-8、点数の差の最大 0.0、対応のつかない枠 0。
+
+### G2
+
+b〜g の対照が両方向で働いた。→ **pass**（e の VLM と全部は合成の信号での確認。本物の答えで回し直す）
