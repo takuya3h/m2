@@ -26,7 +26,7 @@
 | i | 差の表 | 表の値は val の確率から測り直した値で、記録の 1812 個と全て一致 | 記録を 1e-6 ずらすと測り直しと一致しない |
 | j | test を通さない | run の記録が通した動画は 01〜03・06・08〜15 の 12 本。test（04・05・07）との共通 0 件 | 04 を混ぜると共通 1 件 |
 | k | 変えていない | pytest の失敗 11 件の名前が始めと同じ（1019 通過）。終わりの状態（`$OUT/k_snapshot_end.json`）の 24 項目のうち 23 が始めと一致。違う 1 項目は店の既存の置き場の digest で、変わったのは別の契約の GPU 記録の常駐処理（2026-11-06 起動、pid 1505649）が追記する `T-2026-11-06-grasp-pilot-d-rerun/logs/gpu_watch.csv` の 1 ファイルだけ（本契約の処理ではない）。forbidden-check（TASK 指定）pass、違反 0 | TASK を付けずに forbidden-check を回すと本契約の新しいファイルが違反として出る（status fail） |
-| l | PR | __L__ | PR の応答の base と分岐名 |
+| l | PR | PR #331（https://github.com/takuya3h/m2/pull/331）。応答の base phase0、分岐 feat/offline-redo-aux-arms-bengio、Draft でない | PR の応答の base と分岐名 |
 
 ## 3. 実測（次の契約で使う値）
 
@@ -108,4 +108,4 @@
 
 ## 7. 送出
 
-__SEND__
+`make task-report` で配布台帳へ送る（commit と PR の後）。送った結果は利用者への最後の応答に書く
