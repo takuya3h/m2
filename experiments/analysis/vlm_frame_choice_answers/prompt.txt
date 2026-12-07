@@ -1,0 +1,87 @@
+This is one frame from a head-mounted camera worn by the operating surgeon during an operation.
+In the questions, "the surgeon" means the person wearing the camera, and "right hand" and "left hand" are the surgeon's own hands.
+
+Answer every question below by choosing exactly one option number. Judge only from this image. If you cannot see it or cannot judge, choose the last option.
+
+A1. Operative field
+  1: The wound is visible
+  2: The wound area is mostly hidden by hands or objects
+  3: The operative field is not in the image
+  4: Cannot see / cannot judge
+
+A2. Lines on the skin
+  1: No lines are drawn on the skin
+  2: Lines are drawn on the skin
+  3: Cannot see / cannot judge
+
+A3. Cut in the skin
+  1: The skin is not cut
+  2: There is a cut line, but it is not opened
+  3: The wound is open
+  4: Cannot see / cannot judge
+
+A4. Depth of the wound
+  1: Skin surface only
+  2: Subcutaneous tissue is visible
+  3: Opened down to deep layers
+  4: Cannot see / cannot judge
+
+A5. Bleeding
+  1: None
+  2: Slight oozing
+  3: Blood is pooling or flowing
+  4: Cannot see / cannot judge
+
+A6. Edges of the wound
+  1: Left apart
+  2: Partly brought together
+  3: Almost fully brought together
+  4: Cannot see / cannot judge
+
+A7. Stitches
+  1: None
+  2: Thread is being placed (in progress)
+  3: A row of stitches is present
+  4: Cannot see / cannot judge
+
+A8. Liquid on the operative field
+  1: Dry
+  2: Wet with a clear liquid that is not blood
+  3: A colored liquid has been painted on
+  4: Cannot see / cannot judge
+
+A9. Covering over the wound
+  1: Nothing
+  2: A cloth partly covers or presses on it
+  3: It is covered with something stuck on (an adhesive sheet or tape)
+  4: Cannot see / cannot judge
+
+H1. The surgeon's right hand
+  1: Not visible
+  2: Doing nothing, away from the wound
+  3: Directly pressing or spreading tissue or skin with the hand
+  4: Touching the wound with the tip of a held object
+  5: Holding an object poised away from the wound
+  6: Pulling or tying thread
+  7: Pressing or wiping with a cloth-like material
+  8: Passing an object to or from someone
+  9: Cannot see / cannot judge
+
+H2. The surgeon's left hand
+  1: Not visible
+  2: Doing nothing, away from the wound
+  3: Directly pressing or spreading tissue or skin with the hand
+  4: Touching the wound with the tip of a held object
+  5: Holding an object poised away from the wound
+  6: Pulling or tying thread
+  7: Pressing or wiping with a cloth-like material
+  8: Passing an object to or from someone
+  9: Cannot see / cannot judge
+
+H3. Other people's hands
+  1: Not visible
+  2: Helping near the wound
+  3: In the image but away from the wound
+  4: Cannot see / cannot judge
+
+Output format: reply with a single JSON object and nothing else. Use exactly the keys A1, A2, A3, A4, A5, A6, A7, A8, A9, H1, H2, H3 in this order, and give each value as an integer option number, like {"A1": <number>, "A2": <number>, ..., "H3": <number>}.

@@ -1888,6 +1888,18 @@ GPUの投入判定は、対象ペアに計算プロセスがなく、使用率0�
   案 5 の W1 の S_W − S_0 は前の処方の 4/4 正から 0/4 に変わった。殺し実験の線形の層は、P の train の特徴だけで train が分け切れるため、正則化を変えても陽性対照が J 0.64〜0.68 で働かない
 - 道具は `experiments/analysis/grasp_pilot_converge/tools/`。前の予備の材料（空間特徴・トークン・窓の列）は読むだけで作り直していない
 
+### VLM にフレームごとの創と組織の状態と手の動作を選択肢で答えさせ、andrew へ送る（2026-12-07、bengio・ilya・andrew）
+
+契約 `T-2026-12-07-vlm-frame-choice-answers-bengio`（analysis）。公開の重みの Qwen3.8-27B（vLLM 0.34.0、BF16、TP 2、greedy）に、Fold A の train 10,580 枚・val 1,904 枚
+（工程注釈のある全フレーム）の一枚ずつについて、創と組織の状態 A1〜A9 と手の動作 H1〜H3 を選択肢の番号だけで答えさせ、動画ごとのファイルを andrew の契約
+`T-2026-12-07-reclass1-offline-ptower-folda` の受け取りの場所へ送った。集計は `experiments/analysis/vlm_frame_choice_answers/REPORT.md`、記録は `tasks/T-2026-12-07-vlm-frame-choice-answers-bengio/`。
+**答えと出力の原文は repo に置かない**（`/home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/`）。
+
+- 結果: 12,484/12,484 枚に答え。andrew へ 14 ファイル（定義・CSV 12・完了の印）を送り sha256 と行数が全件一致。**解析の失敗 2,747 件（22.0%）**、うち 1,895 件は鍵の前後の空白だけの崩れ
+- 繰り返し（val 50 枚）: 一致の割合 0.78〜0.80（不一致はすべてどちらかの回の解析の失敗。両方の成功 40 枚の中では 11 問 40/40、A4 39/40）
+- 利用者の指示で後半を ilya（13〜15）と andrew（12）でも並行して生成した。この二台は GPU 間の直接転送と vLLM の独自の all-reduce を切らないと止まった（`NCCL_P2P_DISABLE=1`、`VLM_CHOICE_NO_CUSTOM_AR=1`）
+- 道具は `experiments/analysis/vlm_frame_choice_answers/tools/`（`answers.py` の `--videos`、`run_stage.sh` の `VLM_CHOICE_REPO`、ほかの台の出力を取り込む `pull_parts.sh`）
+
 ### 収束規則の run の途中の epoch の値の取り出しと、固定の長さの run との並べ（2026-11-25、andrew）
 
 契約 `T-2026-11-22-conv-epoch-history-extract`（analysis。**非公式の記録の分析。関門の判定と設計の判断に使わない**）。グラフの予備（GR）と IRN・HiCE・HTT の予備を

@@ -1,0 +1,66 @@
+# 完了報告の構造化された対（版 3）。散文は RESULT.md、命令と出力は audit.md。
+result_version: 3
+task_id: "T-2026-12-07-vlm-frame-choice-answers-bengio"
+status: pass
+host: "bengio"
+branch: "feat/vlm-frame-choice-answers-bengio"
+pr: 325
+merged: false
+
+gates:
+  - {id: G1, verdict: pass, note: "bengio の画像 12,484/12,484 が実在。重みは ilya から写して 32 ファイルの sha256 が目録と一致、bengio の vLLM 0.34.0 で GPU 2 枚が動き、compute 0 件。andrew へ ssh と rsync で届く。受け取りの場所は起動時に未定で SPEC 5 節のとおり保留"}
+  - {id: G2, verdict: pass, note: "追加の動画 17〜21 の 30 枚で形の指示の版 0 が 29/30 で決まった形。版 1 は 22/30、版 2 は 0/30（コードフェンス）。版 0 のプロンプト sha256 976c9b20…f599 を固定"}
+
+tests:
+  before_failed: 0
+  after_failed: 0
+  after_passed: 0
+
+deviations:
+  - {type: judgement, note: "task-start の前の他の契約の未追跡 49 件（experiments/ の下）は、利用者の「片付けやってほしい」を受け、task-start の間だけ 2 ディレクトリを .git/info/exclude で除外して直後に戻した（49/49 の sha256 一致）"}
+  - {type: judgement, note: "形の指示の直しを 2 回使い、どちらも失敗が増えた（8/30、30/30）ため、実測で最良の版 0（1/30）を固定した。読み取りの規則は緩めていない"}
+  - {type: judgement, note: "対象のフレームの集合は利用者の選択で乙（工程注釈のある全フレームの Fold A、train 10,580・val 1,904）。起票者の値の甲（9,657・1,515）を包含する"}
+  - {type: judgement, note: "受け取りの場所への利用者の回答は「~/slocal2」。その下で andrew の契約の道具が読む /home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/vlm_answers を送り先とした"}
+  - {type: judgement, note: "利用者の指示で生成の後半を ilya（13・14・15）と andrew（12）の GPU でも並行して回した。画像は送らず各台の自前の写しを sha256 で照合して使い、ほかの台の出力の原文は終わった動画だけ bengio へ取り込んで bengio から送った（spec.yaml の amendments 4・5 件目）"}
+  - {type: environment, note: "ilya と andrew では NCCL の初期化か vLLM の独自の all-reduce で生成が止まった（GPU 間は PHB）。この二台だけ NCCL_P2P_DISABLE=1 と disable_custom_all_reduce で回し、bengio は既定のまま。動画によって台・GPU の型・集計の経路が違う"}
+  - {type: judgement, note: "andrew の 12 を無駄にしないため bengio の generate を 11 の送り出しの後で止め（rc 143）、その間に repeat を回し、12・13 の取り込みの後に generate を起動し直して答えのファイルと完了の印を送った"}
+  - {type: judgement, note: "実行者の誤り: andrew への重みの送り出しで ls -S の一覧から .gitattributes が漏れ、照合を 3 回行った。andrew の 1 回目の起動の止まり（NCCL の初期化）に 44 分気づかなかった"}
+  - {type: environment, note: "make forbidden-check は追跡外のファイルも数え、他の契約の未追跡 67 件で fail になる。本契約の成果を commit したうえで、追跡外のファイルの無い一時の作業ツリーで回した"}
+
+issuer_defects:
+  - {type: asserted_without_measuring, note: "SPEC 0.3 の 2 は前回の生成の道具（vlm_caption_signal_pilot）が phase0 に統合されていないと書いたが、実測では origin/phase0 に在った（PR #323、2ee5f7bd）。指示どおりなら未統合の分岐から取り込む手順を考えることになるが、土台として読むだけにして害は無かった"}
+  - {type: self_contradiction, note: "SPEC 2 節は「現行の工程塔が使うフレームの集合」と言いながら件数 9,657 / 1,515 は術具注釈もある甲の集合の値で、工程注釈の全フレーム（乙 10,580 / 1,904）と食い違った。読みが割れて利用者に尋ね、乙で生成した結果、甲で書かれた andrew の契約の G3 の集合差で余分 543 件（4 本の時点）が出た"}
+  - {type: check_does_not_check, note: "形の確かめを追加の動画 17〜21 の 30 枚だけで行う指定で、その 30 枚では解析の失敗 1/30 だったが、本番の Fold A では 2,747/12,484（22.0%、空白つきの鍵 1,895 件など）になった。確かめが対象のフレームの分布での出力の形を検証していなかった"}
+
+positive_controls:
+  - {judgement: "a 対象のフレームの集合の照合が件数を数えている", breaking_input: "存在しない動画 99 を同じ数え方で数える／乙から 1 件抜く", observed: "動画 09 は 672、99 は 0。1 件抜いた写しで工程 CSV との差が 1"}
+  - {judgement: "b 範囲の検査が範囲の外の番号を落とす", breaking_input: "09 の成功の行の A1 を 5（選択肢の数 4 の外）にした写し", observed: "範囲の外 1 を検出して pass が false"}
+  - {judgement: "c 一致の割合が答えの違いに反応する", breaking_input: "二回目の一枚の答えを全質問で書き換えた写し", observed: "12/12 問で一致の割合が下がった（0.80 → 0.78 など）"}
+  - {judgement: "d 読んだ動画の検査が test の動画を拾う", breaking_input: "読んだ動画の集合に 04 を混ぜる", observed: "範囲の外として [\"04\"] を返した"}
+  - {judgement: "e andrew の側の照合が中身の違いを拾う", breaking_input: "09.csv の一行を欠いた写しの sha256", observed: "送り元の sha256 と一致しなかった"}
+  - {judgement: "f 答えと画像の検査が答えの形の行と画像の名前を拾う", breaking_input: "答えの形の行を持つ試しのファイル（一時ディレクトリ、commit しない）と data/raw/ego/val/09/09_1_0169.jpg の名前", observed: "どちらも検出した"}
+  - {judgement: "g 禁止領域の検査が本契約の出力先を許可として数えている", breaking_input: "TASK つきで回して permitted を読む", observed: "permitted に experiments/analysis/vlm_frame_choice_answers/ の下のファイルが現れた"}
+  - {judgement: "読み取りの規則が崩れた出力を失敗にする", breaking_input: "A1 に 5 の JSON、コードフェンスで囲んだ JSON", observed: "range:A1、json を返した"}
+  - {judgement: "プロンプトの禁止語の検査が工程と術具の名前を拾う", breaking_input: "Scalpel と dressing を含む文", observed: "scalpel と dress を検出した"}
+  - {judgement: "取り込んだ出力の原文が取り込み後に書き換わっていないことの照合", breaking_input: "取り込んだ part を一つ書き換える", observed: "UNKNOWN"}
+
+followups:
+  - "解析の失敗 2,747 件のうち 1,895 件は鍵の前後の空白だけが崩れ、空白を除けば 12 の記号が揃い値も範囲の中。読み取りの規則を変えて出力の原文（bengio の $S/raw/、ilya・andrew の同名の置き場）から読み直すかは利用者か起票者が決める。変えるなら版を分けた別のファイルにする"
+  - "ilya と andrew に作った置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/ と /home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/。andrew には重み 52 G と環境 9 G、各台の出力の原文と答え）が残っている。消すかは利用者が決める"
+  - "andrew の .sync-pause は別の契約 T-2026-11-26-vlm-caption-signal-pilot の所有の記録を持ち、andrew の分岐は feat/reclass1-offline-ptower-folda。andrew の自動同期が止まったままの可能性がある"
+
+unknowns:
+  - "解析の失敗が形の確かめ（1/30）より大幅に多かった原因は確かめていない"
+  - "台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い"
+  - "andrew の契約の G3 は本契約では回していない"
+
+commits:
+  - "abbae287"
+  - "8dbee4ae"
+  - "51cc08a1"
+  - "7599f394"
+  - "5a3b1829"
+  - "79079c95"
+  - "502aabb9"
+  - "21980227"
+  - "bd4a65e3"
