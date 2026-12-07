@@ -108,4 +108,4 @@
 
 ## 7. 送出
 
-`make task-report` で配布台帳へ送る（commit と PR の後）。送った結果は利用者への最後の応答に書く
+`make task-report` で配布台帳へ送った（2026-12-08 08:31 JST ごろ、commit 8d3ae7fb の後）。verdict partial、issuer_defects 4、report_sha256 80e14ab7…、11,385 バイト。この節の書き足しは送った後
