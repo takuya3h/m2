@@ -24,18 +24,24 @@ from torch import nn
 
 
 class CausalDilatedResidualLayer(nn.Module):
-    """因果的 dilated 残差層（kernel=3）。出力時刻 t は入力 ≤ t のみに依存する。"""
+    """因果的 dilated 残差層（kernel=3）。出力時刻 t は入力 ≤ t のみに依存する。
 
-    def __init__(self, dilation: int, n_channels: int, dropout: float = 0.5) -> None:
+    causal=False（契約 T-2026-12-07-reclass1-offline-ptower-folda の TO）は同じ層・重みのまま pad を両側に
+    dilation ずつ置き、出力 t が入力 t − dilation〜t + dilation に依存する（標準 MS-TCN の参照範囲）。既定は True。
+    """
+
+    def __init__(self, dilation: int, n_channels: int, dropout: float = 0.5, causal: bool = True) -> None:
         super().__init__()
         self.dilation = dilation
+        self.causal = causal
         self.conv_dilated = nn.Conv1d(n_channels, n_channels, kernel_size=3, dilation=dilation)
         self.conv_1x1 = nn.Conv1d(n_channels, n_channels, kernel_size=1)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # 左に 2*dilation だけ pad（右は 0）→ kernel=3 で出力長は T のまま、出力 t は入力 ≤ t に依存
-        out = F.pad(x, (2 * self.dilation, 0))
+        pad = (2 * self.dilation, 0) if self.causal else (self.dilation, self.dilation)
+        out = F.pad(x, pad)
         out = F.relu(self.conv_dilated(out))
         out = self.conv_1x1(out)
         out = self.dropout(out)
@@ -46,11 +52,11 @@ class SingleStageTCN(nn.Module):
     """1 ステージ分の因果 TCN。dilation を 2^l で指数増加させる。"""
 
     def __init__(self, num_layers: int, n_channels: int, in_dim: int, num_classes: int,
-                 dropout: float = 0.5) -> None:
+                 dropout: float = 0.5, causal: bool = True) -> None:
         super().__init__()
         self.conv_in = nn.Conv1d(in_dim, n_channels, kernel_size=1)
         self.layers = nn.ModuleList(
-            [CausalDilatedResidualLayer(2 ** i, n_channels, dropout) for i in range(num_layers)]
+            [CausalDilatedResidualLayer(2 ** i, n_channels, dropout, causal) for i in range(num_layers)]
         )
         self.conv_out = nn.Conv1d(n_channels, num_classes, kernel_size=1)
 
@@ -70,17 +76,18 @@ class TeCNO(nn.Module):
         num_f_maps: 中間チャネル数。
         in_dim: 入力特徴次元（Stage1 GAP = 2048）。
         num_classes: 工程クラス数（EgoSurgery-Phase = 9）。
+        causal: False で全段の畳み込みの参照範囲を過去と未来の両側にする（offline の TO）。学習対象の数は変わらない。
     """
 
     def __init__(self, num_stages: int = 2, num_layers: int = 8, num_f_maps: int = 64,
-                 in_dim: int = 2048, num_classes: int = 9, dropout: float = 0.5) -> None:
+                 in_dim: int = 2048, num_classes: int = 9, dropout: float = 0.5, causal: bool = True) -> None:
         super().__init__()
         self.num_stages = num_stages
         self.num_classes = num_classes
-        self.stage1 = SingleStageTCN(num_layers, num_f_maps, in_dim, num_classes, dropout)
+        self.stage1 = SingleStageTCN(num_layers, num_f_maps, in_dim, num_classes, dropout, causal)
         # 2 段目以降は前段の softmax 確率（num_classes 次元）を入力に取る
         self.refine_stages = nn.ModuleList(
-            [SingleStageTCN(num_layers, num_f_maps, num_classes, num_classes, dropout)
+            [SingleStageTCN(num_layers, num_f_maps, num_classes, num_classes, dropout, causal)
              for _ in range(num_stages - 1)]
         )
 

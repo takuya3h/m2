@@ -1,0 +1,81 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-07-reclass1-offline-ptower-folda"
+  kind: analysis
+  title: "クラスの再判定 1 と offline の工程塔を Fold A でつなぎ、渡す情報の構成を val で選ぶ"
+  origin: claude-app
+  chat_url: "https://claude.ai/code/session_01Cv1YxoXifbV1rDfPzRwV2c"
+  created_at: "2026-12-07T06:40:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on: []
+  amendments:
+    - date: "2026-12-07"
+      reason: "preflight P6 が未回答 3 件で FAIL する契約で、preflight の前に 3 項目を利用者に選択式で示した。利用者の回答（2026-12-07 15:5x JST）: (1)「材料が欠けている場合は、揃っている材料で回せる腕だけ続け、省いた組と理由を一覧に残す。塔の作り直しはしない。SPEC の定義どおりに実装できない場合は、止まって確かめる。」(2) andrew の GPU 2 枚に本契約以外の処理（2026-12-05 18:34 JST に repo の .venv から起動された負荷生成のスクリプト。CPU の空回し 25 本と、GPU 1 枚あたり VRAM 約 14.9 GB を確保して行列積を回す 2 本）が載っていたことを示し、回答「このプロセス消して良い」。実行者が親と子 28 本を止め、GPU の compute プロセス 0 件を確かめた（audit.md の 0 節）。以後に別の処理が載った場合は止まって利用者に確かめる（SPEC の想定外の節のとおり）。(3)「待つ（SPEC 4 節どおり）」: G3 で揃っていなければ、そこまでを commit・push し、知らせて止まり、同じ分岐で再開する"
+      diff: "governance.decisions_required: [G1 で材料が欠けていた場合と、SPEC の定義どおりに実装できない場合に、どう続けるか, andrew の GPU を本契約以外の処理が使っていた場合に、待つか止めるか, G3 で VLM の答えが揃っていない場合に、待つか、VLM を使わない結果だけで終えるか] -> []（回答は本項の reason）"
+    - date: "2026-12-07"
+      reason: "SPEC 0.3 の 5 のとおり起点（origin/phase0 8f3c0aac）で測って差し替えた。runindex_commit は git log -1 -- runindex/、件数は csv.DictReader（見出し行を除く）。contract.conventions_rev は git log -1 -- context/conventions.md で 2d946b07。4e67202c からの差分は変更履歴の表の 1 行（4e67202c 自身の説明）だけで、注入するアンカーの本文は同じ。WARN L2-6 を利用者に示し、回答「続ける」"
+      diff: "meta.created_from: {runindex_commit: 8395be39, counts: {index: 0, experiments: 0, verdicts: 0}} -> {runindex_commit: 036d6a60, counts: {index: 2668, experiments: 1347, verdicts: 2067}}; contract.conventions_rev: 4e67202c -> 2d946b07"
+intent:
+  question: "検出塔の枠のクラスを、持つ手と枠の画像の切り出しと VLM の答えを見て付け直すと、Fold A の val の mAP は上がるか。offline の時間ヘッドを持つ工程塔に、検出塔の出力と、手と把持の情報と、VLM の答えを interface で渡すと、val の macro Jaccard は塔単独より上がるか"
+  decision_at_stake: "提案側のパイプラインの構成を一つに決めて test の採点の契約へ進むか。工程の結果を検出へ戻す段の契約を、どの材料の上に起票するか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints: ["scripts/stage2pilot/dp_train.py", "scripts/stage2pilot/dp_model.py"]
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#folds
+    - conventions#crossfit
+    - conventions#symmetry
+    - conventions#det_groups
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write: ["experiments/analysis/reclass1_offline_ptower_folda/"]
+plan:
+  phases:
+    - {id: A, name: "材料の実在と実装の読み取り", gpu: false, est: "未測定"}
+    - {id: B, name: "実装と対照", gpu: false, est: "未測定"}
+    - {id: C, name: "再判定の学習（VLM なし）", gpu: true, est: "未測定"}
+    - {id: D, name: "時間ヘッド単独の学習", gpu: true, est: "未測定"}
+    - {id: E, name: "工程塔へ渡す腕（VLM なし）", gpu: true, est: "未測定"}
+    - {id: F, name: "VLM の答えを使う腕", gpu: true, est: "未測定"}
+    - {id: G, name: "集計と選定", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "SPEC の Task A の材料がすべて在り、件数が Fold A の train と val のフレームの集合と合う", on_fail: stop}
+    - {id: G2, after: B, check: "SPEC の完了判定 b から g の対照が両方向で働く", on_fail: stop}
+    - {id: G3, after: E, check: "VLM の答えが受け取りの場所に揃い、件数と hash が完了の印と合う", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+outputs:
+  must_have: [REPORT.md]
+  destination: "experiments/analysis/reclass1_offline_ptower_folda/"
+  acceptance:
+    - "a 材料の件数が Fold A の train と val の集合と合う"
+    - "b 既定の経路の出力が変更の前後で一致する"
+    - "c offline の時間ヘッドだけが未来のフレームに応答する"
+    - "d 因果と offline の時間ヘッドで学習対象の数が一致する"
+    - "e 零で初期化した interface を足した学習前の出力が塔単独と一致する"
+    - "f 入れ替えの腕が値の集まりを保ち対応だけを壊している"
+    - "g 付け直しの重みが零のとき検出の値が元の検出塔の値と一致する"
+    - "h 読んだ動画が Fold A の train と val だけである"
+    - "i 計画した構成の集合と完了した run の集合の差が空である"
+    - "j 保存した値から選定をやり直すと同じ構成になる"
+    - "k 禁止領域の違反が無い"
+    - "l PR が phase0 を base に存在する"
+  report_to: []
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if: []
