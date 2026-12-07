@@ -1,2 +1,3 @@
 - [ ] 2026-12-07 [cc] task-start 前の汚れ（他契約由来の未追跡 49 件、experiments/ の下）は、利用者の「片付けやってほしい」を受け、消さず移さず task-start の間だけ 2 ディレクトリを .git/info/exclude で除外して通し、直後に戻した（49/49 の SHA-256 一致）。個別の経路の除外は .gitignore:217 の否定規則に負けて効かない
 - [ ] 2026-12-07 [cc] P6 の 3 件に利用者が回答: 受け取りは「ssh andrewで」、公開の重みは「取得してよい」、GPU 競合は「止まって確かめる」。対象のフレームは利用者の選択で乙（工程注釈のある全フレームの Fold A、train 10,580 / val 1,904。起票者の 9,657 / 1,515 を包含）
+- [ ] 2026-12-07 [cc] 受け取りの場所は利用者の「~/slocal2」を受け、その下で andrew の契約の道具（vlm_signals.py の ANS）が読む `~/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/vlm_answers` を送り先とした（直下では受け取り手が読めないため。実行者の判断）
