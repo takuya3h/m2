@@ -21,7 +21,12 @@
 （git 管理の証跡は Syncthing で配られなかった）。
 
 `logs/` は原則 Syncthing 対象だが、`.gitignore` で明示許可した小さな評価証跡
-（例: `logs/val_metrics_by_epoch.json`）だけは git にも載る。
+（例: `logs/val_metrics_by_epoch.json`）は **git にだけ載り、Syncthing は運ばない**（2026-12-07 から）。
+`.gitignore` が追跡へ戻すファイル（`experiments/analysis/**/*.py`、`config.yaml`・`metrics.json` などの証跡、
+g2 の予測）はすべて同じ扱いで、`.stglobalignore` の「git が追跡へ戻すファイル」の節が同期から外す。
+両方で運ぶと、別の台で統合前の契約の同じファイルが全台へ未追跡として届き、task-start と forbidden-check を
+止めていた（2026-12-07 実測 bengio 70 件・ilya 81 件）。`tests/test_stglobalignore_git_overlap.py` が
+「同期対象は git が無視する」を検査するので、`.gitignore` に `!` 行を足すとこの試験が落ちる。
 
 git 側の自動化は二つに分かれる。
 
@@ -41,14 +46,18 @@ git 側の自動化は二つに分かれる。
     touch .sync-pause      # 止める
     rm -f .sync-pause      # 戻す（忘れるとそのホストだけ同期が止まったままになる）
 
-置いてある間、`m2-sync.sh` は fetch も merge も push も PR 起票も行わず、毎ループ
-`sync-alerts.log` へ「一時停止中」とだけ記録する。keeper 自体は止まらないので、
-目印を消せば次のループから元に戻る。目印は `.gitignore` 済みで `.stignore` の総取り
+置いてある間、`m2-sync.sh` は merge も push も PR 起票も行わず、毎ループ
+`sync-alerts.log` へ「一時停止中」と記録する。記録には目印の所有者と経過日数が付き、目印の分岐と今の分岐が
+違えば「古い目印の疑い」と出る。**fetch だけは行う**（2026-12-07 から。遠隔の参照の更新だけで、作業分岐と
+作業ツリーには書かない）。これで keeper が `origin/phase0` から配る `.stignore` と `m2-sync.sh` は停止中の台にも届く。
+keeper 自体は止まらないので、目印を消せば次のループから元に戻る。目印は `.gitignore` 済みで `.stignore` の総取り
 規則にも落ちるため、**置いた 1 台にだけ効く。**
 
 TASK 契約では `make task-start` が目印を置き、中身に所有の記録（`task_id=` と `branch=`）を書く。
 外すのは `make task-release TASK=<id> END=complete`（または `END=abort REASON="..."`）で、
 その契約が置いた目印だけを、前提を確かめてから外す（`tasks/README.md` の「契約の受け取り」）。
+前の契約が外し忘れた目印は、その契約が phase0 に統合済みなら次の task-start が引き継ぎ、統合されていなければ
+task-start が止まる（andrew が 2026-11-26 から 11 日止まっていた件の対策）。
 **人が手で置いた目印（中身なし）は道具が外さない**ので、上の `rm -f` か `mv` で戻す。
 
 この抑止は `origin/phase0` に届いてから効く（keeper が毎ループ `origin/phase0` から
@@ -313,6 +322,9 @@ merge conflict がある場合は自動操作を止め、アラートを残す�
 Syncthing が配ったファイルと、他ホストが git に回収した同じファイルが
 同じパスを占めると、**git は内容がバイト単位で同一でも上書きを拒否する**。
 
+根本の対処は 2026-12-07 に入れた（`.stglobalignore` が git の追跡するファイルを運ばない）。
+それより前に届いた写しは各台に残るので、下の手順で確かめてから repo の外へ退避する。
+
 まず最新 ref を取得し、NUL 区切りで阻害パスと内容一致を**表示だけ**する。
 
     git fetch -q origin
@@ -455,7 +467,7 @@ SHA は `gh api repos/takuya3h/m2/commits/phase0 --jq .sha` で取れる。
 | 2 | ad-hoc trainer の autosync 配線範囲 | 未配線スクリプトを順次 `ExperimentManager` 化 / 直接配線 / 手動維持 |
 | 3 | 定期同期の頻度 | 週次 / 月次 / behind 閾値超過時 / 手動 |
 | 4 | `third_party` の恒久管理 | submodule / `src/` 移設 / 別リポジトリ / snapshot 継続 |
-| 5 | `logs/` の二重管理 | git 追跡と Syncthing 同期の境界事故 |
+| 5 | `logs/` の二重管理 | 2026-12-07 に決着: `.gitignore` が追跡へ戻すファイルは Syncthing で運ばない（`.stglobalignore` の 2 段目） |
 | 6 | 実験に使うホストの整理 | 11 台中 4 台しか使っていない |
 
 ---

@@ -171,3 +171,9 @@ seed456 検出が compute-apps に出ず「ハング?」と誤認しかけた）
 
 **症状**: `git worktree remove ... && git worktree list ... | rg ... || echo removed` で、worktree 削除が未追跡ファイルのため失敗したのに末尾の `echo` が実行され、削除済みのような表示になった。
 **ルール**: 削除命令は単独で終了コードを確認する。その後の不在確認も別命令で、実パスと管理側登録をそれぞれ検査する。削除命令と `|| echo removed` を同じ条件式へ入れない。
+
+## L: 同期の規則と .gitignore の再包含が同じファイルを運ぶと、他の台の作業が未追跡として全台に届く（2026-12-07）
+
+**症状**: 契約を始めるたびに、他の契約の道具（`experiments/analysis/**/tools/*.py`）や証跡が未追跡として task-start を止め、forbidden-check を落とした。`.git/info/exclude` のファイル単位の除外は効かず、16〜22 契約がディレクトリ単位の一時除外で回避していた。
+**原因**: `.stglobalignore` が `!experiments/**/*.py`・`logs` を同期する一方、`.gitignore` は `!experiments/analysis/**/*.py` などで同じファイルを追跡へ戻していた。統合前のファイルが Syncthing で先に全台へ届く。`.gitignore` の再包含は `.git/info/exclude` より強い。
+**ルール**: 同期してよいのは git が無視するものだけにする。`.gitignore` に `!` 行を足したら `.stglobalignore` の「git が追跡へ戻すファイル」の節も見直す（`tests/test_stglobalignore_git_overlap.py` が落ちる）。同期で届いた未追跡を見たら、その場の除外で済ませず、規則の漏れか、規則がその台へ届いていないかを調べる。
