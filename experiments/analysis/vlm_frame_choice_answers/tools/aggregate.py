@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import statistics
 import sys
@@ -30,9 +31,31 @@ def raw_rows(stage):
     return out
 
 
-def gpu_peak(prefix):
+def host_map():
+    """動画ごとに生成した台。pull_parts.sh が取り込んだ動画はその台、ほかは bengio。
+
+    取り込んだ時の part の要約（sha256sum の出力の sha256）と、いまの bengio の part の要約が一致することも確かめる
+    （取り込みの後に bengio が書き換えていないこと）。
+    """
+    hosts = {v: "bengio" for v in (*VAL, *TRAIN)}
+    for log in sorted((STORE / "logs").glob("pull_*.log")):
+        host = log.stem.removeprefix("pull_")
+        for line in log.read_text().splitlines():
+            f = line.split()
+            if len(f) > 2 and f[1] == "pulled":
+                fields = dict(x.split("=", 1) for x in f[3:] if "=" in x)
+                d = next((STORE / "raw").glob("generate-*")) / f[2]
+                now = hashlib.sha256("".join(f"{sha256_file(q)}  {q.name}\n"
+                                             for q in sorted(d.glob("part-*.jsonl"))).encode()).hexdigest()
+                if fields.get("match") != "yes" or now != fields["parts_digest"]:
+                    raise ValueError(f"取り込んだ part の要約が合わない: {line}")
+                hosts[f[2]] = host
+    return hosts
+
+
+def gpu_peak(prefix, directory=STORE / "logs"):
     peak = {}
-    for f in (STORE / "logs").glob(f"{prefix}-*.gpu_mem.csv"):
+    for f in directory.glob(f"{prefix}-*.gpu_mem.csv"):
         for row in csv.reader(open(f)):
             if len(row) < 3:
                 continue
@@ -109,16 +132,35 @@ def main():
         batches[(r["batch_seconds"], r["batch_size"], r["frame"][:4])] = r["batch_seconds"]
     total_gen = sum(r["batch_seconds"] / r["batch_size"] for r in gen)
     runs = (STORE / "logs/runs.txt").read_text().splitlines() if (STORE / "logs/runs.txt").exists() else []
+    hosts = host_map()
+    per_host = {}
+    for r in gen:
+        d = per_host.setdefault(hosts[r["video"]], {"videos": [], "frames": 0, "seconds": 0.0})
+        d["frames"] += 1
+        d["seconds"] += r["batch_seconds"] / r["batch_size"]
+        if r["video"] not in d["videos"]:
+            d["videos"].append(r["video"])
+    remote_runs = {h: (STORE / "logs" / h / "runs.txt").read_text().splitlines()
+                   for h in per_host if (STORE / "logs" / h / "runs.txt").exists()}
+    agg["hosts"] = hosts
     agg["timing"] = {"frames": len(gen), "generate_seconds_sum": total_gen,
                      "seconds_per_frame_mean": total_gen / len(gen) if gen else None,
                      "seconds_per_frame_median": statistics.median(per_frame) if per_frame else None,
-                     "runs": runs, "gpu_peak_mib": {"format": gpu_peak("format"), "generate": gpu_peak("generate"),
-                                                    "repeat": gpu_peak("repeat")}}
+                     "per_host": per_host, "runs": runs, "remote_runs": remote_runs,
+                     "gpu_peak_mib": {"format": gpu_peak("format"), "generate": gpu_peak("generate"),
+                                      "repeat": gpu_peak("repeat"),
+                                      **{f"generate@{h}": gpu_peak("generate", STORE / "logs" / h)
+                                         for h in per_host if h != "bengio"}}}
     lines += ["## 4. 所要と GPU の記憶量", "",
               f"- 生成の時間の和（バッチの生成時間の和、画像の読み込みを除く）: {fmt(total_gen / 3600, 3)} 時間、"
               f"{len(gen)} 枚、一枚あたり {fmt(agg['timing']['seconds_per_frame_mean'], 3)} 秒",
-              "- 段ごとの起動と終了（UTC、`logs/runs.txt`）:"]
+              "- 台ごと（生成した動画、枚数、一枚あたりの秒）:"]
+    lines += [f"  - {h}: 動画 {'・'.join(sorted(d['videos']))}、{d['frames']} 枚、"
+              f"{fmt(d['seconds'] / d['frames'], 3)} 秒" for h, d in sorted(per_host.items())]
+    lines += ["- 段ごとの起動と終了（UTC、bengio の `logs/runs.txt`）:"]
     lines += [f"  - `{x}`" for x in runs]
+    for h, rr in sorted(remote_runs.items()):
+        lines += [f"- {h} の起動と終了（UTC、`logs/{h}/runs.txt`）:"] + [f"  - `{x}`" for x in rr]
     lines += [f"- GPU の記憶量の最大（nvidia-smi、2 秒ごと、MiB）: {agg['timing']['gpu_peak_mib']}", ""]
     # 5 プロンプトと重み
     frozen = json.loads((STORE / "frozen_prompt.json").read_text())
@@ -131,8 +173,11 @@ def main():
               f"- モデル: `{m['source']}` revision `{REVISION}`、license `{m['license']}`。"
               f"{len(m['files'])} ファイル、{sum(v['bytes'] for v in m['files'].values())} バイト。"
               f"目録の sha256 `{sha256_file(manifest)}`（ilya の目録を写したもの。全ファイルの sha256 が一致）",
-              "- 生成: vLLM 0.34.0、BF16、テンソル並列 2（RTX A6000 × 2）、seed 42、temperature 0、max_tokens 256、"
-              "思考の出力は無効、guided decoding なし", ""]
+              "- 生成: vLLM 0.34.0、BF16、テンソル並列 2、seed 42、temperature 0、max_tokens 256、"
+              "思考の出力は無効、guided decoding なし。台は bengio と andrew が RTX A6000 × 2、ilya が RTX 6000 Ada × 2"
+              "（ilya だけ GPU 間の直接転送と独自の all-reduce を切った: `NCCL_P2P_DISABLE=1`、"
+              "`VLM_CHOICE_NO_CUSTOM_AR=1`）。実行環境（vlm-venv）は bengio の写し、重みは三台とも目録と sha256 が一致",
+              f"- 動画ごとの生成の台: {', '.join(f'{v} {h}' for v, h in hosts.items())}", ""]
     # 6 送り出し
     checks_e = json.loads((HERE / "results/checks_e.json").read_text())["e"] \
         if (HERE / "results/checks_e.json").exists() else None
