@@ -77,7 +77,7 @@
 ## 7. 送出
 
 - PR: takuya3h/m2#325（base `phase0`、head `feat/vlm-frame-choice-answers-bengio`、`isDraft: false`、audit.md:156）
-- `make task-report`: 送った後に記録する（この版の RESULT は送る前の commit）
+- `make task-report`: 終了コード 0（verdict `pass`、`n_issuer_defects` 3、`report_sha256` `d331b9ce…`、12,365 B、`replaced_blocks` 0、commit `eaeff83c` の後に送出、audit.md:157）
 
 ## 8. 申し送り
 
