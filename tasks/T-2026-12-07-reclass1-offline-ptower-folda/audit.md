@@ -411,3 +411,21 @@ lecun で自分が作った空のフォルダ（`~/slocal2/stage2pilot_store`・
       test_research_logger の 4 件、test_stage1_ptower_r3_dist::test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail
     変更前だけの失敗 test_stage1_ptower_r3::test_only_the_stem_is_frozen_in_both_chains は、作業ツリーに版管理の外の COCO の重みが無い FileNotFoundError。
     作業ツリーは測った後に git worktree remove で消した
+
+## 追加の測定: 確定の工程塔の手順のまま因果と offline を比べる（利用者の依頼 2026-12-07 23:5x JST、選定と計画には使わない）
+
+依頼「これまでの工程塔と近い設定で、かつオフラインで、比較の可能な数字」「契約の結果に入れられない？」。
+task-release の後に同期の抑止の目印を利用者の指示で外していたので、契約の分岐で作業を再開する前に、本契約の所有の記録（task_id・branch の 2 行）で
+`.sync-pause` を置き直した（手順書「5. 実行する」の task-start を経ない場合の置き方。置く前の HEAD = 遠隔の先頭 = b6555271、同期による統合は入っていない）。
+
+    $ git commit（tools/ptower_compare.py）                                → b4b899b6
+    $ ptower_compare.py run --arch {TC,TO} --seed {42,123,456,789,1024}     → ptower_cmp_001〜010（O/ptower_compare/runs/phase1、各 10〜20 秒）
+    $ ptower_compare.py summarize --out …/ptower_compare.json                → TC_42 が確定の工程塔の記録と全指標・epoch 8・打ち切り 18 で全桁一致
+      macro Jaccard: 因果 0.7278 ± 0.0492、offline 0.8467 ± 0.0254、差 +0.1190（5/5 seed で offline が上）
+
+- 道具は確定の工程塔の config.yaml を読み `scripts/stage1_ptower.py` の train をそのまま呼ぶ（repo の学習の道具は変えない）。TO は TeCNO の各層の causal を False にするだけ（16 層を確かめる assert）
+- 読むのは load_fold の train と val だけ（`stage1_ptower.py:579`、parts の既定 = train・val）。config の data.videos の test の一覧は分割の記録で、読んでいない
+- 同じ道具を契約の外（版管理の外の置き場、非公式）で先に一度回しており、契約の道具で回し直した 10 本と全指標が全桁で一致した（決定的）。先の 10 本は使っていない
+- seed は回す前に 42・123・456・789・1024 と決めた（本契約の工程の 3 seed に 2 つ足した）
+
+    $ make forbidden-check TASK=T-2026-12-07-reclass1-offline-ptower-folda（追加の測定の後）→ status pass、changed 55、violations 0、permitted 45

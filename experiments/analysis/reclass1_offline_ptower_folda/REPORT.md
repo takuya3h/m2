@@ -148,3 +148,29 @@ W2 の腕の集計に使った run（57 本）の最良の epoch: epoch 1 が 35
 
 run の実験フォルダ: `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/`（ExperimentManager。config.yaml・command.sh・git_commit.txt・metrics.json・per_class_ap.json・notes.md）。全 run の一覧は `runs_index.json`。集計に使った run の選んだ epoch の予測の経路と sha256 は `predictions_index.json`（工程: val のフレームごとの確率 `val_probs_best.npz`、再判定 1: 上位 10 個の枠の付け直した点数 `val_q_best.npy`。検出結果は q と選んだ a と rc1_data の対応から作り直せる）。
 
+## 10. 追加の測定: 確定の工程塔の手順のまま因果と offline を比べる（利用者の依頼。選定と計画には使わない）
+
+確定の工程塔の時間ヘッド（`stage1_ptower_20_009_P15_C_L8_w0.3_h30_foldA_coco_lr0.0001_seed42`）の config.yaml のまま `scripts/stage1_ptower.py` の train を呼び、時間ヘッドの畳み込みの参照範囲だけを変えた（`tools/ptower_compare.py`）。手順（patience 10 の早期打ち切り、学習率 5e-4、評価の関数）は確定の工程塔と同じで、本書の 2 節（50 epoch 固定、学習率 3 水準）とは違う。seed は回す前に 42, 123, 456, 789, 1024 と決めた。
+
+因果・seed 42 は確定の工程塔の記録と全指標・最良 epoch・打ち切りの epoch が全桁で一致: True。
+
+| 指標 | 因果（今までの工程塔の手順） | offline | 差（offline − 因果）の平均 | 差の SD | offline が上の seed |
+|---|---|---|---|---|---|
+| macro Jaccard | 0.7278 ± 0.0492 | 0.8467 ± 0.0254 | +0.1190 | 0.0441 | 5/5 |
+| frame accuracy | 0.8801 ± 0.0081 | 0.9151 ± 0.0158 | +0.0350 | 0.0145 | 5/5 |
+| macro F1 | 0.8060 ± 0.0532 | 0.9027 ± 0.0191 | +0.0967 | 0.0444 | 5/5 |
+| edit score | 39.55 ± 6.80 | 80.92 ± 5.47 | +41.37 | 10.55 | 5/5 |
+| 区間 F1@10 | 0.4821 ± 0.0733 | 0.7761 ± 0.0489 | +0.2940 | 0.1133 | 5/5 |
+| 区間 F1@25 | 0.4573 ± 0.0831 | 0.7520 ± 0.0474 | +0.2947 | 0.1196 | 5/5 |
+| 区間 F1@50 | 0.4257 ± 0.0741 | 0.7158 ± 0.0703 | +0.2901 | 0.1210 | 5/5 |
+
+| seed | 因果の macro Jaccard | offline の macro Jaccard | 因果の最良 / 打ち切り epoch | offline の最良 / 打ち切り epoch |
+|---|---|---|---|---|
+| 42 | 0.7762（確定の工程塔） | 0.8479 | 8 / 18 | 13 / 23 |
+| 123 | 0.6892 | 0.8055 | 17 / 27 | 9 / 19 |
+| 456 | 0.7867 | 0.8679 | 9 / 19 | 10 / 20 |
+| 789 | 0.6935 | 0.8450 | 22 / 32 | 9 / 19 |
+| 1024 | 0.6932 | 0.8674 | 9 / 19 | 13 / 23 |
+
+run は `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/ptower_compare/runs/phase1/`（ExperimentManager、W&B は offline）。集計は `ptower_compare.json`。
+

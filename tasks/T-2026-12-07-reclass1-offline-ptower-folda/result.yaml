@@ -38,6 +38,8 @@ deviations:
   - type: environment
     note: "開始時に task-start が分類器（実行権を比べない）の通した未追跡 2 件の実行権のずれで止まり、利用者の選択で chmod 644 にした。未追跡の退避（~/m2-evacuated/）、利用者の許しで GPU 上の本契約以外の負荷生成の処理 28 本を停止、同期で届いた別の契約の統合前の道具を .git/info/exclude に足した（phase0 に無いことを確かめて）。"
 
+  - type: judgement
+    note: "報告と task-release の後、利用者の依頼（2026-12-07 23:5x JST）で、確定の工程塔の手順（stage1_ptower.py の候補 C、patience 10）のまま時間ヘッドだけを因果と offline に変えた比較を 5 seed（42・123・456・789・1024）で足した（REPORT §10、ptower_compare.json）。選定と計画（完了判定 i）には使わない。task-release の後で目印を外していたので、本契約の所有の記録で .sync-pause を置き直してから分岐に書き、台帳へ送り直した。"
 issuer_defects:
   - type: asserted_without_measuring
     note: "SPEC §4 の G3 は VLM の答えのフレームが Fold A の train と val の集合と同じだと見なし、集合差で揃いを確かめるとしていた。実際の答えは工程の注釈だけのフレームも含み 1,312 件多い。両方向の集合差で読むと、全フレームが揃っていても G3 で止まり、Task F に進めなかった。"
@@ -84,6 +86,9 @@ positive_controls:
     breaking_input: "UNKNOWN（違反を含む写しで検査を回していない）"
     observed: "UNKNOWN。本契約の 43 件が permitted に現れることだけを確かめた"
 
+  - judgement: "追加の測定の因果の腕が確定の工程塔の手順を再現している"
+    breaking_input: "UNKNOWN（手順を一つ変えた写しで回していない）"
+    observed: "因果・seed 42 が確定の工程塔の記録と全指標・最良 epoch 8・打ち切り epoch 18 で全桁一致。offline（causal False）は同じ seed で 0.8479 と違う値になる"
 followups:
   - "工程塔の W2 の腕は全て TO 単独を下回り、集計に使った 57 本中 35 本が最良 epoch 1 だった。出発点（TO 単独の checkpoint、学習前の出力は一致）は epoch 0 で選定の候補に入らない。W2 で渡す腕を残すなら、出発点を候補に入れるか、学習率と学習範囲（W1）を見直す契約が test の採点より先に要る。"
   - "再判定 1 の a は集計に使った 16 本全てで格子の下限 0.25 だった。0.25 より小さい a は測っていない。"
@@ -103,3 +108,6 @@ commits:
   - "8a754799"
   - "23d1d17b"
   - "fcc342a0"
+  - "4bcf4b2a"
+  - "b6555271"
+  - "b4b899b6"

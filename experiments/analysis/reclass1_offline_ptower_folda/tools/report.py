@@ -286,6 +286,38 @@ def main():
       "`predictions_index.json`（工程: val のフレームごとの確率 `val_probs_best.npz`、再判定 1: 上位 10 個の枠の付け直した点数 "
       "`val_q_best.npy`。検出結果は q と選んだ a と rc1_data の対応から作り直せる）。")
     w("")
+    pc = A / "ptower_compare.json"
+    if pc.exists():
+        q = json.loads(pc.read_text())
+        lab = {"phase_jaccard": "macro Jaccard", "phase_accuracy": "frame accuracy", "phase_macro_f1": "macro F1",
+               "phase_edit_score": "edit score", "phase_seg_f1_10": "区間 F1@10", "phase_seg_f1_25": "区間 F1@25",
+               "phase_seg_f1_50": "区間 F1@50"}
+        w("## 10. 追加の測定: 確定の工程塔の手順のまま因果と offline を比べる（利用者の依頼。選定と計画には使わない）")
+        w("")
+        w("確定の工程塔の時間ヘッド（`stage1_ptower_20_009_P15_C_L8_w0.3_h30_foldA_coco_lr0.0001_seed42`）の config.yaml のまま "
+          "`scripts/stage1_ptower.py` の train を呼び、時間ヘッドの畳み込みの参照範囲だけを変えた（`tools/ptower_compare.py`）。"
+          "手順（patience 10 の早期打ち切り、学習率 5e-4、評価の関数）は確定の工程塔と同じで、本書の 2 節（50 epoch 固定、学習率 3 水準）とは違う。"
+          f"seed は回す前に {', '.join(map(str, q['seeds']))} と決めた。")
+        w("")
+        w(f"因果・seed 42 は確定の工程塔の記録と全指標・最良 epoch・打ち切りの epoch が全桁で一致: {all(q['tc42_reproduces_reference'].values())}。")
+        w("")
+        w("| 指標 | 因果（今までの工程塔の手順） | offline | 差（offline − 因果）の平均 | 差の SD | offline が上の seed |")
+        w("|---|---|---|---|---|---|")
+        for k, t in lab.items():
+            n = 2 if k == "phase_edit_score" else 4
+            c, o, d = q["summary"]["TC"][k], q["summary"]["TO"][k], q["to_minus_tc"][k]
+            w(f"| {t} | {c['mean']:.{n}f} ± {c['sd']:.{n}f} | {o['mean']:.{n}f} ± {o['sd']:.{n}f} | {d['mean']:+.{n}f} | "
+              f"{d['sd']:.{n}f} | {d['to_higher']}/{len(q['seeds'])} |")
+        w("")
+        w("| seed | 因果の macro Jaccard | offline の macro Jaccard | 因果の最良 / 打ち切り epoch | offline の最良 / 打ち切り epoch |")
+        w("|---|---|---|---|---|")
+        for sd in q["seeds"]:
+            c, o = q["rows"][f"TC_{sd}"], q["rows"][f"TO_{sd}"]
+            w(f"| {sd} | {c['phase_jaccard']:.4f}{'（確定の工程塔）' if sd == 42 else ''} | {o['phase_jaccard']:.4f} | "
+              f"{c['best_epoch']} / {c['epochs_completed']} | {o['best_epoch']} / {o['epochs_completed']} |")
+        w("")
+        w(f"run は `{R.O}/ptower_compare/runs/phase1/`（ExperimentManager、W&B は offline）。集計は `ptower_compare.json`。")
+        w("")
     (A / "REPORT.md").write_text("\n".join(L) + "\n")
     idx = {}
     for n, r in proc.items():

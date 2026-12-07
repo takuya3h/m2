@@ -1913,6 +1913,7 @@ run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1
   再判定 1 は **R-HC**（持つ手と切り出し。2 seed の平均 val overall mAP 0.7296、付け直さない R0 0.7273、差は検出の揺れの幅 0.0014 の外）。R-all（VLM も足す）は 0.7296 で同点、部品の少ない R-HC
 - VLM の答え（別の契約が生成）は 12 本 12,484 フレームで、こちらの集合 11,172 件を全て含む（余分 1,312 件は読まない。利用者の決定）。約 2 割が解析の失敗
 - 未収束の印の「最後の一割」は利用者の決定で切り上げ（L = 12 では 11・12 epoch 目）。切り出しの画像モデルを 12 ＋ 3 epoch で確かめ、上回らないので 12 epoch のまま
+- 追加の測定（利用者の依頼、選定に使わない）: 確定の工程塔の手順（`stage1_ptower.py` の候補 C、patience 10）のまま時間ヘッドだけを変えて 5 seed。因果・seed 42 は確定の工程塔の記録（0.7762）と全桁一致。macro Jaccard 因果 0.7278 ± 0.0492 → offline 0.8467 ± 0.0254（5/5 seed で上）、edit score 39.6 → 80.9（`tools/ptower_compare.py`、REPORT §10）
 - 道具は `experiments/analysis/reclass1_offline_ptower_folda/tools/`（本体の `.venv`）。契約の allow_write に `experiments/phase1/` が無いので、run の実験フォルダは版管理の外に置いた
 
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
