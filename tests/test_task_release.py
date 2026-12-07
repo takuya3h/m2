@@ -217,6 +217,25 @@ def test_foreign_or_unreadable_owner_is_kept(field: dict, end: str, reason, cont
     assert hashlib.sha256(field["marker"].read_bytes()).hexdigest() == before
 
 
+ADOPTED = (f"task_id={TASK_ID}\nbranch={BRANCH}\n"
+           "previous_task_id=T-2026-01-01-other-task\nprevious_branch=feat/other-task\n")
+
+
+def test_adopted_marker_is_released_by_new_owner(field: dict) -> None:
+    """task-start が引き継いだ目印（previous_* の行つき）は、新しい所有の契約で外れる。"""
+    field["marker"].write_text(ADOPTED, encoding="utf-8")
+    proc = _release(field)
+    assert (proc.returncode, _status(proc)) == (0, "RELEASED")
+
+
+def test_adopted_marker_is_kept_for_previous_owner(field: dict) -> None:
+    """前の所有の契約では外れない（previous_task_id を task_id と取り違えない）。"""
+    field["marker"].write_text(ADOPTED, encoding="utf-8")
+    proc = _release(field, end="abort", reason="理由", task_id="T-2026-01-01-other-task")
+    assert (proc.returncode, _status(proc)) == (20, "OWNER_MISMATCH")
+    assert field["marker"].read_text(encoding="utf-8") == ADOPTED
+
+
 # --- h 位置 -------------------------------------------------------------------
 def test_position_mismatch_is_kept(field: dict) -> None:
     elsewhere = field["tmp"] / "elsewhere"

@@ -53,6 +53,7 @@ def sandbox(tmp_path: Path) -> Path:
     (work / "scripts").mkdir()
     shutil.copy2(SCRIPT, work / "scripts" / "task_start.sh")
     shutil.copy2(CLASSIFY, work / "scripts" / "task_start_classify.py")
+    shutil.copy2(CLASSIFY.parent / "task_release.py", work / "scripts" / "task_release.py")
     (work / "Makefile").write_text("task-notion:\n\t@test -z \"$$FAIL_NOTION\"\n", encoding="utf-8")
     (work / ".gitignore").write_text(".sync-pause*\n", encoding="utf-8")
     _git(work, "add", ".")
