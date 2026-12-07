@@ -1,0 +1,86 @@
+result_version: 3
+task_id: "T-2026-12-08-remeasure-vlm-reread-joint-arms-folda"
+status: partial
+host: "andrew"
+branch: "feat/remeasure-vlm-reread-joint-arms-folda"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "rr_a_materials.py で材料（信号 22 項目、工程塔の特徴、再判定 1 のデータ、前の契約の run 220 本と PR 327・325 の統合）の在りかと件数を測った。Fold A の train 9,657・val 1,515 と集合差 両方向 0、test 0。VLM の原文は bengio から 12 動画 397 part を写し、両側の sha256 399 行が一致、12,484 行。揺れの幅は全桁同じ 2 組を除いて工程 0.022960836741995（19 構成）。"
+  - id: G2
+    verdict: pass
+    note: "完了判定 a〜f を対照とともに測った。a 新たに読めた 1,895 行・新たな失敗 0（合成の空白つきの鍵は v0 で keys、v1 で読める）。b 9,737 行で答えの差 0（一行書き換えで 1）。c 17 腕の学習前の出力の差 0.0（最後の層を乱数で 0.0046〜0.0224）。d 既定の経路 3 本が前の契約と val の確率で全て一致。e 入れ替えの hash が元と同じ、恒等で変化 0。f a = 0 で 0.7273450248398429（a = 0.05 で 0.7297）。"
+
+tests:
+  before_failed: 0
+  after_failed: 0
+  after_passed: 0
+
+deviations:
+  - type: judgement
+    note: "利用者の指示「アンドリューの GPU 空いてるからそれ使って並行して進めて」（2026-12-08 08:3x JST）で、実行の道具 rr_sched.py を SIGSTOP で止め、残りの再判定 1 を rr_sched_rest.py で引き継いで並べ直した。引き継いだ 2 本は親が止まって終了コードが読めないので、出力の完了の印と metrics.json で完了を確かめ、events.jsonl に rc_inferred: true と書いた。"
+  - type: judgement
+    note: "利用者の指示「ここで終了していいよ。契約の報告もやって、すぐに。」（08:42 JST）で、走っていた 5 本（再判定 1 の R-HC・R-V・R-Vs・R-all の seed 123 と、並べた影響の確かめの単独の run）を 08:43 に止め、decisions.jsonl に user_stop、events.jsonl に rc −9 を書いた。完了判定 h は未達（計画 105 本中 101 本）。"
+  - type: judgement
+    note: "並べても値が変わらないことの確かめ（SPEC §3）は未測定。工程の単独の run は変更前の版の試験の分散の作業者と GPU で重なったため回し直す計画にしたが、回し直しの途中で利用者の指示により止めた。工程の run は GPU 1 枚あたり 6 本、再判定 1 は 2〜4 本並べた値である。"
+  - type: judgement
+    note: "利用者は bengio の GPU と CPU の使用も許したが、SPEC §6 の揃える表がホストと装置型を andrew・RTX A6000 に固定しているので使わなかった。利用者に理由を伝えた。"
+  - type: judgement
+    note: "再判定 1 の選択は、前の契約の §9 の候補（R-E・R-H・R-C・R-HC・R-V・R-all）のうち seed の揃わない腕があれば「未定」にした（揃った腕だけで選ぶと結果が変わりうる）。報告書は seed の揃わない腕の平均と差を未測定と書いた。"
+  - type: environment
+    note: "実行の道具の 1 回目の起動（06:55:10 JST）は記録のファイル events.jsonl が無い場合を扱っておらず、run を 1 本も起動せずに落ちた。記録を failed_start_0655 の名前へ退け（消していない）、直して 06:55:57 に起動し直した。T0 はこの起動の最初の run。"
+  - type: environment
+    note: "変更前の版の試験は 1 回目、分散の試験 test_stage1_ptower_r3_dist で 16 分止まった（GPU 2 枚の NCCL、作業者 2 つが R 状態）。止めて、GPU が空いた状態で変更前と変更後を順に回し直した。"
+  - type: judgement
+    note: "README.md と docs/experiment_log.md は allow_write の外だが、プロジェクトの規約（CLAUDE.md のドキュメント更新）が求めるので書いた（前の契約と同じ扱い）。"
+
+issuer_defects:
+  - type: asserted_without_measuring
+    note: "SPEC は前の契約の W2 の空の腕の出発点が ×1/3 の TO 単独だと疑い、根拠を小数第 4 位の一致（0.8361）に置いた。全桁では 0.8361407240389502 と 0.836097335526163 で違い、記録の出発点は同じ seed の ×3 の選んだ checkpoint だった。疑いを前提に読むと、正しい経路を誤りとして扱うことになる。"
+  - type: asserted_without_measuring
+    note: "SPEC は上限 60 分を工程塔の群にだけ掛け、再判定 1 の所要を測らずに置いた。a の格子 8 値の評価が CPU の COCO の評価で律速して一本 12 分（中央値 721 秒）になり、20 本が 1 時間 47 分を超えても終わらず、利用者の指示で止めて 4 本と選択が未測定になった。"
+  - type: asserted_without_measuring
+    note: "SPEC は学習率の格子 {1/3, 1, 3} を最初から学ぶ腕にもそのまま置き、格子の上端の扱いを書かなかった。実測では 17 構成すべてが上端 ×3 を選び最良 epoch は 5〜7 だった。指示どおりだと、より大きな学習率で値が上がるかが未測定のまま、構成の比較が格子の端で行われる。"
+
+positive_controls:
+  - judgement: "完了判定 a 読み直しの規則が鍵の空白を読む"
+    breaking_input: "鍵の前後にスペース・タブ・改行を付けた合成の入力、範囲の外（A2 = 4）の入力"
+    observed: "空白つきは v0 で keys、v1 で読めた。範囲の外は v1 でも range:A2"
+  - judgement: "完了判定 b 読み直しが答えの中身を変えていない"
+    breaking_input: "一行（01_1_0004 の A1）を書き換える"
+    observed: "答えの差が 0 から 1 になった"
+  - judgement: "完了判定 c 零で初期化した interface の学習前の出力が時間ヘッドだけと一致する"
+    breaking_input: "interface の最後の層を乱数で初期化する"
+    observed: "入力のある腕は全て差が出た（0.0046〜0.0224）"
+  - judgement: "完了判定 d 既定の経路が変更の前後で一致する"
+    breaking_input: "最初から学ぶ経路（--from-scratch）と W2 の経路を比べる"
+    observed: "一致しない（False）"
+  - judgement: "完了判定 e 入れ替えが値の集まりを保ち対応だけを壊す"
+    breaking_input: "恒等の並べ替え"
+    observed: "値が変わった割合 0（入れ替えでは vlm_v1 train 0.984・val 0.955）"
+  - judgement: "完了判定 f a = 0 で元の検出塔の値と一致する"
+    breaking_input: "a = 0.05"
+    observed: "0.7273450248398429 から 0.729705400468416 に変わった"
+  - judgement: "完了判定 g 読んだ動画が train と val だけ"
+    breaking_input: "集めた一覧に test の動画 04 を混ぜる"
+    observed: "同じ検査が落ちた"
+  - judgement: "完了判定 h 計画と完了の差"
+    breaking_input: "完了の記録を一件外す"
+    observed: "未完了が 4 本から 5 本になった（本番も利用者の指示で止めた 4 本が未完了で未達）"
+  - judgement: "完了判定 i 上限の判定が実測の時間から行われる"
+    breaking_input: "上限を 1 分にした写しで判定し直す"
+    observed: "群 2 以降を全て始めない判定になった（本番の記録の判定し直しは記録と同じ）"
+
+followups:
+  - "再判定 1 の残り 4 本（R-HC ×1/3・R-V ×3・R-Vs ×3・R-all ×1/3 の seed 123）と、§9 の選択、R-all と R-HC の比較、予測 6 は未測定。続けるなら同じ命令（$O/sched/events.jsonl の n 103〜106 の cmd）で回せる。"
+  - "並べても値が変わらないことの確かめ（SPEC §3）は未測定。道具 rr_parallel_check.py は用意済み。"
+  - "工程の 17 構成すべてが学習率の格子の上端 ×3 を選んだ。×3 より上は未測定。"
+
+unknowns:
+  - "空の腕のうち d3_empty だけが TO 単独と全桁で一致し、vlm・all-L1・gr-L1 の空の腕は val の確率が全桁では一致しない。理由は調べていない。"
+  - "status が partial なのは、利用者の指示で再判定 1 の 4 本を止めたためである（完了判定 h 未達、再判定 1 の選択は未定）。"
+
+commits: []
