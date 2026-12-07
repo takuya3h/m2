@@ -96,6 +96,15 @@ FORMAT_INSTRUCTIONS = {
     0: ("Output format: reply with a single JSON object and nothing else. Use exactly the keys "
         + ", ".join(KEYS) + " in this order, and give each value as an integer option number, "
         "like {\"A1\": <number>, \"A2\": <number>, ..., \"H3\": <number>}."),
+    # 版 1（形の確かめ 1 回目で 30 枚中 1 枚が鍵を "1"〜"12" と書いた。鍵が問いの記号であることを明示）
+    1: ("Output format: reply with a single JSON object and nothing else. The keys must be the question "
+        "codes " + ", ".join(f'"{k}"' for k in KEYS) + " (exactly these twelve codes, in this order; "
+        "do not use numbers as keys), and each value must be the integer number of the chosen option, "
+        "like {\"A1\": <number>, \"A2\": <number>, ..., \"H3\": <number>}."),
+    # 版 2（版 1 は 30 枚中 8 枚が失敗: 鍵 " A1"（空白つき）6、数字の鍵 2。省略の無いひな型を示す。直しはこれが最後）
+    2: ("Output format: reply with only the JSON object below, with each <number> replaced by the integer "
+        "number of the option you chose. Keep the keys exactly as written. Do not write anything else.\n"
+        "{" + ", ".join(f'"{k}": <number>' for k in KEYS) + "}"),
 }
 
 
