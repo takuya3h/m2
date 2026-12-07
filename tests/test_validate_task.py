@@ -1,5 +1,8 @@
+import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from validate_task import (  # noqa: E402
@@ -266,10 +269,97 @@ def test_population_drift_warns_with_denominator(capsys):
     assert "L2-8" in capsys.readouterr().err
 
 
-def test_conventions_rev_warning_does_not_depend_on_denominator(capsys):
-    """注入対象が変わっていないかの確認は分母と無関係に意味がある。"""
-    validate_task._warn_conventions_rev({"contract": {"conventions_rev": "1201f4f"}})
-    assert "L2-6" in capsys.readouterr().err
+# L2-6: 注入する節だけを比べる。分母（denominator）の有無と無関係に意味がある。
+_CONV_V1 = """# 規約
+<a id="alpha"></a>
+## alpha
+本文 a1
+### 小見出し
+本文 a2
+
+<a id="beta"></a>
+## beta
+本文 b1
+
+## 変更履歴
+| 日付 | 内容 |
+| 1 | 初版 |
+"""
+_CONV_V2 = _CONV_V1.replace("| 1 | 初版 |", "| 1 | 初版 |\n| 2 | 表だけ |")   # 変更履歴だけ
+_CONV_V3 = _CONV_V2.replace("本文 b1", "本文 b1 改")                          # beta を変える
+
+
+@pytest.fixture
+def conv_repo(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    (repo / "context").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    revs = {}
+    for name, text in (("v1", _CONV_V1), ("v2", _CONV_V2), ("v3", _CONV_V3)):
+        (repo / "context" / "conventions.md").write_text(text, encoding="utf-8")
+        subprocess.run(["git", "add", "."], cwd=repo, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", name],
+                       cwd=repo, check=True)
+        revs[name] = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=repo, check=True,
+                                    capture_output=True, text=True).stdout.strip()
+    revs["v1_blob"] = subprocess.run(["git", "rev-parse", f"{revs['v1']}:context/conventions.md"], cwd=repo,
+                                     check=True, capture_output=True, text=True).stdout.strip()
+    monkeypatch.setattr(validate_task, "REPO_ROOT", repo)
+    monkeypatch.setattr(validate_task, "CONVENTIONS_PATH", repo / "context" / "conventions.md")
+    monkeypatch.setattr(validate_task, "_CONVENTIONS_AT", {})
+    return revs
+
+
+def _l2_6(spec_contract: dict, capsys, finished: bool = False) -> str:
+    validate_task._warn_conventions_rev({"contract": spec_contract}, finished=finished)
+    return "\n".join(line for line in capsys.readouterr().err.splitlines() if "L2-6" in line)
+
+
+def test_conventions_rev_unchanged_injected_section_does_not_warn(conv_repo, capsys):
+    assert _l2_6({"conventions_rev": conv_repo["v1"], "inject_verbatim": ["conventions#alpha"]}, capsys) == ""
+
+
+def test_conventions_rev_changelog_only_does_not_warn(conv_repo, capsys):
+    """変更履歴の表だけの変更（2026-12-07 の 4e67202c→2d946b07 と同じ形）では警告しない。"""
+    assert validate_task.changed_injected_anchors(_CONV_V1, _CONV_V2, ["alpha", "beta"]) == []
+
+
+def test_conventions_rev_changed_injected_section_warns_by_name(conv_repo, capsys):
+    out = _l2_6({"conventions_rev": conv_repo["v1"],
+                 "inject_verbatim": ["conventions#alpha", "conventions#beta"]}, capsys)
+    assert "注入する節が" in out and "beta" in out and "alpha" not in out
+
+
+def test_conventions_rev_blob_is_compared(conv_repo, capsys):
+    """conventions_rev に blob の sha を書いた契約（4 件ある）も比べられる。"""
+    assert _l2_6({"conventions_rev": conv_repo["v1_blob"], "inject_verbatim": ["conventions#alpha"]}, capsys) == ""
+    assert "beta" in _l2_6({"conventions_rev": conv_repo["v1_blob"], "inject_verbatim": ["conventions#beta"]}, capsys)
+
+
+def test_conventions_rev_unresolvable_warns_only_before_finish(conv_repo, capsys):
+    contract = {"conventions_rev": "PENDING_EXECUTOR_MEASUREMENT", "inject_verbatim": ["conventions#alpha"]}
+    assert "解決できません" in _l2_6(contract, capsys, finished=False)
+    assert _l2_6(contract, capsys, finished=True) == ""
+
+
+def test_conventions_sections_on_real_file():
+    """実物の陽性対照: 全アンカーが本文つきの節になり、小見出しは含み、変更履歴は含まない。"""
+    text = validate_task.CONVENTIONS_PATH.read_text(encoding="utf-8")
+    sections = validate_task.conventions_sections(text)
+    assert set(sections) == validate_task.conventions_anchors()
+    for name, body in sections.items():
+        rest = [ln for ln in body.splitlines()[2:] if ln.strip()]
+        assert rest, f"節 {name} に見出しの後の本文が無い"
+    assert "### val と test の重なり" in sections["folds"]
+    assert "## 変更履歴" not in sections["naming"]
+
+
+def test_conventions_history_expectations():
+    """実物の履歴での見込み: 変更履歴だけの 2d946b07 は節の変化なし、4e67202c は folds だけ。"""
+    anchors = sorted(validate_task.conventions_anchors())
+    at = validate_task.conventions_at
+    assert validate_task.changed_injected_anchors(at("4e67202c"), at("2d946b07"), anchors) == []
+    assert validate_task.changed_injected_anchors(at("5c0eaeeb"), at("4e67202c"), anchors) == ["folds"]
 
 
 # --------------------------------- 様式の版 2 と 3（陽性対照の強制）

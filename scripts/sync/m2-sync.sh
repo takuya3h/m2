@@ -41,8 +41,24 @@ cd "$M2DIR" || exit 1
 # よって停止は **その 1 台だけ** に効く（全台を止めてしまうことはない）。
 #
 # 🔴 解除を忘れると、そのホストだけ同期が止まったままになる。気付けるよう毎ループ記録する。
+# 記録には目印の所有者・経過日数を添え、目印の分岐と今の分岐が違えば「古い目印の疑い」と書く
+# （2026-11-26 の契約の目印が外されず、andrew が 11 日止まっていた）。
+#
+# 停止中も fetch だけは行う。遠隔の参照（refs/remotes）を更新するだけで、作業分岐・作業ツリーには
+# 書かない。こうしないと、keeper が origin/phase0 から配る .stignore と本スクリプトが停止中の台に届かない。
 if [ -f "$M2DIR/.sync-pause" ]; then
-  alert "一時停止中: $M2DIR/.sync-pause があるため分岐へ書き込まない（消せば再開）"
+  git fetch -q origin || alert "fetch失敗(一時停止中。参照の更新だけ)"
+  P_OWNER=$(sed -n 's/^[[:space:]]*task_id[[:space:]]*=[[:space:]]*//p' "$M2DIR/.sync-pause" 2>/dev/null | head -n 1 | tr -d '\r')
+  P_BRANCH=$(sed -n 's/^[[:space:]]*branch[[:space:]]*=[[:space:]]*//p' "$M2DIR/.sync-pause" 2>/dev/null | head -n 1 | tr -d '\r')
+  P_MTIME=$(stat -c %Y "$M2DIR/.sync-pause" 2>/dev/null)
+  P_AGE='?'
+  [ -n "$P_MTIME" ] && P_AGE=$(( ($(date +%s) - P_MTIME) / 86400 ))
+  P_CUR=$(git symbolic-ref --short -q HEAD 2>/dev/null)
+  P_NOTE="所有=${P_OWNER:-記録なし} 経過=${P_AGE}日"
+  if [ -n "$P_BRANCH" ] && [ "$P_BRANCH" != "$P_CUR" ]; then
+    P_NOTE="$P_NOTE 古い目印の疑い（目印の分岐 $P_BRANCH / 今の分岐 ${P_CUR:-不明}）"
+  fi
+  alert "一時停止中: $M2DIR/.sync-pause があるため分岐へ書き込まない（消せば再開） $P_NOTE"
   exit 0
 fi
 

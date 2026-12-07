@@ -220,6 +220,12 @@ task-start:
 task-release:
 	@.venv/bin/python scripts/task_release.py $(TASK) --end "$(END)" $(if $(REASON),--reason "$(REASON)",)
 
+# 起票時の値（meta.created_from と contract.conventions_rev）を分岐の起点で測り直す。表示だけが既定。
+# 書き換えは WRITE=1。注入する節が変わっていれば、利用者の了承を得て ACK_SECTIONS=<節名,…> を付ける。
+.PHONY: task-restamp
+task-restamp:
+	@.venv/bin/python tools/restamp_task.py $(TASK) $(if $(WRITE),--write,) $(if $(ACK_SECTIONS),--ack-sections "$(ACK_SECTIONS)",)
+
 # 証拠地図の書誌 ID（DOI と arXiv ID）を照合先に問い合わせて分類する。一つの命令で一つの地図。
 # 結果は docs/evidence/verification/ に書く。地図は書き換えない。読み方は docs/evidence/README.md。
 #   make evidence-verify MAP=docs/evidence/2026-10-18-C-d2p-interface.md
