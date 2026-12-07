@@ -195,8 +195,18 @@ def main():
     ap.add_argument("--partial", action="store_true", help="途中の集計（値と選定の候補を書くだけ）")
     a = ap.parse_args()
     t = P.table()
+    # 未収束の印で群ごと二倍の長さで回し直した群は、二倍の run で集計と選定を行う（x2_decisions.json）。一倍の値は参考に残す
+    x2 = json.loads((R.ANALYSIS / "x2_decisions.json").read_text()) if (R.ANALYSIS / "x2_decisions.json").exists() else {}
+    t2 = P.table(2)
+    one_x = {}
+    if "w2-d3" in x2:
+        for key in [k for k in t if k[0] == "w2" and k[1] == "d3"]:
+            one_x[name_of(key)] = t.pop(key)
+        for key in [k for k in t2 if k[0] == "w2" and k[1] == "d3"]:
+            t[key] = t2[key]
     r0 = json.loads((R.ANALYSIS / "b_rc1_controls.json").read_text())["original_saved_top300"]
     proc = process_rows(t)
+    proc_1x = process_rows({k: v for k, v in P.table().items() if k[0] == "w2" and k[1] == "d3"}) if one_x else {}
     det = detection_rows(t, r0)
     w_p, n_p = yardstick(proc, "jaccard", 3)
     w_d, n_d = yardstick(det, "mAP", 2)
@@ -218,6 +228,7 @@ def main():
     res = {"task_id": R.TASK_ID, "partial": a.partial, "yardstick": {"process_w": w_p, "process_configs": n_p,
                                                                        "detection_w": w_d, "detection_configs": n_d,
                                                                        "before_w_process": 0.015},
+           "x2_decisions": x2, "process_1x_reference": proc_1x,
            "selection": sel, "j": {"reselect_same": reselect == sel, "reselect": reselect, "control": ctl},
            "process": proc, "detection": det}
     planned, done = planned_vs_done(t, proc, det)

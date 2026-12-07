@@ -1900,6 +1900,18 @@ GPUの投入判定は、対象ペアに計算プロセスがなく、使用率0�
 - 6 工程・工程別・動画ごとの値と、入れ替えの腕との差（グラフ以外の型）は epoch ごとの記録に無く作っていない
 - 読んだ記録（3,188 ファイル）の hash は開始時と終了時で一致。既存の道具・記録・仮想環境は変えていない
 
+### クラスの再判定 1 と offline の工程塔を Fold A でつなぐ（2026-12-07、andrew、途中）
+
+契約 `T-2026-12-07-reclass1-offline-ptower-folda`（analysis。val の値だけ。test は読まない）。**VLM の答えの到着を待って途中で止めている**
+（G3 未達。VLM を使う Task F と集計の Task G が残る）。道具と途中の集計は `experiments/analysis/reclass1_offline_ptower_folda/`、
+run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/`、記録は `tasks/T-2026-12-07-reclass1-offline-ptower-folda/`。
+
+- 変更: `src/egosurgery/models/heads/tecno_head.py` の TeCNO に `causal`（既定 True。False で畳み込みの参照範囲を両側にする offline の TO、学習対象の数は同じ）。
+  `scripts/stage2pilot/dp_model.py` に `MultiReceiver`（D3-L2・グラフ・D2 を同時に受ける）。**どちらも足す形で、既定の経路の出力は変更の前後で差 0.0**
+- 途中の値（3 seed の平均 val macro Jaccard）: TO 単独 0.8705、TC 単独 0.7364、W2 の腕はどれも TO 単独を下回る（最高は D3-L2 の付け直した点数 0.8418）。
+  再判定 1（2 seed の平均 val overall mAP）: R-HC 0.7296、R0（付け直さない）0.7273。a は全て格子の下限 0.25
+- 契約の allow_write に `experiments/phase1/` が無いので、run の実験フォルダは版管理の外に置いた
+
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 
 契約 `T-2026-11-22-dtower-class-error-breakdown`（analysis。**非公式の記述。関門の判定と設計の判断に使わない**）。凍結した検出塔（T-2026-11-07-dtower-rerun の

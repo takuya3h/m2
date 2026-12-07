@@ -1,0 +1,20 @@
+{
+  "w2-d3": {
+    "group": "w2-d3 (D3-L2: empty, pred, shuffle, rescored)",
+    "rule": "SPEC §2.2 未収束の印",
+    "trigger": {
+      "config": "d3_rescored",
+      "seed": 123,
+      "scale": 3.0,
+      "1x_run": "rc1_w2_077_d3_rescored_lr3_L50_seed123",
+      "1x": 0.825391508381447,
+      "1x_best_epoch": 47,
+      "2x_run": "rc1_w2_079_d3_rescored_lr3_L100_seed123",
+      "2x": 0.8484440673980973,
+      "2x_best_epoch": 52
+    },
+    "decision": "2x > 1x のため、群の全構成を二倍の長さ（100 epoch）で回し直す。集計と選定は二倍の run を使う",
+    "speculative": "早く終えるため 3 水準 × 3 seed を同時に回す。seed 123・456 の選ばなかった水準の run は選定に使わない",
+    "n_cmds": 35
+  }
+}

@@ -224,3 +224,76 @@ SPEC §4 の「集合差」の読みを利用者に示し、決定は「含め�
 `vlm_signals.py check` の判定を直した（以前は余分が 0 件でないと通らなかった）。直した後、届いた 4 本の写しと生成の側と同じ形の仮の完了の印
 （scratchpad）で回し、余分の件数が動画ごと（09: 154、10: 235、01: 86、02: 68）に利用者の示した値と一致し、val の余分 389 が一致し、
 こちらの集合の 8,283 件が無いので終了コード 3（通らない）になることを確かめた。本番の G3 は、全部が届いて DONE.json が来てから回す。
+
+## C・D・E. GPU の学習（VLM なし）
+
+run の証拠（ExperimentManager の実験フォルダ）は repo の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/`
+（以下 `$R`）。待ち行列の命令と出力は `…/queues/<段>/`（cmds.txt・events.log・<番号>.log）。W&B は offline（`…/wandb/`）。
+run の一覧は `experiments/analysis/reclass1_offline_ptower_folda/runs_index.json`、途中の集計は `aggregate.json`・`values.json`。
+試走（`_smoke`・`_verify`、長さ 2・3）は集計に入れていない。失敗した run は 0。
+
+### D. 時間ヘッド単独（head_train.py、L = 50）
+
+| 段 | 待ち行列 | 本数 | 時刻（JST） |
+|---|---|---|---|
+| 学習率の探索（TC・TO × 1/3・1・3、seed 42） | head_search | 6 | 16:25〜16:30 |
+| seed 123・456（採った水準） | head_seeds_w2_search の 001〜004 | 4 | 16:34〜 |
+
+採った水準: TC ×1（0.7225）、TO ×3（0.8520）。3 seed の平均 TC 0.7364（SD 0.0507）、TO 0.8705（SD 0.0194）。未収束の印なし。
+
+### E. 工程塔へ渡す腕（w2_train.py、W2、受け取り手 = 同じ seed の TO の選んだ checkpoint）
+
+| 段 | 待ち行列 | 本数 |
+|---|---|---|
+| 学習率の探索（D3-L2 空・予測・入れ替え、グラフ L1・L2 × 空・D・DGH-U・DGH・DGH-S、seed 42） | head_seeds_w2_search の 005〜043 | 39 |
+| seed 123・456 | w2_seeds | 26 |
+| 未収束の印（グラフの空 L1・L2、seed 123 の最良 epoch 49）の二倍 | x2_w2 | 2 |
+| 付け直した点数（D3-L2 rescored）3 水準 × 3 seed | chain_rescore/w2_gpu{0,1} | 9 |
+| 未収束の印（rescored、seed 123 の最良 epoch 47）の二倍 | x2_d3 | 1 |
+| D3-L2 の群の二倍の長さの回し直し | x2_d3_group/gpu{0,1} | 35 |
+
+- 学習前の出力と TO 単独の差は全 run で 0.0（config の init_max_abs_logit_diff_vs_TO）。学ぶ集合は W2 の定義と一致（scope_check）
+- グラフの空の腕と D の腕は L1 と L2 で値が全く同じ。手の節が無いと辺の重みが 0 で伝播の段数が効かない（仕組みどおり）
+- グラフの空の腕の二倍（seed 123）: 一倍と同じ 0.8319（epoch 49）→ 上回らないので群は一倍のまま
+- rescored の二倍（seed 123）: 0.8484（epoch 52）> 一倍 0.8254（epoch 47）→ D3-L2 の群の全構成を二倍の長さで回し直した（`x2_decisions.json`）。
+  早く終えるため 3 水準 × 3 seed を同時に回した。seed 123・456 の選ばなかった水準の run は先回りで、選定に使わない（plan.choose は seed 42 の三水準だけで選ぶ）。
+  二倍の中で未収束の印なし。学習率一定なので、最良の epoch が 50 以内の run は一倍と同じ値になる（d3_pred は全 seed で一倍と同じ）
+- rescored の lr ×1/3・×1 の値が予測の腕と全桁で同じだったので確かめた: 信号のファイルは違い（sha256 0f8e6180… と 3a090681…）、確率も違う（最大差 0.00037・0.0052）が、
+  最良の epoch 2 のフレームごとの argmax が全て同じ
+
+### C. 再判定 1（VLM なし）
+
+| 段 | 待ち行列 | 本数 |
+|---|---|---|
+| 切り出しの画像（rc1_crops.py、CPU 20 並列） | — | train 96,570・val 15,150 枚 |
+| 切り出しの画像モデルの学習率の探索（seed 42） | crop_search | 3 |
+| 同 seed 123 | crop_seeds | 1 |
+| 分類器の学習率の探索（R-E・R-H・R-Hs、seed 42） | rc1_search_EH | 9 |
+| 同 seed 123 | rc1_seeds_EH | 3 |
+| 分類器の学習率の探索（R-C・R-HC、seed 42） | rc1_search_C | 6 |
+| 同 seed 123 | rc1_seeds_C | 2 |
+| 3.3 の交差適合の切り出しの画像モデル（H1・H2、lr ×3、seed 42） | crop_cf | 2 |
+| 3.3 の交差適合の分類器（R-HC、H1・H2） | chain_rescore/cf_H{1,2} | 2 |
+
+- 切り出しの画像モデル: 採った水準 ×3（val の枠のクラス別 AP の平均 0.6720、seed 123 0.6833）。未収束の印なし
+- 9 節の規則で **R-HC** を選んだ（2 seed の平均 overall mAP 0.7296、R0 0.7273。検出の側の揺れの幅 w 0.0014）
+- 全 run で最良の (epoch, a) は a 0.25（格子の下限）、epoch はほぼ 1
+- 交差適合の切り出しの画像モデル（H1・H2）は選定の前に先に回した（C を含まない腕が選ばれていれば使わない予定だった）
+- 付け直した点数（rc1_rescore.py）: a 0.25（R-HC の seed 42 の run が val で選んだ値）、枠と埋め込みは元のまま、
+  点数の変化の平均 train 0.00825・val 0.0072
+- 速さの工夫（利用者の指示「計算資源を余すことなく使い、早めに終わる工夫」、2026-12-07 18:4x）: rc1_train.py に `--batch-eval`
+  （全 epoch を学んでから (epoch, a) を 24 並列で評価）を足した。3 epoch の試走で、epoch ごとの評価の run（rc1_cls_006）と損失・全指標が全桁で一致。
+  交差適合の 2 本と以後の分類器に使った。連結の道具 chain_rescore.sh で、交差適合 → 付け直した点数 → rescored の腕を待ちなしでつないだ
+
+### G3（2026-12-07 19:39 JST 時点）
+
+VLM の答えは 5/12 本（09・10・01・02・03）と questions.json。DONE.json は無い → **G3 は未達**。SPEC §4 と利用者の決定（待つ）のとおり、
+ここまでを commit して push し、利用者に知らせる。再開は同じ分岐で行う。
+
+### 禁止領域の検査（途中、push の前）
+
+    $ make forbidden-check TASK=T-2026-12-07-reclass1-offline-ptower-folda   （1 回目）
+    → status fail、violations 6: 全て experiments/analysis/vlm_frame_choice_answers/tools/*.py（同期で届いた別の契約の統合前の道具。本契約は書いていない・commit しない）
+    $ git ls-tree -r --name-only origin/phase0 -- experiments/analysis/vlm_frame_choice_answers | wc -l   → 0（phase0 に無い）
+    → 手順書の「phase0 に無い経路は無視の一覧に足してよい（同期で届いた統合前の他の契約の出力）」に従い、.git/info/exclude に 1 行足した
+    $ make forbidden-check TASK=…（2 回目）→ status pass、violations 0、permitted 33（全て本契約の出力先）

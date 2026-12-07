@@ -1,0 +1,3587 @@
+{
+  "task_id": "T-2026-12-07-reclass1-offline-ptower-folda",
+  "partial": true,
+  "yardstick": {
+    "process_w": 0.02180541804065222,
+    "process_configs": 16,
+    "detection_w": 0.0014321237313429619,
+    "detection_configs": 5,
+    "before_w_process": 0.015
+  },
+  "x2_decisions": {
+    "w2-d3": {
+      "group": "w2-d3 (D3-L2: empty, pred, shuffle, rescored)",
+      "rule": "SPEC §2.2 未収束の印",
+      "trigger": {
+        "config": "d3_rescored",
+        "seed": 123,
+        "scale": 3.0,
+        "1x_run": "rc1_w2_077_d3_rescored_lr3_L50_seed123",
+        "1x": 0.825391508381447,
+        "1x_best_epoch": 47,
+        "2x_run": "rc1_w2_079_d3_rescored_lr3_L100_seed123",
+        "2x": 0.8484440673980973,
+        "2x_best_epoch": 52
+      },
+      "decision": "2x > 1x のため、群の全構成を二倍の長さ（100 epoch）で回し直す。集計と選定は二倍の run を使う",
+      "speculative": "早く終えるため 3 水準 × 3 seed を同時に回す。seed 123・456 の選ばなかった水準の run は選定に使わない",
+      "n_cmds": 35
+    }
+  },
+  "process_1x_reference": {
+    "d3_empty": {
+      "name": "d3_empty",
+      "key": [
+        "w2",
+        "d3",
+        "empty",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.836097335526163,
+        "1.0": 0.7701583296247431,
+        "3.0": 0.8265461893756741
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_003_d3_empty_lr0.333333_L50_seed42",
+          "jaccard": 0.836097335526163,
+          "jaccard_record": 0.836097335526163,
+          "record_matches": true,
+          "accuracy": 0.9023102310231023,
+          "no_dressing": 0.8226691136694124,
+          "per_video_mean": 0.8929221247921202,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7929936305732485,
+            "dressing": 0.9166666666666666,
+            "hemostasis": 0.417910447761194,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7096518859187709
+        },
+        "123": {
+          "exp_id": "rc1_w2_042_d3_empty_lr0.333333_L50_seed123",
+          "jaccard": 0.8368487643249284,
+          "jaccard_record": 0.8368487643249284,
+          "record_matches": true,
+          "accuracy": 0.9042904290429042,
+          "no_dressing": 0.8166013361568609,
+          "per_video_mean": 0.8946369622730116,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8137082601054482,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7987012987012987,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.3783783783783784,
+            "incision": 0.9482758620689655,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6920993061202824
+        },
+        "456": {
+          "exp_id": "rc1_w2_043_d3_empty_lr0.333333_L50_seed456",
+          "jaccard": 0.8850081020541193,
+          "jaccard_record": 0.8850081020541193,
+          "record_matches": true,
+          "accuracy": 0.9452145214521452,
+          "no_dressing": 0.8727872301742504,
+          "per_video_mean": 0.9176896851223066,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8972125435540069,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.8988970588235294,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.5256410256410257,
+            "incision": 0.9540229885057471,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7440661823774414
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8526514006350703,
+        "sd": 0.028024244081705774,
+        "range": 0.04891076652795623,
+        "values": [
+          0.836097335526163,
+          0.8368487643249284,
+          0.8850081020541193
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9172717271727172,
+        "sd": 0.02421941597471401,
+        "range": 0.04290429042904298,
+        "values": [
+          0.9023102310231023,
+          0.9042904290429042,
+          0.9452145214521452
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8373525600001747,
+        "sd": 0.030836931895774113,
+        "range": 0.05618589401738949,
+        "values": [
+          0.8226691136694124,
+          0.8166013361568609,
+          0.8727872301742504
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.9017495907291462,
+        "sd": 0.013831128798605615,
+        "range": 0.024767560330186456,
+        "values": [
+          0.8929221247921202,
+          0.8946369622730116,
+          0.9176896851223066
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "d3_pred": {
+      "name": "d3_pred",
+      "key": [
+        "w2",
+        "d3",
+        "pred",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8212895780578504,
+        "1.0": 0.7645379429678575,
+        "3.0": 0.8299875142581874
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_008_d3_pred_lr3_L50_seed42",
+          "jaccard": 0.8299875142581874,
+          "jaccard_record": 0.8299875142581874,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.8224854333012187,
+          "per_video_mean": 0.8825642090842128,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7950530035335689,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.8029315960912052,
+            "dressing": 0.875,
+            "hemostasis": 0.43243243243243246,
+            "incision": 0.9239130434782609,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7118173503256949
+        },
+        "123": {
+          "exp_id": "rc1_w2_044_d3_pred_lr3_L50_seed123",
+          "jaccard": 0.8081697297455703,
+          "jaccard_record": 0.8081697297455703,
+          "record_matches": true,
+          "accuracy": 0.8838283828382838,
+          "no_dressing": 0.7831424624809431,
+          "per_video_mean": 0.8528713555331529,
+          "per_phase": {
+            "anesthesia": 0.9797979797979798,
+            "closure": 0.8053097345132744,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7656765676567657,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.379746835443038,
+            "incision": 0.7971698113207547,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7346993677201166
+        },
+        "456": {
+          "exp_id": "rc1_w2_045_d3_pred_lr3_L50_seed456",
+          "jaccard": 0.8369528587556522,
+          "jaccard_record": 0.8369528587556522,
+          "record_matches": true,
+          "accuracy": 0.9003300330033003,
+          "no_dressing": 0.8167227796593718,
+          "per_video_mean": 0.8843682722563115,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8087719298245614,
+            "design": 0.9903846153846154,
+            "disinfection": 0.0,
+            "dissection": 0.7946577629382304,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4358974358974359,
+            "incision": 0.8808290155440415,
+            "irrigation": 0.0
+          },
+          "best_epoch": 3,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6933809988588951
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8250367009198033,
+        "sd": 0.015016658863954896,
+        "range": 0.028783129010081843,
+        "values": [
+          0.8299875142581874,
+          0.8081697297455703,
+          0.8369528587556522
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8950495049504951,
+        "sd": 0.009723379447297856,
+        "range": 0.017161716171617214,
+        "values": [
+          0.900990099009901,
+          0.8838283828382838,
+          0.9003300330033003
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8074502251471779,
+        "sd": 0.021247412516056403,
+        "range": 0.0393429708202756,
+        "values": [
+          0.8224854333012187,
+          0.7831424624809431,
+          0.8167227796593718
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.873267945624559,
+        "sd": 0.01768698183692935,
+        "range": 0.031496916723158686,
+        "values": [
+          0.8825642090842128,
+          0.8528713555331529,
+          0.8843682722563115
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "d3_shuffle": {
+      "name": "d3_shuffle",
+      "key": [
+        "w2",
+        "d3",
+        "shuffle",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8237894494087532,
+        "1.0": 0.7596354795302233,
+        "3.0": 0.829899937859398
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_011_d3_shuffle_lr3_L50_seed42",
+          "jaccard": 0.829899937859398,
+          "jaccard_record": 0.829899937859398,
+          "record_matches": true,
+          "accuracy": 0.8917491749174917,
+          "no_dressing": 0.8084943719470753,
+          "per_video_mean": 0.876410109514129,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7836879432624113,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.7866449511400652,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4146341463414634,
+            "incision": 0.8854166666666666,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7723514974575438
+        },
+        "123": {
+          "exp_id": "rc1_w2_046_d3_shuffle_lr3_L50_seed123",
+          "jaccard": 0.7826926598436945,
+          "jaccard_record": 0.7826926598436945,
+          "record_matches": true,
+          "accuracy": 0.8772277227722772,
+          "no_dressing": 0.7742525475954215,
+          "per_video_mean": 0.8317361637508585,
+          "per_phase": {
+            "anesthesia": 0.9696969696969697,
+            "closure": 0.7854609929078015,
+            "design": 0.9351851851851852,
+            "disinfection": 0.0,
+            "dissection": 0.7638436482084691,
+            "dressing": 0.8333333333333334,
+            "hemostasis": 0.38271604938271603,
+            "incision": 0.8086124401913876,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7054561017362866
+        },
+        "456": {
+          "exp_id": "rc1_w2_047_d3_shuffle_lr3_L50_seed456",
+          "jaccard": 0.8470104990418168,
+          "jaccard_record": 0.8470104990418168,
+          "record_matches": true,
+          "accuracy": 0.9089108910891089,
+          "no_dressing": 0.8284566933265641,
+          "per_video_mean": 0.8805373570365924,
+          "per_phase": {
+            "anesthesia": 0.9591836734693877,
+            "closure": 0.8246527777777778,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.8141891891891891,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.5142857142857142,
+            "incision": 0.8776595744680851,
+            "irrigation": 0.0
+          },
+          "best_epoch": 36,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7367361288329615
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8198676989149698,
+        "sd": 0.03331186685638401,
+        "range": 0.06431783919812228,
+        "values": [
+          0.829899937859398,
+          0.7826926598436945,
+          0.8470104990418168
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8926292629262926,
+        "sd": 0.015859908726899994,
+        "range": 0.03168316831683171,
+        "values": [
+          0.8917491749174917,
+          0.8772277227722772,
+          0.9089108910891089
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8037345376230203,
+        "sd": 0.02741376243249138,
+        "range": 0.05420414573114263,
+        "values": [
+          0.8084943719470753,
+          0.7742525475954215,
+          0.8284566933265641
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.86289454343386,
+        "sd": 0.027062742126038902,
+        "range": 0.04880119328573396,
+        "values": [
+          0.876410109514129,
+          0.8317361637508585,
+          0.8805373570365924
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "d3_rescored": {
+      "name": "d3_rescored",
+      "key": [
+        "w2",
+        "d3",
+        "rescored",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8212895780578504,
+        "1.0": 0.7645379429678575,
+        "3.0": 0.8304965736216835
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_078_d3_rescored_lr3_L50_seed42",
+          "jaccard": 0.8304965736216835,
+          "jaccard_record": 0.8304965736216835,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.823079335891964,
+          "per_video_mean": 0.8819893220599007,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7950530035335689,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.803921568627451,
+            "dressing": 0.875,
+            "hemostasis": 0.44,
+            "incision": 0.918918918918919,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7719193757482162
+        },
+        "123": {
+          "exp_id": "rc1_w2_077_d3_rescored_lr3_L50_seed123",
+          "jaccard": 0.825391508381447,
+          "jaccard_record": 0.825391508381447,
+          "record_matches": true,
+          "accuracy": 0.8798679867986798,
+          "no_dressing": 0.8029567597783548,
+          "per_video_mean": 0.8835991323607045,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7258064516129032,
+            "design": 0.9611650485436893,
+            "disinfection": 0.0,
+            "dissection": 0.7862714508580343,
+            "dressing": 0.96,
+            "hemostasis": 0.37373737373737376,
+            "incision": 0.9707602339181286,
+            "irrigation": 0.0
+          },
+          "best_epoch": 47,
+          "epochs": 50,
+          "best_in_last_tenth": true,
+          "last_jaccard": 0.7145826011557813
+        },
+        "456": {
+          "exp_id": "rc1_w2_070_d3_rescored_lr3_L50_seed456",
+          "jaccard": 0.8380122004164975,
+          "jaccard_record": 0.8380122004164975,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.8179586782636917,
+          "per_video_mean": 0.8848979430867342,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8105263157894737,
+            "design": 0.9903846153846154,
+            "disinfection": 0.0,
+            "dissection": 0.7946577629382304,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.44155844155844154,
+            "incision": 0.8808290155440415,
+            "irrigation": 0.0
+          },
+          "best_epoch": 3,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6881531820655755
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.831300094139876,
+        "sd": 0.006348598331778736,
+        "range": 0.012620692035050451,
+        "values": [
+          0.8304965736216835,
+          0.825391508381447,
+          0.8380122004164975
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.893949394939494,
+        "sd": 0.012194857171002028,
+        "range": 0.021122112211221178,
+        "values": [
+          0.900990099009901,
+          0.8798679867986798,
+          0.900990099009901
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8146649246446702,
+        "sd": 0.010457826114404102,
+        "range": 0.020122576113609236,
+        "values": [
+          0.823079335891964,
+          0.8029567597783548,
+          0.8179586782636917
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8834954658357798,
+        "sd": 0.0014570789720282909,
+        "range": 0.0029086210268335355,
+        "values": [
+          0.8819893220599007,
+          0.8835991323607045,
+          0.8848979430867342
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": true
+    }
+  },
+  "selection": {
+    "rc1": "R-HC",
+    "process": "TO 単独"
+  },
+  "j": {
+    "reselect_same": true,
+    "reselect": {
+      "rc1": "R-HC",
+      "process": "TO 単独"
+    },
+    "control": {
+      "rc1": {
+        "changed_value": "R-HC",
+        "reselected": "R-C",
+        "changes": true
+      },
+      "process": {
+        "changed_value": "TO 単独",
+        "reselected": "gr-L1_D",
+        "changes": true
+      }
+    }
+  },
+  "process": {
+    "TC 単独": {
+      "name": "TC 単独",
+      "key": [
+        "head",
+        "TC"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.6812627305642648,
+        "1.0": 0.7225133916752328,
+        "3.0": 0.7054706750950698
+      },
+      "chosen_scale": 1.0,
+      "n_signals": 0,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_head_002_TC_lr1_L50_seed42",
+          "jaccard": 0.7225133916752328,
+          "jaccard_record": 0.7225133916752328,
+          "record_matches": true,
+          "accuracy": 0.8508250825082508,
+          "no_dressing": 0.7429322902877716,
+          "per_video_mean": 0.7963928233578603,
+          "per_phase": {
+            "anesthesia": 0.9306930693069307,
+            "closure": 0.7371225577264654,
+            "design": 0.9523809523809523,
+            "disinfection": 0.0,
+            "dissection": 0.7796327212020033,
+            "dressing": 0.6,
+            "hemostasis": 0.2903225806451613,
+            "incision": 0.7674418604651163,
+            "irrigation": 0.0
+          },
+          "best_epoch": 7,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6859961917426853
+        },
+        "123": {
+          "exp_id": "rc1_head_007_TC_lr1_L50_seed123",
+          "jaccard": 0.6941047498283476,
+          "jaccard_record": 0.6941047498283476,
+          "record_matches": true,
+          "accuracy": 0.8930693069306931,
+          "no_dressing": 0.8097888747997389,
+          "per_video_mean": 0.7973899796992722,
+          "per_phase": {
+            "anesthesia": 0.9387755102040817,
+            "closure": 0.8047138047138047,
+            "design": 0.9626168224299065,
+            "disinfection": 0.0,
+            "dissection": 0.8131313131313131,
+            "dressing": 0.0,
+            "hemostasis": 0.45714285714285713,
+            "incision": 0.8823529411764706,
+            "irrigation": 0.0
+          },
+          "best_epoch": 15,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.687049910380321
+        },
+        "456": {
+          "exp_id": "rc1_head_008_TC_lr1_L50_seed456",
+          "jaccard": 0.7926710536718475,
+          "jaccard_record": 0.7926710536718475,
+          "record_matches": true,
+          "accuracy": 0.8805280528052806,
+          "no_dressing": 0.7847828959504888,
+          "per_video_mean": 0.8570806411493012,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7557522123893805,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7872,
+            "dressing": 0.84,
+            "hemostasis": 0.32222222222222224,
+            "incision": 0.8829787234042553,
+            "irrigation": 0.0
+          },
+          "best_epoch": 8,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7007883018838665
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.7364297317251426,
+        "sd": 0.05073536689165491,
+        "range": 0.09856630384349996,
+        "values": [
+          0.7225133916752328,
+          0.6941047498283476,
+          0.7926710536718475
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8748074807480748,
+        "sd": 0.021695329745354847,
+        "range": 0.042244224422442245,
+        "values": [
+          0.8508250825082508,
+          0.8930693069306931,
+          0.8805280528052806
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.7791680203459999,
+        "sd": 0.033780110186200855,
+        "range": 0.0668565845119673,
+        "values": [
+          0.7429322902877716,
+          0.8097888747997389,
+          0.7847828959504888
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8169544814021444,
+        "sd": 0.034753850178549324,
+        "range": 0.060687817791440835,
+        "values": [
+          0.7963928233578603,
+          0.7973899796992722,
+          0.8570806411493012
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "TO 単独": {
+      "name": "TO 単独",
+      "key": [
+        "head",
+        "TO"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8361407240389502,
+        "1.0": 0.8444733029374463,
+        "3.0": 0.8520094518539515
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 0,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_head_006_TO_lr3_L50_seed42",
+          "jaccard": 0.8520094518539515,
+          "jaccard_record": 0.8520094518539515,
+          "record_matches": true,
+          "accuracy": 0.9036303630363036,
+          "no_dressing": 0.8273443604962768,
+          "per_video_mean": 0.9067872723665535,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7992895204262878,
+            "design": 0.9903846153846154,
+            "disinfection": 0.0,
+            "dissection": 0.7883096366508688,
+            "dressing": 1.0,
+            "hemostasis": 0.4307692307692308,
+            "incision": 0.9655172413793104,
+            "irrigation": 0.0
+          },
+          "best_epoch": 7,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7080990519151179
+        },
+        "123": {
+          "exp_id": "rc1_head_009_TO_lr3_L50_seed123",
+          "jaccard": 0.8687740548223621,
+          "jaccard_record": 0.8687740548223621,
+          "record_matches": true,
+          "accuracy": 0.9214521452145215,
+          "no_dressing": 0.8469030639594225,
+          "per_video_mean": 0.9143016660645071,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8295254833040422,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.8621908127208481,
+            "dressing": 1.0,
+            "hemostasis": 0.46938775510204084,
+            "incision": 0.9597701149425287,
+            "irrigation": 0.0
+          },
+          "best_epoch": 5,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7068224662803452
+        },
+        "456": {
+          "exp_id": "rc1_head_010_TO_lr3_L50_seed456",
+          "jaccard": 0.8906514896917457,
+          "jaccard_record": 0.8906514896917457,
+          "record_matches": true,
+          "accuracy": 0.9458745874587459,
+          "no_dressing": 0.8724267379737033,
+          "per_video_mean": 0.9178303297928544,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.9040139616055847,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.9046728971962616,
+            "dressing": 1.0,
+            "hemostasis": 0.5227272727272727,
+            "incision": 0.9421965317919075,
+            "irrigation": 0.0
+          },
+          "best_epoch": 6,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7128901186419256
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8704783321226864,
+        "sd": 0.019377311291860898,
+        "range": 0.038642037837794185,
+        "values": [
+          0.8520094518539515,
+          0.8687740548223621,
+          0.8906514896917457
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9236523652365237,
+        "sd": 0.021207884155953205,
+        "range": 0.042244224422442245,
+        "values": [
+          0.9036303630363036,
+          0.9214521452145215,
+          0.9458745874587459
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8488913874764675,
+        "sd": 0.02260686317383769,
+        "range": 0.045082377477426494,
+        "values": [
+          0.8273443604962768,
+          0.8469030639594225,
+          0.8724267379737033
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.9129730894079717,
+        "sd": 0.0056401344203274775,
+        "range": 0.01104305742630085,
+        "values": [
+          0.9067872723665535,
+          0.9143016660645071,
+          0.9178303297928544
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L1_empty": {
+      "name": "gr-L1_empty",
+      "key": [
+        "w2",
+        "gr",
+        "empty",
+        "1",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.836097335526163,
+        "1.0": 0.7705886116083519,
+        "3.0": 0.8374435492535731
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_014_gr-L1_empty_lr3_L50_seed42",
+          "jaccard": 0.8374435492535731,
+          "jaccard_record": 0.8374435492535731,
+          "record_matches": true,
+          "accuracy": 0.8983498349834983,
+          "no_dressing": 0.8172952519069465,
+          "per_video_mean": 0.8814613983653086,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7975133214920072,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.7906602254428341,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.43661971830985913,
+            "incision": 0.8983957219251337,
+            "irrigation": 0.0
+          },
+          "best_epoch": 11,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7147463762150991
+        },
+        "123": {
+          "exp_id": "rc1_w2_048_gr-L1_empty_lr3_L50_seed123",
+          "jaccard": 0.8319238934448896,
+          "jaccard_record": 0.8319238934448896,
+          "record_matches": true,
+          "accuracy": 0.9056105610561056,
+          "no_dressing": 0.8108556534634824,
+          "per_video_mean": 0.8785551269232847,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8268551236749117,
+            "design": 1.0,
+            "disinfection": 0.0,
+            "dissection": 0.8092868988391376,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4,
+            "incision": 0.8391959798994975,
+            "irrigation": 0.0
+          },
+          "best_epoch": 49,
+          "epochs": 50,
+          "best_in_last_tenth": true,
+          "last_jaccard": 0.6512291886686693
+        },
+        "456": {
+          "exp_id": "rc1_w2_049_gr-L1_empty_lr3_L50_seed456",
+          "jaccard": 0.8472582532653518,
+          "jaccard_record": 0.8472582532653518,
+          "record_matches": true,
+          "accuracy": 0.932013201320132,
+          "no_dressing": 0.8426346288095771,
+          "per_video_mean": 0.8897288647510773,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.888695652173913,
+            "design": 0.9903846153846154,
+            "disinfection": 0.0,
+            "dissection": 0.8727272727272727,
+            "dressing": 0.875,
+            "hemostasis": 0.4358974358974359,
+            "incision": 0.8783068783068783,
+            "irrigation": 0.0
+          },
+          "best_epoch": 10,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7117047122278695
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8388752319879381,
+        "sd": 0.007766784042624097,
+        "range": 0.015334359820462162,
+        "values": [
+          0.8374435492535731,
+          0.8319238934448896,
+          0.8472582532653518
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.911991199119912,
+        "sd": 0.017715528918284422,
+        "range": 0.03366336633663369,
+        "values": [
+          0.8983498349834983,
+          0.9056105610561056,
+          0.932013201320132
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.823595178060002,
+        "sd": 0.016800077995723327,
+        "range": 0.03177897534609464,
+        "values": [
+          0.8172952519069465,
+          0.8108556534634824,
+          0.8426346288095771
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8832484633465568,
+        "sd": 0.0057972670454674875,
+        "range": 0.011173737827792518,
+        "values": [
+          0.8814613983653086,
+          0.8785551269232847,
+          0.8897288647510773
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": true
+    },
+    "gr-L1_D": {
+      "name": "gr-L1_D",
+      "key": [
+        "w2",
+        "gr",
+        "D",
+        "1",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8299430363506625,
+        "1.0": 0.766766186514584,
+        "3.0": 0.8255474501735254
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_015_gr-L1_D_lr0.333333_L50_seed42",
+          "jaccard": 0.8299430363506625,
+          "jaccard_record": 0.8299430363506625,
+          "record_matches": true,
+          "accuracy": 0.9016501650165016,
+          "no_dressing": 0.8224335424091063,
+          "per_video_mean": 0.88984497520437,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7985865724381626,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7929936305732485,
+            "dressing": 0.875,
+            "hemostasis": 0.417910447761194,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7088297480472192
+        },
+        "123": {
+          "exp_id": "rc1_w2_050_gr-L1_D_lr0.333333_L50_seed123",
+          "jaccard": 0.8326599719766374,
+          "jaccard_record": 0.8326599719766374,
+          "record_matches": true,
+          "accuracy": 0.8976897689768977,
+          "no_dressing": 0.8117144117505214,
+          "per_video_mean": 0.8894479950345401,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8024691358024691,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7791798107255521,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.39705882352941174,
+            "incision": 0.9310344827586207,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6999392766113284
+        },
+        "456": {
+          "exp_id": "rc1_w2_051_gr-L1_D_lr0.333333_L50_seed456",
+          "jaccard": 0.8672250289230848,
+          "jaccard_record": 0.8672250289230848,
+          "record_matches": true,
+          "accuracy": 0.9333333333333333,
+          "no_dressing": 0.8520403115213767,
+          "per_video_mean": 0.9041823229211176,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8830715532286213,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.8596491228070176,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4714285714285714,
+            "incision": 0.9371428571428572,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7176537552493036
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.843276012416795,
+        "sd": 0.020784897847062743,
+        "range": 0.03728199257242237,
+        "values": [
+          0.8299430363506625,
+          0.8326599719766374,
+          0.8672250289230848
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9108910891089108,
+        "sd": 0.01953616975174753,
+        "range": 0.035643564356435675,
+        "values": [
+          0.9016501650165016,
+          0.8976897689768977,
+          0.9333333333333333
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8287294218936682,
+        "sd": 0.020887152078379725,
+        "range": 0.04032589977085532,
+        "values": [
+          0.8224335424091063,
+          0.8117144117505214,
+          0.8520403115213767
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8944917643866758,
+        "sd": 0.008394616837348195,
+        "range": 0.01473432788657747,
+        "values": [
+          0.88984497520437,
+          0.8894479950345401,
+          0.9041823229211176
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L1_DGH-U": {
+      "name": "gr-L1_DGH-U",
+      "key": [
+        "w2",
+        "gr",
+        "DGH-U",
+        "1",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8419238040105331,
+        "1.0": 0.7743208355960551,
+        "3.0": 0.7334971191910735
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_017_gr-L1_DGH-U_lr0.333333_L50_seed42",
+          "jaccard": 0.8419238040105331,
+          "jaccard_record": 0.8419238040105331,
+          "record_matches": true,
+          "accuracy": 0.9016501650165016,
+          "no_dressing": 0.8225222157900663,
+          "per_video_mean": 0.8924597537505046,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.799645390070922,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7892234548335975,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4307692307692308,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7238879328232982
+        },
+        "123": {
+          "exp_id": "rc1_w2_052_gr-L1_DGH-U_lr0.333333_L50_seed123",
+          "jaccard": 0.8168022908027927,
+          "jaccard_record": 0.8168022908027927,
+          "record_matches": true,
+          "accuracy": 0.8844884488448845,
+          "no_dressing": 0.7862693392699248,
+          "per_video_mean": 0.8774182550773935,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7785714285714286,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7522522522522522,
+            "dressing": 1.0,
+            "hemostasis": 0.3114754098360656,
+            "incision": 0.9147727272727273,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6995311078540828
+        },
+        "456": {
+          "exp_id": "rc1_w2_053_gr-L1_DGH-U_lr0.333333_L50_seed456",
+          "jaccard": 0.8382288329278625,
+          "jaccard_record": 0.8382288329278625,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.811266971749173,
+          "per_video_mean": 0.8823017043618503,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8053097345132744,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7983739837398374,
+            "dressing": 1.0,
+            "hemostasis": 0.39436619718309857,
+            "incision": 0.9086021505376344,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7089538765015514
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8323183092470628,
+        "sd": 0.013563676643802775,
+        "range": 0.025121513207740476,
+        "values": [
+          0.8419238040105331,
+          0.8168022908027927,
+          0.8382288329278625
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8957095709570958,
+        "sd": 0.009723379447297821,
+        "range": 0.017161716171617103,
+        "values": [
+          0.9016501650165016,
+          0.8844884488448845,
+          0.900990099009901
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8066861756030548,
+        "sd": 0.018555471807404307,
+        "range": 0.03625287652014153,
+        "values": [
+          0.8225222157900663,
+          0.7862693392699248,
+          0.811266971749173
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8840599043965828,
+        "sd": 0.00767333832858299,
+        "range": 0.015041498673111109,
+        "values": [
+          0.8924597537505046,
+          0.8774182550773935,
+          0.8823017043618503
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L1_DGH": {
+      "name": "gr-L1_DGH",
+      "key": [
+        "w2",
+        "gr",
+        "DGH",
+        "1",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8386919528528506,
+        "1.0": 0.771772289818783,
+        "3.0": 0.7878451964384443
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_021_gr-L1_DGH_lr0.333333_L50_seed42",
+          "jaccard": 0.8386919528528506,
+          "jaccard_record": 0.8386919528528506,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.81875172277277,
+          "per_video_mean": 0.8895089433785774,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7960992907801419,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7942583732057417,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4117647058823529,
+            "incision": 0.949438202247191,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6962390073281871
+        },
+        "123": {
+          "exp_id": "rc1_w2_054_gr-L1_DGH_lr0.333333_L50_seed123",
+          "jaccard": 0.8140380515518133,
+          "jaccard_record": 0.8140380515518133,
+          "record_matches": true,
+          "accuracy": 0.8858085808580858,
+          "no_dressing": 0.7899888379215598,
+          "per_video_mean": 0.8769596237884251,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7854609929078015,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7522658610271903,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.32786885245901637,
+            "incision": 0.9137931034482759,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7019421465384975
+        },
+        "456": {
+          "exp_id": "rc1_w2_055_gr-L1_DGH_lr0.333333_L50_seed456",
+          "jaccard": 0.8511508426534096,
+          "jaccard_record": 0.8511508426534096,
+          "record_matches": true,
+          "accuracy": 0.9042904290429042,
+          "no_dressing": 0.8263426497623111,
+          "per_video_mean": 0.8923524434406634,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8180212014134276,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7891373801916933,
+            "dressing": 1.0,
+            "hemostasis": 0.47692307692307695,
+            "incision": 0.9034090909090909,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7170885104741388
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8346269490193577,
+        "sd": 0.018887376947644526,
+        "range": 0.037112791101596265,
+        "values": [
+          0.8386919528528506,
+          0.8140380515518133,
+          0.8511508426534096
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.897029702970297,
+        "sd": 0.009856887473972332,
+        "range": 0.01848184818481846,
+        "values": [
+          0.900990099009901,
+          0.8858085808580858,
+          0.9042904290429042
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8116944034855469,
+        "sd": 0.01917691908205132,
+        "range": 0.03635381184075126,
+        "values": [
+          0.81875172277277,
+          0.7899888379215598,
+          0.8263426497623111
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8862736702025553,
+        "sd": 0.008190541410932504,
+        "range": 0.015392819652238376,
+        "values": [
+          0.8895089433785774,
+          0.8769596237884251,
+          0.8923524434406634
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L1_DGH-S": {
+      "name": "gr-L1_DGH-S",
+      "key": [
+        "w2",
+        "gr",
+        "DGH-S",
+        "1",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8183610359797735,
+        "1.0": 0.7600001534357294,
+        "3.0": 0.7714363231506267
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_024_gr-L1_DGH-S_lr0.333333_L50_seed42",
+          "jaccard": 0.8183610359797735,
+          "jaccard_record": 0.8183610359797735,
+          "record_matches": true,
+          "accuracy": 0.9003300330033003,
+          "no_dressing": 0.8228100975319581,
+          "per_video_mean": 0.8840222619273395,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.795774647887324,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7917329093799682,
+            "dressing": 0.7916666666666666,
+            "hemostasis": 0.42424242424242425,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7035818542084432
+        },
+        "123": {
+          "exp_id": "rc1_w2_056_gr-L1_DGH-S_lr0.333333_L50_seed123",
+          "jaccard": 0.8206030476381747,
+          "jaccard_record": 0.8206030476381747,
+          "record_matches": true,
+          "accuracy": 0.8910891089108911,
+          "no_dressing": 0.7976480000223151,
+          "per_video_mean": 0.8822052086466898,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7943262411347518,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7614678899082569,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.3442622950819672,
+            "incision": 0.9252873563218391,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6913681268903166
+        },
+        "456": {
+          "exp_id": "rc1_w2_057_gr-L1_DGH-S_lr0.333333_L50_seed456",
+          "jaccard": 0.856358922791746,
+          "jaccard_record": 0.856358922791746,
+          "record_matches": true,
+          "accuracy": 0.9108910891089109,
+          "no_dressing": 0.8324187432570369,
+          "per_video_mean": 0.8953475579762142,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8342151675485009,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.801948051948052,
+            "dressing": 1.0,
+            "hemostasis": 0.484375,
+            "incision": 0.9034090909090909,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.707869205365728
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.831774335469898,
+        "sd": 0.021320368299076718,
+        "range": 0.03799788681197247,
+        "values": [
+          0.8183610359797735,
+          0.8206030476381747,
+          0.856358922791746
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9007700770077007,
+        "sd": 0.009908321451439132,
+        "range": 0.01980198019801982,
+        "values": [
+          0.9003300330033003,
+          0.8910891089108911,
+          0.9108910891089109
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8176256136037701,
+        "sd": 0.017955787408937798,
+        "range": 0.034770743234721846,
+        "values": [
+          0.8228100975319581,
+          0.7976480000223151,
+          0.8324187432570369
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8871916761834145,
+        "sd": 0.007121392175675446,
+        "range": 0.013142349329524405,
+        "values": [
+          0.8840222619273395,
+          0.8822052086466898,
+          0.8953475579762142
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L2_empty": {
+      "name": "gr-L2_empty",
+      "key": [
+        "w2",
+        "gr",
+        "empty",
+        "2",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.836097335526163,
+        "1.0": 0.7705886116083519,
+        "3.0": 0.8374435492535731
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_029_gr-L2_empty_lr3_L50_seed42",
+          "jaccard": 0.8374435492535731,
+          "jaccard_record": 0.8374435492535731,
+          "record_matches": true,
+          "accuracy": 0.8983498349834983,
+          "no_dressing": 0.8172952519069465,
+          "per_video_mean": 0.8814613983653086,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7975133214920072,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.7906602254428341,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.43661971830985913,
+            "incision": 0.8983957219251337,
+            "irrigation": 0.0
+          },
+          "best_epoch": 11,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7147463762150991
+        },
+        "123": {
+          "exp_id": "rc1_w2_058_gr-L2_empty_lr3_L50_seed123",
+          "jaccard": 0.8319238934448896,
+          "jaccard_record": 0.8319238934448896,
+          "record_matches": true,
+          "accuracy": 0.9056105610561056,
+          "no_dressing": 0.8108556534634824,
+          "per_video_mean": 0.8785551269232847,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8268551236749117,
+            "design": 1.0,
+            "disinfection": 0.0,
+            "dissection": 0.8092868988391376,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4,
+            "incision": 0.8391959798994975,
+            "irrigation": 0.0
+          },
+          "best_epoch": 49,
+          "epochs": 50,
+          "best_in_last_tenth": true,
+          "last_jaccard": 0.6512291886686693
+        },
+        "456": {
+          "exp_id": "rc1_w2_059_gr-L2_empty_lr3_L50_seed456",
+          "jaccard": 0.8472582532653518,
+          "jaccard_record": 0.8472582532653518,
+          "record_matches": true,
+          "accuracy": 0.932013201320132,
+          "no_dressing": 0.8426346288095771,
+          "per_video_mean": 0.8897288647510773,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.888695652173913,
+            "design": 0.9903846153846154,
+            "disinfection": 0.0,
+            "dissection": 0.8727272727272727,
+            "dressing": 0.875,
+            "hemostasis": 0.4358974358974359,
+            "incision": 0.8783068783068783,
+            "irrigation": 0.0
+          },
+          "best_epoch": 10,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7117047122278695
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8388752319879381,
+        "sd": 0.007766784042624097,
+        "range": 0.015334359820462162,
+        "values": [
+          0.8374435492535731,
+          0.8319238934448896,
+          0.8472582532653518
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.911991199119912,
+        "sd": 0.017715528918284422,
+        "range": 0.03366336633663369,
+        "values": [
+          0.8983498349834983,
+          0.9056105610561056,
+          0.932013201320132
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.823595178060002,
+        "sd": 0.016800077995723327,
+        "range": 0.03177897534609464,
+        "values": [
+          0.8172952519069465,
+          0.8108556534634824,
+          0.8426346288095771
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8832484633465568,
+        "sd": 0.0057972670454674875,
+        "range": 0.011173737827792518,
+        "values": [
+          0.8814613983653086,
+          0.8785551269232847,
+          0.8897288647510773
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": true
+    },
+    "gr-L2_D": {
+      "name": "gr-L2_D",
+      "key": [
+        "w2",
+        "gr",
+        "D",
+        "2",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8299430363506625,
+        "1.0": 0.766766186514584,
+        "3.0": 0.8255474501735254
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_030_gr-L2_D_lr0.333333_L50_seed42",
+          "jaccard": 0.8299430363506625,
+          "jaccard_record": 0.8299430363506625,
+          "record_matches": true,
+          "accuracy": 0.9016501650165016,
+          "no_dressing": 0.8224335424091063,
+          "per_video_mean": 0.88984497520437,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7985865724381626,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7929936305732485,
+            "dressing": 0.875,
+            "hemostasis": 0.417910447761194,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7088297480472192
+        },
+        "123": {
+          "exp_id": "rc1_w2_060_gr-L2_D_lr0.333333_L50_seed123",
+          "jaccard": 0.8326599719766374,
+          "jaccard_record": 0.8326599719766374,
+          "record_matches": true,
+          "accuracy": 0.8976897689768977,
+          "no_dressing": 0.8117144117505214,
+          "per_video_mean": 0.8894479950345401,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8024691358024691,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7791798107255521,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.39705882352941174,
+            "incision": 0.9310344827586207,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6999392766113284
+        },
+        "456": {
+          "exp_id": "rc1_w2_061_gr-L2_D_lr0.333333_L50_seed456",
+          "jaccard": 0.8672250289230848,
+          "jaccard_record": 0.8672250289230848,
+          "record_matches": true,
+          "accuracy": 0.9333333333333333,
+          "no_dressing": 0.8520403115213767,
+          "per_video_mean": 0.9041823229211176,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8830715532286213,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.8596491228070176,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4714285714285714,
+            "incision": 0.9371428571428572,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7176537552493036
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.843276012416795,
+        "sd": 0.020784897847062743,
+        "range": 0.03728199257242237,
+        "values": [
+          0.8299430363506625,
+          0.8326599719766374,
+          0.8672250289230848
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9108910891089108,
+        "sd": 0.01953616975174753,
+        "range": 0.035643564356435675,
+        "values": [
+          0.9016501650165016,
+          0.8976897689768977,
+          0.9333333333333333
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8287294218936682,
+        "sd": 0.020887152078379725,
+        "range": 0.04032589977085532,
+        "values": [
+          0.8224335424091063,
+          0.8117144117505214,
+          0.8520403115213767
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8944917643866758,
+        "sd": 0.008394616837348195,
+        "range": 0.01473432788657747,
+        "values": [
+          0.88984497520437,
+          0.8894479950345401,
+          0.9041823229211176
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L2_DGH-U": {
+      "name": "gr-L2_DGH-U",
+      "key": [
+        "w2",
+        "gr",
+        "DGH-U",
+        "2",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8398752965138659,
+        "1.0": 0.7757247626029101,
+        "3.0": 0.7865869851458586
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_033_gr-L2_DGH-U_lr0.333333_L50_seed42",
+          "jaccard": 0.8398752965138659,
+          "jaccard_record": 0.8398752965138659,
+          "record_matches": true,
+          "accuracy": 0.8996699669966997,
+          "no_dressing": 0.8201322903772882,
+          "per_video_mean": 0.8913743268647468,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7943262411347518,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7867298578199052,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.42424242424242425,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.624529897662835
+        },
+        "123": {
+          "exp_id": "rc1_w2_062_gr-L2_DGH-U_lr0.333333_L50_seed123",
+          "jaccard": 0.8232378226630935,
+          "jaccard_record": 0.8232378226630935,
+          "record_matches": true,
+          "accuracy": 0.8884488448844885,
+          "no_dressing": 0.793777459773609,
+          "per_video_mean": 0.886037281284935,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7797513321492007,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.756838905775076,
+            "dressing": 1.0,
+            "hemostasis": 0.31666666666666665,
+            "incision": 0.9488636363636364,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6978241008694697
+        },
+        "456": {
+          "exp_id": "rc1_w2_063_gr-L2_DGH-U_lr0.333333_L50_seed456",
+          "jaccard": 0.8405896486999237,
+          "jaccard_record": 0.8405896486999237,
+          "record_matches": true,
+          "accuracy": 0.9003300330033003,
+          "no_dressing": 0.8140212568165777,
+          "per_video_mean": 0.8848308267174758,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8014184397163121,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7948303715670436,
+            "dressing": 1.0,
+            "hemostasis": 0.4084507042253521,
+            "incision": 0.9184782608695652,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6867967231600252
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8345675892922944,
+        "sd": 0.009818364612579145,
+        "range": 0.017351826036830165,
+        "values": [
+          0.8398752965138659,
+          0.8232378226630935,
+          0.8405896486999237
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8961496149614961,
+        "sd": 0.006677223720789179,
+        "range": 0.01188118811881178,
+        "values": [
+          0.8996699669966997,
+          0.8884488448844885,
+          0.9003300330033003
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8093103356558249,
+        "sd": 0.013794522741808672,
+        "range": 0.026354830603679158,
+        "values": [
+          0.8201322903772882,
+          0.793777459773609,
+          0.8140212568165777
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8874141449557191,
+        "sd": 0.0034822641657803613,
+        "range": 0.006543500147271009,
+        "values": [
+          0.8913743268647468,
+          0.886037281284935,
+          0.8848308267174758
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L2_DGH": {
+      "name": "gr-L2_DGH",
+      "key": [
+        "w2",
+        "gr",
+        "DGH",
+        "2",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8419238040105331,
+        "1.0": 0.7743208355960551,
+        "3.0": 0.7231028085916955
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_036_gr-L2_DGH_lr0.333333_L50_seed42",
+          "jaccard": 0.8419238040105331,
+          "jaccard_record": 0.8419238040105331,
+          "record_matches": true,
+          "accuracy": 0.9016501650165016,
+          "no_dressing": 0.8225222157900663,
+          "per_video_mean": 0.8924597537505046,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.799645390070922,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7892234548335975,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4307692307692308,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6834127677550724
+        },
+        "123": {
+          "exp_id": "rc1_w2_064_gr-L2_DGH_lr0.333333_L50_seed123",
+          "jaccard": 0.8123772253105864,
+          "jaccard_record": 0.8123772253105864,
+          "record_matches": true,
+          "accuracy": 0.8831683168316832,
+          "no_dressing": 0.7880512073067952,
+          "per_video_mean": 0.8760589071399677,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7779751332149201,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7481259370314842,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.32786885245901637,
+            "incision": 0.9137931034482759,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6986162644728833
+        },
+        "456": {
+          "exp_id": "rc1_w2_065_gr-L2_DGH_lr0.333333_L50_seed456",
+          "jaccard": 0.8355042388029877,
+          "jaccard_record": 0.8355042388029877,
+          "record_matches": true,
+          "accuracy": 0.8957095709570957,
+          "no_dressing": 0.8080882786034858,
+          "per_video_mean": 0.8805963084037145,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7925531914893617,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7834394904458599,
+            "dressing": 1.0,
+            "hemostasis": 0.40298507462686567,
+            "incision": 0.9086021505376344,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7286940685312127
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8299350893747025,
+        "sd": 0.015540645007011904,
+        "range": 0.0295465786999467,
+        "values": [
+          0.8419238040105331,
+          0.8123772253105864,
+          0.8355042388029877
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8935093509350936,
+        "sd": 0.009435327455397817,
+        "range": 0.01848184818481846,
+        "values": [
+          0.9016501650165016,
+          0.8831683168316832,
+          0.8957095709570957
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8062205672334491,
+        "sd": 0.01731123524722486,
+        "range": 0.034471008483271115,
+        "values": [
+          0.8225222157900663,
+          0.7880512073067952,
+          0.8080882786034858
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8830383230980624,
+        "sd": 0.008468737757844874,
+        "range": 0.016400846610536868,
+        "values": [
+          0.8924597537505046,
+          0.8760589071399677,
+          0.8805963084037145
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "gr-L2_DGH-S": {
+      "name": "gr-L2_DGH-S",
+      "key": [
+        "w2",
+        "gr",
+        "DGH-S",
+        "2",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8191139056402064,
+        "1.0": 0.7607684608120636,
+        "3.0": 0.7496241712384977
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_039_gr-L2_DGH-S_lr0.333333_L50_seed42",
+          "jaccard": 0.8191139056402064,
+          "jaccard_record": 0.8191139056402064,
+          "record_matches": true,
+          "accuracy": 0.9003300330033003,
+          "no_dressing": 0.8236884454691294,
+          "per_video_mean": 0.8843673096705873,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.795774647887324,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7904761904761904,
+            "dressing": 0.7916666666666666,
+            "hemostasis": 0.4307692307692308,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6966828066481819
+        },
+        "123": {
+          "exp_id": "rc1_w2_066_gr-L2_DGH-S_lr0.333333_L50_seed123",
+          "jaccard": 0.819082145325865,
+          "jaccard_record": 0.819082145325865,
+          "record_matches": true,
+          "accuracy": 0.8910891089108911,
+          "no_dressing": 0.7958736139912869,
+          "per_video_mean": 0.882321654807825,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7943262411347518,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7614678899082569,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.32786885245901637,
+            "incision": 0.9310344827586207,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6923135721842678
+        },
+        "456": {
+          "exp_id": "rc1_w2_067_gr-L2_DGH-S_lr0.333333_L50_seed456",
+          "jaccard": 0.8503948835331651,
+          "jaccard_record": 0.8503948835331651,
+          "record_matches": true,
+          "accuracy": 0.9082508250825082,
+          "no_dressing": 0.825460697455359,
+          "per_video_mean": 0.891533498743168,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8212389380530973,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.802610114192496,
+            "dressing": 1.0,
+            "hemostasis": 0.4393939393939394,
+            "incision": 0.9285714285714286,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7065562157570996
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8295303114997455,
+        "sd": 0.018069256398167245,
+        "range": 0.03131273820730007,
+        "values": [
+          0.8191139056402064,
+          0.819082145325865,
+          0.8503948835331651
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8998899889988999,
+        "sd": 0.008589316301845134,
+        "range": 0.017161716171617103,
+        "values": [
+          0.9003300330033003,
+          0.8910891089108911,
+          0.9082508250825082
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8150075856385918,
+        "sd": 0.016594181887805575,
+        "range": 0.029587083464072128,
+        "values": [
+          0.8236884454691294,
+          0.7958736139912869,
+          0.825460697455359
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8860741544071935,
+        "sd": 0.004837303627894268,
+        "range": 0.009211843935343023,
+        "values": [
+          0.8843673096705873,
+          0.882321654807825,
+          0.891533498743168
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "d3_rescored": {
+      "name": "d3_rescored",
+      "key": [
+        "w2",
+        "d3",
+        "rescored",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8212895780578504,
+        "1.0": 0.7645379429678575,
+        "3.0": 0.8304965736216835
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_112_d3_rescored_lr3_L100_seed42",
+          "jaccard": 0.8304965736216835,
+          "jaccard_record": 0.8304965736216835,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.823079335891964,
+          "per_video_mean": 0.8819893220599007,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7950530035335689,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.803921568627451,
+            "dressing": 0.875,
+            "hemostasis": 0.44,
+            "incision": 0.918918918918919,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6699671132530237
+        },
+        "123": {
+          "exp_id": "rc1_w2_079_d3_rescored_lr3_L100_seed123",
+          "jaccard": 0.8484440673980973,
+          "jaccard_record": 0.8484440673980973,
+          "record_matches": true,
+          "accuracy": 0.8877887788778878,
+          "no_dressing": 0.8231847452977802,
+          "per_video_mean": 0.8876152961171824,
+          "per_phase": {
+            "anesthesia": 0.97,
+            "closure": 0.7553571428571428,
+            "design": 0.9519230769230769,
+            "disinfection": 0.0,
+            "dissection": 0.7594553706505295,
+            "dressing": 1.0,
+            "hemostasis": 0.5423728813559322,
+            "incision": 0.96,
+            "irrigation": 0.0
+          },
+          "best_epoch": 52,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7224519681806088
+        },
+        "456": {
+          "exp_id": "rc1_w2_114_d3_rescored_lr3_L100_seed456",
+          "jaccard": 0.846382616110821,
+          "jaccard_record": 0.846382616110821,
+          "record_matches": true,
+          "accuracy": 0.9089108910891089,
+          "no_dressing": 0.8277241632404021,
+          "per_video_mean": 0.8899396754582112,
+          "per_phase": {
+            "anesthesia": 0.9693877551020408,
+            "closure": 0.8248686514886164,
+            "design": 0.9903846153846154,
+            "disinfection": 0.0,
+            "dissection": 0.8060200668896321,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4714285714285714,
+            "incision": 0.9042553191489362,
+            "irrigation": 0.0
+          },
+          "best_epoch": 86,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7572232271953977
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8417744190435338,
+        "sd": 0.009821137580332427,
+        "range": 0.017947493776413803,
+        "values": [
+          0.8304965736216835,
+          0.8484440673980973,
+          0.846382616110821
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8992299229922992,
+        "sd": 0.010670500024626776,
+        "range": 0.021122112211221178,
+        "values": [
+          0.900990099009901,
+          0.8877887788778878,
+          0.9089108910891089
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.824662748143382,
+        "sd": 0.0026517870545926373,
+        "range": 0.004644827348438074,
+        "values": [
+          0.823079335891964,
+          0.8231847452977802,
+          0.8277241632404021
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.886514764545098,
+        "sd": 0.004087836480997333,
+        "range": 0.007950353398310517,
+        "values": [
+          0.8819893220599007,
+          0.8876152961171824,
+          0.8899396754582112
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "d3_empty": {
+      "name": "d3_empty",
+      "key": [
+        "w2",
+        "d3",
+        "empty",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.836097335526163,
+        "1.0": 0.7701583296247431,
+        "3.0": 0.8432890853521797
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_090_d3_empty_lr3_L100_seed42",
+          "jaccard": 0.8432890853521797,
+          "jaccard_record": 0.8432890853521797,
+          "record_matches": true,
+          "accuracy": 0.9036303630363036,
+          "no_dressing": 0.817170599577543,
+          "per_video_mean": 0.8881992218315298,
+          "per_phase": {
+            "anesthesia": 0.9591836734693877,
+            "closure": 0.7964601769911505,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.830820770519263,
+            "dressing": 1.0,
+            "hemostasis": 0.40860215053763443,
+            "incision": 0.9273743016759777,
+            "irrigation": 0.0
+          },
+          "best_epoch": 85,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7280348074558861
+        },
+        "123": {
+          "exp_id": "rc1_w2_091_d3_empty_lr3_L100_seed123",
+          "jaccard": 0.800233846074076,
+          "jaccard_record": 0.800233846074076,
+          "record_matches": true,
+          "accuracy": 0.8759075907590759,
+          "no_dressing": 0.7738839315308664,
+          "per_video_mean": 0.8500866578778542,
+          "per_phase": {
+            "anesthesia": 0.9696969696969697,
+            "closure": 0.7659574468085106,
+            "design": 0.9619047619047619,
+            "disinfection": 0.0,
+            "dissection": 0.7757774140752864,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.3333333333333333,
+            "incision": 0.8366336633663366,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7020023430502523
+        },
+        "456": {
+          "exp_id": "rc1_w2_080_d3_empty_lr3_L100_seed456",
+          "jaccard": 0.8376786461778137,
+          "jaccard_record": 0.8376786461778137,
+          "record_matches": true,
+          "accuracy": 0.8983498349834983,
+          "no_dressing": 0.8106250872074493,
+          "per_video_mean": 0.8831194259881542,
+          "per_phase": {
+            "anesthesia": 0.9595959595959596,
+            "closure": 0.8351063829787234,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.8375912408759124,
+            "dressing": 1.0,
+            "hemostasis": 0.3375796178343949,
+            "incision": 0.9132947976878613,
+            "irrigation": 0.0
+          },
+          "best_epoch": 71,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7448540722102662
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8270671925346899,
+        "sd": 0.023407063434758693,
+        "range": 0.04305523927810373,
+        "values": [
+          0.8432890853521797,
+          0.800233846074076,
+          0.8376786461778137
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8926292629262926,
+        "sd": 0.014720113252961705,
+        "range": 0.027722772277227747,
+        "values": [
+          0.9036303630363036,
+          0.8759075907590759,
+          0.8983498349834983
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8005598727719528,
+        "sd": 0.023332709098392034,
+        "range": 0.04328666804667658,
+        "values": [
+          0.817170599577543,
+          0.7738839315308664,
+          0.8106250872074493
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.873801768565846,
+        "sd": 0.02069434554800835,
+        "range": 0.03811256395367557,
+        "values": [
+          0.8881992218315298,
+          0.8500866578778542,
+          0.8831194259881542
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "d3_pred": {
+      "name": "d3_pred",
+      "key": [
+        "w2",
+        "d3",
+        "pred",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8212895780578504,
+        "1.0": 0.7645379429678575,
+        "3.0": 0.8299875142581874
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_097_d3_pred_lr3_L100_seed42",
+          "jaccard": 0.8299875142581874,
+          "jaccard_record": 0.8299875142581874,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.8224854333012187,
+          "per_video_mean": 0.8825642090842128,
+          "per_phase": {
+            "anesthesia": 1.0,
+            "closure": 0.7950530035335689,
+            "design": 0.9805825242718447,
+            "disinfection": 0.0,
+            "dissection": 0.8029315960912052,
+            "dressing": 0.875,
+            "hemostasis": 0.43243243243243246,
+            "incision": 0.9239130434782609,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7039438935368898
+        },
+        "123": {
+          "exp_id": "rc1_w2_100_d3_pred_lr3_L100_seed123",
+          "jaccard": 0.8081697297455703,
+          "jaccard_record": 0.8081697297455703,
+          "record_matches": true,
+          "accuracy": 0.8838283828382838,
+          "no_dressing": 0.7831424624809431,
+          "per_video_mean": 0.8528713555331529,
+          "per_phase": {
+            "anesthesia": 0.9797979797979798,
+            "closure": 0.8053097345132744,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7656765676567657,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.379746835443038,
+            "incision": 0.7971698113207547,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7222113315056264
+        },
+        "456": {
+          "exp_id": "rc1_w2_103_d3_pred_lr3_L100_seed456",
+          "jaccard": 0.8369528587556522,
+          "jaccard_record": 0.8369528587556522,
+          "record_matches": true,
+          "accuracy": 0.9003300330033003,
+          "no_dressing": 0.8167227796593718,
+          "per_video_mean": 0.8843682722563115,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8087719298245614,
+            "design": 0.9903846153846154,
+            "disinfection": 0.0,
+            "dissection": 0.7946577629382304,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4358974358974359,
+            "incision": 0.8808290155440415,
+            "irrigation": 0.0
+          },
+          "best_epoch": 3,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6987490878988457
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8250367009198033,
+        "sd": 0.015016658863954896,
+        "range": 0.028783129010081843,
+        "values": [
+          0.8299875142581874,
+          0.8081697297455703,
+          0.8369528587556522
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8950495049504951,
+        "sd": 0.009723379447297856,
+        "range": 0.017161716171617214,
+        "values": [
+          0.900990099009901,
+          0.8838283828382838,
+          0.9003300330033003
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8074502251471779,
+        "sd": 0.021247412516056403,
+        "range": 0.0393429708202756,
+        "values": [
+          0.8224854333012187,
+          0.7831424624809431,
+          0.8167227796593718
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.873267945624559,
+        "sd": 0.01768698183692935,
+        "range": 0.031496916723158686,
+        "values": [
+          0.8825642090842128,
+          0.8528713555331529,
+          0.8843682722563115
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "d3_shuffle": {
+      "name": "d3_shuffle",
+      "key": [
+        "w2",
+        "d3",
+        "shuffle",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8237894494087532,
+        "1.0": 0.7596354795302233,
+        "3.0": 0.8329907673940502
+      },
+      "chosen_scale": 3.0,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_104_d3_shuffle_lr3_L100_seed42",
+          "jaccard": 0.8329907673940502,
+          "jaccard_record": 0.8329907673940502,
+          "record_matches": true,
+          "accuracy": 0.9003300330033003,
+          "no_dressing": 0.8051558952930588,
+          "per_video_mean": 0.865253891320509,
+          "per_phase": {
+            "anesthesia": 0.8877551020408163,
+            "closure": 0.8081705150976909,
+            "design": 0.9528301886792453,
+            "disinfection": 0.0,
+            "dissection": 0.8048780487804879,
+            "dressing": 1.0,
+            "hemostasis": 0.4794520547945205,
+            "incision": 0.8978494623655914,
+            "irrigation": 0.0
+          },
+          "best_epoch": 53,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.669401651964674
+        },
+        "123": {
+          "exp_id": "rc1_w2_105_d3_shuffle_lr3_L100_seed123",
+          "jaccard": 0.7826926598436945,
+          "jaccard_record": 0.7826926598436945,
+          "record_matches": true,
+          "accuracy": 0.8772277227722772,
+          "no_dressing": 0.7742525475954215,
+          "per_video_mean": 0.8317361637508585,
+          "per_phase": {
+            "anesthesia": 0.9696969696969697,
+            "closure": 0.7854609929078015,
+            "design": 0.9351851851851852,
+            "disinfection": 0.0,
+            "dissection": 0.7638436482084691,
+            "dressing": 0.8333333333333334,
+            "hemostasis": 0.38271604938271603,
+            "incision": 0.8086124401913876,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7285335027444843
+        },
+        "456": {
+          "exp_id": "rc1_w2_109_d3_shuffle_lr3_L100_seed456",
+          "jaccard": 0.8470104990418168,
+          "jaccard_record": 0.8470104990418168,
+          "record_matches": true,
+          "accuracy": 0.9089108910891089,
+          "no_dressing": 0.8284566933265641,
+          "per_video_mean": 0.8805373570365924,
+          "per_phase": {
+            "anesthesia": 0.9591836734693877,
+            "closure": 0.8246527777777778,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.8141891891891891,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.5142857142857142,
+            "incision": 0.8776595744680851,
+            "irrigation": 0.0
+          },
+          "best_epoch": 36,
+          "epochs": 100,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7032607129615024
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8208979754265204,
+        "sd": 0.03382118896426236,
+        "range": 0.06431783919812228,
+        "values": [
+          0.8329907673940502,
+          0.7826926598436945,
+          0.8470104990418168
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8954895489548954,
+        "sd": 0.016386839323533936,
+        "range": 0.03168316831683171,
+        "values": [
+          0.9003300330033003,
+          0.8772277227722772,
+          0.9089108910891089
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8026217120716814,
+        "sd": 0.027190787356389103,
+        "range": 0.05420414573114263,
+        "values": [
+          0.8051558952930588,
+          0.7742525475954215,
+          0.8284566933265641
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8591758040359867,
+        "sd": 0.024961900474655286,
+        "range": 0.04880119328573396,
+        "values": [
+          0.865253891320509,
+          0.8317361637508585,
+          0.8805373570365924
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    }
+  },
+  "detection": {
+    "R0": {
+      "name": "R0",
+      "complete": true,
+      "mAP": {
+        "n": 1,
+        "mean": 0.7273450248398429
+      },
+      "target_AP": {
+        "mean": 0.7950748008550897
+      },
+      "negctl_AP": {
+        "mean": 0.6726631817581498
+      },
+      "confusions": {
+        "mean": 1205
+      },
+      "per_class_AP": {
+        "Bipolar Forceps": 0.7898794444235409,
+        "Electric Cautery": 0.9687812331789367,
+        "Forceps": 0.3561239611642256,
+        "Gauze": 0.26918130139973323,
+        "Hook": 0.6365377594169036,
+        "Mouth Gag": 0.799206245873842,
+        "Needle Holders": 0.845680655120691,
+        "Raspatory": 0.803773438439878,
+        "Retractor": null,
+        "Scalpel": 0.9005223036860694,
+        "Scissors": 0.7096800075689964,
+        "Skewer": 0.9443283539032797,
+        "Suction Cannula": 0.8348758163714836,
+        "Syringe": 0.5368704638226811,
+        "Tweezers": 0.7873893633875403
+      },
+      "note": "付け直さない（検出塔の元の val の値）"
+    },
+    "R-E": {
+      "name": "R-E",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7262533900743946,
+        "1.0": 0.7247352802869016,
+        "3.0": 0.7249313064534997
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_002_R-E_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_002_R-E_lr0.333333_L50_seed42",
+          "mAP": 0.7262533900743946,
+          "target_AP": 0.7915061692409024,
+          "negctl_AP": 0.6738892936927116,
+          "confusions": 1115,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7822785205661376,
+            "Electric Cautery": 0.9670453433494636,
+            "Forceps": 0.35812750465048215,
+            "Gauze": 0.2763503139480574,
+            "Hook": 0.6349949776998922,
+            "Mouth Gag": 0.7962058592302255,
+            "Needle Holders": 0.8475202049763298,
+            "Raspatory": 0.7976767365635485,
+            "Retractor": null,
+            "Scalpel": 0.9020082521196567,
+            "Scissors": 0.7067714093899982,
+            "Skewer": 0.942224495215376,
+            "Suction Cannula": 0.836065115719626,
+            "Syringe": 0.5333428417397936,
+            "Tweezers": 0.7869358858729373
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_011_R-E_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_011_R-E_lr0.333333_L50_seed123",
+          "mAP": 0.7257473932479623,
+          "target_AP": 0.7909792566259943,
+          "negctl_AP": 0.6723050038282785,
+          "confusions": 1123,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7785473806525893,
+            "Electric Cautery": 0.9649455916744781,
+            "Forceps": 0.35819232563343895,
+            "Gauze": 0.2673696937899122,
+            "Hook": 0.6362846968051329,
+            "Mouth Gag": 0.7973582505287881,
+            "Needle Holders": 0.8485189706060865,
+            "Raspatory": 0.8014146382591417,
+            "Retractor": null,
+            "Scalpel": 0.8921172714914751,
+            "Scissors": 0.7084056223092502,
+            "Skewer": 0.9433867770600783,
+            "Suction Cannula": 0.8367464183784914,
+            "Syringe": 0.5394302156666873,
+            "Tweezers": 0.7877456526159221
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7260003916611785,
+        "sd": 0.00035779378722912674,
+        "range": 0.0005059968264322645,
+        "values": [
+          0.7262533900743946,
+          0.7257473932479623
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7912427129334484,
+        "sd": 0.000372583483094264,
+        "range": 0.0005269126149081149,
+        "values": [
+          0.7915061692409024,
+          0.7909792566259943
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.6730971487604951,
+        "sd": 0.00112026210650572,
+        "range": 0.0015842898644330417,
+        "values": [
+          0.6738892936927116,
+          0.6723050038282785
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 1119.0,
+        "sd": 5.656854249492381,
+        "range": 8.0,
+        "values": [
+          1115,
+          1123
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "R-H": {
+      "name": "R-H",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7266679644877331,
+        "1.0": 0.7264553755017994,
+        "3.0": 0.7253228644590801
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 2,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_006_R-H_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_006_R-H_lr0.333333_L50_seed42",
+          "mAP": 0.7266679644877331,
+          "target_AP": 0.7923800246854352,
+          "negctl_AP": 0.6724266155696376,
+          "confusions": 1116,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7798565038278763,
+            "Electric Cautery": 0.9665574669892041,
+            "Forceps": 0.3590842665415147,
+            "Gauze": 0.26847250883209184,
+            "Hook": 0.6375388745845972,
+            "Mouth Gag": 0.797612179041439,
+            "Needle Holders": 0.8488282479958906,
+            "Raspatory": 0.797922120076541,
+            "Retractor": null,
+            "Scalpel": 0.8989995520910701,
+            "Scissors": 0.7097360610113308,
+            "Skewer": 0.9421519042077365,
+            "Suction Cannula": 0.8356244960169179,
+            "Syringe": 0.5429700432239524,
+            "Tweezers": 0.7879972783881014
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_012_R-H_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_012_R-H_lr0.333333_L50_seed123",
+          "mAP": 0.7270398067935001,
+          "target_AP": 0.7931520984015585,
+          "negctl_AP": 0.6727924533082235,
+          "confusions": 1068,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7802856572437404,
+            "Electric Cautery": 0.9652029218569429,
+            "Forceps": 0.360019254238221,
+            "Gauze": 0.27047452459653776,
+            "Hook": 0.6372134054171726,
+            "Mouth Gag": 0.796529740755963,
+            "Needle Holders": 0.8493386573250457,
+            "Raspatory": 0.8021264715299651,
+            "Retractor": null,
+            "Scalpel": 0.900176623533089,
+            "Scissors": 0.7098527510309331,
+            "Skewer": 0.942847668865461,
+            "Suction Cannula": 0.836137862760793,
+            "Syringe": 0.540324070835537,
+            "Tweezers": 0.7880276851196002
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7268538856406166,
+        "sd": 0.00026293221593991136,
+        "range": 0.0003718423057670339,
+        "values": [
+          0.7266679644877331,
+          0.7270398067935001
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7927660615434968,
+        "sd": 0.0005459385602466911,
+        "range": 0.0007720737161233115,
+        "values": [
+          0.7923800246854352,
+          0.7931520984015585
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.6726095344389305,
+        "sd": 0.00025868634576803757,
+        "range": 0.00036583773858589463,
+        "values": [
+          0.6724266155696376,
+          0.6727924533082235
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 1092.0,
+        "sd": 33.94112549695428,
+        "range": 48.0,
+        "values": [
+          1116,
+          1068
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "R-Hs": {
+      "name": "R-Hs",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7262264164300352,
+        "1.0": 0.7250429402697721,
+        "3.0": 0.7237706181840802
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 2,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_008_R-Hs_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_008_R-Hs_lr0.333333_L50_seed42",
+          "mAP": 0.7262264164300352,
+          "target_AP": 0.7917441292517953,
+          "negctl_AP": 0.6727252590345503,
+          "confusions": 1125,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7799808313252307,
+            "Electric Cautery": 0.9672106209261908,
+            "Forceps": 0.358021989606659,
+            "Gauze": 0.27052500051784784,
+            "Hook": 0.6366166306428117,
+            "Mouth Gag": 0.7976787267130778,
+            "Needle Holders": 0.8491951639897571,
+            "Raspatory": 0.7972209761569059,
+            "Retractor": null,
+            "Scalpel": 0.8994821745780659,
+            "Scissors": 0.7065037424578959,
+            "Skewer": 0.9420553483699533,
+            "Suction Cannula": 0.8358951727522193,
+            "Syringe": 0.5399813158288204,
+            "Tweezers": 0.7868021361550563
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_013_R-Hs_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_013_R-Hs_lr0.333333_L50_seed123",
+          "mAP": 0.7264526334184978,
+          "target_AP": 0.7915653227635638,
+          "negctl_AP": 0.6735457143050583,
+          "confusions": 1092,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7809102866961192,
+            "Electric Cautery": 0.9645257649076423,
+            "Forceps": 0.35978913821243447,
+            "Gauze": 0.2731817743028438,
+            "Hook": 0.6363066980249376,
+            "Mouth Gag": 0.7964153125287639,
+            "Needle Holders": 0.848012823693935,
+            "Raspatory": 0.8013333374997206,
+            "Retractor": null,
+            "Scalpel": 0.8974974219297729,
+            "Scissors": 0.7096929719819659,
+            "Skewer": 0.9421860467553685,
+            "Suction Cannula": 0.837459557884442,
+            "Syringe": 0.5358995209368376,
+            "Tweezers": 0.7871262125041834
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7263395249242665,
+        "sd": 0.00015995956656149698,
+        "range": 0.00022621698846259086,
+        "values": [
+          0.7262264164300352,
+          0.7264526334184978
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7916547260076796,
+        "sd": 0.00012643528034859752,
+        "range": 0.00017880648823143108,
+        "values": [
+          0.7917441292517953,
+          0.7915653227635638
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.6731354866698043,
+        "sd": 0.0005801494854364519,
+        "range": 0.0008204552705080026,
+        "values": [
+          0.6727252590345503,
+          0.6735457143050583
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 1108.5,
+        "sd": 23.33452377915607,
+        "range": 33.0,
+        "values": [
+          1125,
+          1092
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "R-C": {
+      "name": "R-C",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7275690249113511,
+        "1.0": 0.726725651037874,
+        "3.0": 0.7243697844849051
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 2,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_014_R-C_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_014_R-C_lr0.333333_L50_seed42",
+          "mAP": 0.7275690249113511,
+          "target_AP": 0.7968951029256559,
+          "negctl_AP": 0.6771094146283272,
+          "confusions": 567,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7713069641159409,
+            "Electric Cautery": 0.9674197447591185,
+            "Forceps": 0.3702048942553033,
+            "Gauze": 0.28832013598811523,
+            "Hook": 0.596920783557875,
+            "Mouth Gag": 0.7999897202117022,
+            "Needle Holders": 0.8462953242300676,
+            "Raspatory": 0.8058613902922231,
+            "Retractor": null,
+            "Scalpel": 0.9193202709548051,
+            "Scissors": 0.7122124288149638,
+            "Skewer": 0.9414842650306983,
+            "Suction Cannula": 0.8353815716797129,
+            "Syringe": 0.5465026242346122,
+            "Tweezers": 0.7847462306337786
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_020_R-C_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_020_R-C_lr0.333333_L50_seed123",
+          "mAP": 0.730388495725818,
+          "target_AP": 0.7998270448905652,
+          "negctl_AP": 0.6809600639083617,
+          "confusions": 591,
+          "best_a": 0.25,
+          "best_epoch": 3,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7827613611126658,
+            "Electric Cautery": 0.9658567568810661,
+            "Forceps": 0.378600289883522,
+            "Gauze": 0.30771381148291765,
+            "Hook": 0.6024934163544331,
+            "Mouth Gag": 0.7997032609206662,
+            "Needle Holders": 0.8440571817101906,
+            "Raspatory": 0.815361395262489,
+            "Retractor": null,
+            "Scalpel": 0.9187607982103758,
+            "Scissors": 0.7114558152459663,
+            "Skewer": 0.9371137363080281,
+            "Suction Cannula": 0.833623149912934,
+            "Syringe": 0.5451379335592673,
+            "Tweezers": 0.782800033316929
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7289787603185846,
+        "sd": 0.0019936669322670846,
+        "range": 0.0028194708144668734,
+        "values": [
+          0.7275690249113511,
+          0.730388495725818
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7983610739081106,
+        "sd": 0.002073196045432786,
+        "range": 0.0029319419649093126,
+        "values": [
+          0.7968951029256559,
+          0.7998270448905652
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.6790347392683445,
+        "sd": 0.0027228202178835167,
+        "range": 0.003850649280034535,
+        "values": [
+          0.6771094146283272,
+          0.6809600639083617
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 579.0,
+        "sd": 16.97056274847714,
+        "range": 24.0,
+        "values": [
+          567,
+          591
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "R-HC": {
+      "name": "R-HC",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7278974718892088,
+        "1.0": 0.7268551737499579,
+        "3.0": 0.7242722509083942
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 3,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_017_R-HC_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_017_R-HC_lr0.333333_L50_seed42",
+          "mAP": 0.7278974718892088,
+          "target_AP": 0.7960625829060107,
+          "negctl_AP": 0.6783648701586018,
+          "confusions": 555,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7696278143033162,
+            "Electric Cautery": 0.9672856919747503,
+            "Forceps": 0.3705672672349939,
+            "Gauze": 0.29183132890168906,
+            "Hook": 0.5994497115440155,
+            "Mouth Gag": 0.8000740839667221,
+            "Needle Holders": 0.8465255956952762,
+            "Raspatory": 0.8048762205293897,
+            "Retractor": null,
+            "Scalpel": 0.9194069593213465,
+            "Scissors": 0.712963944835426,
+            "Skewer": 0.9407167457575017,
+            "Suction Cannula": 0.8357450764382792,
+            "Syringe": 0.5456851746184995,
+            "Tweezers": 0.7858089913277166
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_021_R-HC_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_021_R-HC_lr0.333333_L50_seed123",
+          "mAP": 0.7313781175951863,
+          "target_AP": 0.8014108573145815,
+          "negctl_AP": 0.6808862463090262,
+          "confusions": 574,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7888382818151513,
+            "Electric Cautery": 0.9658566247213406,
+            "Forceps": 0.38126958269920697,
+            "Gauze": 0.30683969679042156,
+            "Hook": 0.6039063536453954,
+            "Mouth Gag": 0.7995359450362403,
+            "Needle Holders": 0.8444816158791258,
+            "Raspatory": 0.8114636856246739,
+            "Retractor": null,
+            "Scalpel": 0.918705165896349,
+            "Scissors": 0.7131801975785281,
+            "Skewer": 0.9390736047186683,
+            "Suction Cannula": 0.835825839437207,
+            "Syringe": 0.5489735485180651,
+            "Tweezers": 0.7813435039722358
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7296377947421976,
+        "sd": 0.0024611881816045305,
+        "range": 0.003480645705977503,
+        "values": [
+          0.7278974718892088,
+          0.7313781175951863
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7987367201102962,
+        "sd": 0.0037818011019468663,
+        "range": 0.0053482744085707745,
+        "values": [
+          0.7960625829060107,
+          0.8014108573145815
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.679625558233814,
+        "sd": 0.001782882173887097,
+        "range": 0.0025213761504243593,
+        "values": [
+          0.6783648701586018,
+          0.6808862463090262
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 564.5,
+        "sd": 13.435028842544403,
+        "range": 19.0,
+        "values": [
+          555,
+          574
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    }
+  },
+  "i": {
+    "planned": 124,
+    "done_matching": 100,
+    "planned_not_done": [
+      [
+        "R-V",
+        0.333333,
+        42
+      ],
+      [
+        "R-V",
+        1.0,
+        42
+      ],
+      [
+        "R-V",
+        3.0,
+        42
+      ],
+      [
+        "R-Vs",
+        0.333333,
+        42
+      ],
+      [
+        "R-Vs",
+        1.0,
+        42
+      ],
+      [
+        "R-Vs",
+        3.0,
+        42
+      ],
+      [
+        "R-all",
+        0.333333,
+        42
+      ],
+      [
+        "R-all",
+        1.0,
+        42
+      ],
+      [
+        "R-all",
+        3.0,
+        42
+      ],
+      [
+        "all_empty",
+        0.333333,
+        42
+      ],
+      [
+        "all_empty",
+        1.0,
+        42
+      ],
+      [
+        "all_empty",
+        3.0,
+        42
+      ],
+      [
+        "all_pred",
+        0.333333,
+        42
+      ],
+      [
+        "all_pred",
+        1.0,
+        42
+      ],
+      [
+        "all_pred",
+        3.0,
+        42
+      ],
+      [
+        "vlm_empty",
+        0.333333,
+        42
+      ],
+      [
+        "vlm_empty",
+        1.0,
+        42
+      ],
+      [
+        "vlm_empty",
+        3.0,
+        42
+      ],
+      [
+        "vlm_pred",
+        0.333333,
+        42
+      ],
+      [
+        "vlm_pred",
+        1.0,
+        42
+      ],
+      [
+        "vlm_pred",
+        3.0,
+        42
+      ],
+      [
+        "vlm_shuffle",
+        0.333333,
+        42
+      ],
+      [
+        "vlm_shuffle",
+        1.0,
+        42
+      ],
+      [
+        "vlm_shuffle",
+        3.0,
+        42
+      ]
+    ],
+    "done_not_planned": [
+      [
+        "d3_empty",
+        0.333333,
+        123
+      ],
+      [
+        "d3_empty",
+        0.333333,
+        456
+      ],
+      [
+        "d3_empty",
+        1.0,
+        123
+      ],
+      [
+        "d3_empty",
+        1.0,
+        456
+      ],
+      [
+        "d3_pred",
+        0.333333,
+        123
+      ],
+      [
+        "d3_pred",
+        0.333333,
+        456
+      ],
+      [
+        "d3_pred",
+        1.0,
+        123
+      ],
+      [
+        "d3_pred",
+        1.0,
+        456
+      ],
+      [
+        "d3_rescored",
+        0.333333,
+        123
+      ],
+      [
+        "d3_rescored",
+        0.333333,
+        456
+      ],
+      [
+        "d3_rescored",
+        1.0,
+        123
+      ],
+      [
+        "d3_rescored",
+        1.0,
+        456
+      ],
+      [
+        "d3_shuffle",
+        0.333333,
+        123
+      ],
+      [
+        "d3_shuffle",
+        0.333333,
+        456
+      ],
+      [
+        "d3_shuffle",
+        1.0,
+        123
+      ],
+      [
+        "d3_shuffle",
+        1.0,
+        456
+      ]
+    ]
+  }
+}
