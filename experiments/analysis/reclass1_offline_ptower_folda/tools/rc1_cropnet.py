@@ -103,6 +103,9 @@ def main():
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--train-half", choices=["H1", "H2"], default=None)
     ap.add_argument("--epochs", type=int, default=EPOCHS)
+    ap.add_argument("--milestone", type=int, default=None,
+                    help="学習率を 0.1 倍にする epoch。既定は長さに比例（10 × epochs / 12）。利用者の決定（2026-12-07）で、"
+                         "未収束の印の延長（12 ＋ 3 epoch）は 10 のまま回す")
     a = ap.parse_args()
     R.seed_all(a.seed)
     tr_frames, tr_mm, tr_y, tr_vid = crops("train")
@@ -121,7 +124,7 @@ def main():
                              {"params": [model.fc.bias], "lr": lr, "weight_decay": 0.0},
                              {"params": bb_w, "lr": lr * 0.1, "weight_decay": WD},
                              {"params": bb_b, "lr": lr * 0.1, "weight_decay": 0.0}], betas=(0.9, 0.999))
-    milestone = round(MILESTONE * a.epochs / EPOCHS)
+    milestone = round(MILESTONE * a.epochs / EPOCHS) if a.milestone is None else a.milestone
     sched = torch.optim.lr_scheduler.MultiStepLR(opt, milestones=[milestone], gamma=0.1)
     scaler = torch.cuda.amp.GradScaler()
     cfg = {"group": "rc1-crop", "arm": "crop", "lr_scale": a.lr_scale, "lr": lr, "seed": a.seed, "epochs": a.epochs,

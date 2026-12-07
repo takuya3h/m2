@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -91,14 +92,28 @@ def main_metric(m):
 
 
 CROP_L = 12                          # 切り出しの画像モデルの長さ（検出塔の設定の既定）
+CROP_EXT, CROP_EXT_MILESTONE = 15, 10  # 切り出しの画像モデルの未収束の印の延長（利用者の決定 2026-12-07: 12 ＋ 3、下げる位置 10）
+
+
+def marked(m):
+    """未収束の印: 最良の epoch が長さ L の最後の一割（epoch > L − ceil(L/10)）。利用者の決定（2026-12-07）で切り上げ。
+    L = 50・100 では run の記録の best_in_last_tenth（切り捨て）と同じ。L = 12 では 11・12 epoch 目。"""
+    return m["best_epoch"] > m["epochs"] - math.ceil(m["epochs"] / 10)
 
 
 def table(mult=1):
-    """長さ（群の既定の長さ × mult）の run だけを拾う。時間ヘッド・W2・再判定 1 は L、切り出しの画像モデルは 12。"""
+    """長さ（群の既定の長さ × mult）の run だけを拾う。時間ヘッド・W2・再判定 1 は L、切り出しの画像モデルは 12。
+    mult = "ext" は切り出しの画像モデルの延長（CROP_EXT）の run だけを拾う。"""
     t = {}
     for r in runs():
         cfg = r["cfg"]
-        length = (CROP_L if cfg.get("group") == "rc1-crop" else R.L_DEFAULT) * mult
+        crop = cfg.get("group") == "rc1-crop"
+        if mult == "ext":
+            if not crop:
+                continue
+            length = CROP_EXT
+        else:
+            length = (CROP_L if crop else R.L_DEFAULT) * mult
         if int(cfg.get("epochs", -1)) != length:
             continue
         t.setdefault(key_of(cfg), {})[(scale_key(cfg["lr_scale"]), int(cfg["seed"]))] = r
@@ -213,10 +228,10 @@ def cmds(stage, groups=None):
             s = choose(cell)
             if s is None:
                 continue
-            marked = [r for (sc, seed), r in cell.items() if sc == scale_key(s) and r["metrics"].get("best_in_last_tenth")]
-            if not marked:
+            mk = [r for (sc, seed), r in cell.items() if sc == scale_key(s) and marked(r["metrics"])]
+            if not mk:
                 continue
-            r = marked[0]                  # 印の付いた seed で二倍を回し、同じ seed の一倍と比べる（実行者の判断）
+            r = mk[0]                  # 印の付いた seed で二倍を回し、同じ seed の一倍と比べる（実行者の判断）
             cfg = r["cfg"]
             seed = int(cfg["seed"])
             if (scale_key(s), seed) in t2.get(key, {}):
@@ -232,7 +247,9 @@ def cmds(stage, groups=None):
                 cr = f" --crop-run {cfg['crop_run']}" if cfg.get("crop_run") else ""
                 lines.append(f"{PY} {TOOLS}/rc1_train.py --arm {cfg['arm']} --lr-scale {s!r} --seed {seed}{cr} --epochs {2 * R.L_DEFAULT}")
             elif key[0] == "rc1-crop":
-                lines.append(f"{PY} {TOOLS}/rc1_cropnet.py train --lr-scale {s!r} --seed {seed} --epochs {2 * CROP_L}")
+                if (scale_key(s), seed) not in table("ext").get(key, {}):
+                    lines.append(f"{PY} {TOOLS}/rc1_cropnet.py train --lr-scale {s!r} --seed {seed} --epochs {CROP_EXT} "
+                                 f"--milestone {CROP_EXT_MILESTONE}")
     else:
         sys.exit(f"段 {stage} は未実装")
     return lines

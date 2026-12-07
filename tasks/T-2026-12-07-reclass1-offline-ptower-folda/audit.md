@@ -297,3 +297,35 @@ VLM の答えは 5/12 本（09・10・01・02・03）と questions.json。DONE.j
     $ git ls-tree -r --name-only origin/phase0 -- experiments/analysis/vlm_frame_choice_answers | wc -l   → 0（phase0 に無い）
     → 手順書の「phase0 に無い経路は無視の一覧に足してよい（同期で届いた統合前の他の契約の出力）」に従い、.git/info/exclude に 1 行足した
     $ make forbidden-check TASK=…（2 回目）→ status pass、violations 0、permitted 33（全て本契約の出力先）
+
+## F. VLM の答えを使う腕（Task F）
+
+### G3（2026-12-07 21:25 JST、DONE.json の到着を裏の見張りで受けた）
+
+    $ .venv/bin/python experiments/analysis/reclass1_offline_ptower_folda/tools/vlm_signals.py check --out experiments/analysis/reclass1_offline_ptower_folda/vlm_check.json
+    → ok true、rc 0
+
+| 条件（利用者の決定） | 実測 |
+|---|---|
+| (1) こちらの集合から答えへの集合差が 0 件 | こちらの集合 11,172 件のうち答えに無いもの 0（答えの行 12,484） |
+| (2) 答えに test の動画が無い | test の動画 0 本。答えの動画は Fold A の train と val の 12 本だけ（集合の外の動画 0） |
+| (3) 余分の件数が生成の側の記録と合う | 余分 1,312（train 923・val 389）。DONE.json の件数から引いた値と一致、利用者の示した値と一致。最初の 4 本は 09: 154、10: 235、01: 86、02: 68 で以前の値と同じ |
+| (4) DONE.json の hash と件数 | 12 本の CSV の sha256 全て一致、questions.json の sha256 一致、全体の件数 12,484 一致 |
+| (5) 余分は数値化で読まない | build はこちらの集合のフレームだけを読む。余分は件数だけを記録した |
+| 空振りでないこと | 実在する動画 09 の行 672、存在しない動画 99 の行 0（同じ数え方） |
+
+→ **G3 pass**。こちらの集合での解析の失敗は 2,231 件（train 1,959・val 272、約 2 割）。SPEC §4 のとおり全て零にして印を 1 にした。
+
+    $ .venv/bin/python …/vlm_signals.py build --out …/vlm_build.json
+    → 次元 58（12 問の選択肢の数の和 57 ＋ 解析の失敗の印 1）。vec_train sha256 ad1e9bae…、vec_val e02387d8…、
+      vec_shuffle_train f0e83b47…、vec_shuffle_val eca3af27…
+
+### 対照の回し直し（本物の VLM の信号で）
+
+| # | 命令 | 結果 | 空振りでないこと |
+|---|---|---|---|
+| e | `b_iface_controls.py --out …/b_iface_controls.json`（受け取り手は確定の工程塔の時間ヘッドを TO で読んだ写し。G2 と同じ） | 20 件全てで学習前の出力と TO 単独の差 0.0 | 零初期化の層を乱数にすると、入力のある腕は全て変わる（VLM 予測 0.176、入れ替え 0.159、全部 L1 予測 0.397、L2 予測 0.595） |
+| f | `b_signals_vlm.py --out …/b_signals_vlm.json` | VLM の入れ替え（train・val）: 値の集まりの要約値が元と一致、対応表どおり、値が変わった割合 train 0.954・val 0.931（同じ答えの並びのフレームが多い。相異なる行 train 1,277・val 250） | 恒等の並べ替えでは値が変わった割合 0.0 |
+| h | `h_videos.py --out …/h_videos.json` | run の config 163 件・解析の JSON 16 件・置き場の JSON 4 件から集めた動画は 01・02・03・06・08・09・10・11・12・13・14・15 で、train と val の和に含まれる | 一覧に 04 を混ぜた写しでは同じ検査が落ちる（Task F の run を足した後に最終の集計で回し直す） |
+
+合成の信号で測った G2 の時の e は `b_iface_controls_synthvlm.json` に残した。

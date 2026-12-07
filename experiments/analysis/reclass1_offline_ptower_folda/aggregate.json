@@ -2,10 +2,10 @@
   "task_id": "T-2026-12-07-reclass1-offline-ptower-folda",
   "partial": true,
   "yardstick": {
-    "process_w": 0.02180541804065222,
-    "process_configs": 16,
-    "detection_w": 0.0014321237313429619,
-    "detection_configs": 5,
+    "process_w": 0.022370404946455057,
+    "process_configs": 21,
+    "detection_w": 0.001397368223965376,
+    "detection_configs": 8,
     "before_w_process": 0.015
   },
   "x2_decisions": {
@@ -28,6 +28,32 @@
       "n_cmds": 35
     }
   },
+  "x2_other": [
+    {
+      "config": "gr-L1_empty",
+      "scale": 3.0,
+      "seed": 123,
+      "2x_run": "rc1_w2_068_gr-L1_empty_lr3_L100_seed123",
+      "2x": 0.8319238934448896,
+      "2x_best_epoch": 49,
+      "1x_run": "rc1_w2_048_gr-L1_empty_lr3_L50_seed123",
+      "1x": 0.8319238934448896,
+      "1x_best_epoch": 49,
+      "2x_better": false
+    },
+    {
+      "config": "gr-L2_empty",
+      "scale": 3.0,
+      "seed": 123,
+      "2x_run": "rc1_w2_069_gr-L2_empty_lr3_L100_seed123",
+      "2x": 0.8319238934448896,
+      "2x_best_epoch": 49,
+      "1x_run": "rc1_w2_058_gr-L2_empty_lr3_L50_seed123",
+      "1x": 0.8319238934448896,
+      "1x_best_epoch": 49,
+      "2x_better": false
+    }
+  ],
   "process_1x_reference": {
     "d3_empty": {
       "name": "d3_empty",
@@ -591,15 +617,86 @@
     "control": {
       "rc1": {
         "changed_value": "R-HC",
-        "reselected": "R-C",
+        "reselected": "R-all",
         "changes": true
       },
       "process": {
         "changed_value": "TO 単独",
-        "reselected": "gr-L1_D",
+        "reselected": "vlm_pred",
         "changes": true
       }
     }
+  },
+  "crop": {
+    "chosen_scale": 3.0,
+    "lr_search_seed42": {
+      "0.3333333333333333": 0.5615150704597841,
+      "1.0": 0.6242972680198695,
+      "3.0": 0.6719778331836407
+    },
+    "runs": {
+      "rc1_crop_001_crop_lr0.333333_E12_seed42": {
+        "exp_id": "rc1_crop_001_crop_lr0.333333_E12_seed42",
+        "scale": 0.333333,
+        "seed": 42,
+        "val_mean_class_ap": 0.5615150704597841,
+        "best_epoch": 8,
+        "epochs": 12,
+        "mark": false
+      },
+      "rc1_crop_002_crop_lr1_E12_seed42": {
+        "exp_id": "rc1_crop_002_crop_lr1_E12_seed42",
+        "scale": 1.0,
+        "seed": 42,
+        "val_mean_class_ap": 0.6242972680198695,
+        "best_epoch": 8,
+        "epochs": 12,
+        "mark": false
+      },
+      "rc1_crop_003_crop_lr3_E12_seed42": {
+        "exp_id": "rc1_crop_003_crop_lr3_E12_seed42",
+        "scale": 3.0,
+        "seed": 42,
+        "val_mean_class_ap": 0.6719778331836407,
+        "best_epoch": 11,
+        "epochs": 12,
+        "mark": true
+      },
+      "rc1_crop_004_crop_lr3_E12_seed123": {
+        "exp_id": "rc1_crop_004_crop_lr3_E12_seed123",
+        "scale": 3.0,
+        "seed": 123,
+        "val_mean_class_ap": 0.6833076381545896,
+        "best_epoch": 11,
+        "epochs": 12,
+        "mark": true
+      }
+    },
+    "crossfit": {
+      "rc1_crop_005_crop_H1_lr3_E12_seed42": {
+        "exp_id": "rc1_crop_005_crop_H1_lr3_E12_seed42",
+        "scale": 3.0,
+        "seed": 42,
+        "train_half": "H1",
+        "val_mean_class_ap": 0.5252242017969391,
+        "best_epoch": 3,
+        "epochs": 12,
+        "schedule": "MultiStepLR([10], 0.1)",
+        "mark": false
+      },
+      "rc1_crop_006_crop_H2_lr3_E12_seed42": {
+        "exp_id": "rc1_crop_006_crop_H2_lr3_E12_seed42",
+        "scale": 3.0,
+        "seed": 42,
+        "train_half": "H2",
+        "val_mean_class_ap": 0.5817070201418588,
+        "best_epoch": 11,
+        "epochs": 12,
+        "schedule": "MultiStepLR([10], 0.1)",
+        "mark": true
+      }
+    },
+    "ext": {}
   },
   "process": {
     "TC 単独": {
@@ -2240,6 +2337,691 @@
       "complete": true,
       "unconverged_mark": false
     },
+    "vlm_pred": {
+      "name": "vlm_pred",
+      "key": [
+        "w2",
+        "vlm",
+        "pred",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8299430363506625,
+        "1.0": 0.7701583296247431,
+        "3.0": 0.8216909106289522
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_120_vlm_pred_lr0.333333_L50_seed42",
+          "jaccard": 0.8299430363506625,
+          "jaccard_record": 0.8299430363506625,
+          "record_matches": true,
+          "accuracy": 0.9016501650165016,
+          "no_dressing": 0.8224335424091063,
+          "per_video_mean": 0.88984497520437,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7985865724381626,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7929936305732485,
+            "dressing": 0.875,
+            "hemostasis": 0.417910447761194,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7027923734161702
+        },
+        "123": {
+          "exp_id": "rc1_w2_127_vlm_pred_lr0.333333_L50_seed123",
+          "jaccard": 0.8316636603685199,
+          "jaccard_record": 0.8316636603685199,
+          "record_matches": true,
+          "accuracy": 0.897029702970297,
+          "no_dressing": 0.8105520482077178,
+          "per_video_mean": 0.8880497055932405,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8024691358024691,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7779527559055118,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.39705882352941174,
+            "incision": 0.9252873563218391,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.69547210480458
+        },
+        "456": {
+          "exp_id": "rc1_w2_136_vlm_pred_lr0.333333_L50_seed456",
+          "jaccard": 0.8727518739319086,
+          "jaccard_record": 0.8727518739319086,
+          "record_matches": true,
+          "accuracy": 0.9353135313531353,
+          "no_dressing": 0.8584882973650044,
+          "per_video_mean": 0.9083886174773598,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8850174216027874,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.8624338624338624,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.5,
+            "incision": 0.9425287356321839,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7085146196730303
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8447861902170303,
+        "sd": 0.02423426780373531,
+        "range": 0.042808837581246095,
+        "values": [
+          0.8299430363506625,
+          0.8316636603685199,
+          0.8727518739319086
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9113311331133115,
+        "sd": 0.020897457653509886,
+        "range": 0.03828382838283828,
+        "values": [
+          0.9016501650165016,
+          0.897029702970297,
+          0.9353135313531353
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8304912959939429,
+        "sd": 0.024963303876747292,
+        "range": 0.04793624915728667,
+        "values": [
+          0.8224335424091063,
+          0.8105520482077178,
+          0.8584882973650044
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8954277660916569,
+        "sd": 0.011260261974122594,
+        "range": 0.020338911884119293,
+        "values": [
+          0.88984497520437,
+          0.8880497055932405,
+          0.9083886174773598
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "vlm_empty": {
+      "name": "vlm_empty",
+      "key": [
+        "w2",
+        "vlm",
+        "empty",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.836097335526163,
+        "1.0": 0.7705886116083519,
+        "3.0": 0.8148595729653015
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_116_vlm_empty_lr0.333333_L50_seed42",
+          "jaccard": 0.836097335526163,
+          "jaccard_record": 0.836097335526163,
+          "record_matches": true,
+          "accuracy": 0.9023102310231023,
+          "no_dressing": 0.8226691136694124,
+          "per_video_mean": 0.8929221247921202,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7929936305732485,
+            "dressing": 0.9166666666666666,
+            "hemostasis": 0.417910447761194,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.698652921965108
+        },
+        "123": {
+          "exp_id": "rc1_w2_123_vlm_empty_lr0.333333_L50_seed123",
+          "jaccard": 0.8363991560900988,
+          "jaccard_record": 0.8363991560900988,
+          "record_matches": true,
+          "accuracy": 0.9036303630363036,
+          "no_dressing": 0.8160767932162264,
+          "per_video_mean": 0.8935025219361326,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8133802816901409,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7964458804523424,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.3835616438356164,
+            "incision": 0.9425287356321839,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7106923422803737
+        },
+        "456": {
+          "exp_id": "rc1_w2_133_vlm_empty_lr0.333333_L50_seed456",
+          "jaccard": 0.881521298402652,
+          "jaccard_record": 0.881521298402652,
+          "record_matches": true,
+          "accuracy": 0.9405940594059405,
+          "no_dressing": 0.8687192925808719,
+          "per_video_mean": 0.9153182118728389,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8867595818815331,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.8842676311030742,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.5263157894736842,
+            "incision": 0.9540229885057471,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7032859097541095
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8513392633396379,
+        "sd": 0.026138844739620016,
+        "range": 0.04542396287648898,
+        "values": [
+          0.836097335526163,
+          0.8363991560900988,
+          0.881521298402652
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9155115511551154,
+        "sd": 0.021732115687332434,
+        "range": 0.03828382838283828,
+        "values": [
+          0.9023102310231023,
+          0.9036303630363036,
+          0.9405940594059405
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8358217331555036,
+        "sd": 0.028680162732254565,
+        "range": 0.05264249936464549,
+        "values": [
+          0.8226691136694124,
+          0.8160767932162264,
+          0.8687192925808719
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.9005809528670307,
+        "sd": 0.012766139489462116,
+        "range": 0.02239608708071872,
+        "values": [
+          0.8929221247921202,
+          0.8935025219361326,
+          0.9153182118728389
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "vlm_shuffle": {
+      "name": "vlm_shuffle",
+      "key": [
+        "w2",
+        "vlm",
+        "shuffle",
+        "None",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8237894494087532,
+        "1.0": 0.7662691403715612,
+        "3.0": 0.8215138534763994
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 1,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_121_vlm_shuffle_lr0.333333_L50_seed42",
+          "jaccard": 0.8237894494087532,
+          "jaccard_record": 0.8237894494087532,
+          "record_matches": true,
+          "accuracy": 0.900990099009901,
+          "no_dressing": 0.8221988020879897,
+          "per_video_mean": 0.8867681817334152,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7971781305114638,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7929936305732485,
+            "dressing": 0.8333333333333334,
+            "hemostasis": 0.417910447761194,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7073623297305013
+        },
+        "123": {
+          "exp_id": "rc1_w2_130_vlm_shuffle_lr0.333333_L50_seed123",
+          "jaccard": 0.8325187065758356,
+          "jaccard_record": 0.8325187065758356,
+          "record_matches": true,
+          "accuracy": 0.8983498349834983,
+          "no_dressing": 0.8115496021162526,
+          "per_video_mean": 0.8885433792800492,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8059964726631393,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7804107424960506,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.39705882352941174,
+            "incision": 0.9252873563218391,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6969301836135252
+        },
+        "456": {
+          "exp_id": "rc1_w2_139_vlm_shuffle_lr0.333333_L50_seed456",
+          "jaccard": 0.8750103666497653,
+          "jaccard_record": 0.8750103666497653,
+          "record_matches": true,
+          "accuracy": 0.935973597359736,
+          "no_dressing": 0.8611232055358373,
+          "per_video_mean": 0.9095773727450549,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8850174216027874,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.8639575971731449,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.5142857142857142,
+            "incision": 0.9425287356321839,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7114471066789203
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8437728408781181,
+        "sd": 0.02740232188926715,
+        "range": 0.051220917241012076,
+        "values": [
+          0.8237894494087532,
+          0.8325187065758356,
+          0.8750103666497653
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9117711771177118,
+        "sd": 0.021001442991159823,
+        "range": 0.03762376237623766,
+        "values": [
+          0.900990099009901,
+          0.8983498349834983,
+          0.935973597359736
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8316238699133599,
+        "sd": 0.026096158081893715,
+        "range": 0.04957360341958472,
+        "values": [
+          0.8221988020879897,
+          0.8115496021162526,
+          0.8611232055358373
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8949629779195064,
+        "sd": 0.01268752275545376,
+        "range": 0.022809191011639696,
+        "values": [
+          0.8867681817334152,
+          0.8885433792800492,
+          0.9095773727450549
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "all-L1_empty": {
+      "name": "all-L1_empty",
+      "key": [
+        "w2",
+        "all",
+        "empty",
+        "1",
+        "None"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.836097335526163,
+        "1.0": 0.7715735974090682,
+        "3.0": 0.8144273762845584
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 3,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_142_all-L1_empty_lr0.333333_L50_seed42",
+          "jaccard": 0.836097335526163,
+          "jaccard_record": 0.836097335526163,
+          "record_matches": true,
+          "accuracy": 0.9023102310231023,
+          "no_dressing": 0.8226691136694124,
+          "per_video_mean": 0.8929221247921202,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.7929936305732485,
+            "dressing": 0.9166666666666666,
+            "hemostasis": 0.417910447761194,
+            "incision": 0.9545454545454546,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7087289117731531
+        },
+        "123": {
+          "exp_id": "rc1_w2_148_all-L1_empty_lr0.333333_L50_seed123",
+          "jaccard": 0.8367091288582349,
+          "jaccard_record": 0.8367091288582349,
+          "record_matches": true,
+          "accuracy": 0.9023102310231023,
+          "no_dressing": 0.816438428112385,
+          "per_video_mean": 0.8935158017066585,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.8098591549295775,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7913322632423756,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.39436619718309857,
+            "incision": 0.9425287356321839,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7022182884970906
+        },
+        "456": {
+          "exp_id": "rc1_w2_154_all-L1_empty_lr0.333333_L50_seed456",
+          "jaccard": 0.8804668499588301,
+          "jaccard_record": 0.8804668499588301,
+          "record_matches": true,
+          "accuracy": 0.9392739273927393,
+          "no_dressing": 0.8674891027297463,
+          "per_video_mean": 0.914530839967409,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8850174216027874,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.8779174147217235,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.527027027027027,
+            "incision": 0.9540229885057471,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7201072958471878
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8510911047810761,
+        "sd": 0.025441980589795826,
+        "range": 0.04436951443266701,
+        "values": [
+          0.836097335526163,
+          0.8367091288582349,
+          0.8804668499588301
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.9146314631463146,
+        "sd": 0.021341000049253534,
+        "range": 0.036963696369637034,
+        "values": [
+          0.9023102310231023,
+          0.9023102310231023,
+          0.9392739273927393
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8355322148371812,
+        "sd": 0.02785026702674711,
+        "range": 0.05105067461736135,
+        "values": [
+          0.8226691136694124,
+          0.816438428112385,
+          0.8674891027297463
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.900322922155396,
+        "sd": 0.012307997785359081,
+        "range": 0.02160871517528884,
+        "values": [
+          0.8929221247921202,
+          0.8935158017066585,
+          0.914530839967409
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "all-L1_pred-rescored": {
+      "name": "all-L1_pred-rescored",
+      "key": [
+        "w2",
+        "all",
+        "pred",
+        "1",
+        "rescored"
+      ],
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.8379434606218091,
+        "1.0": 0.746468720578027,
+        "3.0": 0.750634653706879
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_signals": 3,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_w2_145_all-L1_pred-rescored_lr0.333333_L50_seed42",
+          "jaccard": 0.8379434606218091,
+          "jaccard_record": 0.8379434606218091,
+          "record_matches": true,
+          "accuracy": 0.9003300330033003,
+          "no_dressing": 0.817878481836555,
+          "per_video_mean": 0.8903788583209491,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.7925531914893617,
+            "design": 0.9711538461538461,
+            "disinfection": 0.0,
+            "dissection": 0.7987117552334944,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.4,
+            "incision": 0.9550561797752809,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.6746559833943712
+        },
+        "123": {
+          "exp_id": "rc1_w2_151_all-L1_pred-rescored_lr0.333333_L50_seed123",
+          "jaccard": 0.8189587016428034,
+          "jaccard_record": 0.8189587016428034,
+          "record_matches": true,
+          "accuracy": 0.8917491749174917,
+          "no_dressing": 0.7957295963610483,
+          "per_video_mean": 0.8799531210155953,
+          "per_phase": {
+            "anesthesia": 0.9795918367346939,
+            "closure": 0.7982300884955752,
+            "design": 0.9809523809523809,
+            "disinfection": 0.0,
+            "dissection": 0.7622699386503068,
+            "dressing": 0.9583333333333334,
+            "hemostasis": 0.3333333333333333,
+            "incision": 0.92,
+            "irrigation": 0.0
+          },
+          "best_epoch": 1,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7081316634414254
+        },
+        "456": {
+          "exp_id": "rc1_w2_157_all-L1_pred-rescored_lr0.333333_L50_seed456",
+          "jaccard": 0.8491408932674098,
+          "jaccard_record": 0.8491408932674098,
+          "record_matches": true,
+          "accuracy": 0.9062706270627062,
+          "no_dressing": 0.8239977088119782,
+          "per_video_mean": 0.893257244989534,
+          "per_phase": {
+            "anesthesia": 0.9897959183673469,
+            "closure": 0.8144876325088339,
+            "design": 0.9807692307692307,
+            "disinfection": 0.0,
+            "dissection": 0.8006535947712419,
+            "dressing": 1.0,
+            "hemostasis": 0.43478260869565216,
+            "incision": 0.9234972677595629,
+            "irrigation": 0.0
+          },
+          "best_epoch": 2,
+          "epochs": 50,
+          "best_in_last_tenth": false,
+          "last_jaccard": 0.7047373577629049
+        }
+      },
+      "jaccard": {
+        "n": 3,
+        "mean": 0.8353476851773408,
+        "sd": 0.015257611557340636,
+        "range": 0.030182191624606447,
+        "values": [
+          0.8379434606218091,
+          0.8189587016428034,
+          0.8491408932674098
+        ]
+      },
+      "accuracy": {
+        "n": 3,
+        "mean": 0.8994499449944994,
+        "sd": 0.007300620472183511,
+        "range": 0.014521452145214497,
+        "values": [
+          0.9003300330033003,
+          0.8917491749174917,
+          0.9062706270627062
+        ]
+      },
+      "no_dressing": {
+        "n": 3,
+        "mean": 0.8125352623365272,
+        "sd": 0.014872257439733621,
+        "range": 0.02826811245092986,
+        "values": [
+          0.817878481836555,
+          0.7957295963610483,
+          0.8239977088119782
+        ]
+      },
+      "per_video_mean": {
+        "n": 3,
+        "mean": 0.8878630747753595,
+        "sd": 0.006999771697325349,
+        "range": 0.013304123973938653,
+        "values": [
+          0.8903788583209491,
+          0.8799531210155953,
+          0.893257244989534
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
     "d3_rescored": {
       "name": "d3_rescored",
       "key": [
@@ -3374,135 +4156,424 @@
       },
       "complete": true,
       "unconverged_mark": false
+    },
+    "R-V": {
+      "name": "R-V",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7269032668984944,
+        "1.0": 0.7260353487967544,
+        "3.0": 0.7245193153887148
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 2,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_025_R-V_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_025_R-V_lr0.333333_L50_seed42",
+          "mAP": 0.7269032668984944,
+          "target_AP": 0.7924967106076672,
+          "negctl_AP": 0.673595076895279,
+          "confusions": 951,
+          "best_a": 0.25,
+          "best_epoch": 2,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.785482971154283,
+            "Electric Cautery": 0.9694908194264115,
+            "Forceps": 0.35874621621174585,
+            "Gauze": 0.2718263152459864,
+            "Hook": 0.6329780879350348,
+            "Mouth Gag": 0.7987821883580015,
+            "Needle Holders": 0.8506615038623191,
+            "Raspatory": 0.7975044357943301,
+            "Retractor": null,
+            "Scalpel": 0.8984618504628774,
+            "Scissors": 0.7079052485239573,
+            "Skewer": 0.9459944929171773,
+            "Suction Cannula": 0.8369468481854345,
+            "Syringe": 0.5350398027096688,
+            "Tweezers": 0.7868249557916938
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_034_R-V_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_034_R-V_lr0.333333_L50_seed123",
+          "mAP": 0.7280059106255985,
+          "target_AP": 0.7939271462202637,
+          "negctl_AP": 0.6750421933433385,
+          "confusions": 970,
+          "best_a": 0.25,
+          "best_epoch": 2,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7827557849766716,
+            "Electric Cautery": 0.9696475071972643,
+            "Forceps": 0.36050480899272586,
+            "Gauze": 0.27791146192676325,
+            "Hook": 0.6332058860730517,
+            "Mouth Gag": 0.7977404470848887,
+            "Needle Holders": 0.8499288104302644,
+            "Raspatory": 0.8055143091397016,
+            "Retractor": null,
+            "Scalpel": 0.8977652862366016,
+            "Scissors": 0.7089912315903995,
+            "Skewer": 0.9461017511746934,
+            "Suction Cannula": 0.8375683714340985,
+            "Syringe": 0.53749859957365,
+            "Tweezers": 0.7869484929276037
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7274545887620465,
+        "sd": 0.0007796868566681275,
+        "range": 0.0011026437271041134,
+        "values": [
+          0.7269032668984944,
+          0.7280059106255985
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7932119284139655,
+        "sd": 0.0010114707217177051,
+        "range": 0.0014304356125964812,
+        "values": [
+          0.7924967106076672,
+          0.7939271462202637
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.6743186351193087,
+        "sd": 0.0010232658535894658,
+        "range": 0.0014471164480595045,
+        "values": [
+          0.673595076895279,
+          0.6750421933433385
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 960.5,
+        "sd": 13.435028842544403,
+        "range": 19.0,
+        "values": [
+          951,
+          970
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "R-Vs": {
+      "name": "R-Vs",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7264380564751315,
+        "1.0": 0.7256051392727143,
+        "3.0": 0.7237645777594911
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 2,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_030_R-Vs_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_030_R-Vs_lr0.333333_L50_seed42",
+          "mAP": 0.7264380564751315,
+          "target_AP": 0.7927212869275158,
+          "negctl_AP": 0.6716903068004572,
+          "confusions": 1006,
+          "best_a": 0.25,
+          "best_epoch": 2,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7857241834187287,
+            "Electric Cautery": 0.9690588046292893,
+            "Forceps": 0.35639018674321166,
+            "Gauze": 0.26431491234626564,
+            "Hook": 0.6318480487221986,
+            "Mouth Gag": 0.7979172819291737,
+            "Needle Holders": 0.8522928852240327,
+            "Raspatory": 0.8013208177095652,
+            "Retractor": null,
+            "Scalpel": 0.8968942072896819,
+            "Scissors": 0.7101752034937004,
+            "Skewer": 0.9428769197914,
+            "Suction Cannula": 0.8377964386236153,
+            "Syringe": 0.5367903064282031,
+            "Tweezers": 0.7867325943027736
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_040_R-Vs_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_040_R-Vs_lr0.333333_L50_seed123",
+          "mAP": 0.7269733748658983,
+          "target_AP": 0.7931653931485408,
+          "negctl_AP": 0.6721890590730373,
+          "confusions": 1033,
+          "best_a": 0.25,
+          "best_epoch": 2,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7816049749479103,
+            "Electric Cautery": 0.967044070122197,
+            "Forceps": 0.35767765257265627,
+            "Gauze": 0.26636996004740854,
+            "Hook": 0.6353469576802666,
+            "Mouth Gag": 0.7978735354990063,
+            "Needle Holders": 0.8525683791751772,
+            "Raspatory": 0.8052057064361341,
+            "Retractor": null,
+            "Scalpel": 0.8976083049511367,
+            "Scissors": 0.7104069865374271,
+            "Skewer": 0.941383189199893,
+            "Suction Cannula": 0.8373584050169726,
+            "Syringe": 0.5400247902076304,
+            "Tweezers": 0.7871543357287617
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7267057156705149,
+        "sd": 0.00037852726420508476,
+        "range": 0.0005353183907668146,
+        "values": [
+          0.7264380564751315,
+          0.7269733748658983
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7929433400380284,
+        "sd": 0.00031403052045397053,
+        "range": 0.0004441062210250868,
+        "values": [
+          0.7927212869275158,
+          0.7931653931485408
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.6719396829367472,
+        "sd": 0.0003526711140736016,
+        "range": 0.0004987522725801163,
+        "values": [
+          0.6716903068004572,
+          0.6721890590730373
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 1019.5,
+        "sd": 19.091883092036785,
+        "range": 27.0,
+        "values": [
+          1006,
+          1033
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    },
+    "R-all": {
+      "name": "R-all",
+      "lr_search_seed42": {
+        "0.3333333333333333": 0.7280813487446508,
+        "1.0": 0.7265440623018321,
+        "3.0": 0.7257690077085147
+      },
+      "chosen_scale": 0.3333333333333333,
+      "n_parts": 4,
+      "runs": {
+        "42": {
+          "exp_id": "rc1_cls_031_R-all_lr0.333333_L50_seed42",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_031_R-all_lr0.333333_L50_seed42",
+          "mAP": 0.7280813487446508,
+          "target_AP": 0.7976650853160426,
+          "negctl_AP": 0.6779847818443134,
+          "confusions": 543,
+          "best_a": 0.25,
+          "best_epoch": 1,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.775084752662267,
+            "Electric Cautery": 0.9669426532377849,
+            "Forceps": 0.3684310376215319,
+            "Gauze": 0.29144726208044863,
+            "Hook": 0.5992342533439162,
+            "Mouth Gag": 0.8001417006105687,
+            "Needle Holders": 0.8462302834744566,
+            "Raspatory": 0.8054303336435845,
+            "Retractor": null,
+            "Scalpel": 0.9195813436621494,
+            "Scissors": 0.7120361007899565,
+            "Skewer": 0.9389427067428865,
+            "Suction Cannula": 0.8354721476886751,
+            "Syringe": 0.5492862898693254,
+            "Tweezers": 0.7848780169975614
+          }
+        },
+        "123": {
+          "exp_id": "rc1_cls_042_R-all_lr0.333333_L50_seed123",
+          "dir": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_cls_042_R-all_lr0.333333_L50_seed123",
+          "mAP": 0.7311194459232148,
+          "target_AP": 0.8005800642208968,
+          "negctl_AP": 0.6809019168333295,
+          "confusions": 585,
+          "best_a": 0.25,
+          "best_epoch": 3,
+          "best_in_last_tenth": false,
+          "per_class_AP": {
+            "Bipolar Forceps": 0.7805506763835176,
+            "Electric Cautery": 0.9661656898636934,
+            "Forceps": 0.37982184712668166,
+            "Gauze": 0.307930753428215,
+            "Hook": 0.6076411706504155,
+            "Mouth Gag": 0.799668381770836,
+            "Needle Holders": 0.844134526590736,
+            "Raspatory": 0.8156360931354533,
+            "Retractor": null,
+            "Scalpel": 0.9204724368052619,
+            "Scissors": 0.7114010202556779,
+            "Skewer": 0.9387906902240053,
+            "Suction Cannula": 0.8333705919478961,
+            "Syringe": 0.547450424556245,
+            "Tweezers": 0.7826379401863708
+          }
+        }
+      },
+      "mAP": {
+        "n": 2,
+        "mean": 0.7296003973339328,
+        "sd": 0.0021482591168662927,
+        "range": 0.0030380971785639588,
+        "values": [
+          0.7280813487446508,
+          0.7311194459232148
+        ]
+      },
+      "target_AP": {
+        "n": 2,
+        "mean": 0.7991225747684697,
+        "sd": 0.0020612013506381044,
+        "range": 0.0029149789048541486,
+        "values": [
+          0.7976650853160426,
+          0.8005800642208968
+        ]
+      },
+      "negctl_AP": {
+        "n": 2,
+        "mean": 0.6794433493388214,
+        "sd": 0.002062725932369775,
+        "range": 0.0029171349890160236,
+        "values": [
+          0.6779847818443134,
+          0.6809019168333295
+        ]
+      },
+      "confusions": {
+        "n": 2,
+        "mean": 564.0,
+        "sd": 29.698484809834994,
+        "range": 42.0,
+        "values": [
+          543,
+          585
+        ]
+      },
+      "complete": true,
+      "unconverged_mark": false
+    }
+  },
+  "all_rule": {
+    "all_d3": "rescored",
+    "gr_L": 1,
+    "values": {
+      "d3_pred": 0.8250367009198033,
+      "d3_rescored": 0.8417744190435338,
+      "gr-L1_DGH": 0.8346269490193577,
+      "gr-L2_DGH": 0.8299350893747025
     }
   },
   "i": {
-    "planned": 124,
-    "done_matching": 100,
-    "planned_not_done": [
-      [
-        "R-V",
-        0.333333,
-        42
-      ],
-      [
-        "R-V",
-        1.0,
-        42
-      ],
-      [
-        "R-V",
-        3.0,
-        42
-      ],
-      [
-        "R-Vs",
-        0.333333,
-        42
-      ],
-      [
-        "R-Vs",
-        1.0,
-        42
-      ],
-      [
-        "R-Vs",
-        3.0,
-        42
-      ],
-      [
-        "R-all",
-        0.333333,
-        42
-      ],
-      [
-        "R-all",
-        1.0,
-        42
-      ],
-      [
-        "R-all",
-        3.0,
-        42
-      ],
-      [
-        "all_empty",
-        0.333333,
-        42
-      ],
-      [
-        "all_empty",
-        1.0,
-        42
-      ],
-      [
-        "all_empty",
-        3.0,
-        42
-      ],
-      [
-        "all_pred",
-        0.333333,
-        42
-      ],
-      [
-        "all_pred",
-        1.0,
-        42
-      ],
-      [
-        "all_pred",
-        3.0,
-        42
-      ],
-      [
-        "vlm_empty",
-        0.333333,
-        42
-      ],
-      [
-        "vlm_empty",
-        1.0,
-        42
-      ],
-      [
-        "vlm_empty",
-        3.0,
-        42
-      ],
-      [
-        "vlm_pred",
-        0.333333,
-        42
-      ],
-      [
-        "vlm_pred",
-        1.0,
-        42
-      ],
-      [
-        "vlm_pred",
-        3.0,
-        42
-      ],
-      [
-        "vlm_shuffle",
-        0.333333,
-        42
-      ],
-      [
-        "vlm_shuffle",
-        1.0,
-        42
-      ],
-      [
-        "vlm_shuffle",
-        3.0,
-        42
-      ]
-    ],
+    "planned": 137,
+    "done_matching": 137,
+    "planned_not_done": [],
     "done_not_planned": [
       [
+        "R-V",
+        1.0,
+        123
+      ],
+      [
+        "R-V",
+        3.0,
+        123
+      ],
+      [
+        "R-Vs",
+        1.0,
+        123
+      ],
+      [
+        "R-Vs",
+        3.0,
+        123
+      ],
+      [
+        "R-all",
+        1.0,
+        123
+      ],
+      [
+        "R-all",
+        3.0,
+        123
+      ],
+      [
+        "all-L1_empty",
+        1.0,
+        123
+      ],
+      [
+        "all-L1_empty",
+        1.0,
+        456
+      ],
+      [
+        "all-L1_empty",
+        3.0,
+        123
+      ],
+      [
+        "all-L1_empty",
+        3.0,
+        456
+      ],
+      [
+        "all-L1_pred-rescored",
+        1.0,
+        123
+      ],
+      [
+        "all-L1_pred-rescored",
+        1.0,
+        456
+      ],
+      [
+        "all-L1_pred-rescored",
+        3.0,
+        123
+      ],
+      [
+        "all-L1_pred-rescored",
+        3.0,
+        456
+      ],
+      [
         "d3_empty",
         0.333333,
         123
@@ -3580,8 +4651,77 @@
       [
         "d3_shuffle",
         1.0,
+        456
+      ],
+      [
+        "vlm_empty",
+        1.0,
+        123
+      ],
+      [
+        "vlm_empty",
+        1.0,
+        456
+      ],
+      [
+        "vlm_empty",
+        3.0,
+        123
+      ],
+      [
+        "vlm_empty",
+        3.0,
+        456
+      ],
+      [
+        "vlm_pred",
+        1.0,
+        123
+      ],
+      [
+        "vlm_pred",
+        1.0,
+        456
+      ],
+      [
+        "vlm_pred",
+        3.0,
+        123
+      ],
+      [
+        "vlm_pred",
+        3.0,
+        456
+      ],
+      [
+        "vlm_shuffle",
+        1.0,
+        123
+      ],
+      [
+        "vlm_shuffle",
+        1.0,
+        456
+      ],
+      [
+        "vlm_shuffle",
+        3.0,
+        123
+      ],
+      [
+        "vlm_shuffle",
+        3.0,
         456
       ]
-    ]
+    ],
+    "done_not_planned_all_speculative": true,
+    "control": {
+      "removed": [
+        "R-C",
+        0.333333,
+        42
+      ],
+      "planned_not_done": 1
+    }
   }
 }

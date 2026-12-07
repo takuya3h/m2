@@ -98,7 +98,7 @@ def process_rows(t):
                                      "accuracy": m["phase_accuracy"], "no_dressing": m["macro_jaccard_no_dressing"],
                                      "per_video_mean": m["per_video_mean_jaccard"], "per_phase": m["phase_per_class_jaccard"],
                                      "best_epoch": r["metrics"]["best_epoch"], "epochs": r["metrics"]["epochs"],
-                                     "best_in_last_tenth": r["metrics"]["best_in_last_tenth"],
+                                     "best_in_last_tenth": P.marked(r["metrics"]),
                                      "last_jaccard": r["metrics"]["last"]["phase_jaccard"]}
         for k in ("jaccard", "accuracy", "no_dressing", "per_video_mean"):
             row[k] = stats([v[k] for v in row["runs"].values()])
@@ -126,7 +126,7 @@ def detection_rows(t, r0):
                 m = r["metrics"]
                 row["runs"][seed] = {"exp_id": r["exp_id"], "dir": r["dir"], "mAP": m["mAP"], "target_AP": m["target_AP"],
                                      "negctl_AP": m["negctl_AP"], "confusions": m["confusions"], "best_a": m["best_a"],
-                                     "best_epoch": m["best_epoch"], "best_in_last_tenth": m["best_in_last_tenth"],
+                                     "best_epoch": m["best_epoch"], "best_in_last_tenth": P.marked(m),
                                      "per_class_AP": m["per_class_AP"]}
         for k in ("mAP", "target_AP", "negctl_AP", "confusions"):
             row[k] = stats([v[k] for v in row["runs"].values()])
@@ -134,6 +134,31 @@ def detection_rows(t, r0):
         row["unconverged_mark"] = any(v["best_in_last_tenth"] for v in row["runs"].values())
         rows[key[1]] = row
     return rows
+
+
+def crop_rows(t):
+    """切り出しの画像モデル（val の枠のクラス別 AP の平均）。採った水準・seed ごとの値・印（P.marked）と、延長（15 epoch）の run。"""
+    cell = t.get(("rc1-crop", None), {})
+    s = P.choose(cell)
+    out = {"chosen_scale": s, "lr_search_seed42": {str(sc): (cell.get((P.scale_key(sc), 42)) or {}).get("metrics", {}).get(
+        "val_mean_class_ap") for sc in P.SCALES}, "runs": {}, "crossfit": {}, "ext": {}}
+    for (sc, seed), r in sorted(cell.items()):
+        m = r["metrics"]
+        rec = {"exp_id": r["exp_id"], "scale": sc, "seed": seed, "val_mean_class_ap": m["val_mean_class_ap"],
+               "best_epoch": m["best_epoch"], "epochs": m["epochs"], "mark": P.marked(m)}
+        out["runs"][r["exp_id"]] = rec
+    for r in P.runs():
+        cfg, m = r["cfg"], r["metrics"]
+        if cfg.get("group") != "rc1-crop":
+            continue
+        rec = {"exp_id": r["exp_id"], "scale": P.scale_key(cfg["lr_scale"]), "seed": int(cfg["seed"]), "train_half": cfg.get("train_half"),
+               "val_mean_class_ap": m["val_mean_class_ap"], "best_epoch": m["best_epoch"], "epochs": m["epochs"],
+               "schedule": cfg.get("schedule"), "mark": P.marked(m)}
+        if cfg.get("train_half"):
+            out["crossfit"][r["exp_id"]] = rec
+        elif int(cfg["epochs"]) == P.CROP_EXT:
+            out["ext"][r["exp_id"]] = rec
+    return out
 
 
 def select_rc1(values):
@@ -162,8 +187,19 @@ def yardstick(rows, key, need):
     return (float(np.sqrt(np.mean(np.square(sds)))) if sds else None), len(sds)
 
 
-def planned_vs_done(t, proc, det):
-    """計画した run の集合（採った水準が決まった構成は seed を足す）と、完了した run の集合。"""
+def all_rule(proc):
+    """SPEC §5.2: 「全部」の D3-L2 の点数は付け直した点数の腕が元の点数の腕を主指標で上回った場合だけ付け直した点数。
+    グラフの段数は DGH の腕の主指標が高い方。値が揃っていなければ None。"""
+    v = {n: (proc.get(n) or {}).get("jaccard", {}).get("mean") for n in ("d3_pred", "d3_rescored", "gr-L1_DGH", "gr-L2_DGH")}
+    if any(x is None for x in v.values()):
+        return None
+    return {"all_d3": "rescored" if v["d3_rescored"] > v["d3_pred"] else "pred",
+            "gr_L": 1 if v["gr-L1_DGH"] > v["gr-L2_DGH"] else 2, "values": v}
+
+
+def planned_vs_done(t, proc, det, rule=None):
+    """計画した run の集合（採った水準が決まった構成は seed を足す）と、完了した run の集合。
+    「全部」の群は計画の名前（all_empty・all_pred）を §5.2 の規則で決めた名前に読み替える。"""
     planned, done = set(), set()
     for key, cell in t.items():
         for (sc, seed), r in cell.items():
@@ -176,7 +212,10 @@ def planned_vs_done(t, proc, det):
         if g == "head":
             name, rr, seeds = f"{row['config']} 単独", proc.get(f"{row['config']} 単独"), P.P_SEEDS
         elif g.startswith("w2-"):
-            name, rr, seeds = row["config"], proc.get(row["config"]), P.P_SEEDS
+            name = row["config"]
+            if g == "w2-all" and rule is not None:
+                name = f"all-L{rule['gr_L']}_empty" if name == "all_empty" else f"all-L{rule['gr_L']}_pred-{rule['all_d3']}"
+            rr, seeds = proc.get(name), P.P_SEEDS
         elif g == "rc1":
             name, rr, seeds = row["config"], det.get(row["config"]), P.D_SEEDS
         else:
@@ -204,6 +243,19 @@ def main():
             one_x[name_of(key)] = t.pop(key)
         for key in [k for k in t2 if k[0] == "w2" and k[1] == "d3"]:
             t[key] = t2[key]
+    # 群ごとの回し直しに至らなかった二倍の run（印の付いた seed で一本）。一倍の同じ水準・seed と並べる
+    t1 = P.table()
+    x2_other = []
+    for key, cell in t2.items():
+        if key[0] == "w2" and key[1] == "d3" and "w2-d3" in x2:
+            continue
+        for (s, seed), r in sorted(cell.items()):
+            r1 = t1.get(key, {}).get((s, seed))
+            m2, m1 = P.main_metric(r["metrics"]), (None if r1 is None else P.main_metric(r1["metrics"]))
+            x2_other.append({"config": name_of(key), "scale": s, "seed": seed, "2x_run": r["exp_id"], "2x": m2,
+                             "2x_best_epoch": r["metrics"]["best_epoch"], "1x_run": None if r1 is None else r1["exp_id"], "1x": m1,
+                             "1x_best_epoch": None if r1 is None else r1["metrics"]["best_epoch"],
+                             "2x_better": None if m1 is None else m2 > m1})
     r0 = json.loads((R.ANALYSIS / "b_rc1_controls.json").read_text())["original_saved_top300"]
     proc = process_rows(t)
     proc_1x = process_rows({k: v for k, v in P.table().items() if k[0] == "w2" and k[1] == "d3"}) if one_x else {}
@@ -228,13 +280,22 @@ def main():
     res = {"task_id": R.TASK_ID, "partial": a.partial, "yardstick": {"process_w": w_p, "process_configs": n_p,
                                                                        "detection_w": w_d, "detection_configs": n_d,
                                                                        "before_w_process": 0.015},
-           "x2_decisions": x2, "process_1x_reference": proc_1x,
-           "selection": sel, "j": {"reselect_same": reselect == sel, "reselect": reselect, "control": ctl},
+           "x2_decisions": x2, "x2_other": x2_other, "process_1x_reference": proc_1x,
+           "selection": sel, "j": {"reselect_same": reselect == sel, "reselect": reselect, "control": ctl}, "crop": crop_rows(t),
            "process": proc, "detection": det}
-    planned, done = planned_vs_done(t, proc, det)
+    rule = all_rule(proc)
+    res["all_rule"] = rule
+    planned, done = planned_vs_done(t, proc, det, rule)
     res["i"] = {"planned": len(planned), "done_matching": len(planned & done), "planned_not_done": sorted(map(list, planned - done)),
                 "done_not_planned": sorted(map(list, {d for d in done if d not in planned and d[0] in
                                                       {p[0] for p in planned}}))}
+    # 計画に無い完了の run は、早く終えるための先回り（seed 123・456 の選ばなかった水準）だけであることを確かめる
+    chosen = {n: r.get("chosen_scale") for n, r in {**proc, **det}.items()}
+    res["i"]["done_not_planned_all_speculative"] = all(
+        d[2] != 42 and chosen.get(d[0]) is not None and d[1] != P.scale_key(chosen[d[0]]) for d in map(tuple, res["i"]["done_not_planned"]))
+    if planned & done:
+        drop = sorted(planned & done)[0]                     # 対照: 完了の記録を一件外した写しでは差が一件になる
+        res["i"]["control"] = {"removed": list(drop), "planned_not_done": len(planned - (done - {drop}))}
     R.write_json(out / "aggregate.json", res)
     print("selection", sel, "j", res["j"]["reselect_same"], ctl)
     print("yardstick process", w_p, n_p, "detection", w_d, n_d)
