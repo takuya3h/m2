@@ -1,0 +1,41 @@
+{
+  "best_epoch": 16,
+  "early_stopped_epoch": null,
+  "elapsed_seconds": 58.596659226343036,
+  "epochs_run": 16,
+  "eval_recipe": {
+    "test_cfg": {
+      "inference_protocol": "offline",
+      "jaccard_mode": "strict",
+      "split": "val",
+      "task": "phase"
+    }
+  },
+  "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/dp_ckpt/offredo_grasp_hand_graph_t2p_gr_137_GR-W3-N30-L2_DGH-U-S_ep16_seed42.pth",
+  "iface_ckpt_sha256": "d96387bcf7574b90c808ea9ac1554bca94ddc98d72e9a8a43c72a34ba6c82346",
+  "iface_params": 586688,
+  "init_phase_accuracy": 0.8996699669966997,
+  "init_phase_jaccard": 0.8478524308761849,
+  "per_video": {
+    "09": {
+      "phase_accuracy": 0.9787644787644788,
+      "phase_jaccard": 0.9648509597637505
+    },
+    "10": {
+      "phase_accuracy": 0.8635907723169508,
+      "phase_jaccard": 0.7537250182011668
+    }
+  },
+  "phase_accuracy": 0.902970297029703,
+  "phase_jaccard": 0.7870229406728997,
+  "phase_macro_f1": 0.8636737812476424,
+  "reached_epoch_cap": true,
+  "receiver_outside_scope_n": 0,
+  "receiver_outside_scope_unchanged": true,
+  "receiver_trained_changed": true,
+  "receiver_unchanged": false,
+  "result_epoch": 16,
+  "result_selection": "final_epoch",
+  "scope": "W3",
+  "steps_without_grad": 0
+}

@@ -91,6 +91,11 @@ GA は epoch ごとの界面の重みの絶対値の最大と L2 ノルムを lo
 契約 T-2026-11-21-grasp-hand-irn-hice-htt-pilot（SPEC §4・§5）で足した型。渡さなければ従来の経路のまま:
     IRN irn・HiCE hice・HTT htt（dp_model.IRNIface・HiCEIface・HTTIface）。入力・腕・引数は GR と同じ（--gr-dir・--gr-N・--gr-L、
         x(t) は GR と同じ材料の配列）。--gr-L は IRN では相互作用の注意の段数、HiCE では注意の段数、HTT では MLP の隠れ層の数
+
+契約 T-2026-12-08-offline-redo-aux-arms-bengio（SPEC §4）で足した引数（train と identity）。渡さなければ従来の経路のまま:
+    --head-ckpt PATH   受け取り手の時間ヘッドの checkpoint（stage1_ptower の best.pth、state["model"]）。既定は確定塔の時間ヘッド
+    --head-offline     受け取り手の TeCNO を因果でない形（causal=False、参照を過去と未来の両側に）で組む。
+                       評価の記録（eval_recipe）の推論の規約を offline と書く
 """
 from __future__ import annotations
 
@@ -158,6 +163,23 @@ SCOPES = ("W1", "W2", "W3")
 RECEIVER = {"lr": 5e-4, "weight_decay": 0.01}
 # 収束規則（契約 T-2026-11-09-grasp-pilot-converge、SPEC §3.1。結果を見て変えない）
 CONVERGE = {"patience": 8, "lr_factor": 0.1, "max_epochs": 120, "min_delta": 1e-4}
+# 受け取り手の差し替え（--head-ckpt・--head-offline。契約 T-2026-12-08-offline-redo-aux-arms-bengio）。既定は確定塔の時間ヘッド（因果）
+HEAD = {"ckpt": None, "offline": False}
+
+
+def head_ckpt_path():
+    return Path(HEAD["ckpt"]) if HEAD["ckpt"] else C.PT_HEAD_CKPT
+
+
+def load_receiver_head(device="cuda"):
+    """受け取り手の時間ヘッド。引数を渡さなければ従来どおり C.load_ptower_head。"""
+    if HEAD["ckpt"] is None and not HEAD["offline"]:
+        return C.load_ptower_head(device=device)
+    from egosurgery.models.heads.tecno_head import TeCNO
+    model = TeCNO(**C.PT_ARCH, causal=not HEAD["offline"])
+    state = torch.load(head_ckpt_path(), map_location="cpu")
+    model.load_state_dict(state["model"])
+    return model.to(device).eval()
 
 
 class ConvergeRule:
@@ -627,7 +649,7 @@ def setup_common(device="cuda"):
     names = C.phase_names()
     split = C.fold_a()
     feats = C.load_features()
-    head = C.load_ptower_head(device=device)
+    head = load_receiver_head(device=device)
     return names, split, feats, head
 
 
@@ -727,7 +749,7 @@ def cmd_train(a):
         opt = torch.optim.AdamW([{"params": params},
                                  {"params": recv_params, "lr": RECEIVER["lr"], "weight_decay": RECEIVER["weight_decay"]}],
                                 lr=STOP["lr"], weight_decay=STOP["weight_decay"])
-    head_digest = C.sha256(C.PT_HEAD_CKPT)
+    head_digest = C.sha256(head_ckpt_path())
     head_state0 = {k: v.clone() for k, v in model.head.state_dict().items()}
     fixed = a.fixed_epochs
     max_epochs = fixed or a.max_epochs or STOP["max_epochs"]
@@ -748,7 +770,7 @@ def cmd_train(a):
            "type": a.type, "interface": TYPES[a.type][0], "arm": a.arm, "seed": a.seed, "scope": "W1",
            "inst_variant": a.inst_variant, "signal_dim": sig_tr.dim,
            "signals_train": sig_tr.files(), "signals_val": sig_va.files(),
-           "receiver": {"head": str(C.PT_HEAD_CKPT), "head_sha256": head_digest, "cache": str(C.PT_CACHE),
+           "receiver": {"head": str(head_ckpt_path()), "head_sha256": head_digest, "cache": str(C.PT_CACHE),
                         "cache_sha256": C.sha256(C.PT_CACHE), "mode": "frozen, eval (dropout off)"},
            "stop_rule": stop_rule, **({"result_selection": "final_epoch"} if fixed else {}),
            "class_counts": counts.tolist(), "class_weights": weights.tolist(),
@@ -774,6 +796,9 @@ def cmd_train(a):
                                  "val": None if sig_va.rowmask is None else int(sig_va.rowmask.sum())})
     if VLM_DIR is not None:
         cfg.update(vlm_dir=str(VLM_DIR))
+    if HEAD["ckpt"] is not None or HEAD["offline"]:
+        cfg["receiver"].update(head_ckpt_arg=HEAD["ckpt"], head_offline=HEAD["offline"],
+                               temporal="offline (non-causal TeCNO)" if HEAD["offline"] else "online causal TeCNO")
     if a.scope != "W1":
         sc = scope_report(model, a.scope)
         cfg.update(scope=a.scope, scope_check=sc, receiver_optim={**RECEIVER, "optimizer": "AdamW（界面と別の群）"},
@@ -904,7 +929,7 @@ def cmd_train(a):
         metrics["negative_control"] = negative_control(a, model, ckpt, head, split, feats, names)
     manager.log_metrics(metrics)
     manager.log_per_class_ap(best["phase_per_class_jaccard"])
-    manager.log_eval_recipe({"test_cfg": {"task": "phase", "inference_protocol": "online_causal",
+    manager.log_eval_recipe({"test_cfg": {"task": "phase", "inference_protocol": "offline" if HEAD["offline"] else "online_causal",
                                           "jaccard_mode": "strict", "split": "val"}})
     C.write_json(manager.exp_dir / "logs/history.json", history)
     np.savez(manager.exp_dir / "predictions/val_probs_best.npz",
@@ -927,6 +952,8 @@ def cmd_train(a):
         f"# 非公式（{a.task_id}） DP {a.type}{'（旗なし 28 次元）' if GRASP_NO_FLAG else ''} {a.arm} seed {a.seed}"
         f"{'' if a.scope == 'W1' else ' ' + a.scope}\n\n"
         f"{scope_text}{how}test は通していない。\n"
+        + (f"受け取り手の時間ヘッドを差し替えた: {head_ckpt_path()}（{'offline、因果でない TeCNO' if HEAD['offline'] else '因果の TeCNO'}）。\n"
+           if HEAD["ckpt"] is not None or HEAD["offline"] else "") +
         f"{'result' if fixed else 'best'} epoch {best['epoch']} / val macro Jaccard {best['phase_jaccard']} / "
         f"accuracy {best['phase_accuracy']}\n"
         f"epochs {epoch}（停止 {stopped}）、学習前 Jaccard {init_res['phase_jaccard']}\n")
@@ -998,6 +1025,11 @@ def add_gr_args(p):
     p.add_argument("--gr-L", type=int, choices=[1, 2], default=None)
 
 
+def add_head_args(p):
+    p.add_argument("--head-ckpt", default=None, help="受け取り手の時間ヘッドの checkpoint（既定は確定塔の時間ヘッド）")
+    p.add_argument("--head-offline", action="store_true", help="受け取り手の TeCNO を因果でない形（offline）で組む")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1016,6 +1048,7 @@ def main():
     add_rt_args(i)
     add_tw_args(i)
     add_gr_args(i)
+    add_head_args(i)
     i.add_argument("--vlm-dir", default=None, help="VLM キャプション信号（vec_*/tok_*）の置き場")
     s = sub.add_parser("scopes")
     s.add_argument("--types", nargs="+", choices=list(TYPES), default=None)
@@ -1050,6 +1083,7 @@ def main():
     t.add_argument("--record-epochs", type=int, nargs="+", default=None,
                    help="--fixed-epochs と組で、この epoch ごとの val の確率と値を保存する（契約 T-2026-11-21-grasp-hand-graph-t2p-match）")
     t.add_argument("--vlm-dir", default=None, help="VLM キャプション信号（vec_*/tok_*）の置き場")
+    add_head_args(t)
     a = ap.parse_args()
     if a.cmd == "train" and a.record_epochs and not (a.fixed_epochs and all(1 <= e <= a.fixed_epochs for e in a.record_epochs)):
         raise SystemExit("--record-epochs は --fixed-epochs と組で、1 以上 fixed-epochs 以下の epoch を渡す")
@@ -1063,6 +1097,7 @@ def main():
     RT.update(dir=getattr(a, "rt_dir", None), layer=getattr(a, "rt_layer", None), content=getattr(a, "rt_content", None),
               k=getattr(a, "rt_k", None))
     GR.update(dir=getattr(a, "gr_dir", None), N=getattr(a, "gr_N", None), L=getattr(a, "gr_L", None))
+    HEAD.update(ckpt=getattr(a, "head_ckpt", None), offline=bool(getattr(a, "head_offline", False)))
     if GRASP_NO_FLAG and TYPES[a.type][1] != "g30":
         raise SystemExit("--grasp-no-flag は GA だけに使う")
     if a.cmd == "train" and a.scope != "W1" and not (a.fixed_epochs or a.converge):

@@ -1978,6 +1978,21 @@ run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1
 - 追加の測定（利用者の依頼、選定に使わない）: 確定の工程塔の手順（`stage1_ptower.py` の候補 C、patience 10）のまま時間ヘッドだけを変えて 5 seed。因果・seed 42 は確定の工程塔の記録（0.7762）と全桁一致。macro Jaccard 因果 0.7278 ± 0.0492 → offline 0.8467 ± 0.0254（5/5 seed で上）、edit score 39.6 → 80.9（`tools/ptower_compare.py`、REPORT §10）
 - 道具は `experiments/analysis/reclass1_offline_ptower_folda/tools/`（本体の `.venv`）。契約の allow_write に `experiments/phase1/` が無いので、run の実験フォルダは版管理の外に置いた
 
+### 過去の予備測定の腕を offline の工程塔で回し直す（2026-12-08、bengio）
+
+契約 `T-2026-12-08-offline-redo-aux-arms-bengio`（analysis。**非公式の予備測定。関門の判定と設計の判断に使わない**）。過去の phase 側の予備測定 4 群
+（把持の要約 GA・VLM の記述・把持と手と術具のグラフ GR・T→P の参照の型）の腕を、受け取り手だけを因果の時間ヘッドから offline の TO42
+（`ptower_cmp_002_P15_C_L8_w0.3_h30_foldA_coco_lr0.0001_TO_seed42`）へ替え、元の引数のまま回し直した。全値は `experiments/analysis/offline_redo_aux_arms/REPORT.md`
+（`tools/aggregate.py` が val の確率から測り直して作る）、記録は `tasks/T-2026-12-08-offline-redo-aux-arms-bengio/`、run は `experiments/phase1/offredo_*`。
+
+- 変更: `scripts/stage2pilot/dp_train.py` に `--head-ckpt PATH` と `--head-offline`（受け取り手の時間ヘッドの重みと因果の有無を差し替える）。
+  **足す形で、引数を付けない既定の道は 4 群の一本ずつで 4 epoch 目の 3 指標が全桁一致**
+- 回した: 計画 252 本のうち 231 本（全て完了、29.1 分）。群 2 の D3-L2 の 21 本は材料 `tok_*` が andrew に無く未測定
+- 結果（4 epoch 目の 6 工程の群ごとの平均、seed 42 だけ）: W1 の腕は元より +0.033〜+0.039 高いが、TO42 単独との差は −0.008〜+0.004 で受け取り手をほぼ動かさない。
+  群 1・2 の主な差は元と同じく全て ±0.015 の中。群 3 の c-noCF − c-S は外が 9/42（元 4/42）で外れた差はほとんど負。
+  群 4 の 予測-noCF − 入れ替え は正のまま縮み、12 組のうち 10 組で元より小さい
+- 道具は `experiments/analysis/offline_redo_aux_arms/tools/`（本体の `.venv`）。材料と ckpt の写しは版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/`
+
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 
 契約 `T-2026-11-22-dtower-class-error-breakdown`（analysis。**非公式の記述。関門の判定と設計の判断に使わない**）。凍結した検出塔（T-2026-11-07-dtower-rerun の

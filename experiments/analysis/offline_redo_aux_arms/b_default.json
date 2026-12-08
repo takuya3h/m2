@@ -1,0 +1,238 @@
+{
+  "present_phases": [
+    "anesthesia",
+    "closure",
+    "design",
+    "dissection",
+    "dressing",
+    "hemostasis",
+    "incision"
+  ],
+  "groups": {
+    "1": {
+      "orig": "grasparms_dp_001_GA-noflag_empty_ep4_seed42",
+      "argv": [
+        "train",
+        "--type",
+        "GA",
+        "--arm",
+        "empty",
+        "--seed",
+        "42",
+        "--fixed-epochs",
+        "4",
+        "--grasp-no-flag",
+        "--grasp-signal-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-11-05-grasp-tower-rebuild/inputs/probe_signals",
+        "--grasp-pred-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-11-05-grasp-tower-rebuild/signals/A",
+        "--task-id",
+        "T-2026-12-08-offline-redo-aux-arms-bengio",
+        "--exp-prefix",
+        "offredo_b_grasparms_dp",
+        "--ckpt-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/dp_ckpt"
+      ],
+      "rc": 0,
+      "wall_seconds": 11.869993209838867,
+      "new": "offredo_b_grasparms_dp_001_GA-noflag_empty_ep4_seed42",
+      "new_values": {
+        "six": 0.7773831834035493,
+        "seven": 0.7762185528074379,
+        "acc": 0.8712871287128713
+      },
+      "orig_values": {
+        "six": 0.7773831834035493,
+        "seven": 0.7762185528074379,
+        "acc": 0.8712871287128713
+      },
+      "equal": {
+        "six": true,
+        "seven": true,
+        "acc": true
+      },
+      "positive_control_shifted_1e-6_equal": {
+        "six": false,
+        "seven": false,
+        "acc": false
+      },
+      "new_elapsed_seconds": 6.070421699434519,
+      "orig_elapsed_seconds": 11.896095391362906,
+      "time_ratio": 0.5102869050496951,
+      "eval_protocol": "online_causal"
+    },
+    "2": {
+      "orig": "vlm_caption_signal_pilot_dp_W1_001_D2_vlm_ko_ep16_seed42",
+      "argv": [
+        "train",
+        "--type",
+        "D2",
+        "--arm",
+        "vlm_ko",
+        "--seed",
+        "42",
+        "--scope",
+        "W1",
+        "--fixed-epochs",
+        "16",
+        "--record-epochs",
+        "4",
+        "8",
+        "12",
+        "16",
+        "--save-last-probs",
+        "--vlm-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/inputs/vlm_caption_signal_pilot/signals",
+        "--task-id",
+        "T-2026-12-08-offline-redo-aux-arms-bengio",
+        "--exp-prefix",
+        "offredo_b_vlm_caption_signal_pilot_dp_W1",
+        "--ckpt-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/dp_ckpt"
+      ],
+      "rc": 0,
+      "wall_seconds": 39.94885993003845,
+      "new": "offredo_b_vlm_caption_signal_pilot_dp_W1_001_D2_vlm_ko_ep16_seed42",
+      "new_values": {
+        "six": 0.7904988991137146,
+        "seven": 0.74503080241493,
+        "acc": 0.8798679867986798
+      },
+      "orig_values": {
+        "six": 0.7904988991137146,
+        "seven": 0.74503080241493,
+        "acc": 0.8798679867986798
+      },
+      "equal": {
+        "six": true,
+        "seven": true,
+        "acc": true
+      },
+      "positive_control_shifted_1e-6_equal": {
+        "six": false,
+        "seven": false,
+        "acc": false
+      },
+      "new_elapsed_seconds": 34.13175346143544,
+      "orig_elapsed_seconds": 35.31205028388649,
+      "time_ratio": 0.9665752395297861,
+      "eval_protocol": "online_causal"
+    },
+    "3": {
+      "orig": "grasp_hand_graph_t2p_gr_002_GR-W1-N10-L1_DGH-noCF_ep16_seed42",
+      "argv": [
+        "train",
+        "--type",
+        "GR",
+        "--gr-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/inputs/grasp_hand_graph_t2p",
+        "--gr-N",
+        "10",
+        "--gr-L",
+        "1",
+        "--scope",
+        "W1",
+        "--arm",
+        "DGH-noCF",
+        "--fixed-epochs",
+        "16",
+        "--record-epochs",
+        "4",
+        "8",
+        "12",
+        "16",
+        "--seed",
+        "42",
+        "--task-id",
+        "T-2026-12-08-offline-redo-aux-arms-bengio",
+        "--exp-prefix",
+        "offredo_b_grasp_hand_graph_t2p_gr",
+        "--ckpt-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/dp_ckpt"
+      ],
+      "rc": 0,
+      "wall_seconds": 39.94842720031738,
+      "new": "offredo_b_grasp_hand_graph_t2p_gr_001_GR-W1-N10-L1_DGH-noCF_ep16_seed42",
+      "new_values": {
+        "six": 0.7785632217836369,
+        "seven": 0.7303651144700083,
+        "acc": 0.8772277227722772
+      },
+      "orig_values": {
+        "six": 0.7785632217836369,
+        "seven": 0.7303651144700083,
+        "acc": 0.8772277227722772
+      },
+      "equal": {
+        "six": true,
+        "seven": true,
+        "acc": true
+      },
+      "positive_control_shifted_1e-6_equal": {
+        "six": false,
+        "seven": false,
+        "acc": false
+      },
+      "new_elapsed_seconds": 11.092542132362723,
+      "orig_elapsed_seconds": 53.534357538446784,
+      "time_ratio": 0.20720417022650153,
+      "eval_protocol": "online_causal"
+    },
+    "4": {
+      "orig": "grasp_hand_graph_t2p_tp_W1_001_D1-L1_pred_noCF_ep16_seed42",
+      "argv": [
+        "train",
+        "--type",
+        "D1-L1",
+        "--arm",
+        "pred_noCF",
+        "--scope",
+        "W1",
+        "--fixed-epochs",
+        "16",
+        "--record-epochs",
+        "4",
+        "8",
+        "12",
+        "16",
+        "--seed",
+        "42",
+        "--task-id",
+        "T-2026-12-08-offline-redo-aux-arms-bengio",
+        "--exp-prefix",
+        "offredo_b_grasp_hand_graph_t2p_tp_W1",
+        "--ckpt-dir",
+        "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/dp_ckpt"
+      ],
+      "rc": 0,
+      "wall_seconds": 39.94836091995239,
+      "new": "offredo_b_grasp_hand_graph_t2p_tp_W1_001_D1-L1_pred_noCF_ep16_seed42",
+      "new_values": {
+        "six": 0.7827744844001686,
+        "seven": 0.7808396679473972,
+        "acc": 0.8785478547854786
+      },
+      "orig_values": {
+        "six": 0.7827744844001686,
+        "seven": 0.7808396679473972,
+        "acc": 0.8785478547854786
+      },
+      "equal": {
+        "six": true,
+        "seven": true,
+        "acc": true
+      },
+      "positive_control_shifted_1e-6_equal": {
+        "six": false,
+        "seven": false,
+        "acc": false
+      },
+      "new_elapsed_seconds": 31.809113759547472,
+      "orig_elapsed_seconds": 12.720369427464902,
+      "time_ratio": 2.5006438642314532,
+      "eval_protocol": "online_causal"
+    }
+  },
+  "all_equal": true,
+  "positive_detects": true
+}

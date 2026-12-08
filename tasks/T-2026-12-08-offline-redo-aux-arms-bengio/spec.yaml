@@ -1,0 +1,86 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-08-offline-redo-aux-arms-bengio"
+  kind: analysis
+  title: "因果の時間ヘッドで回した過去の工程側の予備測定（把持の要約・VLM の記述・グラフ・T→P の参照）を、受け取り手だけ offline の時間ヘッドに替えて bengio で回し直す"
+  origin: claude-app
+  chat_url: "https://claude.ai/code/session_01Cv1YxkDn5n8A57yJeowjuC"
+  created_at: "2026-12-07T22:30:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on: []
+  amendments:
+    - date: "2026-12-08"
+      diff: "governance.decisions_required: [bengio の GPU に本契約以外の処理（記憶量を確保して眠る処理を含む）が載っていた場合に、止めてよいか] -> []（回答は本項の reason）"
+      reason: "preflight P6 が未回答 1 件で FAIL し、利用者に項目と bengio の GPU の現況（2 枚とも使用 39/37 MiB、compute プロセス 0 件、2026-12-08 07:43 JST）を選択式で示した。利用者の回答（2026-12-08 JST）「止めてよい」。GPU に本契約以外の処理が載っていたら、その処理を止めて進める"
+intent:
+  question: "過去に因果の時間ヘッドを受け取り手にして回した工程側の予備測定のうち、術具以外の補助情報（把持の要約、VLM の記述、把持と手と術具のグラフ）と、比べの参照の検出塔の出力を渡す型について、受け取り手だけを offline の時間ヘッドに替えて同じ条件で回すと、各腕の val の値と、信号の中身による差（予測と入れ替えの差）はどう変わるか"
+  decision_at_stake: "因果の時間ヘッドの上で読んだ過去の予備測定の結論を、研究全体を offline にした決定のもとで読み直すかを利用者が考える材料。非公式の予備測定で、関門の判定と設計の判断（案の採否を含む）には使わない"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints: ["scripts/stage2pilot/dp_train.py", "scripts/stage2pilot/dp_model.py", "scripts/stage2pilot/common.py"]
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+    - conventions#crossfit
+    - conventions#symmetry
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/offline_redo_aux_arms/"
+    - "experiments/phase1/offredo_"
+plan:
+  phases:
+    - {id: A, name: "開始状態、回し直す run の集合、材料と offline の受け取り手の在否", gpu: false, est: "20 分（未測定）"}
+    - {id: B, name: "offline の受け取り手を使う口の実装と対照", gpu: true, est: "未測定"}
+    - {id: C, name: "腕の学習（群の順に、学習の開始から 60 分が上限）", gpu: true, est: "60 分以内"}
+    - {id: D, name: "集計", gpu: false, est: "未測定"}
+    - {id: E, name: "報告と PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "回し直す四つの群の run の集合が SPEC の件数と一致し、offline の受け取り手の checkpoint と各群の材料が bengio で読める（または SPEC の規則で用意できる）", on_fail: stop}
+    - {id: G2, after: B, check: "SPEC の完了判定 b から g の対照が両方向で働く", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: bengio, gpu: 2, est_hours: 3, runs: 252}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/offline_redo_aux_arms/"
+  acceptance:
+    - "a: 開始状態（分岐、起点、回し直す四つの群の run の集合と件数、材料と offline の受け取り手の在否、未追跡、compute プロセスの一覧、保存先の空き、試験の失敗の名前、既存の仮想環境の要約値、GPU ごとの電力の上限）が記録されている"
+    - "b: 受け取り手の既定（因果）の道の出力が、各群の元の run の一本を本契約の識別子で回し直して記録と一致している"
+    - "c: offline の受け取り手を単独で評価した値が、その run の記録と一致している"
+    - "d: offline の受け取り手だけが未来のフレームに応答する"
+    - "e: 零で初期化した interface を足した学習前の出力が、全腕で offline の受け取り手の単独の出力と一致し、interface の出力の射影を乱数にすると入力のある腕で変わる"
+    - "f: 学習範囲ごとの受け取り手の側の学ぶパラメータの名前の集合と数が、元の run と本契約の run で一致している"
+    - "g: 本契約の各 run が読む信号の要約値が、対応する元の run が読んだ信号と一致している"
+    - "h: 群ごとに、計画した run（元の run と一対一）と完了した run の集合の差が空か、時間の上限で始めなかった群が理由とともに未測定として記録されている"
+    - "i: SPEC の読み方の差が、6 工程の Jaccard、frame accuracy、7 工程の Jaccard、工程別で表にあり、同じ差の元の因果の値が並んでいる"
+    - "j: test の動画 04・05・07 を、どの段にも通していないことが、各段で通した動画の集合で示されている"
+    - "k: 保存先の既存の中身、過去の run の記録、凍結した塔、既存の checkpoint、third_party、既存の仮想環境を変えていない。試験の失敗が増えていない。禁止領域の違反が無い"
+    - "l: PR が Draft でなく存在し、base が phase0、分岐が feat/offline-redo-aux-arms-bengio"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "bengio に本契約以外の compute プロセスがあり、利用者の回答が無い場合（止めずに停止して尋ねる）"
+    - "受け取り手の既定（因果）の道の回し直しが記録と一致しない場合"
+    - "offline の受け取り手を学び直した値が、その run の記録と一致しない場合"
+    - "offline の受け取り手を使う口を、既存の道具の既定の挙動や third_party を変えないと実装できない場合"
+    - "元の run の引数から、学習の条件を一つに決められない場合"
+    - "保存先の空きが足りない場合"
+    - "実行基盤が書き込み、移動、削除、外部の取得を拒む場合"

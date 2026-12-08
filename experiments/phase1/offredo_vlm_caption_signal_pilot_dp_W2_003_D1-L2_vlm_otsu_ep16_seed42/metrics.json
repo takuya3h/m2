@@ -1,0 +1,41 @@
+{
+  "best_epoch": 16,
+  "early_stopped_epoch": null,
+  "elapsed_seconds": 55.71264058537781,
+  "epochs_run": 16,
+  "eval_recipe": {
+    "test_cfg": {
+      "inference_protocol": "offline",
+      "jaccard_mode": "strict",
+      "split": "val",
+      "task": "phase"
+    }
+  },
+  "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/dp_ckpt/offredo_vlm_caption_signal_pilot_dp_W2_003_D1-L2_vlm_otsu_ep16_seed42.pth",
+  "iface_ckpt_sha256": "3b9af088e25fefa100a64c1aab132deca7109029ee0589c6361b2e75a0115df2",
+  "iface_params": 200192,
+  "init_phase_accuracy": 0.8996699669966997,
+  "init_phase_jaccard": 0.8478524308761849,
+  "per_video": {
+    "09": {
+      "phase_accuracy": 0.9922779922779923,
+      "phase_jaccard": 0.9845728617307
+    },
+    "10": {
+      "phase_accuracy": 0.831494483450351,
+      "phase_jaccard": 0.6753956658420944
+    }
+  },
+  "phase_accuracy": 0.8864686468646865,
+  "phase_jaccard": 0.7057208857010265,
+  "phase_macro_f1": 0.7627411417874422,
+  "reached_epoch_cap": true,
+  "receiver_outside_scope_n": 36,
+  "receiver_outside_scope_unchanged": true,
+  "receiver_trained_changed": true,
+  "receiver_unchanged": false,
+  "result_epoch": 16,
+  "result_selection": "final_epoch",
+  "scope": "W2",
+  "steps_without_grad": 0
+}

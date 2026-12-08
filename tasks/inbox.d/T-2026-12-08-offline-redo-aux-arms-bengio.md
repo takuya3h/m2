@@ -1,0 +1,6 @@
+- [ ] 2026-12-08 [cc] task-start の前の汚れ（取り下げた T-2026-12-08-remeasure-w1-arms-bengio の未 commit の出力 18 件）で、利用者の選択「1」で禁止領域の外の 4 件（その契約の SPEC・audit・spec と inbox.d の 1 件）を ~/m2-evacuated/T-2026-12-08-offline-redo-aux-arms-bengio/ へ退避した。戻すかは利用者が決める（remeasure-w1 を再開するなら先に戻す）
+- [ ] 2026-12-08 [cc] 利用者の指示「とにかく進めて」で、残る 14 件の親フォルダ 2 つ（experiments/analysis/remeasure_w1_arms_bengio/、remeasure_vlm_reread_joint_arms_folda/tools/）を .git/info/exclude に足し、取り下げた契約の目印を make task-release END=abort で外して task-start を通した。この 2 行はその契約の出力を git から隠すので、その出力を commit するなら先に外す
+- [ ] 2026-12-08 [cc] preflight P6（bengio の GPU に本契約以外の処理が載っていたら止めてよいか）に利用者が「止めてよい」と回答。spec.yaml の meta.amendments に記録。実行の時点で compute プロセスは 0 件で、止めた処理は無い
+- [ ] 2026-12-08 [cc] 群 2 の D3-L2（21 本）は元の run の tok_*.npz が andrew に無く（SPEC §2 の写し元は andrew だけ）省いた。群ごとではなく D3-L2 の腕だけを省き、D1-L2・D2 の 42 本は回した
+- [ ] 2026-12-08 [cc] 群 3 の材料の写しのうち 18 件は andrew の絶対経路への symlink で bengio では切れていた。指す先 14 ファイルも andrew から写し（sha256 一致）、写しの中の symlink だけを付け替えた
+- [ ] 2026-12-08 [cc] 群 1 の元の引数には --ckpt-dir が無く既定の置き場が $S/<task-id>/dp_ckpt（書いてよい場所の外）になるため、全群で --ckpt-dir $S/offline_redo_aux_arms/dp_ckpt を足した

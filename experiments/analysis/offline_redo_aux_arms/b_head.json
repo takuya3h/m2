@@ -1,0 +1,79 @@
+{
+  "c": {
+    "to42_alone": {
+      "phase_jaccard": 0.8478524308761849,
+      "phase_accuracy": 0.8996699669966997,
+      "per_class": {
+        "anesthesia": 0.9897959183673469,
+        "closure": 0.7868561278863233,
+        "design": 0.9903846153846154,
+        "disinfection": 0.0,
+        "dissection": 0.792332268370607,
+        "dressing": 1.0,
+        "hemostasis": 0.42105263157894735,
+        "incision": 0.9545454545454546,
+        "irrigation": 0.0
+      }
+    },
+    "record_ptower_compare_TO_42": {
+      "phase_jaccard": 0.8478524308761849,
+      "phase_accuracy": 0.8996699669966997
+    },
+    "record_to42_run_metrics": {
+      "phase_jaccard": 0.8478524308761849,
+      "phase_accuracy": 0.8996699669966997
+    },
+    "record_per_class": {
+      "anesthesia": 0.9897959183673469,
+      "closure": 0.7868561278863233,
+      "design": 0.9903846153846154,
+      "disinfection": 0.0,
+      "dissection": 0.792332268370607,
+      "dressing": 1.0,
+      "hemostasis": 0.42105263157894735,
+      "incision": 0.9545454545454546,
+      "irrigation": 0.0
+    },
+    "jaccard_equal": true,
+    "accuracy_equal": true,
+    "per_class_equal": {
+      "anesthesia": true,
+      "closure": true,
+      "design": true,
+      "disinfection": true,
+      "dissection": true,
+      "dressing": true,
+      "hemostasis": true,
+      "incision": true,
+      "irrigation": true
+    },
+    "positive_to42_weights_causal_form": {
+      "phase_jaccard": 0.5482413576576443,
+      "differs": true
+    },
+    "positive_default_head": {
+      "phase_jaccard": 0.7762185528074379,
+      "equals_0.7762185528074379": true
+    }
+  },
+  "d": {
+    "video": "09",
+    "T": 518,
+    "t0": 259,
+    "offline_TO42": {
+      "after_t0_changed_max_abs": 0.12407875061035156,
+      "before_t0_changed_max_abs": 0.12509632110595703
+    },
+    "causal_default": {
+      "after_t0_changed_max_abs": 0.0,
+      "before_t0_changed_max_abs": 0.29540586471557617
+    },
+    "causal_form_TO42": {
+      "after_t0_changed_max_abs": 0.0,
+      "before_t0_changed_max_abs": 0.34877872467041016
+    },
+    "offline_responds_to_future": true,
+    "causal_ignores_future": true,
+    "both_respond_to_past": true
+  }
+}

@@ -1,0 +1,86 @@
+result_version: 3
+task_id: "T-2026-12-08-offline-redo-aux-arms-bengio"
+status: partial
+host: "bengio"
+branch: "feat/offline-redo-aux-arms-bengio"
+pr: 331
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "command.sh の --task-id と --exp-prefix の完全一致で集合 6・63・147・36（SPEC と一致、存在しない --task-id で全群 0 件）。TO42 は bengio に無く andrew から写し best.pth の sha256 f618795e… が元と一致。群 2・3 の材料も andrew から写し 39＋14 ファイル全て一致。省いた 21 本を除く全 run の記録された信号が bengio で読め sha256 一致。群 2 の D3-L2 の tok_* は andrew に無く §2 の規則で省く一覧に入れた。"
+  - id: G2
+    verdict: pass
+    note: "b 既定の道の 4 本で 4 epoch 目の 6 工程・7 工程・frame acc が全桁一致（1e-6 ずらすと 12/12 不一致）。c TO42 単独の 7 工程 0.8478524308761849 が記録と一致、工程別 9/9。d 未来だけを変えると offline 0.1241・因果 0.0。e 81 組で学習前の差 0.0、射影を乱数にすると入力のある 72 組が全て変わる。f 231 run で学ぶ名前が一致。g 231 run で信号の sha256 が一致。"
+
+tests:
+  before_failed: 11
+  after_failed: 11
+  after_passed: 1019
+
+deviations:
+  - type: judgement
+    note: "始める前の汚れの扱い（取り下げた remeasure-w1-arms-bengio の記録 4 件を ~/m2-evacuated/ へ退避、.git/info/exclude に 2 行、その契約の目印を task-release END=abort で外す）は、SPEC §0・§2（取り下げと「跡には触らない」）を読む前に利用者の選択「1」と指示「とにかく進めて」で行った。"
+  - type: environment
+    note: "群 2 の D3-L2 の材料 tok_*.npz が andrew に無い（SPEC §2 の写し元は andrew だけ）。群ごとではなく D3-L2 の腕の 21 本だけを省き、D1-L2・D2 の 42 本は回した。"
+  - type: judgement
+    note: "写した材料を読むため --vlm-dir・--gr-dir を $S/offline_redo_aux_arms/inputs/ の写しへ読み替え、群 3 の写しの中の切れた symlink 18 件を写した指す先へ付け替えた。群 1 の元の引数に --ckpt-dir が無く既定の置き場が書いてよい場所の外になるため全群で --ckpt-dir を足した。"
+  - type: judgement
+    note: "dp_train.py の口を Task A の記録より先に入れた。b の 4 本は時間の比を取るため同時に回した（GPU 2 枚 × 2）。群の判定は前の群の run を並べ終えた時点で行い、終わりを待たなかった。§5 の見込みは群 3 で 3.5 分、実際は 20.0 分（本番は 8 本の同時実行。全体 29.1 分で上限 60 分の内）。"
+
+issuer_defects:
+  - type: self_contradiction
+    note: "G1 は on_fail: stop で「各群の材料が読める（または SPEC の規則で用意できる）」とだけ書き、§2・§8 の「写せない群は省き…停止しない」を含まない。字面どおりなら群 2 の D3-L2 の材料が無いことで止まり、残りの 210 本も回らなかった。"
+  - type: asserted_without_measuring
+    note: "§1.2・§1.3 は群 2 の信号を andrew の契約が作ったとして andrew から写せる前提にした。D3-L2 の tok_* は andrew に無く（find で 0 件）、群 2 の 21 本と §7.1 の予測 2 の 27 組のうち 9 組が測れなかった。"
+  - type: asserted_without_measuring
+    note: "§1.3 は $S を bengio と andrew で共有と書いたが、TO42・VLM の信号・グラフの材料は bengio に無く、群 3 の材料の半分は andrew の絶対経路への symlink だった。§2 どおり置き場を写すと切れた symlink 18 件ができ、群 3 は読めない。"
+  - type: self_contradiction
+    note: "§3.1 は元の引数をそのまま使い識別子と受け取り手の引数だけを足すとし、§2 は材料の写す先を $S/offline_redo_aux_arms/ の下とした。写した材料を読むには --vlm-dir・--gr-dir を変える必要があり、§3.1 の字面どおりでは群 2・3 が bengio に無い元の経路を開いて落ちる。"
+
+positive_controls:
+  - judgement: "a 集合を引数の完全一致で作る"
+    breaking_input: "存在しない --task-id で集める／存在しない GPU 番号 99 で compute プロセスを絞る"
+    observed: "全群 0 件／0 件（本物は 6・63・147・36）"
+  - judgement: "b 既定の道が変わらない"
+    breaking_input: "元の値を 1e-6 ずらした写しと比べる"
+    observed: "4 群 × 3 指標の 12 件すべて不一致（本物は 12/12 一致）"
+  - judgement: "c 本契約の受け取り手が TO42 の記録と一致する"
+    breaking_input: "TO42 の重みを因果の形で読む／確定の工程塔の重みで同じ評価をする"
+    observed: "0.5482413576576443（外れる）／0.7762185528074379（期待どおり）"
+  - judgement: "d offline の受け取り手だけが未来に応答する"
+    breaking_input: "t0 より前の特徴を変える"
+    observed: "offline 0.1251、因果 0.2954、因果の形の TO42 0.3488 で 3 種とも変わる"
+  - judgement: "e 零で初期化した interface を足した学習前の出力が TO42 単独と一致する"
+    breaking_input: "零初期化の層を N(0, 0.05²) にする"
+    observed: "入力のある 72 組すべてで変わる。入力 0 の 9 組は GA・D1-L1・D1-L2・D3-L2 の空で 0.0、D2 の空 0.1051・0.1486、GR の空 0.1004（bias）"
+  - judgement: "f 学ぶパラメータの名前の集合が元と一致する"
+    breaking_input: "名前を一つ外した写しで比べる"
+    observed: "231/231 run で不一致"
+  - judgement: "g 読む信号が元と同じ"
+    breaking_input: "信号のファイルを 1 バイト変えた写しの sha256"
+    observed: "元と違う sha256 になる"
+  - judgement: "h 計画と完了の集合の差"
+    breaking_input: "存在しない run の名前で数える／完了の記録を一件外す"
+    observed: "存在しない run 名で 4 群とも 0 件。完了の記録を一件外すと 4 群とも差 1"
+  - judgement: "i 差の表の値が記録から出ている"
+    breaking_input: "記録を 1e-6 ずらして測り直しと比べる"
+    observed: "記録を 1e-6 ずらすと 1812 個すべてで測り直しと一致しない"
+  - judgement: "j test を通さない"
+    breaking_input: "通した動画の集合に 04 を混ぜる"
+    observed: "04 を混ぜると共通 1 件"
+  - judgement: "k 既存の中身を変えていない"
+    breaking_input: "本契約の新しいファイルを forbidden-check で調べる"
+    observed: "TASK を付けずに forbidden-check を回すと本契約の新しいファイルが違反として出る（status fail）"
+
+followups:
+  - "本契約の結果は、過去の予備測定の結論を offline のもとで読み直すかを利用者が考える材料にする（SPEC §11）。どう扱うかは利用者が決める"
+  - "群 2 の D3-L2（21 本）は tok_*.npz が andrew に無く未測定。ilya などに在れば、写し元を広げる判断は利用者が決める"
+  - "取り下げた remeasure-w1-arms-bengio の記録 4 件は ~/m2-evacuated/T-2026-12-08-offline-redo-aux-arms-bengio/ に在る。.git/info/exclude の 2 行はその契約の出力を git から隠す。再開や commit をするなら先に戻し、2 行を外す"
+
+unknowns:
+  - "群 2 の D3-L2 の 21 本（9 組の予測 2 を含む）は未測定"
+
+commits:
+  - "b175a666"
