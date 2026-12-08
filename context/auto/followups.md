@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（807 件）
+## 申し送り（810 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1319,7 +1319,13 @@
 - ilya と andrew に作った置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/ と /home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/。andrew には重み 52 G と環境 9 G、各台の出力の原文と答え）が残っている。消すかは利用者が決める
 - andrew の .sync-pause は別の契約 T-2026-11-26-vlm-caption-signal-pilot の所有の記録を持ち、andrew の分岐は feat/reclass1-offline-ptower-folda。andrew の自動同期が止まったままの可能性がある
 
-## 断定できなかった事項（522 件）
+### T-2026-12-08-remeasure-vlm-reread-joint-arms-folda
+
+- 再判定 1 の残り 4 本（R-HC ×1/3・R-V ×3・R-Vs ×3・R-all ×1/3 の seed 123）と、§9 の選択、R-all と R-HC の比較、予測 6 は未測定。続けるなら同じ命令（$O/sched/events.jsonl の n 103〜106 の cmd）で回せる。
+- 並べても値が変わらないことの確かめ（SPEC §3）は未測定。道具 rr_parallel_check.py は用意済み。
+- 工程の 17 構成すべてが学習率の格子の上端 ×3 を選んだ。×3 より上は未測定。
+
+## 断定できなかった事項（524 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2317,18 +2323,23 @@
 - 台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い
 - andrew の契約の G3 は本契約では回していない
 
-## 起票者の誤りの型（485 件）
+### T-2026-12-08-remeasure-vlm-reread-joint-arms-folda
+
+- 空の腕のうち d3_empty だけが TO 単独と全桁で一致し、vlm・all-L1・gr-L1 の空の腕は val の確率が全桁では一致しない。理由は調べていない。
+- status が partial なのは、利用者の指示で再判定 1 の 4 本を止めたためである（完了判定 h 未達、再判定 1 の選択は未定）。
+
+## 起票者の誤りの型（488 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
 | `check_does_not_check` | 121 |
-| `asserted_without_measuring` | 215 |
+| `asserted_without_measuring` | 218 |
 | `self_contradiction` | 123 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 5 |
 | `rule_read_narrowly` | 2 |
 
-合計 485 件（対を持つ契約 170 件から）
+合計 488 件（対を持つ契約 171 件から）
 
