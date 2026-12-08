@@ -1935,6 +1935,19 @@ GPUの投入判定は、対象ペアに計算プロセスがなく、使用率0�
 - 6 工程・工程別・動画ごとの値と、入れ替えの腕との差（グラフ以外の型）は epoch ごとの記録に無く作っていない
 - 読んだ記録（3,188 ファイル）の hash は開始時と終了時で一致。既存の道具・記録・仮想環境は変えていない
 
+### VLM の答えの読み直しと、工程塔へ渡す腕を最初から学ぶ形での測り直し（2026-12-08、andrew。利用者の指示で途中終了）
+
+契約 `T-2026-12-08-remeasure-vlm-reread-joint-arms-folda`（analysis、val の値だけ）。全構成の表は `experiments/analysis/remeasure_vlm_reread_joint_arms_folda/REPORT.md`
+（`tools/rr_report.py` が `aggregate.json` から書く）、記録は `tasks/T-2026-12-08-remeasure-vlm-reread-joint-arms-folda/`、run の証拠は版管理の外
+`/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/`。
+
+- 変更: 道具は全て `experiments/analysis/remeasure_vlm_reread_joint_arms_folda/tools/` に置いた（`src/` は変えていない）。VLM の答えは鍵の前後の空白を除いて原文から読み直した
+  （新たに読めた行 1,895、答えの中身の差 0）。工程塔の腕は `rr_joint_train.py --from-scratch` で時間ヘッドと interface を最初から一緒に学ぶ（渡さなければ前の契約の W2 の経路のまま、
+  val の確率が全て一致）。再判定 1 は a の格子を 0.05〜1 の 8 値に広げて分類器を学び直した
+- 結果: 工程の 17 構成（85 本）は全て TO 単独（0.8705）以下で、予測と入れ替えの差は全て揺れの幅の中。選定は TO 単独。
+  再判定 1 は 20 本中 16 本で利用者の指示により終了し、選択は未定。並べても値が変わらないことの確かめは未測定
+- 前の契約の置き場・記録・重みと VLM の原文は書き換えていない
+
 ### クラスの再判定 1 と offline の工程塔を Fold A でつなぐ（2026-12-07、andrew）
 
 契約 `T-2026-12-07-reclass1-offline-ptower-folda`（analysis。val の値だけ。test は読まない）。検出塔の上位 10 個の枠のクラスを付け直す小さな分類器（再判定 1）と、
