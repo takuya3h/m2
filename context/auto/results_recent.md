@@ -6,8 +6,45 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 171 件）。
-ここに出ない 166 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 172 件）。
+ここに出ない 167 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-08-remeasure-w1-arms-bengio
+
+状態 `pass` / ホスト `bengio` / 起票 `333` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — 工程塔の保存済みの特徴 all_gap.npz の sha256 c402e214… が andrew の記録と全桁一致、Fold A の train 9,657・val 1,515 に欠け 0。VLM の出力の原文（raw/generate-976c9b20eb12a2fa、12 動画 12,484 行、重複 0）と前の版の答えが bengio に在る。グラフの型の材料と付け直した点数は無く、利用者の許しを得て andrew から写した（sha256 8/8 一致）。
+- `G2` pass — a 前の規則 2,747・新しい規則 852・新しく読めた 1,895、合成の出力で両向き。b 差 0、一件書き換えで差 1。c W1 で一 epoch 学んでも時間ヘッドの hash 一致、W2 で変わる。d 17 腕で学習前のロジットの差 0.0、最後の層を乱数にすると入力のある腕は全て変わる（D3-L2 の空だけ 0.0）。e 入れ替えの値の集まりの hash 一致、対応が変わった割合 train 1.0・val 0.9987、恒等で 0.0。
+
+### 起票者の誤り
+
+- `self_contradiction` — §2.3 と §7 の二つ目は腕と TO 単独の差を val で選んだ分を含み効果の根拠にしないとする一方、§7 の三つ目は平均の主指標の最大で選び同点は小数第四位だけとする。指示どおりに選ぶと、seed 42 の val で選んだ epoch 13 の一本だけが TO 単独を上回る d3_pred（+0.0022、揺れの幅 0.0190 の中）が工程塔の候補になる。
+
+### 逸脱
+
+- `judgement` — 利用者の指示で 07:23 JST に学習を止め 14:10 JST に再開した。止めていた 24,408.6 秒は上限 60 分に数えない読みで、state.json の t0 を 06:56:58 から 13:43:46 へずらした（元の値と休止は t0_original・pause に残した）。旧い t0 のままでは再開の直後から全ての群が始めない判定になる。この点を二度尋ねたが答えは無かった。
+- `judgement` — 本契約は実行の途中で起票者に取り下げられていた（T-2026-12-08-offline-redo-aux-arms-bengio の SPEC §0 の 4）。集計の後に見つけ、利用者の選択「1」で本契約の分岐へ戻し、同期の目印を所有の記録つきで置き直して PR #333 を出した。task-report は台帳の本契約の行が superseded（取り下げで置き換え済み）のため送れなかった。
+- `judgement` — 再開の前に、利用者の示した命令 kill $(cat /home/ubuntu/slocal2/vram_hold/pids) で GPU の記憶量を確保する処理 6 本（hold3.py）を止めた。中身がメモリを確保して眠るだけであることを確かめてから止めた。
+- `judgement` — 上限の t0 を試走（_smoke、長さ 3）の起動に置いた（本番の最初の run より約 1 分早い）。試走の 5 本は集計に入れない。
+- `judgement` — VLM の答えの読み直しで除く「改行」に CR を含めた（" \t\r\n"）。実データで除いた後に同じ鍵になったフレームは 0。
+- `judgement` — 始める前の汚れ（同期で届いた別の作業の未追跡 49 件、全て experiments/ の下で phase0 に無い）は、利用者の選択で 2 ディレクトリを .git/info/exclude に足して通した。作業の後も残している。
+- `environment` — andrew の材料を読むだけの SSH が実行基盤（自動モードの判定器）に拒まれた。迂回せず利用者に諮り、許しを得てから rsync で写した（known_hosts は前後で同じ、sha256 8/8 一致）。
+- `judgement` — 群の判定は前の群の seed 123・456 を並べた時点で行い、その群の終わりを待たなかった。12 本を並行で回した。中断した 12 本は新しい実験フォルダで最初から回し直し、途中のフォルダは版管理の外に残して集計に入れていない。
+- `judgement` — 試験の件数は始めに測っておらず、報告の前（道具を足した後、報告のファイルを置く前）と報告を置いた後に測った。ruff の import の並び（I001）4 件は意図した順として直していない。
+
+### 申し送り
+
+- 本契約は取り下げの後に回した。W1（界面だけを学び、学習前を候補に入れる）では 17 構成全てで最良の epoch が 0 の run を含み、集計に使った W1 の 51 本のうち最良が 0 でないのは 3 本だけだった。界面を学ぶほど val が下がるので、この手続きでは信号の効果（予測 − 入れ替え: VLM +0.0000、D3-L2 +0.0022、DGH +0.0000、w 0.0190）は読めない。代わりの契約 T-2026-12-08-offline-redo-aux-arms-bengio の結果と並べるかは起票者が決める。
+- bengio の TO 単独は andrew と全桁同じ（0.8520・0.8688・0.8907、採った学習率 ×3、最良の epoch 7・5・6）。ホストを変えても TO 単独の値は変わらない。
+
+### 断定できなかったこと
+
+- andrew の契約（T-2026-12-08-remeasure-vlm-reread-joint-arms-folda）の読み直しの hash との突き合わせは、その値を読んでいないため未実施
+- W1 で学習率を ×1/3 より小さくした値、長さを変えた値、epoch 0 を候補から外した値は未測定
+- 取り下げの後に回した本契約の結果を起票者がどう扱うかは未定
+- task-report は台帳の本契約の行が superseded（取り下げで置き換え済み）のため送れなかった（終了コード 2）。台帳には本報告が届いていない。PR #333 と repo の記録だけが残る
 
 ## T-2026-12-08-remeasure-vlm-reread-joint-arms-folda
 
@@ -164,40 +201,4 @@
 - V→T 側の差の揺れの幅、および両方向の seed 間揺れ: 未測定（seed 42 の 1 本ずつのみ）
 - V→T W3 における ilya（RTX 6000 Ada）と andrew（RTX A6000）の混在が腕間差に与える寄与: 同一設定のクロスホスト対照は未実施のため UNKNOWN
 - 16 epoch より先の推移: 未測定（記録は 4・8・12・16 epoch のみ）
-
-## T-2026-11-22-dtower-class-error-breakdown
-
-状態 `pass` / ホスト `andrew` / 起票 `319` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 塔 1（T-2026-11-07-dtower-rerun の 12 番・seed 42）の Fold A〜E と塔 2（D*-COCO・seed 42）の Fold A の val の予測の保存がすべて在り、塔 1 の run のフォルダの名前と checkpoint の置き場が frozen_towers.json と一致。読んだ材料の一覧（reads.jsonl）に検出の test の予測と注釈が 0 件
-- `G2` pass — 6 対象とも、保存済みの予測の全件から計算し直した overall mAP・signature class の AP・negative control の AP・クラス別 AP が記録と小数第 4 位で一致。差の最大は塔 1 の 5 本が 0.0、塔 2 が 2.5e-8（記録は SPEC §1.1 の 7 桁の表示）
-
-### 起票者の誤り
-
-- `self_contradiction` — SPEC §4.5 (e) を全 Fold で求め、§1.2 で工程の正解を前回の予備測定の正解の腕と同じ出所にすると決めながら、§2 で test の動画の注釈を読まないとした。その出所 data/processed/phase_manifest は公式分割ごとのファイルで、Fold B〜E では公式の test の動画 04・05・07 の注釈（test.json）が train か val に要り、前回の読み方（scripts/stage2pilot/common.py の phase_sequences）は 04・05・07 で止まる。§2 の禁止の一覧は検出の test のファイルだけを名指していた
-
-### 逸脱
-
-- `judgement` — SPEC §4.5 (e) の工程の正解の出所（data/processed/phase_manifest）は公式分割ごとのファイルで、Fold B〜E では公式の test の動画 04・05・07 の注釈（test.json）が要る。選択肢を示し、利用者の回答（2026-11-22、選択式）「test.json も開く」に従い、Fold ごとにその Fold の train と val の動画の項目だけを使った（scripts/stage1_ptower.py の load_fold と同じ読み方）。各 Fold の test の動画の項目は使っていない。spec.yaml の meta.amendments に記録。回答の前の 1 回目は Fold B〜E の (e) を UNKNOWN にした（c_fix_run1.log）
-- `judgement` — §4.2 の読み 1 で IoU も score も同じ予測が複数あれば保存の並びで先のものを取る（全対象で該当 0 件）。§4.4 の対応づけは COCOeval の evaluateImg と同じ選び方（未対応の GT のうち IoU 最大、同じ IoU なら後の GT）、区分 2 の相手は IoU が最大の別のクラスの GT（同じ IoU なら先の GT）
-- `judgement` — §4.5 (a)〜(c) の「クラスを問わず IoU が最大の GT」が同値で二つ以上あれば注釈の並びで先の GT を取った（塔 1 Fold D の 11 件、ほかは 0 件）。(c) は枠を置き換えた後に IoU 最大の GT を測り直してから (a) を当てた。(a) で同じ score の予測が並べば保存の並びで先を残した
-- `judgement` — §4.5 (e) の「train の動画で工程 p のフレームにクラス c が写らない」は、train の注釈の画像（検出の注釈が付いたフレーム）で数えると読んだ（前回の P2F の表と同じ数え方。Fold A は工程の数・共起の数まで一致）。p は train の注釈の画像に一度でも現れる工程に限った
-- `judgement` — SPEC が求める値に加えて、直し方の AP75 の差、動画ごとのクラス別 AP50、(e) で除いた組に当たる val の GT の box の数、score の中央値を出した。閾値と定義は足していない（AP75 は COCO の定義）
-- `judgement` — 分解では注釈の id 0 の一つも通常の GT として扱った。AP の類は記録と同じ COCOeval に通したので、id 0 の注釈に一致した検出を誤検出に数える影響は直す前と後の両方に同じく入る
-- `judgement` — CLAUDE.md の求めで README.md と docs/experiment_log.md を書いた（allow_write の外だが禁止領域の外。前回までの契約と同じ扱い）。tasks/<id>/ の RESULT.md・result.yaml・audit.md と tasks/inbox.d/ も同じ
-- `environment` — 新しい道具に ruff の指摘 6 件（変数名 O 2、置き換えの無い f 文字列 3、not in の書き方 1）。直してから直し方・報告・実測の表を回し直し、出力がバイトまで同じことを cmp で確かめた
-
-### 申し送り
-
-- 低いクラス（Forceps・Gauze・Hook・Scissors）を上げる打ち手（検出塔の側、工程の信号の渡し方の側、工程より細かい信号の側）のどれを次の探索の方向にするかは利用者が決める（SPEC §0）。本契約は値だけを出した
-- 同じ枠が別のクラスで並ぶ GT が全対象で 3,000 件を超え、読み 1 と読み 2 で取り違えの件数が大きく違う（塔 1 Fold A の Forceps 49 と 22）。次の契約で取り違えを数えるなら、どちらの読みを使うかを起票者が決める
-- 工程の正解を Fold B〜E で使う契約では、phase_manifest の test.json（公式の test の動画 04・05・07）を開くかを起票の時点で決めておく（本契約は利用者が「開く」を選んだ）
-
-### 断定できなかったこと
-
-- seed の間の揺れ: 測っていない（seed 1 本）
-- (a) 重複を除くで全クラスの平均 AP が 6 対象とも下がった（−0.0054〜−0.0033）理由: 定義から直接言えるのは score 最大の一つを残すこと（AP50 は上がり AP75 が下がる対象がある）まで。それ以上は調べていない
-- (e) で Fold E の平均 AP が下がった（−0.0040）ことの、除いた組に当たる val の GT（Hook 49・Forceps 34・Bipolar Forceps 5）以外の寄与: 調べていない
 
