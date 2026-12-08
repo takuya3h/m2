@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（812 件）
+## 申し送り（818 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1319,6 +1319,12 @@
 - ilya と andrew に作った置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/ と /home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/。andrew には重み 52 G と環境 9 G、各台の出力の原文と答え）が残っている。消すかは利用者が決める
 - andrew の .sync-pause は別の契約 T-2026-11-26-vlm-caption-signal-pilot の所有の記録を持ち、andrew の分岐は feat/reclass1-offline-ptower-folda。andrew の自動同期が止まったままの可能性がある
 
+### T-2026-12-08-offline-redo-aux-arms-bengio
+
+- 本契約の結果は、過去の予備測定の結論を offline のもとで読み直すかを利用者が考える材料にする（SPEC §11）。どう扱うかは利用者が決める
+- 群 2 の D3-L2（21 本）は tok_*.npz が andrew に無く未測定。ilya などに在れば、写し元を広げる判断は利用者が決める
+- 取り下げた remeasure-w1-arms-bengio の記録 4 件は ~/m2-evacuated/T-2026-12-08-offline-redo-aux-arms-bengio/ に在る。.git/info/exclude の 2 行はその契約の出力を git から隠す。再開や commit をするなら先に戻し、2 行を外す
+
 ### T-2026-12-08-remeasure-vlm-reread-joint-arms-folda
 
 - 再判定 1 の残り 4 本（R-HC ×1/3・R-V ×3・R-Vs ×3・R-all ×1/3 の seed 123）と、§9 の選択、R-all と R-HC の比較、予測 6 は未測定。続けるなら同じ命令（$O/sched/events.jsonl の n 103〜106 の cmd）で回せる。
@@ -1330,7 +1336,13 @@
 - 本契約は取り下げの後に回した。W1（界面だけを学び、学習前を候補に入れる）では 17 構成全てで最良の epoch が 0 の run を含み、集計に使った W1 の 51 本のうち最良が 0 でないのは 3 本だけだった。界面を学ぶほど val が下がるので、この手続きでは信号の効果（予測 − 入れ替え: VLM +0.0000、D3-L2 +0.0022、DGH +0.0000、w 0.0190）は読めない。代わりの契約 T-2026-12-08-offline-redo-aux-arms-bengio の結果と並べるかは起票者が決める。
 - bengio の TO 単独は andrew と全桁同じ（0.8520・0.8688・0.8907、採った学習率 ×3、最良の epoch 7・5・6）。ホストを変えても TO 単独の値は変わらない。
 
-## 断定できなかった事項（528 件）
+### T-2026-12-08-task-start-defaults-gpu-hold
+
+- 測り直しで注入する節が変わったときの扱いを決める。読み 1（今の手順書と道具。全体を書かない）と読み 2（conventions_rev だけ残して created_from を書く。restamp_task.py に口を足す）
+- bengio の空きの値・常駐の確保量・切り離しの可否を、bengio の次の契約の終わりの常駐の起動で測って env-facts に足す
+- 手順書の「6. 報告する」の make forbidden-check は起点を省くため、phase0 が進むと別の契約の変更で fail する。分岐の起点（merge-base）を既定にするかを決める
+
+## 断定できなかった事項（532 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2328,6 +2340,10 @@
 - 台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い
 - andrew の契約の G3 は本契約では回していない
 
+### T-2026-12-08-offline-redo-aux-arms-bengio
+
+- 群 2 の D3-L2 の 21 本（9 組の予測 2 を含む）は未測定
+
 ### T-2026-12-08-remeasure-vlm-reread-joint-arms-folda
 
 - 空の腕のうち d3_empty だけが TO 単独と全桁で一致し、vlm・all-L1・gr-L1 の空の腕は val の確率が全桁では一致しない。理由は調べていない。
@@ -2340,18 +2356,24 @@
 - 取り下げの後に回した本契約の結果を起票者がどう扱うかは未定
 - task-report は台帳の本契約の行が superseded（取り下げで置き換え済み）のため送れなかった（終了コード 2）。台帳には本報告が届いていない。PR #333 と repo の記録だけが残る
 
-## 起票者の誤りの型（489 件）
+### T-2026-12-08-task-start-defaults-gpu-hold
+
+- 待ちの後に道具が選んだ GPU の常駐を止める道は、差し替えの nvidia-smi でだけ確かめた。本物の GPU では常駐を先に gpu-hold-stop で止めたので通っていない
+- 切り離した常駐がこのセッションの終わりの後も生き残るかは確かめていない
+- GPU の使用は時点の観測（6 回）で確かめた。連続の監視はしていない
+
+## 起票者の誤りの型（496 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
-| `check_does_not_check` | 121 |
-| `asserted_without_measuring` | 218 |
-| `self_contradiction` | 124 |
+| `check_does_not_check` | 123 |
+| `asserted_without_measuring` | 221 |
+| `self_contradiction` | 126 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 5 |
 | `rule_read_narrowly` | 2 |
 
-合計 489 件（対を持つ契約 172 件から）
+合計 496 件（対を持つ契約 174 件から）
 

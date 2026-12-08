@@ -13,7 +13,7 @@
 このファイルが併合で衝突した場合は、`make inbox` で再生成すれば解消する。
 書式と面の一覧は `tasks/README.md` の「判断の受け皿」を参照。
 
-## 未処理（830 件）
+## 未処理（840 件）
 
 - [ ] 2026-08-08 [human] inbox を開設した（T-2026-08-08-session-durability）
 - [ ] 2026-08-08 [cc] 検査コマンドが対象を検査できない誤りが 4 task 連続で出ている。陽性と陰性の両方を投げる作法を tasks/README.md へ記した。次の起票からは SPEC 側でも対を要求したい（T-2026-08-08-session-durability）
@@ -832,6 +832,12 @@
 - [ ] 2026-12-07 [cc] 受け取りの場所は利用者の「~/slocal2」を受け、その下で andrew の契約の道具（vlm_signals.py の ANS）が読む `~/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/vlm_answers` を送り先とした（直下では受け取り手が読めないため。実行者の判断）
 - [ ] 2026-12-07 [cc] 利用者の指示で生成の後半を ilya（13・14・15）と andrew（12）の GPU でも並行して回した（amendments 4・5 件目）。画像は送らず各台の自前の写しを sha256 で照合、出力の原文は終わった動画だけ bengio へ取り込んで bengio から送った。ilya と andrew は NCCL_P2P_DISABLE=1 と独自の all-reduce の無効化が要った
 - [ ] 2026-12-07 [cc] 解析の失敗 2,747/12,484 のうち 1,895 件は鍵の前後の空白だけの崩れ。読み取りの規則を変えて読み直すかは未決（利用者か起票者が決める）。ilya と andrew に作った置き場（andrew に重み 52 G など）を消すかも未決
+- [ ] 2026-12-08 [cc] task-start の前の汚れ（取り下げた T-2026-12-08-remeasure-w1-arms-bengio の未 commit の出力 18 件）で、利用者の選択「1」で禁止領域の外の 4 件（その契約の SPEC・audit・spec と inbox.d の 1 件）を ~/m2-evacuated/T-2026-12-08-offline-redo-aux-arms-bengio/ へ退避した。戻すかは利用者が決める（remeasure-w1 を再開するなら先に戻す）
+- [ ] 2026-12-08 [cc] 利用者の指示「とにかく進めて」で、残る 14 件の親フォルダ 2 つ（experiments/analysis/remeasure_w1_arms_bengio/、remeasure_vlm_reread_joint_arms_folda/tools/）を .git/info/exclude に足し、取り下げた契約の目印を make task-release END=abort で外して task-start を通した。この 2 行はその契約の出力を git から隠すので、その出力を commit するなら先に外す
+- [ ] 2026-12-08 [cc] preflight P6（bengio の GPU に本契約以外の処理が載っていたら止めてよいか）に利用者が「止めてよい」と回答。spec.yaml の meta.amendments に記録。実行の時点で compute プロセスは 0 件で、止めた処理は無い
+- [ ] 2026-12-08 [cc] 群 2 の D3-L2（21 本）は元の run の tok_*.npz が andrew に無く（SPEC §2 の写し元は andrew だけ）省いた。群ごとではなく D3-L2 の腕だけを省き、D1-L2・D2 の 42 本は回した
+- [ ] 2026-12-08 [cc] 群 3 の材料の写しのうち 18 件は andrew の絶対経路への symlink で bengio では切れていた。指す先 14 ファイルも andrew から写し（sha256 一致）、写しの中の symlink だけを付け替えた
+- [ ] 2026-12-08 [cc] 群 1 の元の引数には --ckpt-dir が無く既定の置き場が $S/<task-id>/dp_ckpt（書いてよい場所の外）になるため、全群で --ckpt-dir $S/offline_redo_aux_arms/dp_ckpt を足した
 - [ ] 2026-12-08 [cc] 利用者の決定（preflight の前の選択式）: VLM の出力の原文は bengio から写し、読めなければ止まる／他の利用者の GPU の使用は心配不要／restamp は書き込む（spec.yaml の amendments 1・2）
 - [ ] 2026-12-08 [cc] 利用者の指示で、Task C（再判定 1）を andrew の空いた GPU と CPU で並べ直し（実行の道具を SIGSTOP で止めて引き継ぎ）、08:42 JST に終了を指示された。再判定 1 の R-HC・R-V・R-Vs・R-all の seed 123 と選択、並べても値が変わらないことの確かめ（SPEC §3）は未測定。続けるかは利用者か起票者が決める
 - [ ] 2026-12-08 [cc] 利用者は bengio の GPU と CPU の使用も許したが、SPEC §6 の揃える表がホストを andrew に固定しているので使わなかった
@@ -845,6 +851,10 @@
 - [ ] 2026-12-08 [cc] 14:10 JST に利用者の指示「再開して欲しい」で再開。利用者の示した命令で VRAM 確保の処理 6 本を止めた。止めていた時間（07:23:13〜14:10:01）は上限に数えない読みで t0 を 13:43:46 JST へずらした（元 06:56:58、新しい上限の終わり 14:43:46）。この読みは尋ねたが答えが無く、実行者の判断である
 - [ ] 2026-12-08 [cc] 集計の後、本契約が起票者に取り下げられていた（T-2026-12-08-offline-redo-aux-arms-bengio の SPEC §0 の 4）ことと、中断の間に同じ作業ツリーでその契約が回り、分岐の切り替え・本契約の記録の退避と戻し・目印の END=abort を行っていたことを見つけた。利用者の選択「1」で、本契約の分岐へ戻し、目印を所有の記録つきで置き直し、PR と task-report まで出す
 - [ ] 2026-12-08 [cc] task-report は台帳の本契約の行が superseded（取り下げで置き換え済み）のため送れなかった（終了コード 2）。迂回していない。報告は PR #333 と repo の記録だけにある。台帳へ届けるかは利用者が決める
+- [ ] 2026-12-08 [cc] 開始時の P11 を FAIL させた別のセッションの gpu_hold.py 6 本（PID 3494210〜3494215）は、利用者の「6 本を止めてよい」を受けて照合してから PID で止めた（§6.1 の外。利用者の明示の指示）
+- [ ] 2026-12-09 [cc] 測り直しで注入する節が変わったときは全体を書かない読み（読み 1、今の道具のまま）を手順書に置いた。conventions_rev だけ残して created_from を書く読み 2 もある（restamp_task.py に口が要る）。どちらにするかは未決（利用者か起票者が決める）
+- [ ] 2026-12-09 [cc] 終える段の OWNER_UNREADABLE のうち実行前から在った目印は、§2.4 の 2 に合わせて問わない扱いにした（改訂の前は S16 に数えていた）。残す問いを減らしたことになるので、起票者が確かめる
+- [ ] 2026-12-09 [cc] make forbidden-check は起点を省くと進んだ origin/phase0 と比べ、別の契約の 44 件で fail した。分岐の起点 01d7cfce を BASE に渡して pass。手順書の既定の起点を merge-base にするかは未決
 
 ## 処理済み（21 件）
 
