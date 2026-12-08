@@ -112,7 +112,9 @@ def main():
                 rec_dst = sig_dir / f"seed{s}" / "record.json"
                 fetch(a.host, rec_src, rec_dst)
                 prov = json.loads(rec_dst.read_text())["files"]["P8cf_train"]["provenance"]
-                prov_src[s] = {"src": rec_src, "dst": str(rec_dst), "sha256": C.sha256(rec_dst)}
+                exp = next((it["sha256"] for it in items if it.get("path") == rec_src), None)
+                prov_src[s] = {"src": rec_src, "dst": str(rec_dst), "sha256": C.sha256(rec_dst), "expected_sha256": exp,
+                               "ok": exp is None or C.sha256(rec_dst) == exp}
             else:
                 prov_src[s] = {"src": "marker item"}
             producer = {v: p["tower_half"] for v, p in prov.items()}
@@ -121,6 +123,17 @@ def main():
             c["crossfit_producers"] = {h: sorted(v for v, t in producer.items() if t == h) for h in sorted(trained)}
         checks[str(s)] = c
     kh_after = md5(KNOWN_HOSTS)
+
+    # repo の中の項目（相対の在りか）は、印の commit の版の sha256 を印と突き合わせる（実物の印のときだけ）
+    repo_items = []
+    for it in items:
+        p = it.get("path", "")
+        if a.marker or p.startswith("/") or not it.get("commit"):
+            continue
+        body = subprocess.run(["git", "show", f"{it['commit']}:{p}"], cwd=C.ROOT, capture_output=True, check=True).stdout
+        got = hashlib.sha256(body).hexdigest()
+        repo_items.append({"name": it.get("name"), "path": p, "commit": it["commit"], "bytes": len(body), "sha256": got,
+                           "expected_sha256": it.get("sha256"), "ok": got == it.get("sha256")})
 
     have = {s: sorted(n for (t, n) in by if t == s) for s in seeds}
     cf_complete = all("cf_train" in have[s] for s in seeds)
@@ -136,8 +149,10 @@ def main():
            "class_order": marker.get("class_order"), "files": [{k: v for k, v in r.items() if k != "provenance"} for r in rows],
            "missing_in_marker": missing, "seeds": seeds, "have": {str(s): v for s, v in have.items()},
            "cf_complete": cf_complete, "provenance_source": {str(s): v for s, v in prov_src.items()}, "checks": checks,
+           "repo_items": repo_items,
            "ok": {"hash_bytes": ok_rows, "shape": ok_shape, "shuffle": ok_shuf, "crossfit": ok_cf, "seeds_and_sets": ok_sets,
-                  "known_hosts_unchanged": kh_before == kh_after},
+                  "known_hosts_unchanged": kh_before == kh_after,
+                  "record_and_repo_items": all(v.get("ok", True) for v in prov_src.values()) and all(r["ok"] for r in repo_items)},
            }
     out["pass"] = all(out["ok"].values())
     C.write_json(Path(a.out), out)

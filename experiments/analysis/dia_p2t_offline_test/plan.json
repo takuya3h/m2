@@ -1,0 +1,139 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "type": "P2L",
+ "trainable": "W1（界面だけ）",
+ "epochs": 4,
+ "arrangement": "RTX A6000、一枚に同時に二本（波ごとに GPU0 と GPU1 へ二本ずつ）",
+ "runs": [
+  {
+   "run": "dia_P2L_empty_seed42",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed123",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed123",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed123",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed123",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed456",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed456",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed456",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed456",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 1
+  }
+ ],
+ "waves": [
+  {
+   "wave": 1,
+   "seed": 42,
+   "runs": [
+    "dia_P2L_empty_seed42",
+    "dia_P2L_pred_noCF_seed42",
+    "dia_P2L_pred_CF_seed42",
+    "dia_P2L_shuffle_seed42"
+   ]
+  },
+  {
+   "wave": 2,
+   "seed": 123,
+   "runs": [
+    "dia_P2L_pred_CF_seed123",
+    "dia_P2L_shuffle_seed123",
+    "dia_P2L_empty_seed123",
+    "dia_P2L_pred_noCF_seed123"
+   ]
+  },
+  {
+   "wave": 3,
+   "seed": 456,
+   "runs": [
+    "dia_P2L_empty_seed456",
+    "dia_P2L_pred_noCF_seed456",
+    "dia_P2L_pred_CF_seed456",
+    "dia_P2L_shuffle_seed456"
+   ]
+  }
+ ],
+ "omitted": [],
+ "empty_arm_seeds_note": "空の腕は SPEC 2.3 節で seed 42 の一本だが、P2L の空の腕は bias が学ぶ（Task B で確かめた）ので三つの seed を回す"
+}

@@ -78,3 +78,12 @@
 - 相手の 510611af の `tools/ptower_signals.py` から信号の名前と形を読んだ: bengio の `stage2pilot_store/dia_t2p_offline_test/signals/phase/s<seed>/{P8_train,P8_val,P8_test,P8cf_train,P8shuf_train,P8shuf_val,P8shuf_test}.npz`（npz の frame_ids と x、八工程の softmax、disinfection を外した並び）と、交差適合の出所を書いた `record.json`（files.P8cf_train.provenance）
 - 受け取りの道具 `tools/c_receive.py` を足した（印の在りかの `s<seed>/P8*.npz` を本契約の名前 pred_*・cf_train・shuffle_* へ写し、signals_check の関数で照合して c_signals.json を書く）。
   対照 → c_receive_controls.json: 正しい作り物の印で pass True。sha256 を一つ違えると hash_bytes False、学んだ動画に出した塔の出所で crossfit False（違反 01・02・03…）、seed 二つで seeds_and_sets False。実物の印（信号の項目なし）では書かずに rc 1
+- 2026-12-09 04:54 JST 見張りが終わった: 対の分岐 df413dd0 の handoff.json（blob cb983486）に工程塔の信号が載った（commit 0c06eea1。seed 42・123・456 ごとに P8_{train,val,test}、P8cf_train、P8shuf_{train,val,test}、record.json。ほかに e_phase_signals.json、i_crossfit_check.json、tower_selection.json）
+- `.venv/bin/python tools/c_receive.py`（record.json と repo の項目の hash も印と突き合わせる形に直してから。対照はやり直して同じ結果）→ c_signals.json、7 秒
+  - 21 本を `rsync -L -t -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ConnectTimeout=15" bengio:<在りか>` で置き場の signals/seed<seed>/ へ写した。バイト数と sha256 が全て印と一致。record.json 3 本、repo の項目 4 件（phase_groups、e_phase_signals、i_crossfit_check、tower_selection）も一致
+  - フレームの集合が Fold A の各 split と一致（train 9,657、val 1,515、test 4,265）、次元 8、有限、seed 42・123・456
+  - 入れ替え: 多重集合が予測と一致、対応が変わった割合 train 1.0、val 0.99868、test 0.99977（三つの seed で同じ対応）
+  - 交差適合: H1 の塔（学んだ動画 01・06・11・12・15）が 02・03・08・13・14 に、H2 の塔が 01・06・11・12・15 に出した。違反なし、出所の無い動画なし（三つの seed）
+  - known_hosts の md5 は前後で ce3bd548...（変わらない）
+- 関門 G3: pass（不一致なし。交差適合の信号も揃ったので pred_CF の腕は省かない）
+- `plan.py write` → plan.json（P2L、4 腕 × 3 seed = 12 本、波 1 = seed 42、波 2 = seed 123、波 3 = seed 456、一枚に同時に二本）。回す前に commit して push する
