@@ -1,0 +1,81 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-09-dia-t2p-offline-test-bengio"
+  kind: analysis
+  title: "DIA2027 に向けた測定 1: offline の工程塔を学び直し、検出塔から工程塔へ渡す四つの型を Fold A の test で読む（bengio）"
+  origin: claude-app
+  chat_url: "https://claude.ai/code/session_01Cv1Yxn98L5JqeQa5UDpyTd"
+  created_at: "2026-12-08T15:30:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-07-reclass1-offline-ptower-folda
+    - T-2026-12-08-remeasure-w1-arms-bengio
+  amendments: []
+intent:
+  question: "offline の工程塔に、検出塔の推論結果を interface で渡すと、Fold A の test の macro Jaccard は、何も渡さない工程塔より、seed 間の揺れの幅を超えて高くなるか。その差は、フレームとの対応を壊した信号を渡した場合との差としても残るか"
+  decision_at_stake: "DIA2027 の論文で、検出塔から工程塔への受け渡しについて何を主張として書くか。どの型と学習範囲の値を表に載せるか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt", "data/splits/ego_test.txt"]
+  caches: []
+  code:
+    entrypoints: ["scripts/stage2pilot/dp_train.py", "scripts/stage2pilot/dp_model.py", "experiments/analysis/reclass1_offline_ptower_folda/tools/head_train.py"]
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#folds
+    - conventions#crossfit
+    - conventions#symmetry
+    - conventions#det_groups
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write: ["experiments/analysis/dia_t2p_offline_test/"]
+plan:
+  phases:
+    - {id: A, name: "材料と道具の実在", gpu: false, est: "未測定"}
+    - {id: B, name: "道具と対照", gpu: false, est: "未測定"}
+    - {id: C, name: "工程の群の固定", gpu: false, est: "未測定"}
+    - {id: D, name: "工程塔と交差適合用の塔", gpu: true, est: "未測定"}
+    - {id: E, name: "工程塔の信号の保存と受け渡し", gpu: true, est: "未測定"}
+    - {id: F, name: "検出塔から工程塔へ渡す腕の学習", gpu: true, est: "未測定"}
+    - {id: G, name: "もう一方の契約の道具で回す検出側の学習", gpu: true, est: "未測定"}
+    - {id: H, name: "test の読み取りと集計", gpu: true, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "val の学習に要る材料（train と val の特徴、train と val の検出の信号）が bengio に在るか、andrew から写せたか、作れた。ほかの材料の欠けは SPEC の想定外の節のとおり一覧に残して続ける", on_fail: ask}
+    - {id: G2, after: B, check: "SPEC の完了判定 b から k の対照が両方向で働く", on_fail: stop}
+    - {id: G3, after: C, check: "工程の群の一覧が、学習の結果を見る前に分岐へ push されている", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+outputs:
+  must_have: [REPORT.md]
+  destination: "experiments/analysis/dia_t2p_offline_test/"
+  acceptance:
+    - "a 開始状態と材料の実在が記録されている"
+    - "b 工程塔の教師から disinfection が外れ、出力が八工程である"
+    - "c 新しい指標の道具が作り物の入力で期待どおりの値を返す"
+    - "d 工程の群が train だけから決まり、結果の前に固定されている"
+    - "e 学習率の探索が規則どおりである"
+    - "f 学習前の腕の値が同じ seed の工程塔単独の値と一致する"
+    - "g 学習範囲どおりの重みだけが変わる"
+    - "h 入れ替えの腕が値の集まりを保ち対応だけを壊している"
+    - "i 交差適合の信号が、その動画を学んでいない塔から来ている"
+    - "j test の値が選定に使われていない"
+    - "k 揺れの幅が、予測と入れ替えの腕の test の値より前に固定されている"
+    - "l 計画と完了の差が空である"
+    - "m 対の契約との受け渡しの印と中身が合う"
+    - "n 禁止領域の違反が無い"
+    - "o PR が phase0 を base に存在する"
+  report_to: []
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if: []
