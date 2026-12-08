@@ -6,8 +6,49 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 172 件）。
-ここに出ない 167 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 174 件）。
+ここに出ない 169 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-08-task-start-defaults-gpu-hold
+
+状態 `pass` / ホスト `andrew` / 起票 `336` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — 分岐 feat/task-start-defaults-gpu-hold・起点 01d7cfce、作業ツリーは契約の未追跡だけ、目印の所有はこの契約、GPU の計算のプロセス 0 件（17:40:26）
+- `G2` pass — tests/test_task_start_auto.py 19 件が通り、既存の task_start の試験は変えずに通った。全体 6 failed / 1038 passed で失敗の名前の集合は前と同じ
+- `G3` pass — tests/test_gpu_hold.py 20 件が通り、6 種の誤りを入れた写しでどれも落ちた。止める操作は照合を通した記録の常駐だけ。全体 6 failed / 1058 passed、全契約の検証 193/0 で前と同じ
+- `G4` pass — andrew の GPU0 で常駐は held と判定され、記録の無い 3799308 は埋まりに数えられ常駐の停止の後も生存、起動時刻 +1 の記録では止めず元の記録で止めて 16 MiB へ解放、終わりの計算のプロセス 0 件
+
+### 起票者の誤り
+
+- `check_does_not_check` — 完了判定 k の「本契約のプロセスを /proc/PID/exe で絞る」は見分けにならない。常駐も記録の無いプロセスも他人の python も同じ uv の python3.11 を指すので、指示どおり絞ると他人のプロセスを本契約のものに数える。PID と起動時刻で見分けた
+- `check_does_not_check` — Task G の 3 の make forbidden-check（契約を指定して）は、起点を省くと進んだ origin/phase0 と作業ツリーを比べる。指示どおりに回すと、別の契約が起点の後に phase0 へ入れた experiments の 44 件で fail し、本契約の変更を検査しない
+- `asserted_without_measuring` — §2.5 は escalate_if の出所を SKILL.md の「5. 実行する」とするが、改訂の前の手順書に escalate_if は書かれていない。指示どおり問う箇所を §2.5 と一致させると、手順書に無かった問いを一つ足すことになる
+
+### 逸脱
+
+- `judgement` — 開始時の P11 を FAIL させた別のセッションの gpu_hold.py 6 本（PID 3494210〜3494215）を、利用者の返事「6 本を止めてよい」を受けて、起動時刻・引数・実体を照合してから PID で止めた（2026-12-08 17:35:52）。§6.1 の外である
+- `judgement` — 自動の処理は task_start.sh の --auto（make では AUTO=1）を付けたときだけ行う。付けなければ従来と同じで、旧来の止まり方を前提にした既存の試験を変えずに通した。手順書は常に AUTO=1 で呼ぶ
+- `judgement` — P11 は埋まりも常駐も無い GPU が必要な枚数あるときだけ通す。preflight は環境を変えないので、待ちと常駐の停止は make gpu-acquire に置き、手順書は P11 の GPU の埋まりの FAIL で待ちへ戻る
+- `judgement` — 測り直しで注入する節が変わったときは全体を書かない読み（読み 1、道具の今の振る舞い）を採った。conventions_rev だけ残して created_from を書く読み 2 もあり、注意 14 に従い両方を audit と inbox.d に列挙した。決めるのは利用者か起票者
+- `judgement` — 終える段の OWNER_UNREADABLE のうち実行前から在った目印は、§2.4 の 2（記録して進む・終わりに外さない）に合わせて問わない扱いにした。改訂の前の数え方（A.6）では S16 の一部に数えていた
+- `judgement` — §2.5 に名の無い停止を対応づけた。S8（取り込みの失敗）は task-start の失敗の行、S14（gate の stop・skip）は gate と escalate_if の行、GPU の待ちの道具の失敗は L3 の FAIL の行に当てた
+- `judgement` — 起票時の値は契約 Task A の 4 の指示に従って make task-restamp WRITE=1 で測り直し、旧手順書の了承の順は踏まなかった。注入する節の変化は無かった
+- `judgement` — forbidden-check は起点を省くと進んだ origin/phase0 と比べて別の契約の 44 件で fail するため、分岐の起点 01d7cfce を BASE に渡した形（pass、14 件）で判定した
+- `judgement` — G3 の後に gpu_hold.py の status の表示「ほか GPU0: なし」を「埋まり なし」に直した（表示だけ）。tests/test_gpu_hold.py と全体の試験をやり直した
+
+### 申し送り
+
+- 測り直しで注入する節が変わったときの扱いを決める。読み 1（今の手順書と道具。全体を書かない）と読み 2（conventions_rev だけ残して created_from を書く。restamp_task.py に口を足す）
+- bengio の空きの値・常駐の確保量・切り離しの可否を、bengio の次の契約の終わりの常駐の起動で測って env-facts に足す
+- 手順書の「6. 報告する」の make forbidden-check は起点を省くため、phase0 が進むと別の契約の変更で fail する。分岐の起点（merge-base）を既定にするかを決める
+
+### 断定できなかったこと
+
+- 待ちの後に道具が選んだ GPU の常駐を止める道は、差し替えの nvidia-smi でだけ確かめた。本物の GPU では常駐を先に gpu-hold-stop で止めたので通っていない
+- 切り離した常駐がこのセッションの終わりの後も生き残るかは確かめていない
+- GPU の使用は時点の観測（6 回）で確かめた。連続の監視はしていない
 
 ## T-2026-12-08-remeasure-w1-arms-bengio
 
@@ -83,6 +124,39 @@
 - 空の腕のうち d3_empty だけが TO 単独と全桁で一致し、vlm・all-L1・gr-L1 の空の腕は val の確率が全桁では一致しない。理由は調べていない。
 - status が partial なのは、利用者の指示で再判定 1 の 4 本を止めたためである（完了判定 h 未達、再判定 1 の選択は未定）。
 
+## T-2026-12-08-offline-redo-aux-arms-bengio
+
+状態 `partial` / ホスト `bengio` / 起票 `331` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — command.sh の --task-id と --exp-prefix の完全一致で集合 6・63・147・36（SPEC と一致、存在しない --task-id で全群 0 件）。TO42 は bengio に無く andrew から写し best.pth の sha256 f618795e… が元と一致。群 2・3 の材料も andrew から写し 39＋14 ファイル全て一致。省いた 21 本を除く全 run の記録された信号が bengio で読め sha256 一致。群 2 の D3-L2 の tok_* は andrew に無く §2 の規則で省く一覧に入れた。
+- `G2` pass — b 既定の道の 4 本で 4 epoch 目の 6 工程・7 工程・frame acc が全桁一致（1e-6 ずらすと 12/12 不一致）。c TO42 単独の 7 工程 0.8478524308761849 が記録と一致、工程別 9/9。d 未来だけを変えると offline 0.1241・因果 0.0。e 81 組で学習前の差 0.0、射影を乱数にすると入力のある 72 組が全て変わる。f 231 run で学ぶ名前が一致。g 231 run で信号の sha256 が一致。
+
+### 起票者の誤り
+
+- `self_contradiction` — G1 は on_fail: stop で「各群の材料が読める（または SPEC の規則で用意できる）」とだけ書き、§2・§8 の「写せない群は省き…停止しない」を含まない。字面どおりなら群 2 の D3-L2 の材料が無いことで止まり、残りの 210 本も回らなかった。
+- `asserted_without_measuring` — §1.2・§1.3 は群 2 の信号を andrew の契約が作ったとして andrew から写せる前提にした。D3-L2 の tok_* は andrew に無く（find で 0 件）、群 2 の 21 本と §7.1 の予測 2 の 27 組のうち 9 組が測れなかった。
+- `asserted_without_measuring` — §1.3 は $S を bengio と andrew で共有と書いたが、TO42・VLM の信号・グラフの材料は bengio に無く、群 3 の材料の半分は andrew の絶対経路への symlink だった。§2 どおり置き場を写すと切れた symlink 18 件ができ、群 3 は読めない。
+- `self_contradiction` — §3.1 は元の引数をそのまま使い識別子と受け取り手の引数だけを足すとし、§2 は材料の写す先を $S/offline_redo_aux_arms/ の下とした。写した材料を読むには --vlm-dir・--gr-dir を変える必要があり、§3.1 の字面どおりでは群 2・3 が bengio に無い元の経路を開いて落ちる。
+
+### 逸脱
+
+- `judgement` — 始める前の汚れの扱い（取り下げた remeasure-w1-arms-bengio の記録 4 件を ~/m2-evacuated/ へ退避、.git/info/exclude に 2 行、その契約の目印を task-release END=abort で外す）は、SPEC §0・§2（取り下げと「跡には触らない」）を読む前に利用者の選択「1」と指示「とにかく進めて」で行った。
+- `environment` — 群 2 の D3-L2 の材料 tok_*.npz が andrew に無い（SPEC §2 の写し元は andrew だけ）。群ごとではなく D3-L2 の腕の 21 本だけを省き、D1-L2・D2 の 42 本は回した。
+- `judgement` — 写した材料を読むため --vlm-dir・--gr-dir を $S/offline_redo_aux_arms/inputs/ の写しへ読み替え、群 3 の写しの中の切れた symlink 18 件を写した指す先へ付け替えた。群 1 の元の引数に --ckpt-dir が無く既定の置き場が書いてよい場所の外になるため全群で --ckpt-dir を足した。
+- `judgement` — dp_train.py の口を Task A の記録より先に入れた。b の 4 本は時間の比を取るため同時に回した（GPU 2 枚 × 2）。群の判定は前の群の run を並べ終えた時点で行い、終わりを待たなかった。§5 の見込みは群 3 で 3.5 分、実際は 20.0 分（本番は 8 本の同時実行。全体 29.1 分で上限 60 分の内）。
+
+### 申し送り
+
+- 本契約の結果は、過去の予備測定の結論を offline のもとで読み直すかを利用者が考える材料にする（SPEC §11）。どう扱うかは利用者が決める
+- 群 2 の D3-L2（21 本）は tok_*.npz が andrew に無く未測定。ilya などに在れば、写し元を広げる判断は利用者が決める
+- 取り下げた remeasure-w1-arms-bengio の記録 4 件は ~/m2-evacuated/T-2026-12-08-offline-redo-aux-arms-bengio/ に在る。.git/info/exclude の 2 行はその契約の出力を git から隠す。再開や commit をするなら先に戻し、2 行を外す
+
+### 断定できなかったこと
+
+- 群 2 の D3-L2 の 21 本（9 組の予測 2 を含む）は未測定
+
 ## T-2026-12-07-vlm-frame-choice-answers-bengio
 
 状態 `pass` / ホスト `bengio` / 起票 `325` / 様式 `v3`
@@ -121,84 +195,4 @@
 - 解析の失敗が形の確かめ（1/30）より大幅に多かった原因は確かめていない
 - 台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い
 - andrew の契約の G3 は本契約では回していない
-
-## T-2026-12-07-reclass1-offline-ptower-folda
-
-状態 `pass` / ホスト `andrew` / 起票 `327` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — a_materials.py で材料 36 項目（検出塔の上位の枠と後処理後の出力の確定・交差適合、G3・H4 の出力、グラフの材料、入れ替えの対応表、工程塔の特徴と時間ヘッド、画像、COCO の重み）の在りかと件数を測り、Fold A の train 9,657・val 1,515 フレームとの集合差が両方向 0、test の動画 0。実在する動画で件数 ≥ 1、動画番号 99 で 0（36/36）。
-- `G2` pass — 完了判定 b〜g を両方向で測った。b 既定の 4 経路の確率の差 0.0（TO で読むと 0.861・0.903）。c 未来だけを変えると TO 0.0218・0.0525、TC 0.0。d 学習対象 397,138 = 397,138（層を減らすと 364,114）。e 20 件とも学習前の出力の差 0.0（本物の VLM で回し直し、乱数にすると入力のある腕は全て変わる）。f 入れ替えの値の集まりの要約値が一致し値が変わった割合 0.93〜1.0（恒等で 0.0）。g a = 0 で 0.7273450248398429 と一致、a = 1 で 0.0204。
-- `G3` pass — 利用者の決定（spec.yaml の amendments 3）どおり vlm_signals.py check で測った。こちらの集合 11,172 件のうち答えに無いもの 0、答えの test の動画 0、余分 1,312 件（train 923・val 389）が DONE.json の件数からの差と利用者の示した値の両方と一致、DONE.json の CSV 12 本・questions.json の sha256 と全体の件数 12,484 が一致。実在する動画 09 で 672 行、動画 99 で 0 行。
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — SPEC §4 の G3 は VLM の答えのフレームが Fold A の train と val の集合と同じだと見なし、集合差で揃いを確かめるとしていた。実際の答えは工程の注釈だけのフレームも含み 1,312 件多い。両方向の集合差で読むと、全フレームが揃っていても G3 で止まり、Task F に進めなかった。
-- `asserted_without_measuring` — SPEC §2.2 の未収束の印の「最後の一割」と「二倍」は長さ 50 を前提に書かれ、長さ 12 の切り出しの画像モデルでは 1.2 epoch・24 epoch になるのに丸め方が無い。実装の切り捨てでは印が付かず、利用者の読み（切り上げ）では最良が 11 epoch 目の 3 本に印が付き、扱いを利用者に諮る必要があった。
-- `asserted_without_measuring` — SPEC §5.2 はグラフの型の空と D の腕を伝播の段数 L1・L2 の両方で置いたが、手の節が無いと辺の重みが 0 で段数が効かない。指示どおり回すと L1 と L2 で値が全桁同じ run が二組でき、計算が無駄になり、揺れの幅の平均に同じ構成が二度入る。
-
-### 逸脱
-
-- `judgement` — SPEC §4 の G3 の集合差を、こちらの集合から VLM の答えへの片方向で読んだ（利用者の決定 2026-12-07 19:1x JST、amendments 3）。test の動画が無いこと、余分の件数が生成の側の記録と合うこと、DONE.json の hash と件数の照合は残し、余分のフレームは数値化で読まず件数だけを記録した。vlm_signals.py check の判定を直した。
-- `judgement` — SPEC §2.2 の未収束の印の「最後の一割」を、利用者の決定（2026-12-07 22:0x JST、amendments 4）で切り上げ（最良の epoch > L − ceil(L/10)）にした。L = 50・100 では以前と同じで、L = 12 の切り出しの画像モデルでは 11・12 epoch 目。延長は二倍ではなく 12 ＋ 3 = 15 epoch（学習率を下げる位置は 10 のまま、利用者の選択）。15 epoch の run は 1〜12 epoch が元と全て一致し最良 0.6720 のままで、群は 12 epoch のまま。
-- `judgement` — 利用者の決定（2026-12-07 22:4x JST、amendments 5）で、切り出しの画像モデルの群の回し直しに lecun・bengio（RTX A6000 × 2 ずつ）も使う準備をした（SPEC の実行ホスト andrew と表 1〜3 のホストの行からの逸脱）。延長が上回らず使わなかった。利用者の指示で両台の GPU 4 枚に VRAM の約 8 割を確保する処理を置き、利用者の回答で残している。写したコード・仮想環境・切り出しの画像は利用者の回答で消した。
-- `judgement` — 早く終えるため、seed 123・456 の選ばなかった学習率の水準の run（42 本）を先回りで回した。選定は seed 42 の三水準だけで行い、先回りの run は使っていない。R-all の 3.3 の交差適合の分類器 2 本も先回りで起動し、rc 137 で止まった。R-all が R-HC を上回らず不要になった。
-- `judgement` — 再判定 1 の分類器に --batch-eval（全 epoch を学んでから (epoch, a) を 24 並列で評価）を足した。3 epoch の試走で epoch ごとの評価と損失・全指標が全桁一致することを確かめてから使った。未収束の印の「同じ群」は §5.2 の群（D3-L2 の 4 腕）と読み、二倍の run は印の付いた seed で一本にした。
-- `judgement` — Task F の R-all と R-HC の比較（上回れば付け直した点数を作り直す）は §9 の同点の規則（小数第 4 位）に合わせた。R-all 0.729600、R-HC 0.729638 で上回らず作り直していない。再判定 1 の予測は検出結果の一覧ではなく付け直した点数 val_q_best.npy で保存した（a と rc1_data の対応から作り直せる）。
-- `environment` — 開始時に task-start が分類器（実行権を比べない）の通した未追跡 2 件の実行権のずれで止まり、利用者の選択で chmod 644 にした。未追跡の退避（~/m2-evacuated/）、利用者の許しで GPU 上の本契約以外の負荷生成の処理 28 本を停止、同期で届いた別の契約の統合前の道具を .git/info/exclude に足した（phase0 に無いことを確かめて）。
-- `judgement` — 報告と task-release の後、利用者の依頼（2026-12-07 23:5x JST）で、確定の工程塔の手順（stage1_ptower.py の候補 C、patience 10）のまま時間ヘッドだけを因果と offline に変えた比較を 5 seed（42・123・456・789・1024）で足した（REPORT §10、ptower_compare.json）。選定と計画（完了判定 i）には使わない。task-release の後で目印を外していたので、本契約の所有の記録で .sync-pause を置き直してから分岐に書き、台帳へ送り直した。
-
-### 申し送り
-
-- 工程塔の W2 の腕は全て TO 単独を下回り、集計に使った 57 本中 35 本が最良 epoch 1 だった。出発点（TO 単独の checkpoint、学習前の出力は一致）は epoch 0 で選定の候補に入らない。W2 で渡す腕を残すなら、出発点を候補に入れるか、学習率と学習範囲（W1）を見直す契約が test の採点より先に要る。
-- 再判定 1 の a は集計に使った 16 本全てで格子の下限 0.25 だった。0.25 より小さい a は測っていない。
-- task-start の分類器 scripts/task_start_classify.py は中身だけを比べ実行権を比べない（手元 755・phase0 100644 の同じ中身で「通す」になり、切り替えで止まった）。比較を足すかは利用者が決める。
-- lecun（PID 141236・141237、~/gpu_hold/hold_cudart.py）と bengio（PID 656189・656190、~/gpu_hold/hold.py）の GPU 4 枚で VRAM の約 8 割を確保する処理が稼働している（利用者の回答で残した）。不要になったら止める。
-- andrew に統合済みの vlm 契約（T-2026-11-26-vlm-caption-signal-pilot）の目印 .sync-pause が残っている。本契約は触っていない。外すかは利用者が決める。開始時に退避した未追跡は ~/m2-evacuated/T-2026-12-07-reclass1-offline-ptower-folda/ にある。
-
-### 断定できなかったこと
-
-- 先回りの交差適合の分類器 2 本（rc1_cls_037・038）が rc 137（SIGKILL）で止まった原因。カーネルの記録は権限で読めない。メモリの逼迫による OOM とみるが断定しない。
-- a < 0.25 と、W2 で出発点を候補に入れた場合の値は測っていない。
-- 試験の変更前（before_failed 8）は origin/phase0 の一時的な作業ツリー（third_party・outputs をリンク）で測った。版管理の外の COCO の重みが無く test_stage1_ptower_r3.py::test_only_the_stem_is_frozen_in_both_chains が FileNotFoundError で落ち、16 件が skip になった。残る 7 件の失敗は変更後（7 failed・989 passed）と名前まで同じ。
-
-## T-2026-11-26-vlm-caption-signal-pilot
-
-状態 `pass` / ホスト `ilya` / 起票 `323` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 起点 8395be39 に前提の道具 5 件と依存契約 6 件の RESULT.md/result.yaml が実在。ilya GPU 0/1 は 250W×2、compute-apps 0 件、slocal2 空き 3.61 TB。Qwen/Qwen3.8-27B（rev 37561816…）と Qwen/Qwen3-Embedding-0.6B（rev 97b0c614…）および新規仮想環境（vlm-venv, detr-venv）を Syncthing 同期対象 5 件外の /home/ubuntu/slocal2/vlm_caption_signal_pilot_runtime/ に配置。
-- `G2` pass — 前回材料 9/9 件の SHA-256 が記録と完全一致。塔単独 val は工程塔 6 工程 0.7774 / 7 工程 0.7762（記録差 0.0）、検出塔 AP 0.7276 / target 0.7951 / ctrl 0.6728（記録差 ≤0.0003、許容 0.005 以内）。V→P 3 型・V→T 2 型の学習設定食い違い 0 件。追加動画 17〜21 の 30 枚形式確認 rev1（frozen_prompt sha256 3aa53904…）で 30/30 正常 JSON を返却（GPU 0/1 ピーク 41,631 MiB、1.634 s/frame）。
-- `G3` pass — Fold A train 9,657＋val 1,515＝11,172/11,172 全フレームの記述を生成（解析成功 11,104、失敗 68、拒否 0、壁時計 5.09h、1.632 s/frame、繰り返し一致 32/50）。甲・乙・丙の三通り数値信号と入れ替え信号 24 件を 3128 次元（D3-L2 は 4×1024）で作成し、逆写像と sorted_digest 一致を確認。test 動画 {04,05,07} 重複 0。
-- `G4` pass — 既定挙動: V→P 差 0.0（確率最大差 3.58e-7）、V→T init 差 0.0・ep0 mAP 一致（step1 以降差は direct1 vs direct2 と同規模の CUDA 非決定性）。学習前出力は V→P 63/63・V→T 14/14 すべて塔単独と差 0.0。陽性対照 N(0,0.05²) で V→P 57/63（構造不変の D1/D3 空 6 組は同型入力腕で確認）・V→T 14/14 の出力変化を確認。config 差分は signal_dim の 1 行のみ。
-- `G5` pass — V→P 本番 63 本（3 型×3 W×7 腕）＋4 epoch 止め確かめ 3 本＝全 66 本が rc 0 で完了（壁時計約 7 分、GPU 2×4 並列）。4・8・12・16 epoch の値・確率・零初期化層 L2 が完備。4 epoch 止め vs 16 epoch@4 は 3/3 で確率差 0.0。
-- `G6` pass — V→T 本番 42 本（2 型×3 W×7 腕）＋4 epoch 止め確かめ 1 本＝全 43 本が rc 0 で完了（W1 15 本=ilya、W2 14 本=andrew、W3 14 本=ilya 10+andrew 4、壁時計 61.11h、run 所要和 444.37h）。4・8・12・16 epoch の予測・値・零初期化層 L2 が完備。
-
-### 起票者の誤り
-
-（なし）
-
-### 逸脱
-
-- `environment` — 利用者の指示（2026-11-27）により実行ホストを andrew から ilya（RTX 6000 Ada × 2）へ変更し spec.yaml の amendments へ記録した。不足していた前回材料 8 ファイル、third_party/Relation-DETR（139 ファイル）、検出用仮想環境（detr-venv）を andrew から同期外領域へ取得し SHA-256 照合した。
-- `judgement` — 利用者より判断委任（2026-11-27 10:02 JST「判断事項はまかせる。とにかく進めておいて」）を受領し、Gate FAIL・捏造・allow_write 外・他契約 compute 以外の運用判断を実行者が自律決定して完走させた。
-- `judgement` — 利用者指示（2026-11-27 11:08 JST）により V→T（43 本）を ilya と andrew（RTX A6000 × 2）の 2 ホストへ分割し、W1（15 本）を ilya、W2（14 本）を andrew で実行した。転送は数値化済み vec_*.npz・基準予測・新 config・実行スクリプトのみで、画像・生記述は外部送信していない。
-- `judgement` — 利用者承認（2026-11-28 14:47 JST「同一ホストで揃えるの無視して良い」）により V→T W3（14 本）を ilya 10 本・andrew 4 本へ分割した。W3 では同一 (型, W) 内に ilya と andrew の混在が生じるため、REPORT 冒頭・§7 および RESULT に各腕の実行ホストを明記した。
-- `environment` — 2026-11-28 に run_v2t_one.sh へ flock / GPU 待ちガードをインプレース編集で追記した影響で、編集前から稼働していた W1 2 本（P2L W1 vlm_otsu_shuf, vlm_hei_shuf）が全 16 ep 学習完了後に読込オフセットずれで exit_code=127 終了した。全予測・チェックポイント完備を確認し v2t_finalize.py を手動実行して v2t_metrics.json 生成・exit_code=0 へ復旧した。
-- `environment` — 開始前から存在していた他タスク由来の未追跡 49 ファイル（experiments/analysis/stage2_pilot_viz/tools/ 41 件、stage2_slides_qual/tools/ 8 件）は無変更・未ステージのまま保持したため、make forbidden-check TASK=… は総違反 49 件を報告するが本契約経路の違反は 0 件（許可 1,800 件）。
-
-### 申し送り
-
-- 本契約の結果は、VLM の記述を補助信号として次の予備や提案カードに進めるか、伏せる範囲をどう決めるかを、利用者が考える材料にする。進めるかは利用者が決める
-- 手術向けの VLM（SurgAtlas-VLM、SurgVLM）は重みが手に入った時点で、本契約の §3〜§5 をそのまま当てて足せる（受け取り手と腕は同じ）
-- 費用（壁時計、GPU 時間）は記録であり、判断に使わない
-
-### 断定できなかったこと
-
-- VLM（Qwen/Qwen3.8-27B）の学習データに EgoSurgery の画像が含まれているか: UNKNOWN（学習データは非公開であり本契約では測定不能）
-- V→T 側の差の揺れの幅、および両方向の seed 間揺れ: 未測定（seed 42 の 1 本ずつのみ）
-- V→T W3 における ilya（RTX 6000 Ada）と andrew（RTX A6000）の混在が腕間差に与える寄与: 同一設定のクロスホスト対照は未実施のため UNKNOWN
-- 16 epoch より先の推移: 未測定（記録は 4・8・12・16 epoch のみ）
 
