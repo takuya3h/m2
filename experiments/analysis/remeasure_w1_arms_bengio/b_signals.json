@@ -1,0 +1,201 @@
+{
+  "task_id": "T-2026-12-08-remeasure-w1-arms-bengio",
+  "frames": {
+    "train": 9657,
+    "val": 1515
+  },
+  "videos": {
+    "train": [
+      "01",
+      "02",
+      "03",
+      "06",
+      "08",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "val": [
+      "09",
+      "10"
+    ]
+  },
+  "features": {
+    "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+    "sha256": "c402e214d28d32c68b396fe84bbefefffdf7577d9550c421364543af78f172da",
+    "missing": {
+      "train": 0,
+      "val": 0
+    }
+  },
+  "signals": {
+    "d3/train": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+      "source_sha256": "603a1ef90dbb8af219621557fe107bb6496dda0a6c88c909a43013a797d16c79",
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/d3/shuffle_train.npz",
+      "out_sha256": "439e60481afe04aef7f9b2ac630f7589812f1e2730907e5443e19765bef634b1",
+      "shape": [
+        9657,
+        11,
+        275
+      ],
+      "mapping_sha256": "a4b63bfb3268426f3d8949c842b052ea9763ccb9d42d2cfdcff609eb6d4b82f3",
+      "same_inputs_as_prev_contract": true,
+      "shuffle": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 1.0,
+        "frac_value_changed": 1.0
+      },
+      "control_identity": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0
+      }
+    },
+    "gr/train": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/inputs/grasp_hand_graph_t2p/graph/DGH-CF_train.npz",
+      "source_sha256": "2911d85a47b7d9888bad870fe0b0453665058fcc0b13abb1b8105c7b58866e47",
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/graph/DGH-CFS_train.npz",
+      "out_sha256": "a5ba2545e0f419cc6d21f75bc8f89a2472e205fadbcc403d4e522f9db2dda2f9",
+      "shape": [
+        9657,
+        32,
+        27
+      ],
+      "mapping_sha256": "a4b63bfb3268426f3d8949c842b052ea9763ccb9d42d2cfdcff609eb6d4b82f3",
+      "same_inputs_as_prev_contract": true,
+      "shuffle": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 1.0,
+        "frac_value_changed": 1.0
+      },
+      "control_identity": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0
+      }
+    },
+    "vlm/train": {
+      "answers": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/vlm_answers_v2_keystrip",
+      "dim": 58,
+      "parse_failed": 468,
+      "parse_failed_prev_version": 1959,
+      "vec": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/vlm/vec_train.npz",
+      "vec_sha256": "1ab3cb65ca2af0ca635d19991d3976b61250c014558c5e436fefcade39745724",
+      "shuffle_path": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/vlm/vec_shuffle_train.npz",
+      "shuffle_sha256": "3706dfd8c00c3fff45b6428e77dc35ba6704575b44800fd935c5228388101c6e",
+      "mapping_sha256": "a4b63bfb3268426f3d8949c842b052ea9763ccb9d42d2cfdcff609eb6d4b82f3",
+      "shuffle": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 1.0,
+        "frac_value_changed": 0.9841565703634669
+      },
+      "control_identity": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0
+      }
+    },
+    "d3/val": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+      "source_sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/d3/shuffle_val.npz",
+      "out_sha256": "e010ba9bf3de861b4771f434116cea0ca396b4513f8d2c155e71835778fe9c6f",
+      "shape": [
+        1515,
+        11,
+        275
+      ],
+      "mapping_sha256": "28593848bbd29b2aeb2c1adf37ec9671f2a1df993d1aca3249f9b4c5ca50f615",
+      "same_inputs_as_prev_contract": true,
+      "shuffle": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.9986798679867986,
+        "frac_value_changed": 0.9986798679867986
+      },
+      "control_identity": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0
+      }
+    },
+    "gr/val": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/inputs/grasp_hand_graph_t2p/graph/DGH-CF_val.npz",
+      "source_sha256": "5743b11465fad4e238b0616f4e2b4d5bdbdc00bcb4c9c183245eda3346aa0757",
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/graph/DGH-CFS_val.npz",
+      "out_sha256": "e136fd896dc0caa03eb1af2c10ef3e5ae5153e8a516434586691b79f3fce92ce",
+      "shape": [
+        1515,
+        32,
+        27
+      ],
+      "mapping_sha256": "28593848bbd29b2aeb2c1adf37ec9671f2a1df993d1aca3249f9b4c5ca50f615",
+      "same_inputs_as_prev_contract": true,
+      "shuffle": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.9986798679867986,
+        "frac_value_changed": 0.9986798679867986
+      },
+      "control_identity": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0
+      }
+    },
+    "vlm/val": {
+      "answers": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/vlm_answers_v2_keystrip",
+      "dim": 58,
+      "parse_failed": 18,
+      "parse_failed_prev_version": 272,
+      "vec": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/vlm/vec_val.npz",
+      "vec_sha256": "7d69deaf51f6742e493d183bf2ba5049d79f878ab947d1a76ab154329ee2ecba",
+      "shuffle_path": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/signals/vlm/vec_shuffle_val.npz",
+      "shuffle_sha256": "f2b767e3f11f51e9ab2e1a4c668ce9639d84e49bb865f65ddd8bbb785f3332d7",
+      "mapping_sha256": "28593848bbd29b2aeb2c1adf37ec9671f2a1df993d1aca3249f9b4c5ca50f615",
+      "shuffle": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.9986798679867986,
+        "frac_value_changed": 0.9551155115511551
+      },
+      "control_identity": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0
+      }
+    }
+  },
+  "prev_contract_vlm_parse_failed": {
+    "train": 1959,
+    "val": 272
+  },
+  "prev_version_count_matches_prev_contract": true,
+  "e_pass": true,
+  "e_control_pass": true,
+  "g1_features_cover_fold": true
+}

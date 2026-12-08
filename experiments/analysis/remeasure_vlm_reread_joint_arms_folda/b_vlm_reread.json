@@ -1,0 +1,137 @@
+{
+  "task_id": "T-2026-12-08-remeasure-vlm-reread-joint-arms-folda",
+  "raw_dir": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/vlm_raw/generate-976c9b20eb12a2fa",
+  "answers_v0": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/vlm_answers",
+  "answers_v1": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/vlm_answers_v1",
+  "rule_v1": "json.loads(text.strip()) → 鍵ごとに str.strip(' \\t\\n') → 重なれば keys → 前の版の validate",
+  "rows": 12484,
+  "frames_train": 10580,
+  "frames_val": 1904,
+  "tower_frames": {
+    "train": 9657,
+    "val": 1515
+  },
+  "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+  ],
+  "v0_matches_stored_parse": true,
+  "v0_stored_mismatch": 0,
+  "v0_matches_previous_answers_csv": true,
+  "v0_csv_mismatch": 0,
+  "previous_answers_rows": 12484,
+  "failures_v0": {
+    "all": 2747,
+    "train": 2370,
+    "val": 377,
+    "tower_train": 1959,
+    "tower_val": 272,
+    "reasons": {
+      "json": 47,
+      "keys": 2152,
+      "range:A2": 548
+    },
+    "reasons_tower": {
+      "json": 1,
+      "keys": 1989,
+      "range:A2": 241
+    },
+    "tower": 2231
+  },
+  "failures_v1": {
+    "all": 852,
+    "train": 793,
+    "val": 59,
+    "tower_train": 468,
+    "tower_val": 18,
+    "reasons": {
+      "json": 47,
+      "keys": 238,
+      "range:A2": 567
+    },
+    "reasons_tower": {
+      "json": 1,
+      "keys": 235,
+      "range:A2": 250
+    },
+    "tower": 486
+  },
+  "newly_readable": 1895,
+  "newly_readable_by_old_reason": {
+    "keys": 1895
+  },
+  "newly_readable_tower": 1745,
+  "newly_failing": 0,
+  "a_expected_v0_failures": 2747,
+  "a_v0_failures_match": true,
+  "a_prediction_1": 1895,
+  "a_newly_matches_prediction_1": true,
+  "a_controls": {
+    "spaced_keys_in_range": {
+      "text": "{\" A1 \": 1, \" A2 \": 1, \" A3 \": 1, \" A4 \": 1, \" A5 \": 1, \" A6 \": 1, \" A7 \": 1, \" A8 \": 1, \" A9 \": 1, \" H1 \": 1, \" H2 \": 1, \" H3 \": 1}",
+      "v0": "keys",
+      "v1": null
+    },
+    "tab_newline_keys_in_range": {
+      "text": "{\"\\tA1\\n\": 1, \"\\tA2\\n\": 1, \"\\tA3\\n\": 1, \"\\tA4\\n\": 1, \"\\tA5\\n\": 1, \"\\tA6\\n\": 1, \"\\tA7\\n\": 1, \"\\tA8\\n\": 1, \"\\tA9\\n\": 1, \"\\tH1\\n\": 1, \"\\tH2\\n\": 1, \"\\tH3\\n\": 1}",
+      "v0": "keys",
+      "v1": null
+    },
+    "spaced_keys_A2_out_of_range": {
+      "text": "{\" A1\": 1, \" A2\": 4, \" A3\": 1, \" A4\": 1, \" A5\": 1, \" A6\": 1, \" A7\": 1, \" A8\": 1, \" A9\": 1, \" H1\": 1, \" H2\": 1, \" H3\": 1}",
+      "v0": "keys",
+      "v1": "range:A2"
+    },
+    "duplicate_after_strip": {
+      "text": "{\"A1\": 1, \"A2\": 1, \"A3\": 1, \"A4\": 1, \"A5\": 1, \"A6\": 1, \"A7\": 1, \"A8\": 1, \"A9\": 1, \"H1\": 1, \"H2\": 1, \"H3\": 1, \" A1\": 2}",
+      "v0": "keys",
+      "v1": "keys"
+    }
+  },
+  "b_both_readable": 9737,
+  "b_answer_diff": 0,
+  "b_control": {
+    "changed_frame": "01_1_0004",
+    "changed_key": "A1",
+    "diff_after_change": 1
+  },
+  "files_v1": {
+    "01.csv": "ea6e552510508d32c409dbc522dd4d1d37d10618e58d757e728baabe57d3eafe",
+    "02.csv": "0971a4c1a0fcba5283e687de7394f5e7e592246e324591daaf3c2d23ace398f3",
+    "03.csv": "8747c97df206522895ebf7318a2807310281f4c50879efec6284a92e4f69244c",
+    "06.csv": "12a6de3dd15ec2afcc91ed1fdb871480dc4dd9b8aa586a83f315051cc9914875",
+    "08.csv": "86b0170f5082d1d42f661f9b32eece499278268f620ee15d6a3a47a9ec33d8dd",
+    "09.csv": "4adaea0e6fafd545568cf2d5329f9f8a2425f1156d8bf0d16aac99867b7b8302",
+    "10.csv": "a5cc5848114d358a6a44d23833bcf53ad533a1332b4ae7daac0cbae8e32e87dd",
+    "11.csv": "63cc657b506b15ec98de7fe74c13be4a8a29606d62efb5187285437ed914ef49",
+    "12.csv": "951d566eb0654fa0b18afd23a6dafbb4ee1a6465958c01ffc09b3c7eec6e6fd2",
+    "13.csv": "5ca73db2354b8e9e042208cefce00816a9cf09390a5c27e0c88ee6432fea8cbc",
+    "14.csv": "25ed9ffe9971572690f39d2a52e62281a53c788404c587f571648aeabdd8f6c6",
+    "15.csv": "b1113b55ce344a6c8cbf414a900beb2839dcabd9c5bd7adb4aff14fd690f6a98"
+  },
+  "questions_sha256": "4f24ff35517787df60349721a6a81dc98ad749485091e9eefb2beaecb224d15d",
+  "v0_files_sha256": {
+    "01.csv": "313ea4f1af61c1c64c8016d72135994913184ae3f033b9c16d2fbcc3197a874a",
+    "02.csv": "f4a3d68cc9f102e8a90d645708cb5b5c72a839a304c981c3cc8bee53ac4850f0",
+    "03.csv": "2a67343898b6e2699b04b5d18cf65480e8f18ddc7b2a21ece004288e7f05dd1b",
+    "06.csv": "accbbecadb46abff8ecb57ae1f30f30502d072fabf1ef98e78b5878160c5a9cb",
+    "08.csv": "4837c5adcbdf7fdc866709201aaaa90bebca7e4a9650d20f2819ade2b206f52f",
+    "09.csv": "3fa55194ebd11c4ad02ce3dcb8ad8713bd68ff954b183e4cf5a0b0a1dc33aed8",
+    "10.csv": "70b9ff97f7e5c7815a8cd4f4f2a9d9edc66b550eb3ea36390ebff2f41ef76c5a",
+    "11.csv": "321a083dbb96c08761296870b69089b435a0d4f6a6503f85389e1e8f4b38213f",
+    "12.csv": "b8f800566f78d89d456a5831d1d5d85188a8432e13eda2ab9da98e883ab3ac7d",
+    "13.csv": "c561b88b284240af9d6f8916bdee0c32eeb833a7a808ad4eb84df5ea01583e9f",
+    "14.csv": "f0dda19a000f143ff04db0168b33e5c76130641eee70fe7fd7101e82286ee9fe",
+    "15.csv": "01578b854b782168ca098ee0d07d7fd6b42e2dcbfb2d9f6ed7abe74a6a2fabb2"
+  }
+}

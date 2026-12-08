@@ -1,0 +1,174 @@
+{
+  "task_id": "T-2026-12-08-remeasure-vlm-reread-joint-arms-folda",
+  "mapping_dir": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle",
+  "signals": {
+    "vlm_v1/train": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/signals/vlm_v1/vec_train.npz",
+      "source_sha256": "1ab3cb65ca2af0ca635d19991d3976b61250c014558c5e436fefcade39745724",
+      "shuffle": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/signals/vlm_v1/vec_shuffle_train.npz",
+      "shuffle_sha256": "3706dfd8c00c3fff45b6428e77dc35ba6704575b44800fd935c5228388101c6e",
+      "shape": [
+        9657,
+        58
+      ],
+      "n_distinct_rows": 1426,
+      "stats": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 1.0,
+        "frac_value_changed": 0.9841565703634669,
+        "frac_same_video_source": 0.11535673604639123
+      },
+      "control_identity": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0,
+        "frac_same_video_source": 1.0
+      }
+    },
+    "vlm_v1/val": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/signals/vlm_v1/vec_val.npz",
+      "source_sha256": "7d69deaf51f6742e493d183bf2ba5049d79f878ab947d1a76ab154329ee2ecba",
+      "shuffle": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/signals/vlm_v1/vec_shuffle_val.npz",
+      "shuffle_sha256": "f2b767e3f11f51e9ab2e1a4c668ce9639d84e49bb865f65ddd8bbb785f3332d7",
+      "shape": [
+        1515,
+        58
+      ],
+      "n_distinct_rows": 290,
+      "stats": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.9986798679867986,
+        "frac_value_changed": 0.9551155115511551,
+        "frac_same_video_source": 0.5564356435643565
+      },
+      "control_identity": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0,
+        "frac_same_video_source": 1.0
+      }
+    },
+    "d3/train": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+      "source_sha256": "603a1ef90dbb8af219621557fe107bb6496dda0a6c88c909a43013a797d16c79",
+      "shuffle": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/signals/d3/shuffle_train.npz",
+      "shuffle_sha256": "439e60481afe04aef7f9b2ac630f7589812f1e2730907e5443e19765bef634b1",
+      "shape": [
+        9657,
+        11,
+        275
+      ],
+      "n_distinct_rows": 9657,
+      "stats": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 1.0,
+        "frac_value_changed": 1.0,
+        "frac_same_video_source": 0.11535673604639123
+      },
+      "control_identity": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0,
+        "frac_same_video_source": 1.0
+      }
+    },
+    "d3/val": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+      "source_sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+      "shuffle": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/signals/d3/shuffle_val.npz",
+      "shuffle_sha256": "e010ba9bf3de861b4771f434116cea0ca396b4513f8d2c155e71835778fe9c6f",
+      "shape": [
+        1515,
+        11,
+        275
+      ],
+      "n_distinct_rows": 1515,
+      "stats": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.9986798679867986,
+        "frac_value_changed": 0.9986798679867986,
+        "frac_same_video_source": 0.5564356435643565
+      },
+      "control_identity": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0,
+        "frac_same_video_source": 1.0
+      }
+    },
+    "gr_DGH/train": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph_t2p/graph/DGH-CF_train.npz",
+      "source_sha256": "2911d85a47b7d9888bad870fe0b0453665058fcc0b13abb1b8105c7b58866e47",
+      "shuffle": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/signals/graph/DGH-CFS_train.npz",
+      "shuffle_sha256": "a5ba2545e0f419cc6d21f75bc8f89a2472e205fadbcc403d4e522f9db2dda2f9",
+      "shape": [
+        9657,
+        32,
+        27
+      ],
+      "n_distinct_rows": 9657,
+      "stats": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 1.0,
+        "frac_value_changed": 1.0,
+        "frac_same_video_source": 0.11535673604639123
+      },
+      "control_identity": {
+        "n": 9657,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0,
+        "frac_same_video_source": 1.0
+      }
+    },
+    "gr_DGH/val": {
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph_t2p/graph/DGH-CF_val.npz",
+      "source_sha256": "5743b11465fad4e238b0616f4e2b4d5bdbdc00bcb4c9c183245eda3346aa0757",
+      "shuffle": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/signals/graph/DGH-CFS_val.npz",
+      "shuffle_sha256": "e136fd896dc0caa03eb1af2c10ef3e5ae5153e8a516434586691b79f3fce92ce",
+      "shape": [
+        1515,
+        32,
+        27
+      ],
+      "n_distinct_rows": 1515,
+      "stats": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.9986798679867986,
+        "frac_value_changed": 0.9986798679867986,
+        "frac_same_video_source": 0.5564356435643565
+      },
+      "control_identity": {
+        "n": 1515,
+        "rows_follow_mapping": true,
+        "multiset_hash_equal": true,
+        "frac_source_frame_changed": 0.0,
+        "frac_value_changed": 0.0,
+        "frac_same_video_source": 1.0
+      }
+    }
+  },
+  "e_pass": true,
+  "e_control_pass": true
+}
