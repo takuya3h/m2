@@ -1,0 +1,76 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-08-remeasure-w1-arms-bengio"
+  kind: analysis
+  title: "工程塔へ渡す腕を、時間ヘッドを凍結して interface だけ学ぶ形で測り直す（bengio、上限つき）"
+  origin: claude-app
+  chat_url: "https://claude.ai/code/session_01Cv1YxoXifbV1rDfPzRwV2c"
+  created_at: "2026-12-07T21:50:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-07-reclass1-offline-ptower-folda
+    - T-2026-12-07-vlm-frame-choice-answers-bengio
+  amendments:
+    - date: "2026-12-08"
+      reason: "preflight P6 が未回答 1 件で FAIL し、利用者に項目と bengio の GPU の現況（2 枚とも使用 39/37 MiB、compute プロセス 0 件、2026-12-08 06:3x JST）を示した。利用者の回答「そのプロセス切って進めていいよ」（2026-12-08 JST）。GPU に記憶量を確保する処理やほかの処理が載っていたら、その処理を止めて進める"
+      diff: "governance.decisions_required: [bengio の GPU に、記憶量を確保する処理やほかの処理が載っていた場合に、止めるか、空いている範囲で回すか、待つか] -> []（回答は本項の reason）"
+    - date: "2026-12-08"
+      reason: "SPEC 0.3 の 6 の指示どおり、起点（origin/phase0 01d7cfce）で実測して差し替えた。git log -1 -- runindex/ は 036d6a60、runindex の行数は index 2668・experiments 1347・verdicts 2067。conventions_rev は git log -1 -- context/conventions.md の 2d946b07 で一致し、差し替えていない"
+      diff: "meta.created_from: runindex_commit 8f3c0aac -> 036d6a60、counts {index: 0, experiments: 0, verdicts: 0} -> {index: 2668, experiments: 1347, verdicts: 2067}"
+intent:
+  question: "offline の時間ヘッドを凍結し、interface だけを学ぶと、VLM の答え、検出塔の出力、手と把持の情報を渡した腕は、入れ替えの腕と空の腕より val の macro Jaccard が高くなるか。bengio で学んだ TO 単独の値は andrew の値と揺れの幅の中で合うか"
+  decision_at_stake: "提案側のパイプラインの構成に、VLM の信号と、検出塔と手と把持の信号を残すか。渡す腕の学習範囲をどれにするか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints: ["scripts/stage2pilot/dp_train.py", "scripts/stage2pilot/dp_model.py"]
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#folds
+    - conventions#crossfit
+    - conventions#symmetry
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write: ["experiments/analysis/remeasure_w1_arms_bengio/"]
+plan:
+  phases:
+    - {id: A, name: "材料の実在と読み直し", gpu: false, est: "未測定"}
+    - {id: B, name: "実装と対照", gpu: false, est: "未測定"}
+    - {id: C, name: "TO 単独と渡す腕の学習", gpu: true, est: "未測定"}
+    - {id: D, name: "集計", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "工程塔のフレーム特徴と VLM の出力の原文が bengio に在る", on_fail: stop}
+    - {id: G2, after: B, check: "SPEC の完了判定 a から e の対照が両方向で働く", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+outputs:
+  must_have: [REPORT.md]
+  destination: "experiments/analysis/remeasure_w1_arms_bengio/"
+  acceptance:
+    - "a 読み直しで読めるようになった件数が記録と合う"
+    - "b 読み直しが答えの中身を変えていない"
+    - "c 渡す腕の学習の前後で時間ヘッドの重みが変わっていない"
+    - "d 学習前の腕の値が同じ seed の TO 単独の値と一致する"
+    - "e 入れ替えの腕が値の集まりを保ち対応だけを壊している"
+    - "f 読んだ動画が Fold A の train と val だけである"
+    - "g 始めた群の計画と完了の差が空で、始めなかった群が一覧に在る"
+    - "h 上限の判定が実測の時間から行われている"
+    - "i 禁止領域の違反が無い"
+    - "j PR が phase0 を base に存在する"
+  report_to: []
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if: []

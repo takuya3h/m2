@@ -1935,6 +1935,20 @@ GPUの投入判定は、対象ペアに計算プロセスがなく、使用率0�
 - 6 工程・工程別・動画ごとの値と、入れ替えの腕との差（グラフ以外の型）は epoch ごとの記録に無く作っていない
 - 読んだ記録（3,188 ファイル）の hash は開始時と終了時で一致。既存の道具・記録・仮想環境は変えていない
 
+### 工程塔へ渡す腕を、時間ヘッドを凍結して界面だけ学ぶ形（W1）で測り直す（2026-12-08、bengio。取り下げの後に回した）
+
+契約 `T-2026-12-08-remeasure-w1-arms-bengio`（analysis。val の値だけ。test は読まない）。**実行の途中で起票者に取り下げられていた**（代わりは
+`T-2026-12-08-offline-redo-aux-arms-bengio`）。取り下げを知らずに最後まで回し、利用者の選択で報告まで出した。前の契約の offline の時間ヘッド（TO）を bengio で学び直し、
+凍結したまま界面だけを学ぶ範囲（W1）で、VLM（D2）・検出塔（D3-L2）・手と把持のグラフ（一段・二段）・全部の腕を、学習前（epoch 0）を候補に入れて比べた。
+結果は `experiments/analysis/remeasure_w1_arms_bengio/REPORT.md`（`tools/summarize.py` が記録から書く）、記録は `tasks/T-2026-12-08-remeasure-w1-arms-bengio/`、
+run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/runs/`。
+
+- 変更: `src/`・`scripts/` は変えていない。道具は `experiments/analysis/remeasure_w1_arms_bengio/tools/`（前の契約の道具を読み、置き場と task_id だけ差し替える）。
+  `run_plan.py` は上限 60 分の規則（群を始める前に実測の時間から終わりの見込みを出す）で 90 本を回す進行役で、`runs.jsonl` から続きができる
+- 結果: bengio の TO 単独は andrew と全桁同じ（0.8520・0.8688・0.8907）。**W1 では界面を学ぶほど val が下がり、ほぼ全ての run で最良が学習前**（TO 単独と同じ値）。
+  予測 − 入れ替えは VLM +0.0000、D3-L2 +0.0022、DGH +0.0000 で揺れの幅 0.0190 の中
+- VLM の答えを鍵の前後の空白を除いて読み直し、解析の失敗 2,747 → 852（版を分けた別のファイル、repo の外）
+
 ### VLM の答えの読み直しと、工程塔へ渡す腕を最初から学ぶ形での測り直し（2026-12-08、andrew。利用者の指示で途中終了）
 
 契約 `T-2026-12-08-remeasure-vlm-reread-joint-arms-folda`（analysis、val の値だけ）。全構成の表は `experiments/analysis/remeasure_vlm_reread_joint_arms_folda/REPORT.md`

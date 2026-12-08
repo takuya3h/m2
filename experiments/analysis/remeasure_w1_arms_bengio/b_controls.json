@@ -1,0 +1,168 @@
+{
+  "task_id": "T-2026-12-08-remeasure-w1-arms-bengio",
+  "device": "cpu",
+  "receiver": "確定の工程塔の時間ヘッドの重みを TO の構造で読んだもの",
+  "receiver_ckpt_sha256": "0d76d446796f855a51640d756d6d3436573ff40ed600915980021c5f4cc6ad6d",
+  "videos": {
+    "train": [
+      "01",
+      "02",
+      "03",
+      "06",
+      "08",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "val": [
+      "09",
+      "10"
+    ]
+  },
+  "d": {
+    "vlm-empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.08084654808044434,
+      "perturbed_phase_jaccard": 0.5101768969052547,
+      "n_last_params": 2
+    },
+    "vlm-pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.11123776435852051,
+      "perturbed_phase_jaccard": 0.5147234697948253,
+      "n_last_params": 2
+    },
+    "vlm-shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.13592910766601562,
+      "perturbed_phase_jaccard": 0.5130862941477659,
+      "n_last_params": 2
+    },
+    "d3-empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "perturbed_phase_jaccard": 0.5121268792719185,
+      "n_last_params": 2
+    },
+    "d3-pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.16638195514678955,
+      "perturbed_phase_jaccard": 0.5125220150766362,
+      "n_last_params": 2
+    },
+    "d3-shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.1764826774597168,
+      "perturbed_phase_jaccard": 0.5096723904553532,
+      "n_last_params": 2
+    },
+    "d3-rescored": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.16651296615600586,
+      "perturbed_phase_jaccard": 0.5125220150766362,
+      "n_last_params": 2
+    },
+    "gr-L1-empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.08306169509887695,
+      "perturbed_phase_jaccard": 0.5156515286805198,
+      "n_last_params": 2
+    },
+    "gr-L1-D": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.11436902731657028,
+      "perturbed_phase_jaccard": 0.51896149433007,
+      "n_last_params": 2
+    },
+    "gr-L1-DGH-U": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.5031816959381104,
+      "perturbed_phase_jaccard": 0.4853105231071301,
+      "n_last_params": 2
+    },
+    "gr-L1-DGH": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.2061326503753662,
+      "perturbed_phase_jaccard": 0.5088064544990322,
+      "n_last_params": 2
+    },
+    "gr-L1-DGH-S": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.1861562728881836,
+      "perturbed_phase_jaccard": 0.5092846530446054,
+      "n_last_params": 2
+    },
+    "all-L1-empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.0491793155670166,
+      "perturbed_phase_jaccard": 0.5126691262137191,
+      "n_last_params": 6
+    },
+    "all-L1-pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.3110226094722748,
+      "perturbed_phase_jaccard": 0.5157032792430273,
+      "n_last_params": 6
+    },
+    "gr-L2-DGH-U": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 1.280784010887146,
+      "perturbed_phase_jaccard": 0.4863102223341817,
+      "n_last_params": 2
+    },
+    "gr-L2-DGH": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.5457973480224609,
+      "perturbed_phase_jaccard": 0.50465901459333,
+      "n_last_params": 2
+    },
+    "gr-L2-DGH-S": {
+      "identity_max_abs_logit_diff": 0.0,
+      "identity_phase_jaccard": 0.5121268792719185,
+      "perturbed_max_abs_logit_diff": 0.2888906002044678,
+      "perturbed_phase_jaccard": 0.5083119790301038,
+      "n_last_params": 2
+    }
+  },
+  "receiver_alone_phase_jaccard": 0.5121268792719185,
+  "c": {
+    "W1": {
+      "scope": "W1",
+      "scope_equal": true,
+      "n_receiver_trainable": 0,
+      "head_sha256_before": "ff3f07f17561b06c67118dc6b21f558773e81c7ccb435ada131b545b0a05814a",
+      "head_sha256_after": "ff3f07f17561b06c67118dc6b21f558773e81c7ccb435ada131b545b0a05814a",
+      "head_unchanged": true
+    },
+    "W2": {
+      "scope": "W2",
+      "scope_equal": true,
+      "n_receiver_trainable": 36,
+      "head_sha256_before": "ff3f07f17561b06c67118dc6b21f558773e81c7ccb435ada131b545b0a05814a",
+      "head_sha256_after": "31f9a2a015c1bf5bde10df83a7f01e3c937f829c2ff7ab4b6185ac6bab8653ae",
+      "head_unchanged": false
+    }
+  },
+  "d_pass": true,
+  "d_control_pass": true,
+  "c_pass": true,
+  "c_control_pass": true
+}
