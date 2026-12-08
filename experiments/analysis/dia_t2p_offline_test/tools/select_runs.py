@@ -10,6 +10,8 @@
 
     tower  [--write]     確定の塔の水準・epoch の選定。--write で tower_selection.json（交差適合用の塔の結果も含む）
     arms   [--write]     腕の計画（次に回す run）か、全部そろえば arm_selection.json
+    plan   [--write]     腕の計画（構成・水準・seed の一覧と規則）。--write で plan_arms.json（回す前に置く。SPEC Task F）
+    plan-check [--drop-one]  計画と完了の差（完了判定 l）。--drop-one は完了の記録を一件外した写しで差が一件になることを示す
     rule-control         端が最良になる作り物の記録で外側を足す判定が出ること（完了判定 e の空振りでないこと）
 """
 from __future__ import annotations
@@ -164,6 +166,63 @@ def cmd_arms(a):
         print("wrote arm_selection.json")
 
 
+def planned_runs(plan, rows_by_key):
+    """計画が求める run の集合 {(構成, 水準, seed)}。端の構成は arm_selection の印から外側の一水準を足す。"""
+    want = set()
+    for c in plan["configs"]:
+        key = (c["type"], c["scope"], c["arm"])
+        if c["nograd_w1_empty"]:
+            want |= {(key, "1", sd) for sd in plan["seeds"]}
+            continue
+        want |= {(key, lv, 42) for lv in plan["levels"]}
+        r = rows_by_key.get(key)
+        if r is None or r["chosen_tag"] is None:
+            want.add((key, "UNDECIDED", 0))
+            continue
+        if r["marks"].get("extra_level") is not None:
+            want.add((key, tag(r["marks"]["extra_level"]), 42))
+        want |= {(key, r["chosen_tag"], sd) for sd in plan["seeds"]}
+    return want
+
+
+def cmd_plan(a):
+    import arm_train as A
+    configs = [{"type": t, "scope": w, "arm": arm, "nograd_w1_empty": (t, w, arm) in NOGRAD_W1_EMPTY}
+               for t in A.TYPES for w in A.SCOPES for arm in A.ARMS]
+    n_min = sum(len(D.SEEDS) if c["nograd_w1_empty"] else len(D.MULTS) + len(D.SEEDS) - 1 for c in configs)
+    plan = {"task_id": D.TASK_ID, "types": list(A.TYPES), "scopes": list(A.SCOPES), "arms": list(A.ARMS),
+            "configs": configs, "n_configs": len(configs), "levels": [tag(m) for m in D.MULTS],
+            "extra_rule": {tag(k): tag(v) for k, v in D.EXTRA.items()}, "seeds": list(D.SEEDS), "epochs": D.L,
+            "rule": "構成ごとに seed 42 で五水準、val の macro Jaccard（小数第四位）が最良の水準を採り、その水準で seed 123・456。"
+                    "端（1/3 か 30）が採られたら外側の一水準（1/10 か 100）を seed 42 で一度だけ足して選び直す。"
+                    "入力が零で勾配が届かない W1 の空の腕（nograd_w1_empty）は seed ごとに 1 倍の一本だけ（SPEC §2.5）",
+            "n_runs_min": n_min, "n_runs_max": n_min + sum(not c["nograd_w1_empty"] for c in configs),
+            "omitted": [], "tower_selection_commit": "0c06eea1"}
+    print(json.dumps({k: plan[k] for k in ("n_configs", "levels", "seeds", "n_runs_min", "n_runs_max")}, ensure_ascii=False))
+    if a.write:
+        plan["git_head_at_write"] = D.git_head()
+        D.write_json(D.ANALYSIS / "plan_arms.json", plan)
+        print("wrote plan_arms.json")
+
+
+def cmd_plan_check(a):
+    plan = D.read_json(D.ANALYSIS / "plan_arms.json")
+    sel = D.read_json(D.ANALYSIS / "arm_selection.json")
+    rows = {tuple(r["key"][1:]): r for r in sel["configs"]}
+    want = planned_runs(plan, rows)
+    runs = [r for r in collect() if r["key"][0] == "arm"]
+    done = {(r["key"][1:], tag(r["mult"]), r["seed"]) for r in runs}
+    if a.drop_one:
+        done = set(sorted(done)[1:])
+    miss, extra = sorted(want - done), sorted(done - want)
+    out = {"planned": len(want), "done": len(done), "missing": [list(map(str, m)) for m in miss],
+           "not_in_plan": [list(map(str, m)) for m in extra], "omitted": plan["omitted"],
+           "configs_planned": len(plan["configs"]), "configs_selected": len(rows), "empty_diff": not miss and not extra}
+    print(json.dumps({k: (v if not isinstance(v, list) or len(v) < 6 else len(v)) for k, v in out.items()}, ensure_ascii=False))
+    if not a.drop_one:
+        D.write_json(D.ANALYSIS / "l_plan_check.json", out)
+
+
 def cmd_rule_control(_):
     cases = {
         "edge_low_first": {1 / 3: 0.90, 1.0: 0.85, 3.0: 0.84, 10.0: 0.80, 30.0: 0.70},
@@ -194,9 +253,14 @@ def main():
     r = sub.add_parser("arms")
     r.add_argument("--write", action="store_true")
     r.add_argument("--todo-out")
+    pl = sub.add_parser("plan")
+    pl.add_argument("--write", action="store_true")
+    pc = sub.add_parser("plan-check")
+    pc.add_argument("--drop-one", action="store_true")
     sub.add_parser("rule-control")
     a = ap.parse_args()
-    {"tower": cmd_tower, "arms": cmd_arms, "rule-control": cmd_rule_control}[a.cmd](a)
+    {"tower": cmd_tower, "arms": cmd_arms, "plan": cmd_plan, "plan-check": cmd_plan_check,
+     "rule-control": cmd_rule_control}[a.cmd](a)
 
 
 if __name__ == "__main__":

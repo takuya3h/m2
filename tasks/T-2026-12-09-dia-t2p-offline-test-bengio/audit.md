@@ -139,3 +139,14 @@ seed 42 の五水準（run_queue、GPU0、同時 5 本、3.9 分）:
       入れ替え: 値の集まり一致、対応が変わった割合 train 1.0・val 0.99868・test 0.99977（seed 42）。$A/e_phase_signals.json
     $ ptower_signals.py crossfit-check → seed 42・123・456 とも ok。陽性対照（確定の塔の信号を交差適合として渡す）は工程側・検出側とも落ちる。
       $A/i_crossfit_check.json
+
+## F. 検出塔から工程塔へ渡す腕（Task F）
+
+試し実行（2 epoch、名前に _smoke）: D1-L1 W3 pred_CF・D1-L2 W2 shuffle・D2 W1 empty・D3-L2 W1 pred_noCF の 4 本が完走。
+学習前の val は 4 本とも 0.8596477121884004（seed 42 の塔単独の選んだ値と同じ）、logit の差の最大 0.0、範囲の外の hash 不変、一 epoch 約 1.4 秒。
+
+    $ fg_controls.py perturb（GPU0）→ 界面の零初期化の層を乱数（×0.05、種 1234）にすると、pred_noCF は 4 型とも値が変わる
+      （D1-L1 0.8596→0.8674、D1-L2 →0.7543、D2 →0.8635、D3-L2 →0.8611）。空の腕は D1-L1・D1-L2・D3-L2 で変わらず、D2（FiLM）は偏りの項で変わる（→0.8598）。
+      $A/f_perturb_control.json
+    $ select_runs.py plan --write → $A/plan_arms.json（48 構成、水準 1/3・1・3・10・30、seed 42・123・456、最少 324 本・最多 369 本、
+      勾配が届かない W1 の空の腕 3 構成は seed ごとに 1 倍の一本）。腕を回す前に commit・push する
