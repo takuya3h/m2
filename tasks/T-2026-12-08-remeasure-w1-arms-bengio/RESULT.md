@@ -5,7 +5,7 @@
 run の証拠は版管理の外 `$O/runs/phase1/`（`$O` = `/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio`。ExperimentManager、W&B は offline で手元だけ）。
 
 **本契約は実行の途中で起票者に取り下げられていた**（別の契約 T-2026-12-08-offline-redo-aux-arms-bengio の SPEC §0 の 4）。学習の中断の間に分かったことではなく、
-集計の後に見つけた（audit.md:254-263）。利用者の選択「1」で、取り下げの後に回した結果として PR と台帳への報告まで出す。
+集計の後に見つけた（audit.md:254-263）。利用者の選択「1」（PR と台帳への報告まで）で PR #333 を出した。台帳への報告は本契約の行が置き換え済みのため送れなかった（8 節）。
 
 解決された参照（手順書 3）: `contract.inject_verbatim` の 5 節（prohibitions・issuer_cautions・folds・crossfit・symmetry）は `context/conventions.md`（`2d946b07` = `conventions_rev`）の原文を適用した。
 `meta.created_from` は起点で測って差し替えた（spec.yaml の amendments 2、audit.md:54-60）。denominator・frozen_source は無い。`inputs.data.split_files` は参照しなかった（Fold A は前の契約と同じ集合）。
@@ -78,7 +78,7 @@ run の証拠は版管理の外 `$O/runs/phase1/`（`$O` = `/home/ubuntu/slocal2
 
 - **上限の数え方**: 利用者の指示で 07:23 に止め 14:10 に再開した。止めていた時間を上限に数えない読みで t0 を 13:43:46 へずらした（元の t0 と休止は state.json に残した）。
   旧い t0 のままでは再開の直後から全ての群が「始めない」になり、「再開して欲しい」が成り立たない。この点を二度尋ねたが答えは無かった（audit.md:207-219）
-- **取り下げの後の仕上げ**: 取り下げを知らずに再開と集計を行った。見つけた後、利用者の選択「1」で本契約の分岐へ戻し、同期の目印を所有の記録つきで置き直して PR と台帳への報告まで出した（audit.md:254-263）
+- **取り下げの後の仕上げ**: 取り下げを知らずに再開と集計を行った。見つけた後、利用者の選択「1」で本契約の分岐へ戻し、同期の目印を所有の記録つきで置き直して PR #333 を出した。task-report は台帳の行が superseded のため送れなかった（audit.md:254-263、285-287）
 - 再開の前に、利用者の示した命令で GPU の記憶量を確保する処理 6 本を止めた（中身を確かめた後、audit.md:209-210）
 - t0 を試走の起動に置いた（厳密な読み、本番の最初の run より約 1 分早い）。試走の 5 本は集計に入れない（audit.md:175-181）
 - 読み直しで除く「改行」に CR を含めた（実データで除いた後に同じ鍵になったフレームは 0）（audit.md:102-103）
