@@ -563,3 +563,12 @@ $ gh pr view 336 --json … → {"baseRefName":"phase0","headRefName":"feat/task
 ```
 
 台帳への送り返し（`make task-report`）は、PR 番号を入れた commit の push の後に行う。
+
+```
+$ source scripts/load_env.sh && make task-report TASK=T-2026-12-08-task-start-defaults-gpu-hold   （88d3e154 の push の後）
+{"task_id": "T-2026-12-08-task-start-defaults-gpu-hold", "verdict": "pass", "n_issuer_defects": 3,
+ "report_sha256": "cc63733b2e6288aa3c7251ecf23873ae57827f831144eab616879c40185465f7", "report_bytes": 10191, "replaced_blocks": 0}   exit 0
+```
+
+この後に抑止を外し（`make task-release … END=complete`）、andrew で常駐を起動する（`make gpu-hold-start`）。
+二つの結果は git の状態を変えた後に残せないので、版管理には入らない（最後の応答で伝える）。

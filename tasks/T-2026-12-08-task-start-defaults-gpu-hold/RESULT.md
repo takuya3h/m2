@@ -90,4 +90,4 @@
 
 - PR: https://github.com/takuya3h/m2/pull/336（base phase0、Draft でない、MERGEABLE。`gh pr view 336` で確かめた）
 - commit: `df540733`（本体と報告）と、この PR 番号を入れた commit
-- 台帳への送り返し: この commit の後に `make task-report` で送る。結果は audit の G.5
+- 台帳への送り返し: `make task-report` は exit 0（verdict pass、起票者の誤り 3 件、10191 バイト、置き換え 0）。audit の G.5
