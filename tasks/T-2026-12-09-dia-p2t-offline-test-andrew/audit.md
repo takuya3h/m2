@@ -63,3 +63,18 @@
 - P2L の空の腕の重みが動くことの事前の確認: 過去の空の腕の重み（T-2026-10-18 の stage2pilot_pd_P2L_empty_seed42/best_t1b.pth）は weight の最大の絶対値 0.0、bias 0.0825。零の入力でも bias が学ぶので、SPEC 2.3 節の「動いた場合は残りの seed も回す」に従い空の腕も三つの seed を回す
 - 関門 G2: pass（b〜h の対照が両方向で働く）
 - `make forbidden-check TASK=...` → status pass、violations []、permitted に本契約の出力先 34 件
+
+## Task C — 信号の受け取り（待ち）
+
+- 2026-12-09 04:23 JST `git fetch origin` → 対の分岐 `origin/feat/dia-t2p-offline-test-bengio` 6e81951e（Task A・C、phase_groups.json を commit）。`experiments/analysis/dia_t2p_offline_test/handoff/` はまだ無い（工程の群の印も信号の印も出ていない）
+- 待ち方: セッションの作業場所の `watch_pair.sh`（10 分ごとに `git fetch origin` し、`origin/feat/dia-t2p*` の handoff の一覧が変わったら一覧を出して終わる。読むだけ）を裏で走らせた
+- 写す経路の下見: `ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ConnectTimeout=15 bengio` は通った（rc 0、hostname Bengio）。known_hosts の md5 は前後で ce3bd548...（変わらない）
+- 相手の置き場（bengio の stage2pilot_store/dia_t2p_offline_test）は inputs/cf_ptower だけ。bengio の GPU は 2 枚とも 39 GB 使用・使用率 0%（相手の audit では利用者の記憶量の確保の処理で、GPU の直前に止める決定）。相手の学習はまだ始まっていない
+- 印に依らない作業（Task A・B、道具の印）は終わった。SPEC の「対の契約の印が出ない: 印に依らない作業を終えたら、状況を利用者に示す」に従い、状況を利用者に示した
+- 2026-12-09 04:33 JST 見張りが終わった: 対の分岐 510611af で `handoff/handoff.json` が出た。項目は工程の群の一覧だけ（phase_groups、commit 6e81951e、7,719 バイト、sha256 9b154209...）。信号の項目はまだ無い
+  - 受け取り: `git show 6e81951e:experiments/analysis/dia_t2p_offline_test/phase_groups.json` を置き場の received/phase_groups.json に写した。sha256 9b154209... で印と一致（分岐の先端の版も同じ）。相手が数えた元（instances_train.json fc63621e...、phase_manifest/train.json f8bee9f9...）は andrew の同じファイルの sha256 と一致
+  - 中身: signature の群 anesthesia・closure・design・dissection・hemostasis・incision、陰性対照群 dressing・irrigation、disinfection はどちらにも入れない。数えた動画は Fold A の train と一致（subset_of_train true、equal_train true）
+- 見張りは handoff.json の中身の変化（blob）で終わる形に直して、もう一度裏で走らせた（ファイル名の一覧だけでは項目の追加を捉えられないため）
+- 相手の 510611af の `tools/ptower_signals.py` から信号の名前と形を読んだ: bengio の `stage2pilot_store/dia_t2p_offline_test/signals/phase/s<seed>/{P8_train,P8_val,P8_test,P8cf_train,P8shuf_train,P8shuf_val,P8shuf_test}.npz`（npz の frame_ids と x、八工程の softmax、disinfection を外した並び）と、交差適合の出所を書いた `record.json`（files.P8cf_train.provenance）
+- 受け取りの道具 `tools/c_receive.py` を足した（印の在りかの `s<seed>/P8*.npz` を本契約の名前 pred_*・cf_train・shuffle_* へ写し、signals_check の関数で照合して c_signals.json を書く）。
+  対照 → c_receive_controls.json: 正しい作り物の印で pass True。sha256 を一つ違えると hash_bytes False、学んだ動画に出した塔の出所で crossfit False（違反 01・02・03…）、seed 二つで seeds_and_sets False。実物の印（信号の項目なし）では書かずに rc 1
