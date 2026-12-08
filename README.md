@@ -2072,3 +2072,37 @@ T→P の空・予測-noCF・入れ替えも andrew で W1〜W3 回し直して�
   - 事前登録の予測は 1・2 が当たり、3 は外れ（P3 の正解の Δ空 が負のまま）
   - P1 は 4 腕とも epoch 3 → 4 で overall が約 0.01 下がった（学習率は一定。理由は未測定）
   - G1・G2 pass、16 本すべて完了（学習 15.7 時間）
+
+### 契約の開始で利用者に問う箇所を減らす: 汚れの自動処理・GPU の待ち・排他確保の常駐（2026-12-08〜09、andrew）
+
+契約 `T-2026-12-08-task-start-defaults-gpu-hold`（impl。GPU は確認の数分だけ）。記録は `tasks/T-2026-12-08-task-start-defaults-gpu-hold/`。
+
+- **汚れの自動処理**（`make task-start TASK=<id> AUTO=1`、分類器の `--auto`）
+  - phase0 に無い未追跡は聞かずに `.git/info/exclude` へ足す（親フォルダ単位。phase0 の経路と `tasks/<id>/` を範囲に含めない）
+  - 禁止領域の外の追跡下の変更は聞かずに `git stash` で退避する
+  - 禁止領域の下の追跡下の変更と、phase0 に在り中身が違うものは従来どおり止める（一件でもあれば自動の処理をしない）
+  - 足した後に分類をやり直して効いたことを確かめる。取り込みの後に契約の出力先と重なれば、巻き戻して止める
+  - 失敗したときは、無視の一覧・退避・作業ツリー・分岐・目印を実行前へ戻す
+  - `AUTO` を付けなければ従来と同じ。既存の試験は変えていない
+- **GPU の待ち**（`make gpu-acquire TASK=<id>`、`scripts/gpu_hold.py acquire`）
+  - 契約が使う枚数（`plan.resources.gpu`）が空くまで聞かずに待つ。上限は無く、一定の間隔で一行の状態を出す
+  - 埋まりの判定: 記録した常駐と本契約を除く計算のプロセスがあるか、説明できない使用（`memory.used − 和`）が
+    `configs/gpu_hold.yaml` の `outside_use_mib`（64 MiB）を超えるか。使用率は見ない
+  - 空いたら選んだ GPU の記録した常駐だけを止め、待った時間と埋めていたものを audit に追記する。**ほかのプロセスは止めない**
+  - preflight の P11 は同じ判定に合わせた（必要な枚数の GPU に埋まりも常駐も無ければ PASS。nvidia-smi の失敗の FAIL は従来どおり）
+- **排他確保の常駐**（`make gpu-hold-start / gpu-hold-stop / gpu-hold-status`、`GPUS=<番号,…>` で絞れる）
+  - 対象は andrew と bengio（`configs/gpu_hold.yaml` の `hosts`。論理名で見分ける）。ほかのホストでは何もしない
+  - GPU ごとにメモリだけを確保して眠る（予備 1024 MiB。andrew の A6000 で 47231 MiB）
+  - 記録は `~/.cache/m2-gpu-hold/<論理名>.json`（PID・実体・引数・起動時刻・boot_id）
+  - 止めるのは記録と実体が一致するものだけで、止めた後に解放を確かめる
+  - 重ねて起動しない。ほかのプロセスが居る GPU には起動しない
+- **task スキル**: 問う箇所を利用者の決定（§2.5）の 7 行に揃えた
+  - 外したもの: 汚れの三択の大半、GPU、L2 の WARN、測り直しの了承、実行前の目印、退避を戻すか
+  - 「4. L3 プリフライト」の前に `make gpu-acquire` を呼ぶ
+  - 「8. 終える」で task-release の後に `make gpu-hold-start` を呼び、最後の応答に自動で処理したことを一行ずつ書く
+  - `context/env-facts.md` の GPU0 の行を §2.1 の規則を指す文に替え、andrew の実測（空きの 16 MiB、閾値、確保量、記録の置き場）を足した
+- 試験: `tests/test_task_start_auto.py`（19 件）、`tests/test_gpu_hold.py`（20 件。nvidia-smi と常駐を差し替える）
+  - 本物の GPU（andrew の GPU0）で、次のことと、終わった後の GPU が開始時と同じであることを確かめた
+    - 常駐は埋まりに数えない
+    - 記録の無いプロセスで待ちに入り、常駐の停止では止められない
+    - 起動時刻を偽った記録では止めない

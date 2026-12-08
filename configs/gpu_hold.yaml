@@ -1,0 +1,13 @@
+# 排他確保の常駐（scripts/gpu_hold.py）と GPU の待ち（make gpu-acquire）の設定。
+# 出所: 利用者の決定 2026-12-08（T-2026-12-08-task-start-defaults-gpu-hold §2.1・§2.2）。値の実測は context/env-facts.md。
+#
+# hosts は常駐を置くホストの論理名（m2-sync.sh と同じ順で解決: SERVERNAME → $M2DIR/.servername → hostname）。
+# **ホストごとの値ではなく、全台で共有する対象の一覧である**（ほかのホストでは何もしない）。
+hosts: [andrew, bengio]
+# 常駐が確保した後に GPU に残す空き（MiB）。ドライバの予備。ほかのプロセスが学習を始められない量にとどめる。
+reserve_mib: 1024
+# 見えている計算のプロセスの使用量の和で説明できない使用（memory.used − 和）がこれを超えたら、
+# 容器の外の使用とみなして埋まりに数える（MiB）。
+outside_use_mib: 64
+# 待ちの間の判定と一行の状態表示の間隔（秒）。
+poll_sec: 60
