@@ -150,3 +150,30 @@ seed 42 の五水準（run_queue、GPU0、同時 5 本、3.9 分）:
       $A/f_perturb_control.json
     $ select_runs.py plan --write → $A/plan_arms.json（48 構成、水準 1/3・1・3・10・30、seed 42・123・456、最少 324 本・最多 369 本、
       勾配が届かない W1 の空の腕 3 構成は seed ごとに 1 倍の一本）。腕を回す前に commit・push する
+    $ select_runs.py arms --todo-out → 初めは 237 本と出た。勾配が届かない W1 の空の腕 3 構成で seed 42 の 1 倍が二重に計画されていた
+      （summarize の nograd の枝が todo に 1 倍を足し、seed の段も seed 42 を足す）。nograd の枝の todo を空にして 234 本（225 + 3 × 3）に直した。
+      計画（plan_arms.json）の数え方（最少 324）は元から重複なし
+    $ run_queue.py --jobs $O/logs/jobs_arms_r1.json --gpus 0,1 --slots 6（一巡目 234 本: 45 構成 × seed 42 の五水準、nograd 3 構成 × 3 seed）
+
+## G. 工程塔から検出塔へ渡す P1 の腕（Task G、準備）
+
+対の契約の分岐 origin/feat/dia-p2t-offline-test-andrew の道具の印（handoff/tools.json）は commit 9623474f を指す。
+印の使い方は「この印の commit を git worktree などで取り出して使う。道具は変えない」。
+
+- 本体（DIA_BODY）: `git worktree add --detach /home/ubuntu/slocal2/m2-p2t-body-9623474f 9623474f`（repo の外。分岐は作らない）。
+  本分岐と違うのは scripts/train_t1b.py だけ（印の版は epoch ごとの界面の重みを保存する）。追跡外の材料はリンク:
+  .venv-relation-detr、third_party/Relation-DETR、data/raw/ego、data/annotations/egosurgery_tool_folds、data/processed/phase_manifest・phase_context。
+  data/raw/ego は追跡下の空の置き場（.gitkeep 3 件）が在り、初めのリンクが data/raw/raw に作られた。そのリンクを外し、
+  空の置き場は消さずに data/raw/ego.placeholder_9623474f へ名前を変えて、data/raw/ego を画像の置き場へのリンクにした
+- 解析の道具: 印の commit から $A/p1_tools/ へ写した（道具は自分の場所から 4 つ上を repo の根とみなし、選定と w の記録が
+  その根の HEAD に在り push 済みかを確かめる。本分岐で確かめるため、本分岐の同じ深さに置く）
+- 信号: $O/p1/signals/seed<seed>/{pred,cf,shuffle}_*.npz を本契約の工程塔の信号（八次元）へのリンクで置いた
+- train_t1b.py の完了時の自動 commit・push（git_autosync）は、作業の置き場が repo の外なので働かない（skip の条件）。念のため EGOSURGERY_AUTOSYNC=0 も渡す
+
+    $ handoff.py received → 受け取った 18 本（写し 12、本体側 6）の sha256 が印と全て一致。作業ツリーの HEAD = 印の commit。
+      一バイト変えた写しは一致しない。$A/p1/tools_received.json
+    $ run_arm.sh P1 pred_noCF 42 smoke（GPU1）→ rc 0、拡張 True、学習前の val mAP 0.8917（20 枚）、注入層に勾配 → PASS
+    $ pd_eval.py --cfg plain（本体の作業ツリー、GPU1）→ val の overall mAP 0.7273450248398429（andrew の scores/val/plain.json と同じ値）
+    $ score.py --split val --plain → AP 0.727345、標的群 0.7950748008550897、陰性対照群 0.6726631817581498（andrew と同じ）。$A/p1/scores/val/plain.json
+    $ p1.py plan → $A/p1/plan.json（9 本。波 1 = seed 42・GPU0、波 2 = seed 123・GPU1 を同時に、波 3 = seed 456・GPU0。一枚に同時に三本）
+      Task F の腕が GPU を使い終えてから回す（並べ方をそろえるため）

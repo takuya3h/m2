@@ -5,6 +5,9 @@
 
     add     --name N --path P [--commit C] [--note T] [--missing]   一件足す（同じ名前は置き換える）。--missing は欠けたことを書く
     verify  [--tamper]   印の sha256 と実体を突き合わせる。--tamper は一バイト変えた写しで一致しないことを示す（陽性対照）
+    received [--body B]  対の契約の道具の印（origin の分岐の handoff/tools.json）と、受け取った道具（$A/p1_tools の写しと、
+                         印の commit を取り出した作業ツリー B の本体側のファイル）の sha256 を突き合わせる（完了判定 m）。
+                         陽性対照: 一バイト変えた写しは一致しない
 """
 from __future__ import annotations
 
@@ -66,6 +69,38 @@ def cmd_verify(a):
     print(json.dumps(out, ensure_ascii=False))
 
 
+PAIR_BRANCH = "origin/feat/dia-p2t-offline-test-andrew"
+PAIR_TOOLS = "experiments/analysis/dia_p2t_offline_test/tools/"
+
+
+def cmd_received(a):
+    import subprocess
+    subprocess.run(["git", "fetch", "--quiet", "origin"], cwd=D.ROOT, check=True)
+    tip = subprocess.run(["git", "rev-parse", PAIR_BRANCH], cwd=D.ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    t = json.loads(subprocess.run(["git", "show", f"{PAIR_BRANCH}:experiments/analysis/dia_p2t_offline_test/handoff/tools.json"],
+                                  cwd=D.ROOT, capture_output=True, text=True, check=True).stdout)
+    body = Path(a.body)
+    body_head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=body, capture_output=True, text=True, check=True).stdout.strip()
+    rows = []
+    for f in t["files"]:
+        p = f["path"]
+        local = D.ANALYSIS / "p1_tools" / p[len(PAIR_TOOLS):] if p.startswith(PAIR_TOOLS) else body / p
+        rows.append({"name": f["name"], "path": p, "local": str(local), "sha256_handoff": f["sha256"],
+                     "equal": local.exists() and D.sha256(local) == f["sha256"]})
+    first = Path(rows[0]["local"])
+    with tempfile.TemporaryDirectory() as td:
+        cp = Path(td) / first.name
+        b = bytearray(first.read_bytes())
+        b[len(b) // 2] ^= 0x01
+        cp.write_bytes(bytes(b))
+        tamper = D.sha256(cp) == rows[0]["sha256_handoff"]
+    out = {"pair_branch": PAIR_BRANCH, "pair_branch_tip": tip, "handoff_commit": t["commit"], "body": str(body),
+           "body_head": body_head, "body_head_equals_handoff_commit": body_head == t["commit"], "files": rows,
+           "all_equal": all(r["equal"] for r in rows), "tamper_control_equal": tamper}
+    D.write_json(D.ANALYSIS / "p1/tools_received.json", out)
+    print(json.dumps({k: v for k, v in out.items() if k != "files"}, ensure_ascii=False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -77,8 +112,10 @@ def main():
     s.add_argument("--missing", action="store_true")
     v = sub.add_parser("verify")
     v.add_argument("--tamper", action="store_true")
+    r = sub.add_parser("received")
+    r.add_argument("--body", default="/home/ubuntu/slocal2/m2-p2t-body-9623474f")
     a = ap.parse_args()
-    {"add": cmd_add, "verify": cmd_verify}[a.cmd](a)
+    {"add": cmd_add, "verify": cmd_verify, "received": cmd_received}[a.cmd](a)
 
 
 if __name__ == "__main__":

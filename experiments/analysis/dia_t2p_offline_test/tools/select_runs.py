@@ -90,9 +90,8 @@ def summarize(runs, key, nograd=False):
     rs = [r for r in runs if r["key"] == key]
     s42 = {r["mult"]: r["val"] for r in rs if r["seed"] == 42}
     if nograd:
+        # seed 42 を含む三つの seed の 1 倍は下の seed の段で計画に入る
         chosen, todo, marks = 1.0, [], {"nograd_w1_empty": True, "skipped_levels": [tag(m) for m in D.MULTS if m != 1.0]}
-        if not any(same(1.0, m) for m in s42):
-            todo = [1.0]
     else:
         chosen, todo, marks = level_decision(s42)
     plan = [{"key": key, "mult": m, "seed": 42} for m in todo]
