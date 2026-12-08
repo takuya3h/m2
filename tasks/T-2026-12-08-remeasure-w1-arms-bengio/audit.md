@@ -282,3 +282,6 @@ a〜e の対照が両方向で働いた → **pass**（グラフの型と「全�
 - `git push -u origin feat/remeasure-w1-arms-bengio` → 遠隔の先頭 2c1de098 = HEAD
 - `gh pr create --base phase0 --head feat/remeasure-w1-arms-bengio` → https://github.com/takuya3h/m2/pull/333。
   `gh pr view … --json number,baseRefName,headRefName,isDraft,url,state` → 333、phase0、feat/remeasure-w1-arms-bengio、isDraft false、OPEN
+- `source scripts/load_env.sh && make task-report TASK=T-2026-12-08-remeasure-w1-arms-bengio`（HEAD = 遠隔の先頭 = c3d5ec8a）:
+  `[task-report] 配布台帳に契約が見つかりません: T-2026-12-08-remeasure-w1-arms-bengio（置き換え済みの行が 1 件あります）`、make の終了コード 2。
+  `tools/fetch_task.py:482-503` の `find_ledger_row` は status が superseded の行を候補から外す。台帳の本契約の行は取り下げで置き換え済み。迂回していない（台帳の状態は変えていない）

@@ -99,4 +99,4 @@ run の証拠は版管理の外 `$O/runs/phase1/`（`$O` = `/home/ubuntu/slocal2
 ## 8. 送出
 
 - PR: #333（https://github.com/takuya3h/m2/pull/333、base phase0、Draft でない）
-- task-report: （送出の後に記す）
+- task-report: 終了コード 2（make 経由。道具は「配布台帳に契約が見つかりません …（置き換え済みの行が 1 件あります）」）。台帳の本契約の行は status superseded で、`tools/fetch_task.py` の `find_ledger_row` が置き換え済みの行を候補から外すため送れない。取り下げと一致するので迂回していない（audit.md:285-287）
