@@ -28,7 +28,7 @@
 | i | 全契約の検証 193 件・失敗 0（並べ替えた行が前と同じ）。試験は 6 failed / 1058 passed で、失敗の名前の集合が前と同じ（audit 495〜513） | 前の値は Task A で取った（A.5・A.7）。名前で比べた |
 | j | 切り離した起動は拒まれなかった（PPID 1、SID = 自分の PID、別の命令の中で生存。audit 390） | — |
 | k | 分岐の起点 `01d7cfce` での `forbidden-check` は pass（14 件、違反 0）。GPU は Task E の時刻だけ使った（時点の観測 6 回）。ほかのホストへ接続していない | 起点を省いた形は、phase0 側で増えた 44 件で fail した（44/44 が起点の後の phase0 の変更。audit 514〜540） |
-| l | 本ファイルの 8. | — |
+| l | PR #336。base phase0、分岐 feat/task-start-defaults-gpu-hold、Draft でない（`gh pr view` で確かめた） | — |
 
 ## 3. 実測（andrew、RTX A6000 × 2、各 49140 MiB）
 
@@ -88,5 +88,6 @@
 
 ## 8. 送出
 
-- PR: （起票後に記入）
-- 台帳への送り返し: （送信後に記入）
+- PR: https://github.com/takuya3h/m2/pull/336（base phase0、Draft でない、MERGEABLE。`gh pr view 336` で確かめた）
+- commit: `df540733`（本体と報告）と、この PR 番号を入れた commit
+- 台帳への送り返し: この commit の後に `make task-report` で送る。結果は audit の G.5

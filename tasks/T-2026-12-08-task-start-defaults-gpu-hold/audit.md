@@ -545,3 +545,21 @@ GPU の計算のプロセスを見た時点: 17:35:53（6 本を止めた直後�
 00:46:30（E1、0 件）、00:48:17（E6、0 件）、01:00:22（0 件、両 GPU 16 MiB）。**時点の観測であり、連続の監視はしていない。**
 完了判定の「`/proc/PID/exe` で絞る」は、本契約の常駐も、他人の python も同じ実体（uv の python3.11）を指すので、本契約のものを見分けられない。
 見分けには PID と起動時刻を使った（E の記録）。
+
+### G.4 報告
+
+`RESULT.md`（92 行）、`result.yaml`（版 3）、`resolved_refs.md`（注入する二つの節の原文）、`tasks/inbox.d/T-2026-12-08-task-start-defaults-gpu-hold.md`（4 行）。
+`make task-validate TASK=…` は `1 task(s), 0 failed`。検証器の `validate_result` に、壊した写し（`positive_controls` を空、`issuer_defects` の note を短く、
+`deviations` を空）を当てると、それぞれ 1 件の指摘が出る（本物は 0 件）。
+
+### G.5 commit・PR・台帳
+
+```
+$ git commit … → df540733 feat(task-start): 契約の開始で問う箇所を減らす（…）
+$ git merge-tree --write-tree --name-only HEAD origin/phase0 → exit 0（衝突なし）
+$ git push -u origin feat/task-start-defaults-gpu-hold → [new branch]
+$ gh pr create --base phase0 --head feat/task-start-defaults-gpu-hold … → https://github.com/takuya3h/m2/pull/336
+$ gh pr view 336 --json … → {"baseRefName":"phase0","headRefName":"feat/task-start-defaults-gpu-hold","isDraft":false,"mergeable":"MERGEABLE","state":"OPEN"}
+```
+
+台帳への送り返し（`make task-report`）は、PR 番号を入れた commit の push の後に行う。
