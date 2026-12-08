@@ -107,6 +107,7 @@ def cmd_order(_):
     sel, w, base, arm, n_files, _ = gather()
     res = check_order(sel, w, base, arm)
     res["n_score_files"] = n_files
+    D.write_json(D.ANALYSIS / "jk_order_check.json", res)
     print(json.dumps(res, ensure_ascii=False))
 
 

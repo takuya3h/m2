@@ -44,6 +44,8 @@ def collect(runs_dir=None):
             continue
         cfg = yaml.safe_load((ed / "config.yaml").read_text())
         met = json.loads((ed / "metrics.json").read_text())
+        if "phase_jaccard" not in met:  # 実行中か途中で落ちた run（ExperimentManager は始めに空の metrics.json を置く）
+            continue
         if cfg.get("group") == "tower":
             key = ("tower", cfg.get("half") or "final")
         else:

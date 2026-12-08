@@ -177,3 +177,26 @@ seed 42 の五水準（run_queue、GPU0、同時 5 本、3.9 分）:
     $ score.py --split val --plain → AP 0.727345、標的群 0.7950748008550897、陰性対照群 0.6726631817581498（andrew と同じ）。$A/p1/scores/val/plain.json
     $ p1.py plan → $A/p1/plan.json（9 本。波 1 = seed 42・GPU0、波 2 = seed 123・GPU1 を同時に、波 3 = seed 456・GPU0。一枚に同時に三本）
       Task F の腕が GPU を使い終えてから回す（並べ方をそろえるため）
+
+### F の続き（一巡目の結果と二巡目）
+
+    → 一巡目 234 本: 完了 234、失敗 0、89.9 分（2026-12-09 04:48〜06:18 JST、1 本 130〜416 秒、GPU 2 枚 × 6 本）
+    → 全 234 run で学習前（epoch 0）の val の値と工程塔単独の val の差 0.0。勾配が届かない W1 の空の腕 9 本（D1-L1・D1-L2・D3-L2 × 3 seed）は
+      どの epoch も出発点と同じ値で、学ぶ重みも不変。学習前が選ばれた run 170/234。最後の一割の印 3 run
+    道具の直し: select_runs.collect は、走っている run の空の metrics.json（ExperimentManager が始めに置く）で KeyError になった。
+      指標の無い run は未完了として飛ばす（走っている最中に途中の数を数えるためだけの直し。終わった run の読みは変わらない）
+    $ select_runs.py arms --todo-out → 二巡目 72 本: 端に当たった 18 構成の seed 42 に足す水準（1/10 が 14、100 が 4）、
+      端でない 27 構成の seed 123・456 を採った水準で 54。終わった構成 3（勾配の届かない空の腕）
+    $ run_queue.py --jobs $O/logs/jobs_arms_r2.json --gpus 0,1 --slots 6（一巡目と同じ並べ方。名前の重なり 0）
+    → 二巡目 72 本: 完了 72、失敗 0、27.3 分
+    $ select_runs.py arms --todo-out → 三巡目 36 本: 端に当たった 18 構成の seed 123・456（足した水準を採った構成 11: 1/10 が 10、100 が 1。
+      元の端の水準のままの構成 7: 1/3 が 4、30 が 3）。終わった構成 30
+    $ run_queue.py --jobs $O/logs/jobs_arms_r3.json --gpus 0,1 --slots 6（同じ並べ方。前の巡との名前の重なり 0）
+    → 三巡目 36 本: 完了 36、失敗 0、13.5 分。腕の run は計 342 本（234 + 72 + 36。計画の最少 324・最多 369 の内）
+    $ select_runs.py arms --write → $A/arm_selection.json（48 構成、todo 0。勾配が届かない空の腕の守りを通過）
+    $ fg_controls.py check → 342 run で f（学習前の val = 塔単独、logit の差の最大 0.0）・g（学ぶ名前の一致、範囲の外の hash 不変）とも ok。
+      陽性対照（範囲の外の名前を一つ混ぜた集合）は全 run で一致しない。$A/fg_check.json
+    $ select_runs.py plan-check → 計画 342・完了 342、missing 0・not_in_plan 0・省いた組 0、empty_diff true。$A/l_plan_check.json
+    $ select_runs.py plan-check --drop-one → 完了 341、missing 1（D1-L1 W1 empty ×1 seed 42）、empty_diff false（記録には書かない）
+    $ select_runs.py rule-control → 作り物 7 件すべて期待どおり（all_as_expected true）
+    → 選定の記録を commit・push してから test を採点する（2.7 節の 1）
