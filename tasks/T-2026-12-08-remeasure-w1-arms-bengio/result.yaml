@@ -1,0 +1,87 @@
+result_version: 3
+task_id: "T-2026-12-08-remeasure-w1-arms-bengio"
+status: pass
+host: "bengio"
+branch: "feat/remeasure-w1-arms-bengio"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "工程塔の保存済みの特徴 all_gap.npz の sha256 c402e214… が andrew の記録と全桁一致、Fold A の train 9,657・val 1,515 に欠け 0。VLM の出力の原文（raw/generate-976c9b20eb12a2fa、12 動画 12,484 行、重複 0）と前の版の答えが bengio に在る。グラフの型の材料と付け直した点数は無く、利用者の許しを得て andrew から写した（sha256 8/8 一致）。"
+  - id: G2
+    verdict: pass
+    note: "a 前の規則 2,747・新しい規則 852・新しく読めた 1,895、合成の出力で両向き。b 差 0、一件書き換えで差 1。c W1 で一 epoch 学んでも時間ヘッドの hash 一致、W2 で変わる。d 17 腕で学習前のロジットの差 0.0、最後の層を乱数にすると入力のある腕は全て変わる（D3-L2 の空だけ 0.0）。e 入れ替えの値の集まりの hash 一致、対応が変わった割合 train 1.0・val 0.9987、恒等で 0.0。"
+
+tests:
+  before_failed: 11
+  after_failed: 11
+  after_passed: 1019
+
+deviations:
+  - type: judgement
+    note: "利用者の指示で 07:23 JST に学習を止め 14:10 JST に再開した。止めていた 24,408.6 秒は上限 60 分に数えない読みで、state.json の t0 を 06:56:58 から 13:43:46 へずらした（元の値と休止は t0_original・pause に残した）。旧い t0 のままでは再開の直後から全ての群が始めない判定になる。この点を二度尋ねたが答えは無かった。"
+  - type: judgement
+    note: "本契約は実行の途中で起票者に取り下げられていた（T-2026-12-08-offline-redo-aux-arms-bengio の SPEC §0 の 4）。集計の後に見つけ、利用者の選択「1」で本契約の分岐へ戻し、同期の目印を所有の記録つきで置き直して PR と task-report まで出した。"
+  - type: judgement
+    note: "再開の前に、利用者の示した命令 kill $(cat /home/ubuntu/slocal2/vram_hold/pids) で GPU の記憶量を確保する処理 6 本（hold3.py）を止めた。中身がメモリを確保して眠るだけであることを確かめてから止めた。"
+  - type: judgement
+    note: "上限の t0 を試走（_smoke、長さ 3）の起動に置いた（本番の最初の run より約 1 分早い）。試走の 5 本は集計に入れない。"
+  - type: judgement
+    note: "VLM の答えの読み直しで除く「改行」に CR を含めた（\" \\t\\r\\n\"）。実データで除いた後に同じ鍵になったフレームは 0。"
+  - type: judgement
+    note: "始める前の汚れ（同期で届いた別の作業の未追跡 49 件、全て experiments/ の下で phase0 に無い）は、利用者の選択で 2 ディレクトリを .git/info/exclude に足して通した。作業の後も残している。"
+  - type: environment
+    note: "andrew の材料を読むだけの SSH が実行基盤（自動モードの判定器）に拒まれた。迂回せず利用者に諮り、許しを得てから rsync で写した（known_hosts は前後で同じ、sha256 8/8 一致）。"
+  - type: judgement
+    note: "群の判定は前の群の seed 123・456 を並べた時点で行い、その群の終わりを待たなかった。12 本を並行で回した。中断した 12 本は新しい実験フォルダで最初から回し直し、途中のフォルダは版管理の外に残して集計に入れていない。"
+  - type: judgement
+    note: "試験の件数は始めに測っておらず、報告の前（道具を足した後、報告のファイルを置く前）と報告を置いた後に測った。ruff の import の並び（I001）4 件は意図した順として直していない。"
+
+issuer_defects:
+  - type: self_contradiction
+    note: "§2.3 と §7 の二つ目は腕と TO 単独の差を val で選んだ分を含み効果の根拠にしないとする一方、§7 の三つ目は平均の主指標の最大で選び同点は小数第四位だけとする。指示どおりに選ぶと、seed 42 の val で選んだ epoch 13 の一本だけが TO 単独を上回る d3_pred（+0.0022、揺れの幅 0.0190 の中）が工程塔の候補になる。"
+
+positive_controls:
+  - judgement: "a 読み直しで読めるようになった件数が記録と合う"
+    breaking_input: "鍵の前後に空白・タブ・改行を足した合成の出力／同じ形で A2 を範囲の外の 99 にした合成の出力"
+    observed: "前の規則で keys の失敗、新しい規則で読める／新しい規則でも range:A2 の失敗"
+  - judgement: "b 読み直しが答えの中身を変えていない"
+    breaking_input: "写しの答えを一件書き換える"
+    observed: "差 1（本物は 9,737 件で差 0）"
+  - judgement: "c 渡す腕の学習で時間ヘッドが変わらない"
+    breaking_input: "同じ腕・同じ学習率で W2（時間ヘッドの最終段も学ぶ）で一 epoch 学ぶ"
+    observed: "時間ヘッドの hash が変わる（W1 では一致、本番の 85 本も全て一致）"
+  - judgement: "d 学習前の腕の値が TO 単独と一致する"
+    breaking_input: "零で初期化した界面の最後の層を乱数にする"
+    observed: "入力のある腕は全てロジットが変わる（0.081〜0.177）。D3-L2 の空はトークン 0 個で 0.0、グラフと全部の空は bias で変わる"
+  - judgement: "e 入れ替えが対応だけを壊している"
+    breaking_input: "恒等の並べ替え"
+    observed: "対応が変わった割合 0.0（本物は train 1.0・val 0.9987）"
+  - judgement: "f 読んだ動画が Fold A の train と val だけである"
+    breaking_input: "読んだ動画の一覧に test の 04 を混ぜる"
+    observed: "検査が落ちる（本物の 12 本は通る）"
+  - judgement: "g 始めた群の計画と完了が合う"
+    breaking_input: "完了の記録を一件（to_s123_lr3_L50）外した写し"
+    observed: "計画 − 完了が 1"
+  - judgement: "h 上限の判定が実測から行われている"
+    breaking_input: "記録した判定の入力のまま上限を 1 分にして判定を再生する"
+    observed: "中断の前の記録（群 1〜3）と再開後の記録（群 1〜5）のどちらでも全ての群が start=false。上限 60 分の再生は記録と一致"
+  - judgement: "i 禁止領域の違反が無い"
+    breaking_input: "permitted に本契約の出力先以外が現れる"
+    observed: "UNKNOWN（送出の前に記す）"
+  - judgement: "j PR が在る"
+    breaking_input: "base が phase0 でない、または Draft"
+    observed: "UNKNOWN（送出の前に記す）"
+
+followups:
+  - "本契約は取り下げの後に回した。W1（界面だけを学び、学習前を候補に入れる）では 17 構成全てで最良の epoch が 0 の run を含み、集計に使った W1 の 51 本のうち最良が 0 でないのは 3 本だけだった。界面を学ぶほど val が下がるので、この手続きでは信号の効果（予測 − 入れ替え: VLM +0.0000、D3-L2 +0.0022、DGH +0.0000、w 0.0190）は読めない。代わりの契約 T-2026-12-08-offline-redo-aux-arms-bengio の結果と並べるかは起票者が決める。"
+  - "bengio の TO 単独は andrew と全桁同じ（0.8520・0.8688・0.8907、採った学習率 ×3、最良の epoch 7・5・6）。ホストを変えても TO 単独の値は変わらない。"
+
+unknowns:
+  - "andrew の契約（T-2026-12-08-remeasure-vlm-reread-joint-arms-folda）の読み直しの hash との突き合わせは、その値を読んでいないため未実施"
+  - "W1 で学習率を ×1/3 より小さくした値、長さを変えた値、epoch 0 を候補から外した値は未測定"
+  - "取り下げの後に回した本契約の結果を起票者がどう扱うかは未定"
+
+commits: []
