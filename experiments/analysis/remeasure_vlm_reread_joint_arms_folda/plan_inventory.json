@@ -1,0 +1,565 @@
+{
+  "task_id": "T-2026-12-08-remeasure-vlm-reread-joint-arms-folda",
+  "written_before_runs": true,
+  "L": 50,
+  "scales": [
+    0.3333333333333333,
+    1.0,
+    3.0
+  ],
+  "process_seeds": [
+    42,
+    123,
+    456
+  ],
+  "detection_seeds": [
+    42,
+    123
+  ],
+  "a_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "cap_seconds": 3600,
+  "groups": {
+    "1": {
+      "name": "VLM（D2）",
+      "configs": [
+        "vlm_empty",
+        "vlm_pred",
+        "vlm_shuffle"
+      ]
+    },
+    "2": {
+      "name": "全部（D3-L2 付け直した点数 ＋ グラフ一段 DGH ＋ D2 VLM）",
+      "configs": [
+        "all-L1_empty",
+        "all-L1_pred-rescored"
+      ]
+    },
+    "3": {
+      "name": "検出塔（D3-L2）",
+      "configs": [
+        "d3_empty",
+        "d3_pred",
+        "d3_shuffle",
+        "d3_rescored"
+      ]
+    },
+    "4": {
+      "name": "手と把持（一段）",
+      "configs": [
+        "gr-L1_empty",
+        "gr-L1_D",
+        "gr-L1_DGH-U",
+        "gr-L1_DGH",
+        "gr-L1_DGH-S"
+      ]
+    },
+    "5": {
+      "name": "手と把持（二段）",
+      "configs": [
+        "gr-L2_DGH-U",
+        "gr-L2_DGH",
+        "gr-L2_DGH-S"
+      ]
+    }
+  },
+  "rc1_recompute_scales": {
+    "R-E": 0.3333333333333333,
+    "R-H": 0.3333333333333333,
+    "R-C": 0.3333333333333333,
+    "R-HC": 0.3333333333333333
+  },
+  "crop_runs": {
+    "42": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_crop_003_crop_lr3_E12_seed42",
+    "123": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_crop_004_crop_lr3_E12_seed123"
+  },
+  "configs": [
+    {
+      "task": "D",
+      "group_id": 1,
+      "group": "VLM（D2）",
+      "config": "vlm_empty",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": "v1"
+    },
+    {
+      "task": "D",
+      "group_id": 1,
+      "group": "VLM（D2）",
+      "config": "vlm_pred",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": "v1"
+    },
+    {
+      "task": "D",
+      "group_id": 1,
+      "group": "VLM（D2）",
+      "config": "vlm_shuffle",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": "v1"
+    },
+    {
+      "task": "D",
+      "group_id": 2,
+      "group": "全部（D3-L2 付け直した点数 ＋ グラフ一段 DGH ＋ D2 VLM）",
+      "config": "all-L1_empty",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": "v1"
+    },
+    {
+      "task": "D",
+      "group_id": 2,
+      "group": "全部（D3-L2 付け直した点数 ＋ グラフ一段 DGH ＋ D2 VLM）",
+      "config": "all-L1_pred-rescored",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": "v1"
+    },
+    {
+      "task": "D",
+      "group_id": 3,
+      "group": "検出塔（D3-L2）",
+      "config": "d3_empty",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 3,
+      "group": "検出塔（D3-L2）",
+      "config": "d3_pred",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 3,
+      "group": "検出塔（D3-L2）",
+      "config": "d3_shuffle",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 3,
+      "group": "検出塔（D3-L2）",
+      "config": "d3_rescored",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 4,
+      "group": "手と把持（一段）",
+      "config": "gr-L1_empty",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 4,
+      "group": "手と把持（一段）",
+      "config": "gr-L1_D",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 4,
+      "group": "手と把持（一段）",
+      "config": "gr-L1_DGH-U",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 4,
+      "group": "手と把持（一段）",
+      "config": "gr-L1_DGH",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 4,
+      "group": "手と把持（一段）",
+      "config": "gr-L1_DGH-S",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 5,
+      "group": "手と把持（二段）",
+      "config": "gr-L2_DGH-U",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 5,
+      "group": "手と把持（二段）",
+      "config": "gr-L2_DGH",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "D",
+      "group_id": 5,
+      "group": "手と把持（二段）",
+      "config": "gr-L2_DGH-S",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123,
+        456
+      ],
+      "L": 50,
+      "from_scratch": true,
+      "vlm": null
+    },
+    {
+      "task": "C",
+      "group": "計算し直し",
+      "config": "R-E",
+      "scales": [
+        0.3333333333333333
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "note": "学習率は前の契約で採った水準のまま。分類器だけを学び直す（保存物に epoch ごとの点数が無い）"
+    },
+    {
+      "task": "C",
+      "group": "計算し直し",
+      "config": "R-H",
+      "scales": [
+        0.3333333333333333
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "note": "学習率は前の契約で採った水準のまま。分類器だけを学び直す（保存物に epoch ごとの点数が無い）"
+    },
+    {
+      "task": "C",
+      "group": "計算し直し",
+      "config": "R-C",
+      "scales": [
+        0.3333333333333333
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "note": "学習率は前の契約で採った水準のまま。分類器だけを学び直す（保存物に epoch ごとの点数が無い）"
+    },
+    {
+      "task": "C",
+      "group": "計算し直し",
+      "config": "R-HC",
+      "scales": [
+        0.3333333333333333
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "note": "学習率は前の契約で採った水準のまま。分類器だけを学び直す（保存物に epoch ごとの点数が無い）"
+    },
+    {
+      "task": "C",
+      "group": "VLM の腕",
+      "config": "R-V",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123
+      ],
+      "a_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "vlm": "v1"
+    },
+    {
+      "task": "C",
+      "group": "VLM の腕",
+      "config": "R-Vs",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123
+      ],
+      "a_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "vlm": "v1"
+    },
+    {
+      "task": "C",
+      "group": "VLM の腕",
+      "config": "R-all",
+      "scales_seed42": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds_at_chosen": [
+        123
+      ],
+      "a_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "vlm": "v1"
+    }
+  ],
+  "rules_written_before_results": {
+    "yardstick": "揺れの幅は二つ並べる。(1) Task A-3 で前の契約の値を重複を除いて計算し直したもの（工程 0.022960836741995、検出 0.001397368223965376）。(2) 本契約の同じ構成の seed 間の散らばり: 構成ごとの主指標の標本標準偏差（ddof=1）を、seed が揃った構成（工程 3 seed、検出 2 seed）をまたいで二乗平均した平方根。全ての seed の値が全桁で同じ構成の組は一つに数える",
+    "inside": "二つの構成の seed の平均の差 d について |d| <= w を「揺れの幅の中」。(1) と (2) の両方の読みを書く",
+    "process_selection": "SPEC §8: 候補は前の契約の TO 単独と、空と入れ替え（_empty・_shuffle・_DGH-S）を除く本契約の腕。seed の平均の主指標が最も高いもの。同点（小数第四位まで同じ）なら TO 単独、次に渡す信号が少ない腕。始めなかった群の腕は候補に入れない",
+    "rc1_selection": "前の契約の SPEC §9: 候補 R-E・R-H・R-C・R-HC・R-V・R-all。seed の平均の overall mAP が最も高い腕。同点（小数第四位）は部品が少ない腕、次に並びの早い腕",
+    "rc1_a_selection": "(epoch, a) を val の overall mAP で選ぶ。同値は早い epoch、同じ epoch の中では小さい a。選ばれた a が 0.05 の腕に印",
+    "unconverged": "最良の epoch が最後の一割（切り上げ）の構成に印。二倍の長さの run（印の付いた seed で一本）は上限の中に収まる見込みのときだけ回す。群を順に回すことを先にし、二倍の run は始めた群が全て終わった後に群の順で見込みを出して回す（実行者の判断）。二倍の最良が上回れば、同じ群の全構成を二倍の長さで回し直す（前の契約の SPEC §2.2）。これも収まる見込みのときだけ",
+    "cap": "SPEC §3。T0 = GPU を使う学習の run（Task C・D。対照と試走を除く）を最初に起動した時刻。見込みは rr_plan.estimate"
+  }
+}

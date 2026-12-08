@@ -1,0 +1,49 @@
+{
+  "task_id": "T-2026-12-08-remeasure-vlm-reread-joint-arms-folda",
+  "pairs": [
+    {
+      "name": "w2_vlm_pred_default",
+      "x": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_w2_120_vlm_pred_lr0.333333_L50_seed42",
+      "y": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/runs/phase1/rr_w2_001_vlm_pred_v0_lr0.333333_L50_ctl_d_seed42",
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "x_jaccard": 0.8299430363506625,
+      "y_jaccard": 0.8299430363506625,
+      "x_best_epoch": 1,
+      "y_best_epoch": 1
+    },
+    {
+      "name": "w2_gr-L1_DGH_default",
+      "x": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_w2_021_gr-L1_DGH_lr0.333333_L50_seed42",
+      "y": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/runs/phase1/rr_w2_002_gr-L1_DGH_lr0.333333_L50_ctl_d_seed42",
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "x_jaccard": 0.8386919528528506,
+      "y_jaccard": 0.8386919528528506,
+      "x_best_epoch": 2,
+      "y_best_epoch": 2
+    },
+    {
+      "name": "TO_alone_path",
+      "x": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_head_006_TO_lr3_L50_seed42",
+      "y": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/controls_prev_path/runs/phase1/rc1_head_001_TO_lr3_L50_seed42",
+      "equal": true,
+      "max_abs_diff": 0.0,
+      "x_jaccard": 0.8520094518539515,
+      "y_jaccard": 0.8520094518539515,
+      "x_best_epoch": 7,
+      "y_best_epoch": 7
+    },
+    {
+      "name": "control_from_scratch_vs_w2",
+      "x": "/home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/runs/phase1/rc1_w2_120_vlm_pred_lr0.333333_L50_seed42",
+      "y": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_vlm_reread_joint_arms_folda/runs/phase1/rr_joint_007_vlm_pred_v0_lr0.333333_L50_ctl_d_seed42",
+      "equal": false,
+      "max_abs_diff": 0.45998382568359375,
+      "x_jaccard": 0.8299430363506625,
+      "y_jaccard": 0.8330484067659906,
+      "x_best_epoch": 1,
+      "y_best_epoch": 31
+    }
+  ]
+}

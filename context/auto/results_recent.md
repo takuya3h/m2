@@ -6,8 +6,45 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 170 件）。
-ここに出ない 165 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 171 件）。
+ここに出ない 166 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-08-remeasure-vlm-reread-joint-arms-folda
+
+状態 `partial` / ホスト `andrew` / 起票 `332` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — rr_a_materials.py で材料（信号 22 項目、工程塔の特徴、再判定 1 のデータ、前の契約の run 220 本と PR 327・325 の統合）の在りかと件数を測った。Fold A の train 9,657・val 1,515 と集合差 両方向 0、test 0。VLM の原文は bengio から 12 動画 397 part を写し、両側の sha256 399 行が一致、12,484 行。揺れの幅は全桁同じ 2 組を除いて工程 0.022960836741995（19 構成）。
+- `G2` pass — 完了判定 a〜f を対照とともに測った。a 新たに読めた 1,895 行・新たな失敗 0（合成の空白つきの鍵は v0 で keys、v1 で読める）。b 9,737 行で答えの差 0（一行書き換えで 1）。c 17 腕の学習前の出力の差 0.0（最後の層を乱数で 0.0046〜0.0224）。d 既定の経路 3 本が前の契約と val の確率で全て一致。e 入れ替えの hash が元と同じ、恒等で変化 0。f a = 0 で 0.7273450248398429（a = 0.05 で 0.7297）。
+
+### 起票者の誤り
+
+- `asserted_without_measuring` — SPEC は前の契約の W2 の空の腕の出発点が ×1/3 の TO 単独だと疑い、根拠を小数第 4 位の一致（0.8361）に置いた。全桁では 0.8361407240389502 と 0.836097335526163 で違い、記録の出発点は同じ seed の ×3 の選んだ checkpoint だった。疑いを前提に読むと、正しい経路を誤りとして扱うことになる。
+- `asserted_without_measuring` — SPEC は上限 60 分を工程塔の群にだけ掛け、再判定 1 の所要を測らずに置いた。a の格子 8 値の評価が CPU の COCO の評価で律速して一本 12 分（中央値 721 秒）になり、20 本が 1 時間 47 分を超えても終わらず、利用者の指示で止めて 4 本と選択が未測定になった。
+- `asserted_without_measuring` — SPEC は学習率の格子 {1/3, 1, 3} を最初から学ぶ腕にもそのまま置き、格子の上端の扱いを書かなかった。実測では 17 構成すべてが上端 ×3 を選び最良 epoch は 5〜7 だった。指示どおりだと、より大きな学習率で値が上がるかが未測定のまま、構成の比較が格子の端で行われる。
+
+### 逸脱
+
+- `judgement` — 利用者の指示「アンドリューの GPU 空いてるからそれ使って並行して進めて」（2026-12-08 08:3x JST）で、実行の道具 rr_sched.py を SIGSTOP で止め、残りの再判定 1 を rr_sched_rest.py で引き継いで並べ直した。引き継いだ 2 本は親が止まって終了コードが読めないので、出力の完了の印と metrics.json で完了を確かめ、events.jsonl に rc_inferred: true と書いた。
+- `judgement` — 利用者の指示「ここで終了していいよ。契約の報告もやって、すぐに。」（08:42 JST）で、走っていた 5 本（再判定 1 の R-HC・R-V・R-Vs・R-all の seed 123 と、並べた影響の確かめの単独の run）を 08:43 に止め、decisions.jsonl に user_stop、events.jsonl に rc −9 を書いた。完了判定 h は未達（計画 105 本中 101 本）。
+- `judgement` — 並べても値が変わらないことの確かめ（SPEC §3）は未測定。工程の単独の run は変更前の版の試験の分散の作業者と GPU で重なったため回し直す計画にしたが、回し直しの途中で利用者の指示により止めた。工程の run は GPU 1 枚あたり 6 本、再判定 1 は 2〜4 本並べた値である。
+- `judgement` — 利用者は bengio の GPU と CPU の使用も許したが、SPEC §6 の揃える表がホストと装置型を andrew・RTX A6000 に固定しているので使わなかった。利用者に理由を伝えた。
+- `judgement` — 再判定 1 の選択は、前の契約の §9 の候補（R-E・R-H・R-C・R-HC・R-V・R-all）のうち seed の揃わない腕があれば「未定」にした（揃った腕だけで選ぶと結果が変わりうる）。報告書は seed の揃わない腕の平均と差を未測定と書いた。
+- `environment` — 実行の道具の 1 回目の起動（06:55:10 JST）は記録のファイル events.jsonl が無い場合を扱っておらず、run を 1 本も起動せずに落ちた。記録を failed_start_0655 の名前へ退け（消していない）、直して 06:55:57 に起動し直した。T0 はこの起動の最初の run。
+- `environment` — 変更前の版の試験は、分散の試験 test_stage1_ptower_r3_dist で 2 回とも止まった（GPU 2 枚の NCCL、作業者 2 つが R 状態で 3〜16 分）。止めて、NCCL_P2P_DISABLE=1 で変更前と変更後を順に回し直した（変更前 11 failed・999 passed・20 skipped、変更後 6 failed・1024 passed）。変更後の 6 件は変更前でも落ちる。変更前の余分の 5 件（stglobalignore・sync_pause_ignore 2・validate_task の履歴・stage1_ptower_r3 の stem）は .git の無い写しの木で回したためと見られるが確かめていない。本契約は src/ と tests/ を変えていない。
+- `judgement` — README.md と docs/experiment_log.md は allow_write の外だが、プロジェクトの規約（CLAUDE.md のドキュメント更新）が求めるので書いた（前の契約と同じ扱い）。
+
+### 申し送り
+
+- 再判定 1 の残り 4 本（R-HC ×1/3・R-V ×3・R-Vs ×3・R-all ×1/3 の seed 123）と、§9 の選択、R-all と R-HC の比較、予測 6 は未測定。続けるなら同じ命令（$O/sched/events.jsonl の n 103〜106 の cmd）で回せる。
+- 並べても値が変わらないことの確かめ（SPEC §3）は未測定。道具 rr_parallel_check.py は用意済み。
+- 工程の 17 構成すべてが学習率の格子の上端 ×3 を選んだ。×3 より上は未測定。
+
+### 断定できなかったこと
+
+- 空の腕のうち d3_empty だけが TO 単独と全桁で一致し、vlm・all-L1・gr-L1 の空の腕は val の確率が全桁では一致しない。理由は調べていない。
+- status が partial なのは、利用者の指示で再判定 1 の 4 本を止めたためである（完了判定 h 未達、再判定 1 の選択は未定）。
 
 ## T-2026-12-07-vlm-frame-choice-answers-bengio
 
@@ -163,40 +200,4 @@
 - seed の間の揺れ: 測っていない（seed 1 本）
 - (a) 重複を除くで全クラスの平均 AP が 6 対象とも下がった（−0.0054〜−0.0033）理由: 定義から直接言えるのは score 最大の一つを残すこと（AP50 は上がり AP75 が下がる対象がある）まで。それ以上は調べていない
 - (e) で Fold E の平均 AP が下がった（−0.0040）ことの、除いた組に当たる val の GT（Hook 49・Forceps 34・Bipolar Forceps 5）以外の寄与: 調べていない
-
-## T-2026-11-22-conv-epoch-history-extract
-
-状態 `pass` / ホスト `andrew` / 起票 `321` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — config.yaml の task_id・metrics.json の converge（固定の長さは metrics_ep4.json）・command.sh の --exp-prefix で作った集合が、三つの契約の run の一覧の道具の（接頭辞, 名前）の集合と RESULT の本数に一致（GP 96・IHH 248・T2P グラフ 147・T→P 36、差 0）。収束規則の 344 本すべてに logs/history.json が在り、epoch の数・結果の回と最後の回の J と acc・学習率を下げた回が metrics.json・metrics_last.json と 344/344 で一致
-- `G2` pass — 信号の sha256・型・W・N・L で作った対 72 組（config の違いは長さの規則と識別子・経路の欄だけ）の全対で、4・8 epoch 目の 7 工程の Jaccard と frame accuracy が 72/72 ちょうど同じ、最大の差 0.0。12・16 epoch 目は下げる前の対が 62/62・49/49 で同じ、下げた後の対は 0/10・2/23 で同じ
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — SPEC §3 は収束規則の集合を metrics.json に converge を持つ腕と確かめの run、固定の長さの集合を metrics_ep4.json を持つ run として作り、本数が記録（248・147+36）と一致すると書いた。欄だけで集めると irn-hice-htt-pilot は回し直しの repro_gr も収束規則なので 249 本、固定の長さは 4 epoch で止める確かめ 6 本も metrics_ep4.json を持つので 189 本になり、指示どおりでは G1 の本数の比べが一致しない
-- `check_does_not_check` — SPEC §8 の完了判定 a の対照「存在しない実行ファイルの経路で、列挙が 0 件になることを示す」は、a が求める記録の項目（分岐・起点・未追跡・試験の失敗の名前・仮想環境の hash）のどれも検査しない。前の契約の compute の列挙の対照が残ったものと読み、その道具（proc_enum.py）で回したが、a の項目そのものが空振りしていないことはこの対照では確かめられない
-
-### 逸脱
-
-- `judgement` — SPEC §3 の集合の作り方（converge の欄、metrics_ep4.json の在否）に command.sh の --exp-prefix の条件を足した。欄だけでは irn-hice-htt-pilot の回し直し repro_gr（収束規則）と graph-t2p-match の 4 epoch で止める確かめ 6 本が入り、249 本・189 本になるため。除いた 16 本と理由は audit に列挙
-- `judgement` — 学習率を下げる前・後の境は dp_train.py の学習の繰り返しを読んで決めた: 下げた回 E（metrics.json の lr_drop_epoch）の評価までが前、E+1 から後。history の lr・lr_after の欄と lr_drop_epoch の食い違いは 344/344 本で無い
-- `judgement` — 流用の確かめ（完了判定 g）に、irn-hice-htt-pilot の流用の根拠の 5 組に加えて、同じ契約の参考の 9 組（3 型の A0 とグラフの型の A0）と、graph-t2p-match の流用の確かめ 6 組（空の s4 と s1、D-noCF の s2 と s1）を入れた。80 行すべて一致
-- `judgement` — 追加の確かめとして、固定の長さの run の logs/history.json の 4・8・12・16 epoch 目が metrics_ep*.json と一致することを見た（72/72）。主の比べは SPEC のとおり metrics_ep*.json を使った
-- `judgement` — 開始時の記録（試験の出力・失敗の名前・仮想環境の一覧・読む記録の目録・予測の写し）は保存先ではなく allow_write の experiments/analysis/conv_epoch_history_extract/start/ に置いた。終了時の目録は scratchpad に置いて比べた
-- `judgement` — CLAUDE.md の求めで README.md と docs/experiment_log.md に短く書いた（allow_write の外だが禁止領域の外。前回までの契約と同じ扱い）。tasks/<id>/ の RESULT.md・result.yaml・audit.md、spec.yaml の amendments、tasks/inbox.d/ も同じ
-- `judgement` — preflight P6 の未回答 2 件を利用者に選択式で示し、回答（停止条件は「当たったら止めて尋ねる」、不一致の読み方は「SPEC §5.5 のとおり」）を spec.yaml の meta.amendments に写して decisions_required を空にした。実行者は決めていない
-
-### 申し送り
-
-- 一致の確かめが通ったので、収束規則の集合の 1〜8 epoch 目は固定の長さの run と同じ学び方の値として読める（72/72 組、4・8 epoch 目）。12・16 epoch 目は学習率を下げた後の run（80 本・145 本）が混じり、その対は一致しない
-- 入れ替えの腕との差（信号の中身の差）と 6 工程の値は本契約では作れない。要るなら、irn-hice-htt-pilot の型を graph-t2p-match と同じ条件（固定の長さ、--record-epochs、入れ替えの腕あり）で回す。回すかは利用者が決める（SPEC §10）
-- 契約の集合を記録の欄で作るときは、回し直しや確かめの run が同じ欄を持つかを起票の時点で測っておく（本契約は --exp-prefix を足した）
-
-### 断定できなかったこと
-
-- ±0.015 の幅は 6 工程の平均で測った値の流用で、7 工程の Jaccard と frame accuracy の幅は測っていない。seed は 1 本で揺れは分からない
-- 16 epoch 目に学習率を下げた後なのに固定の長さと値が同じだった W1 の A0 の 2 対の理由: 調べていない
-- 常駐の同期処理が本契約の間に回ったか: 確かめていない（記録の最後の「一時停止中」は 2026-11-21）
 
