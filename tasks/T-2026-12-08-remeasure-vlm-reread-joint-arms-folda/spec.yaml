@@ -1,0 +1,79 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-08-remeasure-vlm-reread-joint-arms-folda"
+  kind: analysis
+  title: "VLM の答えを読み直し、工程塔へ渡す腕を最初から学ぶ形で測り直す（上限つき）"
+  origin: claude-app
+  chat_url: "https://claude.ai/code/session_01Cv1YxoXifbV1rDfPzRwV2c"
+  created_at: "2026-12-07T21:40:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-07-reclass1-offline-ptower-folda
+    - T-2026-12-07-vlm-frame-choice-answers-bengio
+  amendments:
+    - date: "2026-12-08"
+      diff: "meta.created_from: {runindex_commit: 8f3c0aac, counts: {index: 0, experiments: 0, verdicts: 0}} -> {runindex_commit: 036d6a60, counts: {index: 2668, experiments: 1347, verdicts: 2067}}; contract.conventions_rev: 2d946b07 -> 2d946b07"
+      reason: "起点（origin/phase0 との merge-base 01d7cfce）で測って差し替えた（tools/restamp_task.py）。runindex_commit は git log -1 -- runindex/、件数は csv.DictReader（見出し行を除く）。conventions_rev は git log -1 -- context/conventions.md。注入する節のうち 2d946b07 から 2d946b07 で変わった節: なし。"
+    - date: "2026-12-08"
+      reason: "preflight P6 が未回答 2 件で FAIL する契約で、preflight の前に 2 項目を利用者に選択式で示した。示した事実: VLM の出力の原文は andrew に動画 12 の分（20 ファイル）しか無く、全 12 動画は bengio の stage2pilot_store/vlm_frame_choice_answers/raw/generate-976c9b20eb12a2fa/ に在る。andrew から bengio へ ssh（BatchMode、StrictHostKeyChecking=yes で known_hosts を変えない）で一覧を読めた。andrew の GPU 2 枚は compute の処理 0 件。利用者の回答（2026-12-08 06:3x JST）: (1)「写して、読めなければ止まる」: bengio の側は読むだけで、原文を andrew の repo の外（本契約の置き場）へ rsync で写す。途中で読めなくなった、または認証情報に触れる必要が出たら止まって確かめる。(2)「俺しか使わないことになってるから心配不要」: andrew の GPU は利用者だけが使う取り決めで、本契約以外の処理が載る場合を想定しない"
+      diff: "governance.decisions_required: [VLM の出力の原文を andrew から読めない場合（届かない、認証情報に触れる必要がある）に、どう続けるか, andrew の GPU を本契約以外の処理が使っていた場合に、待つか止めるか] -> []（回答は本項の reason）"
+intent:
+  question: "前の契約で測れていなかった三点を測り直す。VLM の答えを鍵の前後のスペースを除く規則で読み直すと、VLM を使う腕の値は変わるか。時間ヘッドと interface を最初から一緒に学ぶと、情報を渡した腕は空の腕と入れ替えの腕より高くなるか。元の点数と付け直した点数を混ぜる重みを小さい側へ広げると、再判定の mAP は上がるか"
+  decision_at_stake: "提案側のパイプラインの構成を決めて test の採点の契約へ進むか。VLM の信号と、検出塔と手と把持の信号を、論文の表に載せる構成に残すか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints: ["scripts/stage2pilot/dp_train.py", "scripts/stage2pilot/dp_model.py"]
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#folds
+    - conventions#crossfit
+    - conventions#symmetry
+    - conventions#det_groups
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write: ["experiments/analysis/remeasure_vlm_reread_joint_arms_folda/"]
+plan:
+  phases:
+    - {id: A, name: "材料の実在と記録の読み取り", gpu: false, est: "未測定"}
+    - {id: B, name: "答えの読み直しと実装と対照", gpu: false, est: "未測定"}
+    - {id: C, name: "再判定の計算し直しと VLM の腕", gpu: true, est: "未測定"}
+    - {id: D, name: "工程塔へ渡す腕を最初から学ぶ", gpu: true, est: "未測定"}
+    - {id: E, name: "集計", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "SPEC の Task A の材料の在りかと件数が測れている", on_fail: stop}
+    - {id: G2, after: B, check: "SPEC の完了判定 a から f の対照が両方向で働く", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+outputs:
+  must_have: [REPORT.md]
+  destination: "experiments/analysis/remeasure_vlm_reread_joint_arms_folda/"
+  acceptance:
+    - "a 読み直しで読めるようになった件数が記録と合う"
+    - "b 読み直しが答えの中身を変えていない"
+    - "c 零で初期化した interface を足した学習前の出力が時間ヘッドだけの出力と一致する"
+    - "d 既定の経路の出力が変更の前後で一致する"
+    - "e 入れ替えの腕が値の集まりを保ち対応だけを壊している"
+    - "f 混ぜる重みが零のとき検出の値が元の検出塔の値と一致する"
+    - "g 読んだ動画が Fold A の train と val だけである"
+    - "h 始めた群の計画と完了の差が空で、始めなかった群が一覧に在る"
+    - "i 上限の判定が実測の時間から行われている"
+    - "j 禁止領域の違反が無い"
+    - "k PR が phase0 を base に存在する"
+  report_to: []
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if: []

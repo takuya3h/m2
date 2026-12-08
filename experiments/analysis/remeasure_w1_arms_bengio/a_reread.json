@@ -1,0 +1,103 @@
+{
+  "task_id": "T-2026-12-08-remeasure-w1-arms-bengio",
+  "rule": "json.loads 後に鍵の前後の ' \\t\\r\\n' を除き、common.validate と同じ検査（ほかの補完なし）",
+  "input_raw_dir": "/home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/raw/generate-976c9b20eb12a2fa",
+  "input_old_answers": "/home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/answers",
+  "output_dir": "/home/ubuntu/slocal2/stage2pilot_store/remeasure_w1_arms_bengio/vlm_answers_v2_keystrip",
+  "videos_read": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+  ],
+  "frames": 12484,
+  "done_total": 12484,
+  "old_rule_reproduces_old_answers": true,
+  "old_rule_mismatch_frames": 0,
+  "raw_record_parse_error_mismatch": 0,
+  "old_failures": 2747,
+  "old_failures_expected": 2747,
+  "old_failures_match_record": true,
+  "old_reasons": {
+    "json": 47,
+    "keys": 2152,
+    "range:A2": 548
+  },
+  "new_failures": 852,
+  "new_reasons": {
+    "json": 47,
+    "keys": 238,
+    "range:A2": 567
+  },
+  "newly_readable": 1895,
+  "predicted_newly_readable": 1895,
+  "newly_readable_matches_prediction": true,
+  "newly_failing": 0,
+  "frames_with_key_collision_after_strip": 0,
+  "by_part": {
+    "train": {
+      "old_fail": 2370,
+      "new_fail": 793
+    },
+    "val": {
+      "old_fail": 377,
+      "new_fail": 59
+    }
+  },
+  "b_frames_ok_under_both": 9737,
+  "b_answer_diff": 0,
+  "b_control_one_changed_diff": 1,
+  "a_synthetic_controls": {
+    "plain": {
+      "old_ok": true,
+      "old_reason": null,
+      "new_ok": true,
+      "new_reason": null
+    },
+    "spaced_keys": {
+      "old_ok": false,
+      "old_reason": "keys",
+      "new_ok": true,
+      "new_reason": null
+    },
+    "spaced_keys_out_of_range": {
+      "old_ok": false,
+      "old_reason": "keys",
+      "new_ok": false,
+      "new_reason": "range:A2"
+    },
+    "numeric_keys": {
+      "old_ok": false,
+      "old_reason": "keys",
+      "new_ok": false,
+      "new_reason": "keys"
+    },
+    "pass": true
+  },
+  "files_sha256": {
+    "01.csv": "ea6e552510508d32c409dbc522dd4d1d37d10618e58d757e728baabe57d3eafe",
+    "02.csv": "0971a4c1a0fcba5283e687de7394f5e7e592246e324591daaf3c2d23ace398f3",
+    "03.csv": "8747c97df206522895ebf7318a2807310281f4c50879efec6284a92e4f69244c",
+    "06.csv": "12a6de3dd15ec2afcc91ed1fdb871480dc4dd9b8aa586a83f315051cc9914875",
+    "08.csv": "86b0170f5082d1d42f661f9b32eece499278268f620ee15d6a3a47a9ec33d8dd",
+    "09.csv": "4adaea0e6fafd545568cf2d5329f9f8a2425f1156d8bf0d16aac99867b7b8302",
+    "10.csv": "a5cc5848114d358a6a44d23833bcf53ad533a1332b4ae7daac0cbae8e32e87dd",
+    "11.csv": "63cc657b506b15ec98de7fe74c13be4a8a29606d62efb5187285437ed914ef49",
+    "12.csv": "951d566eb0654fa0b18afd23a6dafbb4ee1a6465958c01ffc09b3c7eec6e6fd2",
+    "13.csv": "5ca73db2354b8e9e042208cefce00816a9cf09390a5c27e0c88ee6432fea8cbc",
+    "14.csv": "25ed9ffe9971572690f39d2a52e62281a53c788404c587f571648aeabdd8f6c6",
+    "15.csv": "b1113b55ce344a6c8cbf414a900beb2839dcabd9c5bd7adb4aff14fd690f6a98",
+    "questions.json": "4f24ff35517787df60349721a6a81dc98ad749485091e9eefb2beaecb224d15d"
+  },
+  "manifest_sha256": "89ea694c140e402809353ee042053fcf842603c1236340dd5c7185d411f37b57",
+  "a_pass": true,
+  "b_pass": true
+}
