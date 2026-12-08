@@ -95,7 +95,7 @@ def main():
     passed = sorted({C.video_of(n) for n in names}) if a.allow_test else C.assert_no_test(names, "extract_det_signals")
     assert passed == videos, (passed, videos)
     by_img = {}
-    for x in ann["annotations"]:
+    for x in ([] if a.allow_test else ann["annotations"]):  # --allow-test では test の正解の枠を読まない
         by_img.setdefault(x["image_id"], []).append(x)
     if a.limit:
         images = images[:a.limit]
@@ -194,11 +194,14 @@ def main():
            "part": a.part, "videos": videos, "frames": len(ids), "k": a.k, "precision": "fp32",
            "class_order": [c["name"] for c in cats], "dup_query_tokens": int(dup_queries),
            "postprocess_topk_mismatch_frames": int(top_mismatch),
-           "gt_boxes_total": int(sum(gtn)), "gt_present_total": int(np.sum(dgt)),
+           "gt_boxes_total": None if a.allow_test else int(sum(gtn)),
+           "gt_present_total": None if a.allow_test else int(np.sum(dgt)),
            "elapsed_seconds": time.monotonic() - started, "files": {}}
     for name, arr, extra in (("D0", d0, {}), ("D-GT", dgt, {}), ("D0-RT", rt, {}), ("D0-INST", inst, {}),
                              ("D0-INST-UQ", inst_uq, {}),
                              ("D-GT-INST", gti, {"count": np.asarray(gtn, np.int64)})):
+        if a.allow_test and name.startswith("D-GT"):
+            continue  # test の正解の信号は作らない
         path = out / f"{name}_{a.part}.npz"
         rec["files"][name] = {"path": str(path), "shape": list(np.asarray(arr).shape),
                               "sha256": C.save_signal(path, ids, np.asarray(arr, np.float32), **extra)}

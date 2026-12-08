@@ -1,0 +1,71 @@
+{
+  "val_regen_equal": {
+    "D0": true,
+    "D-GT": true,
+    "D0-RT": true,
+    "D0-INST": true,
+    "D0-INST-UQ": true,
+    "D-GT-INST": true
+  },
+  "val_regen_sha256": {
+    "D0": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+    "D-GT": "3e81cb221c074c7d6bf45c6c70cc8284a2d13724f15a1407986f8c47ef0570f0",
+    "D0-RT": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+    "D0-INST": "5d3c24743895d77d8eea87eea359e7e74b5f5b850950dbba05712a8e58c7d3b1",
+    "D0-INST-UQ": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+    "D-GT-INST": "590a72d47bf220c188d24f099c2c42a41ddf78512c8068ab99ec78a5b5e7753f"
+  },
+  "control_other_name_equal": false,
+  "test_record": {
+    "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+    "ckpt": "experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth",
+    "ckpt_sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+    "part": "test",
+    "videos": [
+      "04",
+      "05",
+      "07"
+    ],
+    "frames": 4265,
+    "k": 11,
+    "gt_boxes_total": null,
+    "gt_present_total": null
+  },
+  "test_files": {
+    "D0": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/det/final/D0_test.npz",
+      "shape": [
+        4265,
+        15
+      ],
+      "sha256": "0690bf4127ee21b55d62d67186db7bad899f43739d7f5127dd159e03d0eceb30"
+    },
+    "D0-INST": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/det/final/D0-INST_test.npz",
+      "shape": [
+        4265,
+        11,
+        275
+      ],
+      "sha256": "5a1e913806394e10acec8f1d420df6bee63189418d1f320d0e30d8e5886b8305"
+    },
+    "D0-INST-UQ": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/det/final/D0-INST-UQ_test.npz",
+      "shape": [
+        4265,
+        11,
+        275
+      ],
+      "sha256": "cdbebd697f57b1e1b95d5dddf4bcf00abb08110b7828462022c93f91c1fbd05f"
+    },
+    "D0-RT": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/det/final/D0-RT_test.npz",
+      "shape": [
+        4265,
+        3840
+      ],
+      "sha256": "f193fcc429ccd9ed1443d56e6dc041f2aeed94dfe6113573966c2a96b1fd3f32"
+    }
+  },
+  "all_ok": true
+}

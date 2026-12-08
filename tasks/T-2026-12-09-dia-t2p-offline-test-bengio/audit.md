@@ -74,3 +74,68 @@ known_hosts の md5 は前後で c54426ac41398600437d8d3a6c807dd1（変わらな
     $ python $A/tools/handoff.py verify --tamper → 印と実体が一致、一バイト変えた写しは一致しない
     $ python $A/tools/ptower_signals.py mapping → train・val の対応を同じ規則（make_mapping、seed 42）で作り直すと fix 契約の対応表と一致。
       test の対応を作った（4,265、対応が変わった割合 0.99977、全単射）。恒等の並べ替えで変わった割合 0.0。$A/e_shuffle_mapping.json
+
+### gpu-acquire（2026-12-09 04:32:20 JST、道具が追記）
+
+```
+[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:30:02（1802 秒、2026-12-09 04:02:18 JST 〜 2026-12-09 04:32:20 JST、判定 31 回）
+[gpu-acquire] 埋めていたもの: GPU0 pid 921719 /home/ubuntu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11 13036 MiB / GPU0 pid 921864 /home/ubuntu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11 12278 MiB / GPU0 pid 922001 /home/ubuntu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11 13936 MiB / GPU1 pid 922160 /home/ubuntu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11 12490 MiB / GPU1 pid 922312 /home/ubuntu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11 13576 MiB / GPU1 pid 922458 /home/ubuntu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11 12910 MiB
+[gpu-acquire] 止めた常駐: なし
+```
+
+### hold3.py の停止（利用者の指示による。2026-12-09 04:32 JST 頃）
+
+利用者の指示「GPUが必要になったら、実験開始する直前にあなたがこの３つのプロセスをkillしてください」に従い、
+GPU ごとに 3 本の `hold3.py`（道具が記録した常駐ではない）を止めた。止める前に各 PID の
+`/proc/PID/exe`（uv の python3.11）・`/proc/PID/cwd`（/home/ubuntu/slocal2/vram_hold）・引数の 2 語目 `hold3.py` が
+一致することを確かめ、一致したものだけに TERM を送った。
+
+    921719 hold3.py 0 0.26625 / 921864 hold3.py 0 0.51619 / 922001 hold3.py 0 0.79992
+    922160 hold3.py 1 0.25507 / 922312 hold3.py 1 0.53219 / 922458 hold3.py 1 0.79430
+    → 6 本とも 5 秒以内に終了。止めた後の使用量 GPU0 39 MiB・GPU1 37 MiB
+    → 裏で待っていた make gpu-acquire がこれで空きを見て終わった（上の結果の行）
+
+GPU の実験がすべて終わったら、同じく hold3.py を GPU ごとに 2 本（各 VRAM の約 36%）立て直す（利用者の指示）。
+
+### プリフライト（hold3.py を止めた後）
+
+    $ make task-preflight TASK=T-2026-12-09-dia-t2p-offline-test-bengio → exit 0
+      RESULT: 7 PASS / 0 WARN / 7 SKIP / 0 FAIL（P11 gpu_free PASS: GPU0, GPU1）
+      SKIP: P2 cuda_ext_loaded・P3 deterministic_flags（契約に記載なし）、P4・P5・P13・P14（kind=analysis は対象外）、P12（解決前提の参照なし）
+
+## D. 工程塔の学び直し（Task D）
+
+試し実行（名前に _smoke、選定の集計から外す）:
+
+    $ to_train.py --mult 1 --seed 42 --epochs 2 --label _smoke → ZeroDivisionError（cosine の T_max = L − 2 = 0。試しの長さだけで起きる。L = 50 では T_max 48）
+    $ to_train.py --mult 1 --seed 42 --epochs 4 --label _smoke → 完走（dt_tower_003、1.6 秒、学習前の val 0.0097、損失から外した disinfection 11 枚）
+    （初めの一回は W&B の資格情報を読み込まずに呼び、記録の開始で止まった。実験は走っていない。以後は scripts/load_env.sh を同じ命令で読み込む）
+
+seed 42 の五水準（run_queue、GPU0、同時 5 本、3.9 分）:
+
+    1/3 → 0.8525（epoch 15） / 1 → 0.8542（6） / 3 → 0.8596（5） / 10 → 0.7770（3） / 30 → 0.8513（4）
+    → select_runs.py tower: 採る水準 3（端でない。足す水準なし）
+
+採った水準 3 で seed 123・456 と、交差適合用の半分の塔（H1・H2 × 3 seed）（GPU0、同時 8 本、4.3 分）:
+
+    確定の塔 val: 42 0.8596（epoch 5）、123 0.8317（7）、456 0.8528（8）。最後の一割（46〜50）に入った seed なし
+    H1 の塔 val: 0.6032（8）、0.6613（7）、0.6111（10） / H2 の塔 val: 0.5044（8）、0.4986（7）、0.4817（11）
+    $ select_runs.py tower --write → $A/tower_selection.json（todo なし、git_head_at_write 510611af）
+
+## E. 材料の作成（test の検出の信号、入れ替え、工程塔の信号）
+
+`scripts/stage2pilot/extract_det_signals.py` の `--allow-test` を直した: test では正解の枠を読まず、D-GT・D-GT-INST を作らず、
+記録の gt_boxes_total・gt_present_total を null にする（SPEC 0.2「test の材料（特徴と信号）を作ることは選定の前に行ってよい」の範囲に留めるため）。
+
+    初めの一回は .venv-relation-detr を有効化せずに呼び、ninja が PATH に無く MS-Deform-Attn の拡張が読めずに止まった（道具が止める。
+    信号は作られていない。log は $O/logs/det_signals_fail1.log）。conventions#env_p0 のとおり有効化して呼び直した
+    $ （GPU1）extract_det_signals.py --part test --allow-test --videos 04,05,07 --k 11 --out-dir $O/signals/det/final
+      → ms_deform_attn_ext=True、4,265 枚。D0・D0-RT・D0-INST・D0-INST-UQ の test（D-GT は作らない）
+    $ （GPU1）extract_det_signals.py --part val --videos 09,10 --k 11 --out-dir $O/signals/det/val_regen
+      → 10-18 の val の信号と 6 種（D0・D-GT・D0-RT・D0-INST・D0-INST-UQ・D-GT-INST）すべて sha256 が一致
+    $ ptower_signals.py det-check → all_ok true。陽性対照（D0 の作り直しと D0-RT の元を比べる）は一致しない。$A/e_det_test_signals.json
+    $ ptower_signals.py det-shuffle → D0・D0-RT・D0-INST-UQ の test: 値の集まり一致、対応が変わった割合 0.99977。$A/e_det_shuffle_test.json
+    $ ptower_signals.py phase → seed ごとに P8_{train,val,test}（9,657・1,515・4,265 行）、P8cf_train、P8shuf_{train,val,test}
+      入れ替え: 値の集まり一致、対応が変わった割合 train 1.0・val 0.99868・test 0.99977（seed 42）。$A/e_phase_signals.json
+    $ ptower_signals.py crossfit-check → seed 42・123・456 とも ok。陽性対照（確定の塔の信号を交差適合として渡す）は工程側・検出側とも落ちる。
+      $A/i_crossfit_check.json

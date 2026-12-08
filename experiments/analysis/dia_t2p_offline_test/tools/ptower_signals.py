@@ -5,6 +5,8 @@
                  P8cf_train: 交差適合用の塔が学んでいない半分に出した出力を合わせたもの（どの半分の塔がどの動画に出したかを記録）
                  P8shuf_{train,val,test}: P8 の値をフレームとの対応だけ入れ替えたもの（対応は下の mapping）
     det-shuffle  test の検出の信号（D0・D0-RT・D0-INST-UQ）の入れ替え
+    det-check    test の検出の信号の記録と、同じ経路で val を作り直した信号が 10-18 の val の信号と一致すること。
+                 陽性対照: 別の名前の信号と比べると一致しない
     mapping      入れ替えの対応。train・val は fix 契約の mapping_{train,val}.json（同じ規則で作り直して一致を確かめる）、
                  test は同じ規則（scripts/stage2pilot/shuffle_signals.make_mapping、名前の昇順、seed 42）で作る
     crossfit-check   完了判定 i: train の各動画の交差適合の信号を出した塔の学んだ動画に、その動画が無いこと（検出塔と工程塔の両方）。
@@ -90,6 +92,22 @@ def cmd_det_shuffle(_):
     print(json.dumps({s: {k: r[k] for k in ("value_set_equal", "same_value_fraction", "changed_fraction")} for s, r in out.items()}))
 
 
+def cmd_det_check(_):
+    names = ("D0", "D-GT", "D0-RT", "D0-INST", "D0-INST-UQ", "D-GT-INST")
+    regen = {n: D.sha256(DET / f"val_regen/{n}_val.npz") for n in names}
+    orig = {n: D.sha256(D.F18 / f"final/{n}_val.npz") for n in names}
+    test = json.loads((DET / "final/record_test.json").read_text())
+    out = {"val_regen_equal": {n: regen[n] == orig[n] for n in names}, "val_regen_sha256": regen,
+           "control_other_name_equal": regen["D0"] == orig["D0-RT"],
+           "test_record": {k: test[k] for k in ("task_id", "ckpt", "ckpt_sha256", "part", "videos", "frames", "k",
+                                                 "gt_boxes_total", "gt_present_total")},
+           "test_files": {n: test["files"][n] for n in sorted(test["files"])}}
+    out["all_ok"] = all(out["val_regen_equal"].values()) and not out["control_other_name_equal"] and test["frames"] == 4265 \
+        and not any(n.startswith("D-GT") for n in test["files"])
+    D.write_json(D.ANALYSIS / "e_det_test_signals.json", out)
+    print(json.dumps({k: out[k] for k in ("val_regen_equal", "control_other_name_equal", "all_ok")}, ensure_ascii=False))
+
+
 def cmd_phase(a):
     sel = D.read_json(D.ANALYSIS / "tower_selection.json")
     fold, halves = D.fold(), D.halves()
@@ -168,10 +186,10 @@ def cmd_crossfit_check(_):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("phase", "det-shuffle", "mapping", "crossfit-check"):
+    for c in ("phase", "det-shuffle", "det-check", "mapping", "crossfit-check"):
         sub.add_parser(c)
     a = ap.parse_args()
-    {"phase": cmd_phase, "det-shuffle": cmd_det_shuffle, "mapping": cmd_mapping, "crossfit-check": cmd_crossfit_check}[a.cmd](a)
+    {"phase": cmd_phase, "det-shuffle": cmd_det_shuffle, "det-check": cmd_det_check, "mapping": cmd_mapping, "crossfit-check": cmd_crossfit_check}[a.cmd](a)
 
 
 if __name__ == "__main__":
