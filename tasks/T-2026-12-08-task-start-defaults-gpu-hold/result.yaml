@@ -1,0 +1,56 @@
+result_version: 3
+task_id: "T-2026-12-08-task-start-defaults-gpu-hold"
+status: pass
+host: "andrew"
+branch: "feat/task-start-defaults-gpu-hold"
+pr: null
+merged: false
+
+gates:
+  - {id: G1, verdict: pass, note: "分岐 feat/task-start-defaults-gpu-hold・起点 01d7cfce、作業ツリーは契約の未追跡だけ、目印の所有はこの契約、GPU の計算のプロセス 0 件（17:40:26）"}
+  - {id: G2, verdict: pass, note: "tests/test_task_start_auto.py 19 件が通り、既存の task_start の試験は変えずに通った。全体 6 failed / 1038 passed で失敗の名前の集合は前と同じ"}
+  - {id: G3, verdict: pass, note: "tests/test_gpu_hold.py 20 件が通り、6 種の誤りを入れた写しでどれも落ちた。止める操作は照合を通した記録の常駐だけ。全体 6 failed / 1058 passed、全契約の検証 193/0 で前と同じ"}
+  - {id: G4, verdict: pass, note: "andrew の GPU0 で常駐は held と判定され、記録の無い 3799308 は埋まりに数えられ常駐の停止の後も生存、起動時刻 +1 の記録では止めず元の記録で止めて 16 MiB へ解放、終わりの計算のプロセス 0 件"}
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1058
+
+deviations:
+  - {type: judgement, note: "開始時の P11 を FAIL させた別のセッションの gpu_hold.py 6 本（PID 3494210〜3494215）を、利用者の返事「6 本を止めてよい」を受けて、起動時刻・引数・実体を照合してから PID で止めた（2026-12-08 17:35:52）。§6.1 の外である"}
+  - {type: judgement, note: "自動の処理は task_start.sh の --auto（make では AUTO=1）を付けたときだけ行う。付けなければ従来と同じで、旧来の止まり方を前提にした既存の試験を変えずに通した。手順書は常に AUTO=1 で呼ぶ"}
+  - {type: judgement, note: "P11 は埋まりも常駐も無い GPU が必要な枚数あるときだけ通す。preflight は環境を変えないので、待ちと常駐の停止は make gpu-acquire に置き、手順書は P11 の GPU の埋まりの FAIL で待ちへ戻る"}
+  - {type: judgement, note: "測り直しで注入する節が変わったときは全体を書かない読み（読み 1、道具の今の振る舞い）を採った。conventions_rev だけ残して created_from を書く読み 2 もあり、注意 14 に従い両方を audit と inbox.d に列挙した。決めるのは利用者か起票者"}
+  - {type: judgement, note: "終える段の OWNER_UNREADABLE のうち実行前から在った目印は、§2.4 の 2（記録して進む・終わりに外さない）に合わせて問わない扱いにした。改訂の前の数え方（A.6）では S16 の一部に数えていた"}
+  - {type: judgement, note: "§2.5 に名の無い停止を対応づけた。S8（取り込みの失敗）は task-start の失敗の行、S14（gate の stop・skip）は gate と escalate_if の行、GPU の待ちの道具の失敗は L3 の FAIL の行に当てた"}
+  - {type: judgement, note: "起票時の値は契約 Task A の 4 の指示に従って make task-restamp WRITE=1 で測り直し、旧手順書の了承の順は踏まなかった。注入する節の変化は無かった"}
+  - {type: judgement, note: "forbidden-check は起点を省くと進んだ origin/phase0 と比べて別の契約の 44 件で fail するため、分岐の起点 01d7cfce を BASE に渡した形（pass、14 件）で判定した"}
+  - {type: judgement, note: "G3 の後に gpu_hold.py の status の表示「ほか GPU0: なし」を「埋まり なし」に直した（表示だけ）。tests/test_gpu_hold.py と全体の試験をやり直した"}
+
+issuer_defects:
+  - {type: check_does_not_check, note: "完了判定 k の「本契約のプロセスを /proc/PID/exe で絞る」は見分けにならない。常駐も記録の無いプロセスも他人の python も同じ uv の python3.11 を指すので、指示どおり絞ると他人のプロセスを本契約のものに数える。PID と起動時刻で見分けた"}
+  - {type: check_does_not_check, note: "Task G の 3 の make forbidden-check（契約を指定して）は、起点を省くと進んだ origin/phase0 と作業ツリーを比べる。指示どおりに回すと、別の契約が起点の後に phase0 へ入れた experiments の 44 件で fail し、本契約の変更を検査しない"}
+  - {type: asserted_without_measuring, note: "§2.5 は escalate_if の出所を SKILL.md の「5. 実行する」とするが、改訂の前の手順書に escalate_if は書かれていない。指示どおり問う箇所を §2.5 と一致させると、手順書に無かった問いを一つ足すことになる"}
+
+positive_controls:
+  - {judgement: "a の GPU の計数の器", breaking_input: "自分で起こした python の PID と存在しない PID", observed: "自分の python で count=1、存在しない PID 4194999 で count=0"}
+  - {judgement: "a・h の問う箇所の器（語の検索）", breaking_input: "改訂の前の版（01d7cfce の SKILL.md）", observed: "35 行が当たり、§1 の五件（101・121・143・149/156・174）を含む。A.6 の当たりと差 0"}
+  - {judgement: "c の巻き戻し", breaking_input: "task_start.sh の巻き戻しの unauto を true に差し替えた写し", observed: "test_rollback_without_unauto_is_detected で巻き戻しの差が出て検出された"}
+  - {judgement: "d の照合と判定（M1〜M4）", breaking_input: "照合を外す / 容器の外の使用を見ない / 常駐を除かない / 本契約の PID を除かない写し", observed: "それぞれ 2・2・2・1 件の試験が落ちた"}
+  - {judgement: "e の待ち（M5・M6）", breaking_input: "待たずに終える / 埋まった GPU も選ぶ写し", observed: "どちらも待ちの 3 件の試験が落ちた"}
+  - {judgement: "f・g の停止の照合（本物の GPU）", breaking_input: "起動時刻を +1 した記録の写しで停止", observed: "記録と実体が一致しないので止めない と出て常駐は生存。元の記録では止まり memory.used 16 MiB"}
+  - {judgement: "g の記録の無いプロセス（本物の GPU）", breaking_input: "常駐と同じ GPU0 に置いた記録の無いプロセスの下で make gpu-hold-stop", observed: "常駐 3798922 だけが止まり、3799308 は /proc/PID/exe と starttime が変わらず生存"}
+  - {judgement: "h の agent-check", breaking_input: "改訂後の手順書の写しで source と操作を二行に分け、--no-pager の無い git diff を足す", observed: "status fail（violations 1、pager_violations 1、exit 1）。本物は pass"}
+
+followups:
+  - "測り直しで注入する節が変わったときの扱いを決める。読み 1（今の手順書と道具。全体を書かない）と読み 2（conventions_rev だけ残して created_from を書く。restamp_task.py に口を足す）"
+  - "bengio の空きの値・常駐の確保量・切り離しの可否を、bengio の次の契約の終わりの常駐の起動で測って env-facts に足す"
+  - "手順書の「6. 報告する」の make forbidden-check は起点を省くため、phase0 が進むと別の契約の変更で fail する。分岐の起点（merge-base）を既定にするかを決める"
+
+unknowns:
+  - "待ちの後に道具が選んだ GPU の常駐を止める道は、差し替えの nvidia-smi でだけ確かめた。本物の GPU では常駐を先に gpu-hold-stop で止めたので通っていない"
+  - "切り離した常駐がこのセッションの終わりの後も生き残るかは確かめていない"
+  - "GPU の使用は時点の観測（6 回）で確かめた。連続の監視はしていない"
+
+commits: []

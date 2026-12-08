@@ -109,9 +109,12 @@ PRE_GATE_EXEMPT_TASKS = frozenset({
 })
 PRE_GATE_EXEMPT_REASON = "導入前の契約"
 
-# P11 gpu_free。**空きの判定は「compute プロセスが 0 件」で行う。**
-# 使用量の閾値は機種と用途で変わるため置かない。占有しているプロセスの有無だけを見る。
-NVIDIA_SMI_TIMEOUT_SEC = 30
+# P11 gpu_free。判定は scripts/gpu_hold.py の判定（make gpu-acquire と同じ）に委ねる。**規則を複製しない。**
+# 契約が使う枚数（plan.resources.gpu。宣言が無ければすべて）の GPU が「埋まりなし・常駐なし」なら PASS。
+# 埋まり = 記録した常駐と本契約のプロセスを除く計算のプロセス、または容器の外の使用。使用率は見ない。
+# 埋まりの FAIL は詳細が「GPU の埋まり」で始まる（手順書はこのとき make gpu-acquire へ戻り、問わない）。
+# nvidia-smi が無い・失敗・時間切れの FAIL は従来と同じ文言（T-2026-12-08-task-start-defaults-gpu-hold Task C）。
+_SCRIPTS_DIR = str(REPO_ROOT / "scripts")
 
 # 検出系の CUDA 拡張は トップレベル module ではない。実測（Task 1 Step 3）で確認した
 # 唯一の import 経路は scripts/run_hc_seeds_lecun.sh の warmup と同じ次の手順。
@@ -460,32 +463,35 @@ def check_preflight_names(spec: dict) -> Check:
                  f"実装されていない名前: {', '.join(unknown)}（既知: {known}）")
 
 
-def check_gpu_free() -> Check:
-    """P11. GPU を占有している compute プロセスが無いことを確かめる。
+def check_gpu_free(spec: dict) -> Check:
+    """P11. 契約が使う枚数の GPU が、埋まりも常駐も無いことを確かめる。
 
-    使用量の閾値は置かない。**占有しているプロセスの有無だけを見る。**
+    判定は `scripts/gpu_hold.py` に委ねる。常駐は埋まりに数えないが、残っていれば契約が使えないため
+    PASS にしない（`make gpu-acquire` が止める）。**この検査は待たない・止めない**（実行前検査は環境を変えない）。
     観測できない場合は FAIL とする。契約が「空いていること」を前提に宣言した以上、
     確かめられないまま実行を許すと宣言の意味が無い。
     """
+    if _SCRIPTS_DIR not in sys.path:
+        sys.path.insert(0, _SCRIPTS_DIR)
+    import gpu_hold
+
     try:
-        proc = subprocess.run(
-            ["nvidia-smi", "--query-compute-apps=pid,used_memory", "--format=csv,noheader"],
-            capture_output=True, text=True, check=False, timeout=NVIDIA_SMI_TIMEOUT_SEC,
-        )
-    except FileNotFoundError:
-        return Check("P11", CHECK_NAMES["P11"], "FAIL", "nvidia-smi が無く GPU の空きを観測できない")
-    except subprocess.TimeoutExpired:
-        return Check("P11", CHECK_NAMES["P11"], "FAIL",
-                     f"nvidia-smi が {NVIDIA_SMI_TIMEOUT_SEC}s でタイムアウト")
-    if proc.returncode != 0:
-        reason = (proc.stderr or "").strip().splitlines()
-        return Check("P11", CHECK_NAMES["P11"], "FAIL",
-                     f"nvidia-smi が失敗: {reason[-1] if reason else proc.returncode}")
-    busy = [line for line in proc.stdout.splitlines() if line.strip()]
-    if busy:
-        return Check("P11", CHECK_NAMES["P11"], "FAIL",
-                     f"GPU を占有する compute プロセスが {len(busy)} 件: {'; '.join(busy)}")
-    return Check("P11", CHECK_NAMES["P11"], "PASS", "GPU を占有する compute プロセスは 0 件")
+        cfg = gpu_hold.load_config()
+        states = gpu_hold.snapshot(gpu_hold.resolve_host()[0], set(), cfg)
+    except gpu_hold.SmiError as exc:
+        return Check("P11", CHECK_NAMES["P11"], "FAIL", str(exc))
+    _, declared = gpu_hold.contract_need(spec)
+    need = declared or len(states)
+    free = [s for s in states if s.state == "free"]
+    if len(free) >= need:
+        return Check("P11", CHECK_NAMES["P11"], "PASS",
+                     f"必要 {need} 枚に対し、埋まりも常駐も無い GPU が {len(free)} 枚: "
+                     f"{', '.join(f'GPU{s.gpu.index}' for s in free)}")
+    busy = "; ".join(s.describe() for s in states if s.state == "busy") or "なし"
+    held = ", ".join(f"GPU{s.gpu.index}（pid {s.holds}）" for s in states if s.state == "held") or "なし"
+    return Check("P11", CHECK_NAMES["P11"], "FAIL",
+                 f"GPU の埋まり: 必要 {need} 枚に対し、埋まりも常駐も無い GPU は {len(free)} 枚。"
+                 f"埋まり {busy}。常駐あり {held}（make gpu-acquire TASK=… が空くまで待って常駐を止める）")
 
 
 def unresolved_refs(spec: dict) -> list[str]:
@@ -807,7 +813,7 @@ def run_checks(task_id: str, spec: dict) -> list[Check]:
         elif cid == "P10":
             checks.append(check_preflight_names(spec))
         elif cid == "P11":
-            checks.append(check_gpu_free())
+            checks.append(check_gpu_free(spec))
         elif cid == "P12":
             checks.append(check_refs_resolved(task_id, spec))
         elif cid == "P13":

@@ -1,0 +1,91 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-08-task-start-defaults-gpu-hold"
+  kind: impl
+  title: "契約の開始で利用者に問う箇所を減らす（GPU は聞かずに空くまで待つ、汚れの決めた分類は聞かずに通す、WARN と既存の抑止の目印は記録して進む、排他確保の常駐を実行者が起動し次の契約で止める）"
+  origin: claude-app
+  chat_url: ""
+  created_at: "2026-12-07T23:40:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on: []
+  amendments:
+    - date: "2026-12-08"
+      diff: "meta.created_from: {runindex_commit: 01d7cfcee1085771b5b805dc3d0ca308dd0d76db, counts: {index: 2668, experiments: 1347, verdicts: 2067}} -> {runindex_commit: 036d6a60, counts: {index: 2668, experiments: 1347, verdicts: 2067}}; contract.conventions_rev: 01d7cfcee1085771b5b805dc3d0ca308dd0d76db -> 2d946b07"
+      reason: "起点（origin/phase0 との merge-base 01d7cfce）で測って差し替えた（tools/restamp_task.py）。runindex_commit は git log -1 -- runindex/、件数は csv.DictReader（見出し行を除く）。conventions_rev は git log -1 -- context/conventions.md。注入する節のうち 01d7cfcee1085771b5b805dc3d0ca308dd0d76db から 2d946b07 で変わった節: なし。"
+intent:
+  question: "利用者が起動の一行を送った後、契約の開始で利用者に問う箇所を、利用者が残すと決めた止める場合だけに減らせるか。GPU が本契約以外のプロセスで埋まっていれば聞かずに空くまで待ち、汚れのうち決めた分類は聞かずに無視の一覧と退避で通し、L2 の WARN と実行前から在る抑止の目印は記録して進め、排他確保の常駐を実行者が契約の終わりに起動して次の契約の開始で聞かずに止められるか"
+  decision_at_stake: "起動の後に返事を待たずに契約が進むか。andrew と bengio の GPU を、契約が使っていない間も確保しておけるか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "本契約はデータを読まない"
+    split_files: ["data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - ".claude/skills/task/SKILL.md"
+      - "scripts/task_start.sh"
+      - "scripts/task_start_classify.py"
+      - "scripts/task_release.py"
+      - "tools/preflight_task.py"
+      - "tasks/_schema/spec.schema.json"
+      - "context/env-facts.md"
+      - "Makefile"
+      - "scripts/safe_gpu_cleanup.sh"
+      - "tests/test_task_start_classify.py"
+      - "tests/test_task_start_pause_owner.py"
+      - "tests/test_preflight_task.py"
+      - "tests/test_task_release.py"
+contract:
+  inject_verbatim: [conventions#prohibitions, conventions#issuer_cautions]
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values, no_runindex_hand_edit]
+  verbatim_forbidden: true
+plan:
+  phases:
+    - {id: A, name: "開始状態。分岐と起点、抑止の目印、GPU の状態、試験の前の失敗の集合、手順書で利用者に問う箇所の一覧、既存の契約の検証の結果", gpu: false, est: "40m"}
+    - {id: B, name: "汚れの決めた分類を聞かずに通す。起点に無い未追跡は無視の一覧へ、禁止領域の外の追跡下の変更は退避。巻き戻しで元に戻る。試験と対照", gpu: false, est: "2h"}
+    - {id: C, name: "GPU の空きの判定を契約が使う枚数で行い、本契約以外のプロセスで埋まっていれば聞かずに空くまで待つ。容器の外の使用も埋まりに数える。試験と対照", gpu: false, est: "2h"}
+    - {id: D, name: "排他確保の常駐の道具。起動、停止、状態の表示。止めるのは記録した常駐だけ。試験と対照", gpu: false, est: "2h"}
+    - {id: E, name: "andrew の GPU 一枚で、常駐の起動と停止と、ほかのプロセスを止めないことを数分だけ確かめる", gpu: true, est: "30m"}
+    - {id: F, name: "手順書の改訂。問う箇所を決めた一覧に減らし、終える段に常駐の起動を足す。env-facts の GPU0 の行を直す", gpu: false, est: "60m"}
+    - {id: G, name: "検証と報告。終える段の後に andrew で常駐を起動する", gpu: false, est: "60m"}
+  gates:
+    - {id: G1, after: A, check: "分岐が feat/ で始まり起点が origin/phase0 で、別の契約が andrew の作業ツリーを使っておらず、GPU に本契約以外の計算のプロセスが無い", on_fail: stop}
+    - {id: G2, after: B, check: "汚れの試験が陽性と陰性の対照を含めて通り、巻き戻しで無視の一覧と退避と作業ツリーが実行前と同じに戻り、既存の試験の失敗の名前の集合が増えていない", on_fail: stop}
+    - {id: G3, after: D, check: "GPU の判定と待ちと常駐の道具の試験が対照を含めて通り、止める対象が記録した常駐だけで、既存の契約の検証の結果が前と同じ", on_fail: stop}
+    - {id: G4, after: E, check: "本物の GPU で、常駐が自分のものとして除かれ、ほかのプロセスが埋まりに数えられて止められず、終わった後の GPU のプロセスの集合が開始時と同じ", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: "andrew", gpu: 1, est_hours: 9, runs: 0}
+outputs:
+  must_have: [RESULT.md]
+  destination: "tasks/T-2026-12-08-task-start-defaults-gpu-hold/"
+  acceptance:
+    - "a: 開始状態、GPU の状態、試験の前の失敗の集合、手順書で利用者に問う箇所の一覧、既存の全契約の検証の結果が記録されている"
+    - "b: 起点に無い未追跡は聞かずに無視の一覧へ足され、禁止領域の外の追跡下の変更は聞かずに退避され、どちらも分類をやり直して通る。残すと決めた分類では従来どおり止まる"
+    - "c: 自動で処理した後に取り込みが失敗したとき、無視の一覧と退避と作業ツリーと分岐と抑止の目印が実行前と同じに戻る"
+    - "d: GPU の空きの判定が契約の宣言した枚数で行われ、記録した常駐と本契約のプロセスを除き、ほかの計算のプロセスと容器の外の使用を埋まりに数える"
+    - "e: 埋まっていれば聞かずに待ち、空けば始め、待った時間と埋めていたプロセスが記録される。待ちの途中で FAIL にも問いにもならない"
+    - "f: 常駐の道具が起動と停止と状態の表示を行い、止めるのは記録と実体が一致する常駐だけで、ほかのプロセスは止めない"
+    - "g: andrew の本物の GPU で、常駐の起動と停止、ほかのプロセスを止めないこと、終わった後の GPU のプロセスの集合が開始時と同じであることが確かめられている"
+    - "h: 手順書で利用者に問う箇所が SPEC の残す一覧と一致し、終える段に常駐の起動があり、env-facts の GPU0 の行が利用者に確かめる指示を含まない"
+    - "i: 既存の全契約の検証の結果が前後で同じで、既存の試験が通り、試験の失敗の名前の集合が増えていない"
+    - "j: 実行基盤が常駐の切り離しを拒んだかが実測で記録され、拒んだ場合に迂回していない"
+    - "k: 禁止領域に触れておらず、GPU の使用が Task E の範囲だけで、ほかのホストへ接続していない"
+    - "l: PR が存在し、base が phase0、分岐が feat/task-start-defaults-gpu-hold、Draft でない"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew の作業ツリーが別の契約の分岐にある、または別の契約が作業中の場合"
+    - "記録した常駐ではないプロセスを止めなければ実現できないと分かった場合"
+    - "作業ツリーのファイルを消すか repo の外へ移さなければ汚れの扱いを実現できないと分かった場合"
+    - "既存の契約の検証の結果が一件でも変わる場合"
+    - "残すと決めた問いの箇所を減らしたくなった、または決めていない問いを足したくなった場合"

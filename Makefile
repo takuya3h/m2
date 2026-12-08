@@ -208,9 +208,25 @@ task-report:
 # 分岐名は識別子から機械的に導く（feat/<slug>）。**人が打たない。**
 # 読み込みと操作を同じ命令に入れ、命令間のシェル状態に依存させない。
 #   source .venv/bin/activate && source scripts/load_env.sh && make task-start TASK=T-YYYY-MM-DD-slug
+# AUTO=1 を付けると、決めた分類の汚れ（起点に無い未追跡、禁止領域の外の追跡下の変更）を止めずに処理する（task スキルは常に付ける）。
 .PHONY: task-start
 task-start:
-	@bash scripts/task_start.sh $(TASK)
+	@bash scripts/task_start.sh $(TASK) $(if $(AUTO),--auto,)
+
+# 排他確保の常駐（GPU のメモリだけを確保して眠る）。対象のホストは configs/gpu_hold.yaml。記録は repo の外。
+# 止めるのは記録と実体が一致する常駐だけ。GPUS=0,1 で GPU を絞る（省略はすべて）。
+.PHONY: gpu-hold-start gpu-hold-stop gpu-hold-status gpu-acquire
+gpu-hold-start:
+	@.venv/bin/python scripts/gpu_hold.py start $(if $(GPUS),--gpu-ids $(GPUS),)
+gpu-hold-stop:
+	@.venv/bin/python scripts/gpu_hold.py stop $(if $(GPUS),--gpu-ids $(GPUS),)
+gpu-hold-status:
+	@.venv/bin/python scripts/gpu_hold.py status
+
+# 契約が使う GPU（plan.resources.gpu。宣言が無ければすべて）が空くまで聞かずに待ち、その分の常駐を止める。
+# 待ちに上限は無い。結果は tasks/<task_id>/audit.md に追記する。
+gpu-acquire:
+	@.venv/bin/python scripts/gpu_hold.py acquire --task $(TASK) --audit tasks/$(TASK)/audit.md $(if $(GPUS),--gpu-ids $(GPUS),)
 
 # 契約の終わりに同期の抑止（.sync-pause）を外す。task-start が置いた目印だけを外す。
 #   make task-release TASK=T-YYYY-MM-DD-slug END=complete
