@@ -55,3 +55,22 @@ known_hosts の md5 は前後で c54426ac41398600437d8d3a6c807dd1（変わらな
         Retractor・Scissors、0.839）、hemostasis（Bipolar Forceps、0.539）、incision（Scalpel、0.933）
       → 陰性対照群: dressing（専属なし、0.0）、irrigation（専属なし、0.0）。disinfection はどちらにも入れない
     $ .venv/bin/python $A/tools/groups.py --check → subset_of_train true。陽性対照: val の 09 を混ぜた一覧では subset_of_train false
+
+## B. 道具と対照（Task B、GPU を使わない部分）
+
+道具は `$A/tools/`。test を読む経路は dt_common.sequences / load_features の allow_test（"material" は正解を読まない、採点は鍵）だけで開く。
+`scripts/stage2pilot/extract_det_signals.py` に `--allow-test`・`--task-id` を足した（渡さなければ従来どおり test を拒む。--check-map とは併用不可）。
+
+    $ python $A/tools/b_controls.py b → 出力 8、損失に入る disinfection 0 件（全 11 件）、列の長さは外す前と同じ → ok
+      陽性対照（九工程の恒等の対応）: 出力 9、disinfection 11 件 → ok false（落ちる）。$A/b_teacher_check.json
+    $ python $A/tools/b_controls.py c → 作り物 3 件（全て当たり・全て外れ・区間を一つずらす）が手計算と一致。
+      「全て外れ」の Edit は初めの手計算で 0 と書いたが誤りで、区間の並び [1,2,0,1] と [0,1,2,0] の編集距離 2 → 50（道具の値を手で確かめ直した）
+      実際の予測（12-08 の bengio の run 6 本の val）で PhaseEvaluator と macro Jaccard・accuracy・Edit・F1@10/25/50・工程別 Jaccard の差 0.0
+      一フレーム書き換えた写しで macro Jaccard と accuracy が変わる（6/6）。$A/c_metrics_check.json
+    $ python $A/tools/select_runs.py rule-control → 作り物 7 件が期待どおり（端 1/3 → 1/10 を足す、端 30 → 100 を足す、内側 → 採る、
+      同点 → 一倍に近い方、足した水準が勝つ・負ける、水準の欠け → 欠けを回す）
+    $ python $A/tools/score_test.py refuse-control → 選定の記録の無い場所を指すと採点を拒む。鍵なしで test のマニフェストを読むと止まる
+    $ python $A/tools/w_calc.py order-control → 正しい順で j・k とも ok、選定を逆にすると j が落ち、w を逆にすると k が落ちる
+    $ python $A/tools/handoff.py verify --tamper → 印と実体が一致、一バイト変えた写しは一致しない
+    $ python $A/tools/ptower_signals.py mapping → train・val の対応を同じ規則（make_mapping、seed 42）で作り直すと fix 契約の対応表と一致。
+      test の対応を作った（4,265、対応が変わった割合 0.99977、全単射）。恒等の並べ替えで変わった割合 0.0。$A/e_shuffle_mapping.json

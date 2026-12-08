@@ -134,9 +134,8 @@ def class_weights8(train):
 
 
 def seed_all(seed: int):
-    import torch
-
     import stage1_ptower as base
+    import torch
     base.deterministic(seed)
     random.seed(seed)
     np.random.seed(seed)
