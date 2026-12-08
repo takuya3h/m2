@@ -3,7 +3,7 @@ task_id: "T-2026-12-08-remeasure-w1-arms-bengio"
 status: pass
 host: "bengio"
 branch: "feat/remeasure-w1-arms-bengio"
-pr: null
+pr: 333
 merged: false
 
 gates:
@@ -69,11 +69,11 @@ positive_controls:
     breaking_input: "記録した判定の入力のまま上限を 1 分にして判定を再生する"
     observed: "中断の前の記録（群 1〜3）と再開後の記録（群 1〜5）のどちらでも全ての群が start=false。上限 60 分の再生は記録と一致"
   - judgement: "i 禁止領域の違反が無い"
-    breaking_input: "permitted に本契約の出力先以外が現れる"
-    observed: "UNKNOWN（送出の前に記す）"
+    breaking_input: "追跡外のファイル（同期で届いた andrew の契約の rr_common.py）の在る作業ツリーで回す"
+    observed: "作業ツリーでは violations 1（その追跡外のファイル）。追跡外のファイルの無い一時の作業ツリー（HEAD 2c1de098）では status pass・violations 0・permitted 13（全て本契約の出力先）"
   - judgement: "j PR が在る"
     breaking_input: "base が phase0 でない、または Draft"
-    observed: "UNKNOWN（送出の前に記す）"
+    observed: "gh pr view の応答で number 333・baseRefName phase0・isDraft false・state OPEN"
 
 followups:
   - "本契約は取り下げの後に回した。W1（界面だけを学び、学習前を候補に入れる）では 17 構成全てで最良の epoch が 0 の run を含み、集計に使った W1 の 51 本のうち最良が 0 でないのは 3 本だけだった。界面を学ぶほど val が下がるので、この手続きでは信号の効果（予測 − 入れ替え: VLM +0.0000、D3-L2 +0.0022、DGH +0.0000、w 0.0190）は読めない。代わりの契約 T-2026-12-08-offline-redo-aux-arms-bengio の結果と並べるかは起票者が決める。"
@@ -84,4 +84,5 @@ unknowns:
   - "W1 で学習率を ×1/3 より小さくした値、長さを変えた値、epoch 0 を候補から外した値は未測定"
   - "取り下げの後に回した本契約の結果を起票者がどう扱うかは未定"
 
-commits: []
+commits:
+  - "2c1de098"

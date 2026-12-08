@@ -275,3 +275,10 @@ a〜e の対照が両方向で働いた → **pass**（グラフの型と「全�
   `experiments/analysis/remeasure_vlm_reread_joint_arms_folda/tools/rr_common.py`（同期で届いたもの、commit に入れない）。道具は追跡外のファイルも変更に数える。
   本契約の permitted 13 件は全て `experiments/analysis/remeasure_w1_arms_bengio/` の下。commit の後に、追跡外のファイルの無い一時の作業ツリー（HEAD）で回し直す（前の契約と同じ手順）
 - README.md と docs/experiment_log.md の項は、別の契約（PR #331）が書き足した位置（README の前の契約の項の直後、実験の記録の末尾）から離して入れた（統合のときに衝突させないため）
+- commit 2c1de098（本契約の経路と README.md・docs/experiment_log.md だけ。andrew の契約の未追跡 1 件は入れていない）
+- 一時の作業ツリー（`git worktree add --detach <scratchpad>/wt_forbidden HEAD`、HEAD 2c1de098、`git status --porcelain` 0 行）で
+  `.venv/bin/python tools/check_forbidden.py --task T-2026-12-08-remeasure-w1-arms-bengio`: rc 0、status **pass**、changed 21、violations 0、permitted 13
+  （全て `experiments/analysis/remeasure_w1_arms_bengio/` とその `tools/` の下）。作業ツリーは `git worktree remove` で外した
+- `git push -u origin feat/remeasure-w1-arms-bengio` → 遠隔の先頭 2c1de098 = HEAD
+- `gh pr create --base phase0 --head feat/remeasure-w1-arms-bengio` → https://github.com/takuya3h/m2/pull/333。
+  `gh pr view … --json number,baseRefName,headRefName,isDraft,url,state` → 333、phase0、feat/remeasure-w1-arms-bengio、isDraft false、OPEN

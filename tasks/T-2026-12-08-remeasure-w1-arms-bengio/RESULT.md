@@ -28,8 +28,8 @@ run の証拠は版管理の外 `$O/runs/phase1/`（`$O` = `/home/ubuntu/slocal2
 | f | 読んだ動画は 01・02・03・06・08・09・10・11・12・13・14・15 で Fold A の train と val の和と一致（audit.md:236） | 一覧に 04 を混ぜた写しで検査が落ちる |
 | g | 計画 90 = 完了 90、差は空。始めなかった群 0、省いた腕 0（audit.md:237） | 記録を一件外した写しで差 1 |
 | h | 群ごとに判定の時刻・見込みの終わり・d_ref・始めたかが記録に在る。中断の前（群 1〜3）と再開後（群 1〜5）の両方（audit.md:221-227、238-242） | 上限を 1 分にして同じ判定を再生すると、どちらの記録でも全ての群が start=false |
-| i | （送出の前に記す） | |
-| j | （送出の前に記す） | |
+| i | 追跡外のファイルの無い一時の作業ツリー（HEAD 2c1de098）で `tools/check_forbidden.py --task …`: status pass、violations 0、changed 21（audit.md:274-281） | permitted 13 件が全て本契約の出力先 `experiments/analysis/remeasure_w1_arms_bengio/` の下。作業ツリーで回すと andrew の契約の未追跡 1 件が violations に出る（検査が追跡外も見ている） |
+| j | PR #333（https://github.com/takuya3h/m2/pull/333）、base phase0、head feat/remeasure-w1-arms-bengio、OPEN | `gh pr view` の応答で baseRefName phase0・isDraft false を読んだ |
 
 ## 3. 実測
 
@@ -98,5 +98,5 @@ run の証拠は版管理の外 `$O/runs/phase1/`（`$O` = `/home/ubuntu/slocal2
 
 ## 8. 送出
 
-- PR: （送出の後に記す）
+- PR: #333（https://github.com/takuya3h/m2/pull/333、base phase0、Draft でない）
 - task-report: （送出の後に記す）
