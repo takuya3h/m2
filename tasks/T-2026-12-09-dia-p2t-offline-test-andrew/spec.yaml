@@ -1,0 +1,76 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-09-dia-p2t-offline-test-andrew"
+  kind: analysis
+  title: "DIA2027 に向けた測定 2: offline の工程塔の推論結果を検出塔へ渡す P2L の腕を Fold A の test で読む（andrew）"
+  origin: claude-app
+  chat_url: "https://claude.ai/code/session_01Cv1Yxn98L5JqeQa5UDpyTd"
+  created_at: "2026-12-08T15:30:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-09-dia-t2p-offline-test-bengio
+    - T-2026-10-19-stage2-pilot-fix-epoch4-shuffle
+  amendments: []
+intent:
+  question: "offline の工程塔の推論結果を interface で検出塔へ渡すと、Fold A の test の overall mAP は、何も渡さない検出塔より、seed 間の揺れの幅を超えて高くなるか。その差は、フレームとの対応を壊した信号を渡した場合との差としても残るか"
+  decision_at_stake: "DIA2027 の論文で、工程塔から検出塔への受け渡しについて何を主張として書くか。交差適合ありとなしのどちらの値を表に載せるか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt", "data/splits/ego_test.txt"]
+  caches: []
+  code:
+    entrypoints: ["scripts/stage2pilot/run_pd_fix.sh", "scripts/stage2pilot/pd_model.py", "scripts/stage2pilot/pd_eval.py"]
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#folds
+    - conventions#crossfit
+    - conventions#symmetry
+    - conventions#det_groups
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write: ["experiments/analysis/dia_p2t_offline_test/"]
+plan:
+  phases:
+    - {id: A, name: "材料と道具の実在", gpu: false, est: "未測定"}
+    - {id: B, name: "道具の直しと対照、道具の受け渡し", gpu: true, est: "未測定"}
+    - {id: C, name: "工程塔の信号の受け取りと照合", gpu: false, est: "未測定"}
+    - {id: D, name: "P2L の腕の学習", gpu: true, est: "未測定"}
+    - {id: E, name: "test の読み取りと集計", gpu: true, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "検出塔、Fold A の train と val と test の画像と注釈、検出の側の仮想環境が andrew に在るか、bengio から写せた", on_fail: ask}
+    - {id: G2, after: B, check: "SPEC の完了判定 b から h の対照が両方向で働く", on_fail: stop}
+    - {id: G3, after: C, check: "受け取った信号の hash が対の契約の印と一致し、フレームの集合と次元が SPEC の定義と合う", on_fail: ask}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+outputs:
+  must_have: [REPORT.md]
+  destination: "experiments/analysis/dia_p2t_offline_test/"
+  acceptance:
+    - "a 開始状態と材料の実在が記録されている"
+    - "b 既定の道が変わっていない"
+    - "c 学習前の値が検出塔単独の値と一致する"
+    - "d 学ぶ重みが interface だけである"
+    - "e 候補の選び方が定義どおりである"
+    - "f 副指標の道具が作り物の入力で期待どおりの値を返す"
+    - "g 入れ替えの信号が値の集まりを保ち対応だけを壊している"
+    - "h 受け取った信号が対の契約の印と合う"
+    - "i test の値が選定に使われていない"
+    - "j 揺れの幅が、予測の腕の test の値より前に固定されている"
+    - "k 計画と完了の差が空である"
+    - "l 禁止領域の違反が無い"
+    - "m PR が phase0 を base に存在する"
+  report_to: []
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if: []

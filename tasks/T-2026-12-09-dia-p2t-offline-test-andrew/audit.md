@@ -1,0 +1,65 @@
+# audit — T-2026-12-09-dia-p2t-offline-test-andrew（andrew）
+
+時刻は JST。命令と出力の要点をこの順に置く。RESULT.md はこのファイルの行番号で指す。
+
+## 0. 始める（2026-12-09 04:0x JST）
+
+- 開始時の分岐 `feat/task-start-defaults-gpu-hold`（clean）。`feat/dia-p2t-offline-test-andrew` は手元にも origin にも無く、`tasks/T-2026-12-09-dia-p2t-offline-test-andrew` の履歴も無い。`.sync-pause` は無かった
+- `python3 scripts/task_start_classify.py --auto --task-id ...` → 比較先 origin/phase0 8eb7a132、全区分 0 件、`[task-start] 分類: 通す`
+- `make task-start TASK=... AUTO=1` →
+  - `[task-start] 分岐を作成: feat/dia-p2t-offline-test-andrew（起点 origin/phase0）`
+  - `[task-start] .sync-pause を作成（報告まで終えたら make task-release TASK=T-2026-12-09-dia-p2t-offline-test-andrew END=complete）`
+  - `OK   T-2026-12-09-dia-p2t-offline-test-andrew` / `[task-start] 完了。`
+  - `[task-start] 自動:` の行は出なかった（無視の一覧への追加・退避なし）
+- 目印: この契約が作成した（中身 `task_id=T-2026-12-09-dia-p2t-offline-test-andrew` / `branch=feat/dia-p2t-offline-test-andrew`）。`grep -c sync-pause ~/bin/m2-sync.sh` → 5（対応済み）
+- 0.3 の 7（別の契約 T-2026-12-08-task-start-defaults-gpu-hold）: origin/phase0 に result.yaml が在る（88d3e154）。終わった契約で、同じ作業ツリーで同時に回すものは無い
+
+## 1〜2. 読む・検証する
+
+- `make task-validate TASK=...` → `OK` / `1 task(s), 0 failed`、exit 0。WARN なし
+- `make task-restamp TASK=...`（表示だけ）→ runindex_commit 036d6a60 → 036d6a60、counts 同じ、conventions_rev 2d946b07 → 2d946b07、注入する節のうち変わったもの: なし、`restamp: 変更なし（書き換えない）`。WRITE は付けていない（書く差が無い）
+- 対の契約の本文（spec.yaml、SPEC.md）は台帳から読むだけで取り出し、repo の外（セッションの作業場所）に置いた（`tools/fetch_task.py` の `read_notion_bundle` と `parse_bundle` を直接呼んだ。tasks/ へは設置していない）。拘束するのは相手の分岐の handoff の印で、この写しは参考に読む。読んだ要点: 相手の出力先は `experiments/analysis/dia_t2p_offline_test/`、信号の形は `scripts/stage2pilot/phase_signals.py` の出す形（npz の frame_ids と x）で次元は八、相手の P1 の腕は 空・予測（交差適合なし）・入れ替え、相手の P1 の w は空の腕の分散
+
+## 3. 参照の解決
+
+- `inputs.denominator`・`inputs.sigma_policy`・`inputs.frozen_source` は契約に無い（spec.yaml）。`contract.inject_verbatim` の 6 節は context/conventions.md（2d946b07 と同じ版）の原文を読んだ（prohibitions 98-107、issuer_cautions 154-191、folds 297-364、symmetry 367-441、det_groups 443-455、crossfit 457-468 行）
+- 12-07 の契約の w の式: `experiments/analysis/reclass1_offline_ptower_folda/REPORT.md` 1 節「プールした seed 内の SD」、`tools/aggregate.py` 59 行 `np.std(vals, ddof=1)`。本契約の 2.4 節（構成ごとの分散を平均して平方根）と同じ。標本分散（ddof=1）を使う
+
+## 4. L3 プリフライト
+
+- `make gpu-acquire TASK=...` →
+  - `[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-09 04:07:27 JST 〜 2026-12-09 04:07:28 JST、判定 2 回）`
+  - `[gpu-acquire] 埋めていたもの: なし`
+  - `[gpu-acquire] 止めた常駐: GPU0 pid 3874437（解放を確かめた（GPU0 の memory.used 16 MiB）） / GPU1 pid 3874473（解放を確かめた（GPU1 の memory.used 16 MiB））`
+- `make task-preflight TASK=...` → `RESULT: 7 PASS / 0 WARN / 7 SKIP / 0 FAIL`、exit 0。SKIP: P2 cuda_ext_loaded、P3 deterministic_flags（plan.env.preflight に記載なし）、P4 prereg_committed、P5 frozen_source_hash、P13、P14（kind=analysis）、P12 refs_resolved（解決前提の参照なし）。P9 spec_lint は 9 規則で該当なし
+
+## Task A — 材料と道具の実在（2026-12-09 04:1x〜05:0x JST、GPU なし）
+
+- `.venv/bin/python experiments/analysis/dia_p2t_offline_test/tools/a_materials.py` → a_materials.json
+  - `{'train': (9657, 0, [01,02,03,06,08,11,12,13,14,15], 765405817), 'val': (1515, 0, [09,10], 149565081), 'test': (4265, 0, [04,05,07], 289913997)}`（画像の数、欠け、動画、バイト数）
+  - `04: 1329 99: 0 pass True free 1240897642496`（実在の動画 04 で 1,329 件、存在しない 99 で 0 件。置き場の空き 1.24 TB）
+  - 検出塔の checkpoint の sha256 = 30d199b1...（記録と一致）。全ての材料が andrew に在り、bengio から写したものは無い
+- 0.3 の 3（既存の道具）: run_pd_fix.sh は `SEED=42` 固定、`EPOCHS=4` と `--fixed-epochs`（最後の epoch を結果にする）、`DIM=9`、置き場の既定値が絶対経路（`/home/ubuntu/slocal2/...`）。train_t1b.py は epoch ごとの界面の重みを保存しない（best_t1b.pth だけ）。val の読み込みは instances_val.json に固定（test を読む経路が無い）
+- 0.3 の 4: 塔単独の val の採点（pd_eval.py、1,515 枚）は 161 秒（GPU1）。epoch ごとの界面の重みの保存は無かった（本契約で足した）
+- 0.3 の 5: RTX A6000 × 2（49140 MiB）。常駐 2 本は gpu-acquire が止めた
+- 関門 G1: pass（材料は全て andrew に在る）
+
+## Task B — 道具の直しと対照（2026-12-09 04:1x〜05:3x JST）
+
+- 直す前の train_t1b.py の sha256 501f4413...、直した後 c2470081...（`--save-trainable-each-epoch` を一つ足しただけ。15 行の追加）
+- 完了判定 b: `b_smoke.sh before1/before2`（直す前）→ `after_default`（選択肢なし）、`after_option`（`--save-trainable-each-epoch --save-predictions-all`）。
+  `b_default_path.py` → `before1_eq_before2 True, after_default_eq_before1 True, after_option_eq_before1 True, after_option_epoch_files ['epoch-1.pth','epoch0.pth'], control_shifted_init_mAP_eq False, control_shifted_weight_eq False, pass True`
+  塔単独の val: AP 0.7273450248（記録 0.7273450、差 +2.48e-08）、signature 0.7950748009（差 +8.6e-10）、陰性対照 0.6726631818（差 −1.8e-08）。1e-6 ずらした写しは 3 指標とも不一致
+- 八次元の設定: `make_configs.py` → pd_clsbias_lin_d8.py、pd_film_d8.py（差は signal_dim の一行だけ）
+- 試走（作り物の八次元の信号、`run_arm.sh ... smoke`）5 本すべて rc=0。P2L の学ぶ重み 135、P1 は 266816
+- 完了判定 c: `b_iface_c.sh P2L|P1` → 学習前の val の予測は塔単独と score・bbox・ラベルとも差 0、AP 0.7273450248。最後の層を乱数にすると P2L 0.7270508（ラベル不一致 325269）、P1 0.7289983（341211）。pass
+- 完了判定 d: `b_iface_controls.py --part d` → P2L・P1 とも学ぶ名前の集合 = phase_iface.*、検出塔の名前を一つ混ぜると不一致、試走の凍結部の要約値は前後一致、検出塔の重みを一つずらすと要約値が変わる。pass
+- 完了判定 e: `select_epoch.py --controls` → 学習前が最良・最後が最良・丸めの同点（早い方）・途中が最良・丸めで上回る・学習前の無い記録を拒む、の 7 件すべて期待どおり
+- 完了判定 f: `b_metrics_controls.py` → 取り違え 1・工程に合わない 1 の作り物で (読み1, 読み2, 工程) = (1,1,1)、足切りの下を足しても (1,1,1)、どちらも無い作り物で (0,0,0)。実物の塔単独の val の分解の合計は 11-22 の decomp_T2_A.json と全件一致（読み 1 の取り違え 261、読み 2 で 41）
+- 完了判定 g・h: `signals_check.py` → 過去の入れ替えの信号は多重集合が予測と一致し対応が変わった割合 0.99868、予測そのものでは 0.0。sha256 は一バイト変えた写しで不一致。九次元の信号を八次元として調べると次元で落ち、train の信号を val として調べるとフレームの集合で落ちる。交差適合の検査は、学んだ動画に出した塔・確定の塔を渡すと落ちる
+- 完了判定 i・j: `order_check.py --controls` → 正しい順で (i, j) = (True, True)、選定が test の後・w が予測の後・二度の採点・選定の記録なし・祖先でない、で落ちる。
+  実物: 選定の記録が無い状態で `score.py --split test --plain` と `--run dia_P2L_pred_noCF_seed42` → 二つとも `[score] 選定の記録が commit・push されていない: {... 'in_head': False ...}` で拒まれ、scores/test と test_preds は作られなかった
+- 完了判定 k: `plan.py --controls` → 全件で差 0、一件外すと差 1（dia_P2L_empty_seed42）
+- P2L の空の腕の重みが動くことの事前の確認: 過去の空の腕の重み（T-2026-10-18 の stage2pilot_pd_P2L_empty_seed42/best_t1b.pth）は weight の最大の絶対値 0.0、bias 0.0825。零の入力でも bias が学ぶので、SPEC 2.3 節の「動いた場合は残りの seed も回す」に従い空の腕も三つの seed を回す
+- 関門 G2: pass（b〜h の対照が両方向で働く）
+- `make forbidden-check TASK=...` → status pass、violations []、permitted に本契約の出力先 34 件
