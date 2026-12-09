@@ -64,6 +64,10 @@ def guard_test(name: str, a) -> dict:
     arm = arm_of(name)
     if arm == "empty":
         return info
+    if a.order_override:
+        # 利用者の指示で 3 の順序だけを外す（1 と 2 は外さない）。記録に残し、order_check が j を落とす
+        info["order_override"] = {"reason": a.order_override, "at": now()}
+        return info
     if a.w_from == "shuffle" and arm == "shuffle":
         plan = C.read_json(a.plan)
         need = ["plain"] + [r["run"] for r in plan["runs"] if r["arm"] == "empty"]
@@ -171,6 +175,8 @@ def main():
     ap.add_argument("--det-ckpt", default=os.environ.get("DIA_DET_CKPT", str(C.DET_CKPT)))
     ap.add_argument("--det-sha256", default=C.DET_SHA256)
     ap.add_argument("--dim", type=int, default=8)
+    ap.add_argument("--order-override", default=None,
+                    help="利用者の指示で test の順序（3）だけを外す理由。選定の記録と一度だけの規則（1・2）は外さない")
     a = ap.parse_args()
     name = "plain" if a.plain else a.run
     started = now()

@@ -87,3 +87,29 @@
   - known_hosts の md5 は前後で ce3bd548...（変わらない）
 - 関門 G3: pass（不一致なし。交差適合の信号も揃ったので pred_CF の腕は省かない）
 - `plan.py write` → plan.json（P2L、4 腕 × 3 seed = 12 本、波 1 = seed 42、波 2 = seed 123、波 3 = seed 456、一枚に同時に二本）。回す前に commit して push する
+
+### gpu-acquire（2026-12-09 04:55:21 JST、道具が追記）
+
+```
+[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-09 04:55:21 JST 〜 2026-12-09 04:55:21 JST、判定 1 回）
+[gpu-acquire] 埋めていたもの: なし
+[gpu-acquire] 止めた常駐: なし
+```
+
+## Task D — 学習（2026-12-09 04:55 JST〜）
+
+- `make gpu-acquire TASK=...` → `[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-09 04:55:21 JST 〜 2026-12-09 04:55:21 JST、判定 1 回）`、埋めていたもの: なし、止めた常駐: なし
+- `.venv/bin/python tools/run_plan.py | tee -a <置き場>/runs/run_plan.log`（波ごとに 4 本を plan.json の GPU で同時に起こし、全て終わってから次の波。失敗があれば止まる）。04:55:49 JST に第 1 波（seed 42）を起動
+- 第 1 波の 4 本: env_check は torch 2.1.2+cu118、ms_deform_attn_ext True、RTX A6000。学ぶ重み 135（phase_params=total_trainable）、信号の無いフレーム train/val 0/0、zero_ctx は空の腕だけ True。学習前の val mAP は 4 本とも 0.7273（塔単独と同じ）
+- 速さ: 一枚に二本で 2.9〜3.0 it/s、一 epoch 4,809 step で約 27 分。GPU の記憶量は一枚 8.8 GB（二本）
+- W&B には記録しない（SPEC §1 が研究室の外への送信を push・PR・task-report に限るため。train_t1b.py は tracking を配線していない）
+- run_plan.log: 第 1 波（seed 42）04:55:49〜07:09:06 JST（4 本とも rc 0）、第 2 波（seed 123）07:09:06〜09:21:58 JST（4 本とも rc 0）、第 3 波（seed 456）09:21:58 JST 起動。一本あたり約 2 時間 11〜13 分（一枚に二本、学習前の val と 4 epoch の val を含む）
+- 見張りの不具合（記録のため）: 最初の Monitor の絞り込みに mawk を使ったところ、パイプの入力をまとめ読みするため行が届かなかった。python の絞り込みへ替え、作り物のログで即時に届くことを確かめてから張り直した（学習には影響なし）
+
+## 利用者の指示による途中の test の採点（2026-12-09 10:1x JST）
+
+- 利用者の指示: 「ここまでの結果を出して」、続けて「選定の記録を commit する前に読まない規則、無視して」
+- 扱い: 選定は val だけで決まるので、終わった 8 本（seed 42・123）の選定の記録を `select_epoch.py --plan <8 本だけの計画（作業場所）>` で書き、commit・push してから test を読む（完了判定 i は保つ）。
+  test の順序の規則（塔単独と全ての空の腕の後に入れ替え、w の記録の後に予測）だけを外す。`score.py` に `--order-override <理由>` を足し（既定は従来どおり）、外した理由と時刻を採点の記録に残す。予測の腕を w の記録より前に読むので、完了判定 j は満たさない（逸脱）
+- 選定（8 本）: empty 42・123 は学習前（epoch −1、丸めで全 epoch 同点）、pred_noCF 42・123 は epoch 3、pred_CF 42・123 は epoch 2、shuffle 42 は epoch 1、123 は epoch 2。検出塔の凍結部の要約値は 8 本とも前後一致
+- seed 456 の 4 本は終わってから同じ道具で選定を足す（8 本の行は変わらない。選定は run ごとに独立）
