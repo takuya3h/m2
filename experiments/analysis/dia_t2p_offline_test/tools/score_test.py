@@ -80,6 +80,7 @@ def val_data(sig=None):
 
 
 def score_tower(seed, sel, groups):
+    D.seed_all(seed)  # 学習と同じ決定論の設定（TF32 なし）。無いと cuDNN の既定の TF32 で logit が 1e-4 ほどずれ、際どいフレームが入れ替わる
     rec = sel["final"]["seeds"][str(seed)]
     model = TT.build().cuda()
     st = torch.load(rec["ckpt"], map_location="cpu")
@@ -91,6 +92,7 @@ def score_tower(seed, sel, groups):
 
 
 def score_arm(t, w, arm, seed, row, groups):
+    D.seed_all(seed)  # score_tower と同じ
     rec = row["seeds"][str(seed)]
     st = torch.load(rec["ckpt"], map_location="cpu")
     head, _ = A.load_head(st["tower_ckpt"], seed)

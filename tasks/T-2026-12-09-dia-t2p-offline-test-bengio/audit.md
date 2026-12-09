@@ -200,3 +200,37 @@ seed 42 の五水準（run_queue、GPU0、同時 5 本、3.9 分）:
     $ select_runs.py plan-check --drop-one → 完了 341、missing 1（D1-L1 W1 empty ×1 seed 42）、empty_diff false（記録には書かない）
     $ select_runs.py rule-control → 作り物 7 件すべて期待どおり（all_as_expected true）
     → 選定の記録を commit・push してから test を採点する（2.7 節の 1）
+
+## G の続き（P1 の本番）
+
+    $ p1.py run --wave 1（seed 42、GPU0）と p1.py run --wave 2（seed 123、GPU1）を同時に（2026-12-09 07:01 JST ごろ）。腕の選定の push（1398cee7）の後。
+      各波は三つの腕（empty・pred_noCF・shuffle）を一枚の GPU に同時に三本
+
+## H. test の採点
+
+### 一回目の採点（決定論の設定なし。採点の記録には使わない）
+
+    $ （GPU1）score_test.py baseline → 塔単独と空の腕 12 構成 × 3 seed の 39 件を採点。鍵は通った（選定の記録 2 件が追跡下・変更なし・push 済み）
+      → seed 123 の全 13 件で、採点の道具が測り直した val 0.8322 が選定の記録 0.8317 と一致しなかった（seed 42・456 の 26 件は全桁一致）
+    原因: 学習の道具（to_train.py・arm_train.py）は D.seed_all → stage1_ptower.deterministic（TF32 を切る・cuDNN の決定論）を呼ぶが、
+      score_test.py は呼んでいなかった（cuDNN の既定の TF32 で計算していた）
+    確かめ（val だけ。test は読まない。GPU1）: 塔単独の選んだ checkpoint を両方の設定で val に通す
+      seed 42: 既定 0.8596477121884004 / 決定論 0.8596477121884004 / 記録 0.8596477121884004、argmax の入れ替わり 0 枚、logit の差の最大 2.24e-4
+      seed 123: 既定 0.8321711633591672 / 決定論 0.8317350322535069 / 記録 0.8317350322535069、入れ替わり 1 枚（1,515 枚中）、差の最大 1.94e-4
+      seed 456: 既定 0.8527531024815616 / 決定論 0.8527531024815616 / 記録 0.8527531024815616、入れ替わり 0 枚、差の最大 1.70e-4
+    処置（判断。逸脱として報告する）: 記録ではなく道具を直す。score_test.py の score_tower・score_arm の始めで D.seed_all(seed) を呼ぶ。
+      一回目の 39 件（未 commit）は消さずに repo の外 $O/firstpass_nondet/{test_scores,test_preds}/ へ移した。版管理に残る採点は直した後の一回だけ。
+      一回目の test の値は見えている（塔単独の test の macro Jaccard は 0.43〜0.47）。選定は push 済み（1398cee7）で、test の値は選定にも w にも使っていない
+      一回目の採点と確かめは P1 の波 2 と同じ GPU1 で動いた（決定論の値は変わらない。所要の時間だけに効く）
+
+### 試験（始める前に測っていなかったので、始点の commit で後から測った）
+
+始める前の pytest を測り忘れた。始点 origin/phase0 8eb7a132（分岐の起点）と今の HEAD 1398cee7 を repo の外（scratchpad の
+wt_before・wt_after、git worktree --detach）に取り出し、追跡外の材料（third_party/Relation-DETR、.venv-relation-detr、
+data/annotations/egosurgery_tool_folds、data/processed/phase_manifest・phase_context）へのリンクを置いて、同じ条件で回した。
+P1 の並べ方を乱さないため GPU は見せない（CUDA_VISIBLE_DEVICES=""）。一回目はリンクが無く集める段で止まった（両方とも同じ一件）。
+
+    $ pytest -q -p no:cacheprovider --continue-on-collection-errors（PYTHONPATH=src、本体の .venv）
+      始点: 12 failed, 1036 passed, 21 skipped（95.5 秒） / 今: 12 failed, 1036 passed, 21 skipped（95.6 秒）
+      失敗の名前の集合は同じ（test_check_spec 1、test_engines 1、test_fetch_task 1、test_research_logger 4、
+      test_stage1_ptower_heads 4、test_stage1_ptower_r3 1）。本契約が変えた追跡下のコード（scripts/stage2pilot/extract_det_signals.py）を参照する試験は無い
