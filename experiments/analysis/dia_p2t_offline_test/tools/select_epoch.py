@@ -7,7 +7,7 @@ COCOeval の stats[0]）が最良のものを選ぶ。同点（小数第四位�
 経路と sha256、凍結部の要約値の前後一致、学ぶパラメータの名前を記録に書く。この記録を commit して push してから test を採点する
 （score.py が確かめる。完了判定 i）。
 
-    .venv/bin/python .../select_epoch.py --plan <plan.json> [--out <selection.json>]
+    .venv/bin/python .../select_epoch.py --plan <plan.json> [--waves 1,2,3,4] [--out <selection.json>]
     .venv/bin/python .../select_epoch.py --controls          # 完了判定 e の作り物の対照
 """
 from __future__ import annotations
@@ -103,6 +103,7 @@ def main():
     ap.add_argument("--plan", default=None)
     ap.add_argument("--store", default=str(C.STORE))
     ap.add_argument("--out", default=str(C.DEST / "selection.json"))
+    ap.add_argument("--waves", default=None, help="計画の中の波を絞る（例 1,2,3,4）。省けば全部")
     ap.add_argument("--controls", action="store_true")
     a = ap.parse_args()
     if a.controls:
@@ -112,11 +113,12 @@ def main():
         return
     plan = C.read_json(a.plan)
     store = Path(a.store)
-    runs = [r["run"] for r in plan["runs"]]
+    waves = sorted(int(w) for w in a.waves.split(",")) if a.waves else None
+    runs = [r["run"] for r in plan["runs"] if waves is None or r["wave"] in waves]
     recs = {r: run_record(r, store) for r in runs}
     C.write_json(a.out, {"task_id": C.TASK_ID, "rule": "val の overall mAP が最良（学習前を含む）。同点（小数第四位までの丸め）は早い方",
                          "plan": str(Path(a.plan).resolve().relative_to(C.ROOT)) if Path(a.plan).resolve().is_relative_to(C.ROOT) else a.plan,
-                         "runs": recs})
+                         **({"waves": waves} if waves else {}), "runs": recs})
     for r, v in recs.items():
         if v.get("diverged"):
             print(r, "diverged")
