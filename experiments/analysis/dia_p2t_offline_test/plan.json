@@ -100,6 +100,98 @@
    "seed": 456,
    "wave": 3,
    "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed123_ep8",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed123_ep8",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 123,
+   "epochs": 8,
+   "wave": 5,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed123_ep8",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "wave": 5,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed456_ep8",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 456,
+   "epochs": 8,
+   "wave": 5,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed456_ep8",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 456,
+   "epochs": 8,
+   "wave": 5,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed456_ep8",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 456,
+   "epochs": 8,
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed456_ep8_dup",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 456,
+   "epochs": 8,
+   "mode": "dup",
+   "role": "companion",
+   "wave": 6,
+   "gpu": 0
   }
  ],
  "waves": [
@@ -132,8 +224,62 @@
     "dia_P2L_pred_CF_seed456",
     "dia_P2L_shuffle_seed456"
    ]
+  },
+  {
+   "wave": 4,
+   "seed": [
+    42,
+    123
+   ],
+   "runs": [
+    "dia_P2L_pred_noCF_seed42_ep8",
+    "dia_P2L_pred_CF_seed42_ep8",
+    "dia_P2L_shuffle_seed42_ep8",
+    "dia_P2L_pred_noCF_seed123_ep8"
+   ]
+  },
+  {
+   "wave": 5,
+   "seed": [
+    123,
+    456
+   ],
+   "runs": [
+    "dia_P2L_pred_CF_seed123_ep8",
+    "dia_P2L_shuffle_seed123_ep8",
+    "dia_P2L_pred_noCF_seed456_ep8",
+    "dia_P2L_pred_CF_seed456_ep8"
+   ]
+  },
+  {
+   "wave": 6,
+   "seed": [
+    456
+   ],
+   "runs": [
+    "dia_P2L_shuffle_seed456_ep8",
+    "dia_P2L_shuffle_seed456_ep8_dup"
+   ]
   }
  ],
  "omitted": [],
- "empty_arm_seeds_note": "空の腕は SPEC 2.3 節で seed 42 の一本だが、P2L の空の腕は bias が学ぶ（Task B で確かめた）ので三つの seed を回す"
+ "empty_arm_seeds_note": "空の腕は SPEC 2.3 節で seed 42 の一本だが、P2L の空の腕は bias が学ぶ（Task B で確かめた）ので三つの seed を回す",
+ "amendment_2026_12_09": {
+  "extend": true,
+  "epochs": 8,
+  "arms_extended": [
+   "pred_noCF",
+   "pred_CF",
+   "shuffle"
+  ],
+  "triggered_runs": [
+   "dia_P2L_pred_CF_seed123",
+   "dia_P2L_pred_CF_seed42",
+   "dia_P2L_pred_CF_seed456",
+   "dia_P2L_pred_noCF_seed123",
+   "dia_P2L_pred_noCF_seed42",
+   "dia_P2L_pred_noCF_seed456"
+  ],
+  "note": "延長の run は最初から 8 epoch で回す（4 epoch の重みには最適化の状態と乱数の状態が無い）。_dup は並べ方（一枚に二本）を揃えるための相方で、結果に使わない"
+ }
 }
