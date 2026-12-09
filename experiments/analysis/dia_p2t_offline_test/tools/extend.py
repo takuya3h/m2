@@ -80,7 +80,7 @@ def controls() -> dict:
 def prefix_check(sel: dict, typ: str, epochs: int) -> dict:
     rows = {}
     for n, r in sel["runs"].items():
-        if not n.startswith(f"dia_{typ}_") or not n.endswith(f"_ep{epochs}") and not n.endswith(f"_ep{epochs}_dup"):
+        if not n.startswith(f"dia_{typ}_") or not (n.endswith(f"_ep{epochs}") or n.endswith(f"_ep{epochs}_dup")):
             continue
         base = n.split(f"_ep{epochs}")[0]
         ref = sel["runs"].get(n[:-4]) if n.endswith("_dup") else sel["runs"].get(base)
@@ -91,7 +91,8 @@ def prefix_check(sel: dict, typ: str, epochs: int) -> dict:
         a = [c["mAP"] for c in r["candidates"][:k]]
         b = [c["mAP"] for c in ref["candidates"][:k]]
         rows[n] = {"reference": ref["run"], "epochs_compared": [c["epoch"] for c in r["candidates"][:k]],
-                   "equal": a == b, "max_abs_diff": max(abs(x - y) for x, y in zip(a, b)), "ok": a == b}
+                   "equal": a == b, "max_abs_diff": max(abs(x - y) for x, y in zip(a, b)),
+                   "equal_rounded": [round(x, C.ROUND) for x in a] == [round(y, C.ROUND) for y in b], "ok": a == b}
     return {"rows": rows, "all_equal": all(v["ok"] for v in rows.values()), "n": len(rows)}
 
 

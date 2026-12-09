@@ -133,6 +133,7 @@ def extension(dest: Path, typ: str, sel: dict, sc: dict) -> dict | None:
     return {"decision": {k: v for k, v in d.items() if k != "runs"}, "rows": rows,
             "prefix_check": pre and {k: v for k, v in pre.items() if k != "rows"},
             "companions": {n: pre["rows"][n] for n in pre["rows"] if n.endswith("_dup")} if pre else {},
+            "prefix_rows": pre["rows"] if pre else {},
             "test_4ep_mean": {a: arm_stats(sc["test"], typ, a, "AP", C.run_name) for a in C.ARMS}}
 
 
@@ -264,7 +265,11 @@ def report(agg: dict, typ: str) -> str:
           f"（判定した run {dd['n_runs_judged']} 本）")
         pc = ext.get("prefix_check")
         w(f"- 延長の run は最初から回した。最初の 4 epoch（学習前を含む）の val が元の 4 epoch の run と一致: "
-          f"{pc['all_equal'] if pc else 'UNKNOWN'}（{pc['n'] if pc else 0} 本、相方を含む）")
+          f"{pc['all_equal'] if pc else 'UNKNOWN'}（{pc['n'] if pc else 0} 本、相方を含む。浮動小数の完全一致で判定）")
+        if pc and not pc["all_equal"]:
+            for n, r in ext["prefix_rows"].items():
+                if not r["ok"]:
+                    w(f"  - {n}: 基準 {r['reference']}、最大の差 {r['max_abs_diff']:.2e}、小数第四位までの丸めで一致 = {r['equal_rounded']}")
         for n, r in ext["companions"].items():
             w(f"- 相方 {n}（並べ方を一枚に二本に揃えるため。結果に使わない）: 元と全 epoch の val が一致 = {r['ok']}")
         w("\n| 腕 | seed | 延ばした | 4 epoch で選んだ epoch | 4 epoch の val | 4 epoch の引き金 | 主の選んだ epoch | 主の val | "
