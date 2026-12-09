@@ -1,0 +1,203 @@
+{
+  "edge_low_adds_0.1": {
+    "values": {
+      "0.333": 0.74,
+      "1": 0.73,
+      "3": 0.72,
+      "10": 0.71,
+      "30": 0.7
+    },
+    "expected": [
+      "外側を足す",
+      "0.1"
+    ],
+    "got": {
+      "status": "外側を足す",
+      "chosen_first": "0.333",
+      "extra": "0.1"
+    },
+    "ok": true
+  },
+  "edge_high_adds_100": {
+    "values": {
+      "0.333": 0.7,
+      "1": 0.71,
+      "3": 0.72,
+      "10": 0.73,
+      "30": 0.74
+    },
+    "expected": [
+      "外側を足す",
+      "100"
+    ],
+    "got": {
+      "status": "外側を足す",
+      "chosen_first": "30",
+      "extra": "100"
+    },
+    "ok": true
+  },
+  "middle_no_extra": {
+    "values": {
+      "0.333": 0.7,
+      "1": 0.71,
+      "3": 0.74,
+      "10": 0.73,
+      "30": 0.72
+    },
+    "expected": [
+      "決定",
+      "3"
+    ],
+    "got": {
+      "status": "決定",
+      "chosen_first": "3",
+      "extra": null,
+      "chosen": "3",
+      "extra_chosen": false
+    },
+    "ok": true
+  },
+  "tie_prefers_1x": {
+    "values": {
+      "0.333": 0.7,
+      "1": 0.73001,
+      "3": 0.73004,
+      "10": 0.72,
+      "30": 0.71
+    },
+    "expected": [
+      "決定",
+      "1"
+    ],
+    "got": {
+      "status": "決定",
+      "chosen_first": "1",
+      "extra": null,
+      "chosen": "1",
+      "extra_chosen": false
+    },
+    "ok": true
+  },
+  "tie_third_vs_3_prefers_third": {
+    "values": {
+      "0.333": 0.73001,
+      "1": 0.72,
+      "3": 0.73004,
+      "10": 0.72,
+      "30": 0.71
+    },
+    "expected": [
+      "外側を足す",
+      "0.1"
+    ],
+    "got": {
+      "status": "外側を足す",
+      "chosen_first": "0.333",
+      "extra": "0.1"
+    },
+    "ok": true
+  },
+  "all_init_prefers_1x": {
+    "values": {
+      "0.333": 0.7273450248398429,
+      "1": 0.7273450248398429,
+      "3": 0.7273450248398429,
+      "10": 0.7273450248398429,
+      "30": 0.7273450248398429
+    },
+    "expected": [
+      "決定",
+      "1"
+    ],
+    "got": {
+      "status": "決定",
+      "chosen_first": "1",
+      "extra": null,
+      "chosen": "1",
+      "extra_chosen": false
+    },
+    "ok": true
+  },
+  "extra_wins_marked": {
+    "values": {
+      "0.333": 0.7,
+      "1": 0.71,
+      "3": 0.72,
+      "10": 0.73,
+      "30": 0.74,
+      "100": 0.75
+    },
+    "expected": [
+      "決定",
+      "100"
+    ],
+    "got": {
+      "status": "決定",
+      "chosen_first": "30",
+      "extra": "100",
+      "chosen": "100",
+      "extra_chosen": true
+    },
+    "ok": true
+  },
+  "extra_loses": {
+    "values": {
+      "0.333": 0.7,
+      "1": 0.71,
+      "3": 0.72,
+      "10": 0.73,
+      "30": 0.74,
+      "100": 0.6
+    },
+    "expected": [
+      "決定",
+      "30"
+    ],
+    "got": {
+      "status": "決定",
+      "chosen_first": "30",
+      "extra": "100",
+      "chosen": "30",
+      "extra_chosen": false
+    },
+    "ok": true
+  },
+  "extra_ties_keeps_30": {
+    "values": {
+      "0.333": 0.7,
+      "1": 0.71,
+      "3": 0.72,
+      "10": 0.73,
+      "30": 0.74001,
+      "100": 0.74004
+    },
+    "expected": [
+      "決定",
+      "30"
+    ],
+    "got": {
+      "status": "決定",
+      "chosen_first": "30",
+      "extra": "100",
+      "chosen": "30",
+      "extra_chosen": false
+    },
+    "ok": true
+  },
+  "lr_check_true": {
+    "recorded": 0.0015,
+    "planned": 0.0015,
+    "ok": true
+  },
+  "lr_check_fake": {
+    "recorded": 0.0005,
+    "planned": 0.0015,
+    "ok": true
+  },
+  "base_film_lr": {
+    "value": 0.0005,
+    "ok": true
+  },
+  "pass": true
+}

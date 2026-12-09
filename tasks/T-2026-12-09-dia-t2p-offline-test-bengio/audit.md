@@ -264,3 +264,26 @@ P1 の test は一本も採点していない（4 epoch の値として残す te
     計画: p1_e8/plan.json（9 本、4 epoch で回さない三本を replaced_4ep_not_run に記録）。回す前に commit・push する
     並べ方: 4 epoch と同じ（RTX A6000 一枚に一つの seed の三つの腕）。seed 42（GPU0）と seed 123（GPU1）を同時に、seed 456 は seed 42 の後に GPU0
     待ち受けの道具（busi3pdnm）が exit 1 で終わったのは zsh の glob の不一致による。6 本の exit_code はすべて 0
+
+### G の修正 2（2026-12-09 17:09 JST に受け取った。spec.yaml meta.amendments の二件目）
+
+利用者の決定。P1 の界面の学習率を五水準（1/3、1、3、10、30 倍）から seed 42 の val で選ぶ。修正 1 は有効のまま。
+受け取った時点で P1 の test は一本も採点していない。修正 1 の 8 epoch の run は学習中（seed 42・123 は epoch 2〜3、seed 456 は未着手）。
+spec.yaml に足して make task-validate → OK。
+
+    基準: train_t1b.py の --film-lr の既定値 5e-4（691 行）。水準の学習率 1/3: 1.6667e-4、3: 1.5e-3、10: 5e-3、30: 1.5e-2、外側 1/10: 5e-5、100: 5e-2
+    同点の定義（判断）: T→P の select_runs.py と同じ（倍率の対数の絶対値が小さい方。1/3 と 3 が同点なら 1/3）。浮動小数でも |log(1/3)| = log 3 を確かめた
+    道具: tools/p1_lr.py（plan、run、queue、watch、levels、controls）。包む道具 tools/run_arm_lr.sh（run_arm_e8.sh との差は、説明の行、
+      DIA_FILM_LR を必ず受け取る行、args.txt に film_lr を書く行、train_t1b.py に --film-lr を渡す行の四つ）。
+      走っている run_arm_e8.sh は書き換えない（bash は走りながらファイルを読むため）
+    対照（p1_lr/controls.json）: 端が最良 → 外側を足す（1/3 → 1/10、30 → 100）、途中が最良 → 足さない、同点 → 1 倍、
+      1/3 と 3 の同点 → 1/3（端なので外側を足す）、全部が学習前の値 → 1 倍、足した水準が勝つ → 採って印、負ける・同点 → 元の端。
+      学習率の検査は計画の値で一致、違う値の作り物で不一致。12 件とも期待どおり（一件は対照の期待値の誤りを直した）
+    発散の見分け: train_t1b.py は損失が数でなくなると「[t1b] loss not finite, stop」を出して exit 1 する。その run を「発散」と数え、
+      水準の値を同じ腕・seed の学習前の値（1 倍の run の epoch −1）にする
+    置き場（判断）: 水準ごとに $O/p1_lr/m<倍率>/runs/<正準の名前>。1 倍は $O/p1_e8 をそのまま使う
+    並べ方: 1 倍の 8 epoch の run と同じ（RTX A6000 一枚に同時に三本）。一つの水準の三つの腕を一つの GPU に載せる
+    順序（判断）: 30 倍 → 1/3 → 3 → 10 倍（30 倍を先にして発散の有無を早く知る）。待ち行列（p1_lr.py queue）が空いた GPU から回す。
+      GPU1 は 1 倍の seed 123 の後、GPU0 は 1 倍の seed 456 の後（修正 1 の順序は変えない）。GPU が二回続けて空き（60 秒おき）、
+      計画が commit・push 済みのときだけ始める
+    見張り: 10 分ごとの見張りを p1_lr.py watch に移す（1 倍と探索の全部の run。発散は異常と分けて知らせる）
