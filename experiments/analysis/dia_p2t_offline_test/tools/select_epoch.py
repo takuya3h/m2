@@ -41,8 +41,21 @@ def trigger(sel: dict, ndigits: int = C.ROUND) -> bool:
     return sel["epoch"] != -1 and round(last["mAP"], ndigits) == round(sel["mAP"], ndigits)
 
 
+def diverged(out: Path) -> bool:
+    """損失が数でなくなって止まった run（train_t1b.py が "[t1b] loss not finite, stop" を出して exit 1）。"""
+    log = out / "train.log"
+    return (not (out / "work/t1b_result.json").exists() and log.exists()
+            and "[t1b] loss not finite, stop" in log.read_text(errors="replace"))
+
+
 def run_record(run: str, store: Path) -> dict:
     out = store / "runs" / run
+    if diverged(out):
+        # 契約の修正 2 の (7): その水準の値は学習前の値（lr_select.py が同じ腕と seed の 1 倍の run の学習前の値を入れる）
+        return {"run": run, "diverged": True, "exit_code": (out / "exit_code.txt").read_text().strip(),
+                "epoch": -1, "mAP": None, "chosen_is_init": True, "trigger": False, "candidates": [],
+                "each_epoch_ckpts": sorted(p.name for p in (out / "ckpt").glob("epoch*.pth")),
+                "note": "損失が発散して止まった。値は学習前の値とする（契約の修正 2 の (7)）"}
     res = C.read_json(out / "work/t1b_result.json")
     sel = choose([{"epoch": e["epoch"], "mAP": e["mAP"]} for e in res["per_epoch_eval"]])
     e = sel["epoch"]
@@ -105,6 +118,9 @@ def main():
                          "plan": str(Path(a.plan).resolve().relative_to(C.ROOT)) if Path(a.plan).resolve().is_relative_to(C.ROOT) else a.plan,
                          "runs": recs})
     for r, v in recs.items():
+        if v.get("diverged"):
+            print(r, "diverged")
+            continue
         print(r, "epoch", v["epoch"], f"{v['mAP']:.4f}", "init" if v["chosen_is_init"] else "", "frozen_ok", v["frozen_unchanged"])
 
 

@@ -1,0 +1,79 @@
+{
+ "edge_high_adds_outer": {
+  "got": [
+   "add_outer",
+   "x100"
+  ],
+  "ok": true
+ },
+ "edge_low_adds_outer": {
+  "got": [
+   "add_outer",
+   "d10"
+  ],
+  "ok": true
+ },
+ "tie_goes_nearer_x1": {
+  "got": [
+   "chosen",
+   "x3"
+  ],
+  "ok": true
+ },
+ "tie_with_x1_keeps_x1": {
+  "got": [
+   "chosen",
+   "x1"
+  ],
+  "ok": true
+ },
+ "equidistant_tie_is_ambiguous": {
+  "got": "ambiguous",
+  "ok": true
+ },
+ "outer_chosen_marked": {
+  "got": [
+   "chosen",
+   "x100",
+   true
+  ],
+  "ok": true
+ },
+ "outer_not_chosen_no_second_add": {
+  "got": [
+   "chosen",
+   "x30",
+   false
+  ],
+  "ok": true
+ },
+ "diverged_takes_init": {
+  "got": [
+   "chosen",
+   0.72734,
+   "x3"
+  ],
+  "ok": true
+ },
+ "missing_level_incomplete": {
+  "got": [
+   "incomplete",
+   [
+    "x10"
+   ]
+  ],
+  "ok": true
+ },
+ "lr_record_matches_plan": {
+  "got": true,
+  "ok": true
+ },
+ "lr_record_differs_fails": {
+  "got": [
+   false,
+   false
+  ],
+  "ok": true
+ },
+ "pass": true
+}

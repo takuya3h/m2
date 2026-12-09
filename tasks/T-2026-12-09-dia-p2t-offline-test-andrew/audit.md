@@ -139,3 +139,22 @@
 - 延長の第 1 回（波 4、12:17 JST 起動、一枚に二本）は、前のセッションが終わった 15:34 JST ごろに run_plan.py と 4 本の学習ごと止まった（Bash の裏の実行がセッションと一緒に終わった）。4 本とも epoch 5 まで（ckpt は epoch -1〜5）で、exit_code は無い。最適化の状態が無いので続けられない。出力は消さずに `runs/<run>.killed-1534` へ移した。epoch 0〜3 の val は小数第四位まで元の 4 epoch の run と同じだった（監視の表示）
 - 利用者の決定（15:3x JST）: VRAM に余裕があるなら並行して早く終える → 一枚に五本で一度に回す（AskUserQuestion の回答）。延長の 9 本と相方 1 本（入れ替え seed 456 の _dup）を波 4 の一つにまとめ、GPU0 と GPU1 に五本ずつ（plan.py extend --per-gpu 5）。空の腕（4 epoch、一枚に二本）とは並べ方が違う。並べ方が値を動かしたかは extend.py prefix（最初の 4 epoch の val が元の run と全桁で一致するか）で確かめる
 - 再発の防止: 学習は setsid nohup でセッションから切り離して起動する。利用者の指示で、落ちていないかを 10 分ごとに監視する
+
+### gpu-acquire（2026-12-09 16:00:27 JST、道具が追記）
+
+```
+[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-09 16:00:27 JST 〜 2026-12-09 16:00:27 JST、判定 1 回）
+[gpu-acquire] 埋めていたもの: なし
+[gpu-acquire] 止めた常駐: なし
+```
+
+## 契約の修正 2（2026-12-09、interface の学習率の探索）を受け取った後
+
+- 17:0x JST に受け取った。spec.yaml の meta.amendments に二件目として書き、`make task-validate` → OK（0 failed）。受け取った時点で、修正 1 の延長の 10 本（一枚に五本、16:00 起動）は epoch 0 の途中。止めずに 1 倍の 8 epoch の run として使う
+- 基準の学習率: interface の重み（名前に phase を含む 135 個。P2L は phase_iface.weight と bias）は train_t1b.py の `--film-lr` の群で学ぶ（third_party/Relation-DETR/optimizer/param_dict.py の finetune_t1b）。既定値 5e-4 を run_arm.sh は渡していないので、5e-4 が 1 倍。weight decay 1e-4 と勾配の上限 0.1 は全群共通で変えない
+- 水準の値（common.LR_VALUE、--film-lr にそのまま渡す文字列）: d10 5e-05、d3 0.00016666666666666666、x1 0.0005（渡さない）、x3 0.0015、x10 0.005、x30 0.015、x100 0.05。run 名は x1 以外で _lr<水準> を付ける（例 dia_P2L_pred_noCF_seed42_ep8_lrx3）
+- 発散の扱い: train_t1b.py は損失が数でなくなると "[t1b] loss not finite, stop" を出して exit 1 で止まり、t1b_result.json を書かない。run_plan.py は探索の run のこの止まり方を発散として記録して続け、select_epoch.py は diverged の記録を書き、lr_select.py は同じ腕と seed の 1 倍の run の学習前の値をその水準の値にする（修正 2 の (7)）。plan.py diff は発散の記録を完了に数える
+- 1 倍からの距離も同じ同点（1/3 と 3、1/10 と 10 など。|log 倍率| が等しい）は、契約の「1 倍に近い方」で決まらないので、lr_select.py は ambiguous として止め、利用者に諮る
+- 起動の道具（run_arm.sh）は 10 本の bash が実行中だったので、直した版を別のファイルに書き mv で経路だけ差し替えた（経路の実体 47732136 → 47732580）。走っている 10 本は元の実体（sha256 ac02cd5b…、読む位置 5873）のまま。学習を起こさない写し（train_t1b.py の行を echo に替えたもの）で、x1・d3・x3 の run 名と --film-lr の値、知らない水準で止まることを確かめた
+- 対照: `lr_select.py --controls` の 11 件（端が最良で外側を足す（上下）、同点は 1 倍に近い方、1 倍との同点は 1 倍、距離も同じ同点は ambiguous、足した外側が採られたら印、外側が採られなければ二度目は足さない、発散は学習前の値、水準の欠けは incomplete、学習率の記録が計画と一致、違う値の作り物で不一致）が全て期待どおり（b_lr_controls.json）
+- 計画: 波 5（seed 42 の探索 10 本: 交差適合なし・ありの d3 x3 x10 x30 と入れ替えの d3 x3。一枚に五本）を plan.json に足した。並べ方は 1 倍の 8 epoch の run（波 4、一枚に五本）と同じ（修正 2 の (9)）。残りの固定の run（入れ替えの x10 x30、空の d3 x3 x10 x30、空の 1 倍の 8 epoch を三つの seed）と条件つきの run は、波 5 の後に足す

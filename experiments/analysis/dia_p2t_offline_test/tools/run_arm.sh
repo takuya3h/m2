@@ -24,6 +24,9 @@
 #   DIA_TASK_ID  config.yaml に書く task_id（既定 本契約）
 #   DIA_DIM      信号の次元（既定 8。9 は過去の九次元の信号で対照を取るときだけ）
 #   DIA_EPOCHS   学習の長さ（既定 4。契約の修正 2026-12-09 の延長は 8。4 以外は run 名に _ep<長さ> を付ける）
+#   DIA_LR       interface の学習率の水準（契約の修正 2。既定 x1 = train_t1b.py の --film-lr の既定値 5e-4。
+#                d10 d3 x3 x10 x30 x100 は 1/10 1/3 3 10 30 100 倍。x1 以外は run 名に _lr<水準> を付け、--film-lr を渡す。
+#                値は common.py の LR_VALUE と同じ文字列。lr_select.py check-lr が config.yaml の film_lr と計画の値を照合する）
 set -euo pipefail
 TYPE="$1"; ARM="$2"; SEED="$3"; MODE="${4:-}"
 TOOLS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -34,6 +37,17 @@ DET=${DIA_DET_CKPT:-$BODY/experiments/baselines/stage1_dtower_r2/dcoco_foldA_see
 TASK=${DIA_TASK_ID:-T-2026-12-09-dia-p2t-offline-test-andrew}
 DIM=${DIA_DIM:-8}
 EPOCHS=${DIA_EPOCHS:-4}
+LR=${DIA_LR:-x1}
+case "$LR" in
+  x1)   FILM_LR="" ;;
+  d10)  FILM_LR=5e-05 ;;
+  d3)   FILM_LR=0.00016666666666666666 ;;
+  x3)   FILM_LR=0.0015 ;;
+  x10)  FILM_LR=0.005 ;;
+  x30)  FILM_LR=0.015 ;;
+  x100) FILM_LR=0.05 ;;
+  *) echo "学習率の水準が不明: $LR" >&2; exit 2 ;;
+esac
 
 case "$TYPE" in
   P2L) IFACE=clsbias_lin ;;
@@ -59,11 +73,13 @@ fi
 
 EPSUF=""; [ "$EPOCHS" = 4 ] || EPSUF="_ep$EPOCHS"
 case "$MODE" in ""|smoke|dup) ;; *) echo "mode が不明: $MODE" >&2; exit 2 ;; esac
-RUN="dia_${TYPE}_${ARM}_seed${SEED}${EPSUF}${MODE:+_$MODE}"
+LRSUF=""; [ "$LR" = x1 ] || LRSUF="_lr$LR"
+RUN="dia_${TYPE}_${ARM}_seed${SEED}${EPSUF}${LRSUF}${MODE:+_$MODE}"
 OUT=$STORE/runs/$RUN
 [ -e "$OUT" ] && { echo "既に在る: $OUT" >&2; exit 4; }
 EXTRA=(--epochs "$EPOCHS" --fixed-epochs --amp bf16)
 [ "$MODE" = smoke ] && EXTRA=(--epochs 1 --fixed-epochs --amp bf16 --smoke)
+[ -n "$FILM_LR" ] && EXTRA+=(--film-lr "$FILM_LR")
 
 mkdir -p "$OUT"
 cd "$BODY"
@@ -76,7 +92,7 @@ export EGO_ANN_DIR=$BODY/data/annotations/egosurgery_tool_folds/A
 export T1B_MODEL_CFG=$CFG
 export T1B_WORK_DIR=$OUT/work
 {
-  echo "type=$TYPE iface=$IFACE arm=$ARM seed=$SEED dim=$DIM epochs=$EPOCHS mode=${MODE:-full}"
+  echo "type=$TYPE iface=$IFACE arm=$ARM seed=$SEED dim=$DIM epochs=$EPOCHS lr=$LR film_lr=${FILM_LR:-default} mode=${MODE:-full}"
   echo "signal_train=$TR"; echo "signal_val=$VA"; echo "det_ckpt=$DET"; echo "cfg=$CFG"
   echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-}"
   echo "tools_commit=$(git -C "$TOOLS" rev-parse HEAD 2>/dev/null || echo UNKNOWN)"

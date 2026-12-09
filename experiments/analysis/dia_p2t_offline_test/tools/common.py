@@ -40,6 +40,15 @@ ARMS = ("empty", "pred_noCF", "pred_CF", "shuffle")
 EPOCHS = 4
 ROUND = 4  # 同点の判定（小数第四位までの丸めが同じ）
 
+# 契約の修正 2（2026-12-09）: interface の学習率の水準。基準は train_t1b.py の --film-lr の既定値（5e-4）。
+# 値は文字列で持ち、run_arm.sh が --film-lr にそのまま渡す（float にしたとき計画の値と一致させるため）。
+LR_BASE = 5e-4
+LR_MULT = {"d10": 1 / 10, "d3": 1 / 3, "x1": 1.0, "x3": 3.0, "x10": 10.0, "x30": 30.0, "x100": 100.0}
+LR_VALUE = {k: repr(LR_BASE * m) if k != "x1" else repr(LR_BASE) for k, m in LR_MULT.items()}
+LR_MAIN = ("d3", "x1", "x3", "x10", "x30")  # 五水準。端は d3 と x30
+LR_OUTER = {"d3": "d10", "x30": "x100"}      # 端が採られたときに一度だけ足す外側
+LR_EPOCHS = 8
+
 
 def sha256(path) -> str:
     h = hashlib.sha256()
@@ -73,13 +82,23 @@ def video_of(name) -> str:
     return Path(str(name)).stem.split("_")[0]
 
 
-def run_name(typ: str, arm: str, seed: int, epochs: int = EPOCHS) -> str:
-    """4 epoch の run は従来の名前。延長の run（契約の修正 2026-12-09）は _ep<epochs> を付ける。"""
-    return f"dia_{typ}_{arm}_seed{seed}" + ("" if epochs == EPOCHS else f"_ep{epochs}")
+def run_name(typ: str, arm: str, seed: int, epochs: int = EPOCHS, lr: str = "x1") -> str:
+    """4 epoch の run は従来の名前。延長の run（契約の修正 2026-12-09）は _ep<epochs> を付ける。
+    学習率の水準（契約の修正 2）は 1 倍（x1）以外で _lr<水準> を付ける（例 _ep8_lrx3、_ep8_lrd3）。"""
+    assert lr in LR_MULT, lr
+    return (f"dia_{typ}_{arm}_seed{seed}" + ("" if epochs == EPOCHS else f"_ep{epochs}")
+            + ("" if lr == "x1" else f"_lr{lr}"))
 
 
 def primary_name(typ: str, arm: str, seed: int, dest: Path | None = None) -> str:
-    """報告の主にする run の名前。延長の判定（<dest>/extend_decision.json）が型を延ばしていれば、延ばした腕は延長の run。"""
+    """報告の主にする run の名前。
+    学習率の選定（<dest>/lr_selection.json、契約の修正 2）がその腕の水準を採っていれば、その水準の 8 epoch の run。
+    そうでなく延長の判定（<dest>/extend_decision.json）が型を延ばしていれば、延ばした腕は延長の run。"""
+    q = Path(dest or DEST) / "lr_selection.json"
+    if q.exists():
+        a = read_json(q)["types"].get(typ, {}).get("arms", {}).get(arm)
+        if a and a.get("chosen"):
+            return run_name(typ, arm, seed, LR_EPOCHS, a["chosen"])
     p = Path(dest or DEST) / "extend_decision.json"
     if p.exists():
         t = read_json(p)["types"].get(typ)
