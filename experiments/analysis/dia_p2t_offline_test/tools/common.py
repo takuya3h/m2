@@ -73,8 +73,19 @@ def video_of(name) -> str:
     return Path(str(name)).stem.split("_")[0]
 
 
-def run_name(typ: str, arm: str, seed: int) -> str:
-    return f"dia_{typ}_{arm}_seed{seed}"
+def run_name(typ: str, arm: str, seed: int, epochs: int = EPOCHS) -> str:
+    """4 epoch の run は従来の名前。延長の run（契約の修正 2026-12-09）は _ep<epochs> を付ける。"""
+    return f"dia_{typ}_{arm}_seed{seed}" + ("" if epochs == EPOCHS else f"_ep{epochs}")
+
+
+def primary_name(typ: str, arm: str, seed: int, dest: Path | None = None) -> str:
+    """報告の主にする run の名前。延長の判定（<dest>/extend_decision.json）が型を延ばしていれば、延ばした腕は延長の run。"""
+    p = Path(dest or DEST) / "extend_decision.json"
+    if p.exists():
+        t = read_json(p)["types"].get(typ)
+        if t and t["extend"] and arm in t["arms_extended"]:
+            return run_name(typ, arm, seed, t["epochs"])
+    return run_name(typ, arm, seed)
 
 
 def git(*args, cwd=ROOT) -> str:

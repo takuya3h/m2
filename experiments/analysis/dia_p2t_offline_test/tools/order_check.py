@@ -3,6 +3,7 @@
 i: 選定の記録の commit が、最初の test の採点より前（commit の時刻 < 採点の時刻、かつ commit が採点の時の HEAD の祖先）。
    test の採点は構成と seed ごとに一度（scores/test の一つの名前に一つ、test_preds の数と一致）
 j: w の記録の commit が、予測の腕の test の採点より前（同じ二つの条件）
+i・j は主の run（C.primary_name）の採点で確かめる。契約の修正（2026-12-09）の前に採点した 4 epoch の値は not_primary に並べる。
 
     .venv/bin/python .../order_check.py            # 実物の記録を検査して order_check.json を書く
     .venv/bin/python .../order_check.py --controls # 作り物の記録で、順序を逆にすると落ちることを示す
@@ -84,13 +85,21 @@ def main():
         C.write_json(Path(a.dest) / "b_order_controls.json", out)
         print({k: (v if isinstance(v, bool) else (v["i_ok"], v["j_ok"])) for k, v in out.items()})
         return
-    scores = [C.read_json(p) for p in sorted((Path(a.dest) / "scores/test").glob("*.json"))]
-    out = check(scores)
+    dest = Path(a.dest)
+    scores = [C.read_json(p) for p in sorted((dest / "scores/test").glob("*.json"))]
+    primary = {"plain"} | {C.primary_name(typ, x, s, dest) for typ in C.TYPES for x in C.ARMS for s in C.SEEDS}
+    main_scores = [s for s in scores if s["name"] in primary]
+    out = check(main_scores)
+    out["not_primary"] = [{"name": s["name"], "started_at": s["started_at"], "scored_at": s["scored_at"],
+                           "order_override": s.get("order_override"), "selection_commit": (s.get("selection") or {}).get("commit"),
+                           "note": "主ではない採点（契約の修正 2026-12-09 の前に採点した 4 epoch の値）"}
+                          for s in scores if s["name"] not in primary]
     preds = sorted(p.name for p in (Path(a.store) / "test_preds").glob("*.json.gz"))
     out["test_preds_files"] = len(preds)
     out["test_preds_match_scores"] = sorted(f"{s['name']}.json.gz" for s in scores) == preds
     C.write_json(Path(a.dest) / "order_check.json", out)
-    print({k: out[k] for k in ("n_scores", "each_once", "i_ok", "j_ok", "test_preds_match_scores", "first_test_scored_at")})
+    print({k: out[k] for k in ("n_scores", "each_once", "i_ok", "j_ok", "test_preds_match_scores", "first_test_scored_at")},
+          "not_primary", len(out["not_primary"]))
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@
 #     腕:   empty（--zero-ctx）、pred_noCF、pred_CF、shuffle
 #     seed: interface の seed。送り手の工程塔の seed と同じ番号の信号を使う
 #     smoke を付けると 1 epoch・6 step・val 20 枚の試走（run 名に _smoke）
+#     dup を付けると同じ設定をもう一本（run 名に _dup）。並べ方を揃えるための相方で、結果には使わない
 #   GPU は CUDA_VISIBLE_DEVICES で渡す。
 #
 # 学習設定は過去の測定（scripts/stage2pilot/run_pd_fix.sh）と同じ: 4 epoch を止めずに学ぶ（--fixed-epochs。学習率は一定）、
@@ -22,6 +23,7 @@
 #   DIA_DET_CKPT 検出塔の重み（既定 $DIA_BODY/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth）
 #   DIA_TASK_ID  config.yaml に書く task_id（既定 本契約）
 #   DIA_DIM      信号の次元（既定 8。9 は過去の九次元の信号で対照を取るときだけ）
+#   DIA_EPOCHS   学習の長さ（既定 4。契約の修正 2026-12-09 の延長は 8。4 以外は run 名に _ep<長さ> を付ける）
 set -euo pipefail
 TYPE="$1"; ARM="$2"; SEED="$3"; MODE="${4:-}"
 TOOLS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -31,7 +33,7 @@ SIG=${DIA_SIG_DIR:-$STORE/signals}/seed$SEED
 DET=${DIA_DET_CKPT:-$BODY/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth}
 TASK=${DIA_TASK_ID:-T-2026-12-09-dia-p2t-offline-test-andrew}
 DIM=${DIA_DIM:-8}
-EPOCHS=4
+EPOCHS=${DIA_EPOCHS:-4}
 
 case "$TYPE" in
   P2L) IFACE=clsbias_lin ;;
@@ -55,7 +57,9 @@ else
 fi
 [ -f "$CFG" ] || { echo "設定が無い: $CFG" >&2; exit 3; }
 
-RUN="dia_${TYPE}_${ARM}_seed${SEED}${MODE:+_$MODE}"
+EPSUF=""; [ "$EPOCHS" = 4 ] || EPSUF="_ep$EPOCHS"
+case "$MODE" in ""|smoke|dup) ;; *) echo "mode が不明: $MODE" >&2; exit 2 ;; esac
+RUN="dia_${TYPE}_${ARM}_seed${SEED}${EPSUF}${MODE:+_$MODE}"
 OUT=$STORE/runs/$RUN
 [ -e "$OUT" ] && { echo "既に在る: $OUT" >&2; exit 4; }
 EXTRA=(--epochs "$EPOCHS" --fixed-epochs --amp bf16)
@@ -72,7 +76,7 @@ export EGO_ANN_DIR=$BODY/data/annotations/egosurgery_tool_folds/A
 export T1B_MODEL_CFG=$CFG
 export T1B_WORK_DIR=$OUT/work
 {
-  echo "type=$TYPE iface=$IFACE arm=$ARM seed=$SEED dim=$DIM mode=${MODE:-full}"
+  echo "type=$TYPE iface=$IFACE arm=$ARM seed=$SEED dim=$DIM epochs=$EPOCHS mode=${MODE:-full}"
   echo "signal_train=$TR"; echo "signal_val=$VA"; echo "det_ckpt=$DET"; echo "cfg=$CFG"
   echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-}"
   echo "tools_commit=$(git -C "$TOOLS" rev-parse HEAD 2>/dev/null || echo UNKNOWN)"

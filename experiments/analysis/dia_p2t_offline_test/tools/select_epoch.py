@@ -35,6 +35,12 @@ def choose(per_epoch: list[dict], ndigits: int = C.ROUND) -> dict:
             "candidates": [{"epoch": r["epoch"], "mAP": r["mAP"]} for r in rows]}
 
 
+def trigger(sel: dict, ndigits: int = C.ROUND) -> bool:
+    """契約の修正（2026-12-09）の引き金: 選んだ候補が学習前でなく、最後の epoch の val が選んだ候補と丸めで同じ。"""
+    last = max(sel["candidates"], key=lambda r: r["epoch"])
+    return sel["epoch"] != -1 and round(last["mAP"], ndigits) == round(sel["mAP"], ndigits)
+
+
 def run_record(run: str, store: Path) -> dict:
     out = store / "runs" / run
     res = C.read_json(out / "work/t1b_result.json")
@@ -48,7 +54,7 @@ def run_record(run: str, store: Path) -> dict:
     assert st["epoch"] == e, (st["epoch"], e)
     return {"run": run, "seed": res["seed"], "zero_ctx": bool(res.get("zero_ctx")), "epochs": res["epochs"],
             "exit_code": (out / "exit_code.txt").read_text().strip(), **sel,
-            "chosen_is_init": e == -1, "iface_ckpt": str(ck), "iface_ckpt_sha256": C.sha256(ck),
+            "chosen_is_init": e == -1, "trigger": trigger(sel), "iface_ckpt": str(ck), "iface_ckpt_sha256": C.sha256(ck),
             "iface_keys": sorted(st["model"]), "val_preds": str(pv), "val_preds_sha256": C.sha256(pv),
             "each_epoch_ckpts": each,
             "frozen_unchanged": res["frozen_digest_before"] == res["frozen_digest_after"],

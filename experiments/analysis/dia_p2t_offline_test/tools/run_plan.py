@@ -38,8 +38,9 @@ def main():
         rows = [r for r in plan["runs"] if r["wave"] == w["wave"]]
         procs = []
         for r in rows:
-            env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(r["gpu"]))
-            p = subprocess.Popen(["bash", str(tool), r["type"], r["arm"], str(r["seed"])], env=env,
+            env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(r["gpu"]), DIA_EPOCHS=str(r.get("epochs", C.EPOCHS)))
+            mode = [r["mode"]] if r.get("mode") else []
+            p = subprocess.Popen(["bash", str(tool), r["type"], r["arm"], str(r["seed"])] + mode, env=env,
                                  stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
             procs.append((r, p))
             say(f"wave {w['wave']} start {r['run']} gpu {r['gpu']} pid {p.pid}")

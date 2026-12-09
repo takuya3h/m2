@@ -61,6 +61,10 @@ def guard_test(name: str, a) -> dict:
     selection = C.read_json(a.selection)
     if name not in selection["runs"]:
         raise SystemExit(f"[score] 選定の記録に {name} が無い")
+    primary = {C.primary_name(t, x, s, Path(a.dest)) for t in C.TYPES for x in C.ARMS for s in C.SEEDS}
+    if name not in primary:
+        # 契約の修正（2026-12-09）: 延長で置き換わった 4 epoch の run と、並べ方の相方（_dup）の test は採点しない
+        raise SystemExit(f"[score] {name} は主の run ではない（延長の判定 extend_decision.json）。test は採点しない")
     arm = arm_of(name)
     if arm == "empty":
         return info

@@ -2,6 +2,7 @@
 
     plan.py write [--omit <腕>:<理由> ...]   計画を plan.json に書く（回す前に置き、commit する）
     plan.py diff                               計画と完了した run（exit 0 かつ選定の記録に在る）の差を plan_diff.json に書く
+    plan.py extend                             契約の修正（2026-12-09）: extend_decision.json が延ばす腕の延長の run を計画に足す
     plan.py --controls                         記録を一件外した写しで差が一件になることを示す
 
 並べ方: 一枚の GPU（RTX A6000）に同時に二本。三つの波で、波ごとに一つの seed の四つの腕を GPU0 と GPU1 に二本ずつ載せる。
@@ -37,6 +38,31 @@ def make_plan(omit: dict[str, str]) -> dict:
             "empty_arm_seeds_note": "空の腕は SPEC 2.3 節で seed 42 の一本だが、P2L の空の腕は bias が学ぶ（Task B で確かめた）ので三つの seed を回す"}
 
 
+def extend_plan(plan: dict, decision: dict, gpus: int = 2, per_gpu: int = 2) -> dict:
+    """契約の修正（2026-12-09）: 延ばす型の学ぶ腕の全部を延長の run として計画に足す。並べ方は一枚に二本のまま。
+    最後の波が一枚に二本に満たないときは、同じ設定の相方（mode dup。結果に使わない）を同じ GPU に載せて本数を揃える。"""
+    t = decision["types"][TYPE]
+    if not t["extend"]:
+        return plan
+    rows = [{"run": C.run_name(TYPE, a, s, t["epochs"]), "type": TYPE, "arm": a, "seed": s, "epochs": t["epochs"]}
+            for s in C.SEEDS for a in t["arms_extended"]]
+    w0, slots = max(w["wave"] for w in plan["waves"]), gpus * per_gpu
+    runs, waves = list(plan["runs"]), list(plan["waves"])
+    for i in range(0, len(rows), slots):
+        chunk, wave = rows[i:i + slots], w0 + 1 + i // slots
+        if len(chunk) % per_gpu:
+            last = chunk[-1]
+            chunk = chunk + [{**last, "run": last["run"] + "_dup", "mode": "dup", "role": "companion"}]
+        for j, r in enumerate(chunk):
+            runs.append({**r, "wave": wave, "gpu": j // per_gpu})
+        waves.append({"wave": wave, "seed": sorted({r["seed"] for r in chunk}), "runs": [r["run"] for r in chunk]})
+    return {**plan, "runs": runs, "waves": waves,
+            "amendment_2026_12_09": {"extend": True, "epochs": t["epochs"], "arms_extended": t["arms_extended"],
+                                     "triggered_runs": t["triggered_runs"],
+                                     "note": "延長の run は最初から 8 epoch で回す（4 epoch の重みには最適化の状態と乱数の状態が無い）。"
+                                             "_dup は並べ方（一枚に二本）を揃えるための相方で、結果に使わない"}}
+
+
 def diff(plan: dict, completed: set[str]) -> dict:
     planned = {r["run"] for r in plan["runs"]}
     return {"planned": len(planned), "completed": len(completed & planned), "planned_not_completed": sorted(planned - completed),
@@ -55,7 +81,7 @@ def completed_runs(store: Path, selection: Path) -> set[str]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", nargs="?", choices=("write", "diff"))
+    ap.add_argument("cmd", nargs="?", choices=("write", "diff", "extend"))
     ap.add_argument("--omit", action="append", default=[])
     ap.add_argument("--controls", action="store_true")
     a = ap.parse_args()
@@ -68,6 +94,12 @@ def main():
                "pass": full["empty"] and len(one_less["planned_not_completed"]) == 1 and not one_less["empty"]}
         C.write_json(C.DEST / "b_plan_controls.json", out)
         print(out["pass"], one_less["planned_not_completed"])
+        return
+    if a.cmd == "extend":
+        plan = extend_plan(C.read_json(C.DEST / "plan.json"), C.read_json(C.DEST / "extend_decision.json"))
+        C.write_json(C.DEST / "plan.json", plan)
+        for w in plan["waves"]:
+            print(w)
         return
     if a.cmd == "write":
         omit = dict(o.split(":", 1) for o in a.omit)

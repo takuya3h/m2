@@ -1,6 +1,7 @@
 """集計と REPORT.md（非公式 T-2026-12-09-dia-p2t-offline-test-andrew、Task E）。値は記録から道具で書き、手で写さない。
 
-読むもの: plan.json、selection.json、scores/{val,test}/*.json、w.json、order_check.json、plan_diff.json
+読むもの: plan.json、selection.json、scores/{val,test}/*.json、w.json、order_check.json、plan_diff.json、
+          extend_decision.json と extend_prefix_check.json（契約の修正 2026-12-09。在れば延ばした腕は延長の run を主にする）
 書くもの: aggregate.json、REPORT.md（--type P1 --w-from empty で対の契約の P1 も同じ様式で出せる。表の様式はこのファイルが定める）
 
 読み方の規則（SPEC 6 節。結果の前に書いた）:
@@ -38,8 +39,10 @@ def load_scores(dest: Path, split: str) -> dict:
     return {p.stem: C.read_json(p) for p in sorted((dest / "scores" / split).glob("*.json"))}
 
 
-def arm_stats(scores: dict, typ: str, arm: str, key: str) -> dict:
-    vals = {s: scores[n]["metrics"][key] for s in C.SEEDS if (n := C.run_name(typ, arm, s)) in scores
+def arm_stats(scores: dict, typ: str, arm: str, key: str, name=None) -> dict:
+    """name(typ, arm, seed) が run の名前を返す。既定は主の run（C.primary_name。延長の判定が無ければ 4 epoch の run）。"""
+    name = name or C.primary_name
+    vals = {s: scores[n]["metrics"][key] for s in C.SEEDS if (n := name(typ, arm, s)) in scores
             and scores[n]["metrics"].get(key) is not None}
     v = list(vals.values())
     return {"by_seed": vals, "n": len(v), "mean": float(np.mean(v)) if v else None,
@@ -65,7 +68,7 @@ def build(dest: Path, typ: str, w_from: str) -> dict:
         plain = sc[sp].get("plain", {}).get("metrics")
         S = {"plain": {k: (plain[k] if plain else None) for k, _ in KEYS}, "arms": {}}
         for a in arms:
-            S["arms"][a] = {k: arm_stats(sc[sp], typ, a, k) for k, _ in KEYS}
+            S["arms"][a] = {k: arm_stats(sc[sp], typ, a, k, lambda t, x, s: C.primary_name(t, x, s, dest)) for k, _ in KEYS}
         diffs = {}
         def m(arm, k="AP", S=S):
             return S["arms"][arm][k]["mean"] if arm in S["arms"] else None
@@ -93,12 +96,44 @@ def build(dest: Path, typ: str, w_from: str) -> dict:
         agg["readings"][p] = r
     agg["selection"] = {n: {"epoch": v["epoch"], "chosen_is_init": v["chosen_is_init"],
                             "candidates": v["candidates"], "frozen_unchanged": v["frozen_unchanged"]} for n, v in sel.items()}
-    agg["n_init_chosen"] = sum(v["chosen_is_init"] for v in sel.values())
+    prim = {C.primary_name(typ, x, s, dest) for x in arms for s in C.SEEDS}
+    agg["n_primary"] = len([n for n in sel if n in prim])
+    agg["n_init_chosen"] = sum(v["chosen_is_init"] for n, v in sel.items() if n in prim)
     agg["omitted"] = plan.get("omitted", [])
+    agg["extension"] = extension(dest, typ, sel, sc)
     for f in ("order_check.json", "plan_diff.json"):
         agg[f.split(".")[0]] = C.read_json(dest / f) if (dest / f).exists() else None
     agg["secondary"] = {sp: {n: secondary_row(v["metrics"]) for n, v in sc[sp].items()} for sp in ("val", "test")}
     return agg
+
+
+def extension(dest: Path, typ: str, sel: dict, sc: dict) -> dict | None:
+    """契約の修正（2026-12-09）の報告: 延ばしたか、選んだ epoch、印、4 epoch 時点の val と延長後の val、4 epoch の test の値。"""
+    p = dest / "extend_decision.json"
+    if not p.exists():
+        return None
+    d = C.read_json(p)["types"].get(typ)
+    if d is None:
+        return None
+    pre = C.read_json(dest / "extend_prefix_check.json") if (dest / "extend_prefix_check.json").exists() else None
+    rows = []
+    for a in C.ARMS:
+        for s in C.SEEDS:
+            n4, nm = C.run_name(typ, a, s), C.primary_name(typ, a, s, dest)
+            r4, rm = sel.get(n4), sel.get(nm)
+            t4 = sc["test"].get(n4)
+            rows.append({"arm": a, "seed": s, "run_4ep": n4, "run_primary": nm, "extended": nm != n4,
+                         "epoch_4ep": r4 and r4["epoch"], "val_4ep": r4 and r4["mAP"],
+                         "trigger_4ep": r4 and r4.get("trigger"),
+                         "epoch_primary": rm and rm["epoch"], "val_primary": rm and rm["mAP"],
+                         "mark_primary": (rm and rm.get("trigger")) if nm != n4 else None,
+                         "test_4ep": t4 and t4["metrics"]["AP"], "test_4ep_started_at": t4 and t4["started_at"],
+                         "test_4ep_order_override": bool(t4 and t4.get("order_override")),
+                         "prefix_equal": (pre["rows"].get(nm, {}).get("ok") if pre and nm != n4 else None)})
+    return {"decision": {k: v for k, v in d.items() if k != "runs"}, "rows": rows,
+            "prefix_check": pre and {k: v for k, v in pre.items() if k != "rows"},
+            "companions": {n: pre["rows"][n] for n in pre["rows"] if n.endswith("_dup")} if pre else {},
+            "test_4ep_mean": {a: arm_stats(sc["test"], typ, a, "AP", C.run_name) for a in C.ARMS}}
 
 
 def secondary_row(m: dict) -> dict:
@@ -212,11 +247,37 @@ def report(agg: dict, typ: str) -> str:
             w(f"| {n} | " + " | ".join(f4(r["per_class_ap"].get(c)) for c in names) + " |")
         w("")
     w("## 5. epoch の選定\n")
-    w(f"学習前が選ばれた run: {agg['n_init_chosen']} / {len(agg['selection'])}\n")
-    w("| run | 選んだ epoch | 学習前 | ep0 | ep1 | ep2 | ep3 | 凍結部の前後一致 |\n|---|---|---|---|---|---|---|---|")
+    w(f"主の run のうち学習前が選ばれた run: {agg['n_init_chosen']} / {agg['n_primary']}"
+      f"（下の表は選定の記録の全 run {len(agg['selection'])} 本。延長で置き換わった 4 epoch の run と相方を含む）\n")
+    last = max((x["epoch"] for s in agg["selection"].values() for x in s["candidates"]), default=3)
+    w("| run | 選んだ epoch | 学習前 | " + " | ".join(f"ep{e}" for e in range(0, last + 1)) + " | 凍結部の前後一致 |\n|---|---|---|"
+      + "---|" * (last + 2))
     for n, s in agg["selection"].items():
         c = {x["epoch"]: x["mAP"] for x in s["candidates"]}
-        w(f"| {n} | {s['epoch']} | " + " | ".join(f4(c.get(e)) for e in range(-1, 4)) + f" | {s['frozen_unchanged']} |")
+        w(f"| {n} | {s['epoch']} | " + " | ".join(f4(c.get(e)) for e in range(-1, last + 1)) + f" | {s['frozen_unchanged']} |")
+    ext = agg.get("extension")
+    if ext:
+        dd = ext["decision"]
+        w("\n### 5.1 学習の長さの延長（契約の修正 2026-12-09）\n")
+        w(f"- {typ}: 延ばした = {dd['extend']}、長さ {dd['epochs']} epoch、延ばした腕 {dd['arms_extended']}、"
+          f"延ばさない腕 {list(dd['arms_not_extended'])}、引き金に当たった 4 epoch の run {dd['triggered_runs']}"
+          f"（判定した run {dd['n_runs_judged']} 本）")
+        pc = ext.get("prefix_check")
+        w(f"- 延長の run は最初から回した。最初の 4 epoch（学習前を含む）の val が元の 4 epoch の run と一致: "
+          f"{pc['all_equal'] if pc else 'UNKNOWN'}（{pc['n'] if pc else 0} 本、相方を含む）")
+        for n, r in ext["companions"].items():
+            w(f"- 相方 {n}（並べ方を一枚に二本に揃えるため。結果に使わない）: 元と全 epoch の val が一致 = {r['ok']}")
+        w("\n| 腕 | seed | 延ばした | 4 epoch で選んだ epoch | 4 epoch の val | 4 epoch の引き金 | 主の選んだ epoch | 主の val | "
+          "8 epoch でも引き金（印） | 最初の 4 epoch が一致 |\n|---|---|---|---|---|---|---|---|---|---|")
+        for r in ext["rows"]:
+            w(f"| {ARM_JA[r['arm']]} | {r['seed']} | {r['extended']} | {r['epoch_4ep']} | {f4(r['val_4ep'])} | {r['trigger_4ep']} | "
+              f"{r['epoch_primary']} | {f4(r['val_primary'])} | {r['mark_primary'] if r['extended'] else '—'} | "
+              f"{r['prefix_equal'] if r['extended'] else '—'} |")
+        w("\n4 epoch の test の値（延ばした腕は修正の前に採点した値。主ではない。採点の開始の時刻と、順序の規則を外した印）:\n")
+        w("| 腕 | seed | 4 epoch の test overall mAP | 採点の開始 | 順序を外した |\n|---|---|---|---|---|")
+        for r in ext["rows"]:
+            if r["test_4ep"] is not None and r["extended"]:
+                w(f"| {ARM_JA[r['arm']]} | {r['seed']} | {f4(r['test_4ep'])} | {r['test_4ep_started_at']} | {r['test_4ep_order_override']} |")
     w("\n## 6. 予測の当たり外れ（SPEC 5 節）\n")
     w("| # | 予測 | 実測 | 規則 | 当たり |\n|---|---|---|---|---|")
     for p in predictions(agg, typ):

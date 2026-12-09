@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
 TOOL_FILES = ["common.py", "run_arm.sh", "select_epoch.py", "score.py", "metrics.py", "w_record.py", "order_check.py",
-              "signals_check.py", "plan.py", "aggregate.py", "configs/pd_clsbias_lin_d8.py", "configs/pd_film_d8.py"]
+              "signals_check.py", "plan.py", "aggregate.py", "extend.py", "run_plan.py",
+              "configs/pd_clsbias_lin_d8.py", "configs/pd_film_d8.py"]
 EXTRA = ["scripts/train_t1b.py", "scripts/stage2pilot/pd_model.py", "scripts/stage2pilot/det_metrics.py",
          "scripts/stage2pilot/pd_eval.py",
          "experiments/analysis/dtower_class_error_breakdown/tools/c_decomp.py",
@@ -38,6 +39,13 @@ USAGE = """\
    --plain、続けて --run <空の腕>。w: .venv/bin/python <tools>/w_record.py --arm empty --type P1 → w.json を commit して push。
    その後 --run <入れ替え>、--run <予測>（score.py が選定の記録と w の記録の commit と push を確かめ、無ければ採点しない）
 6. 順序の検査: order_check.py。計画との差: plan.py diff（plan.py write は P2L の計画を作るので P1 では使わず、plan.json を自分で書く）
+7. 学習の長さの延長（契約の修正 2026-12-09）: 4 epoch の全 run の選定の後、
+   DIA_DEST=... .venv/bin/python <tools>/extend.py decide --type P1 [--no-extend <学ぶ重みが動かない腕> | --no-extend none]
+   → <出力先>/extend_decision.json（引き金は select_epoch.trigger。既定は空の腕を延ばさない。none で全ての腕を延ばす）。
+   延ばすなら DIA_EPOCHS=8 bash <tools>/run_arm.sh P1 <腕> <seed>（run 名に _ep8。最初から 8 epoch）を延ばす腕の全 seed で回し、
+   全部の run（4 epoch と _ep8）を plan.json に足して選定をやり直し、extend.py prefix で最初の 4 epoch の一致を記録する。
+   以後の score.py・w_record.py・order_check.py・aggregate.py は extend_decision.json から主の run（_ep8）を引く
+   （plan.py extend は P2L の計画に足す道具。P1 では plan.json を自分で書く。並べ方を揃える相方は run_arm.sh の 4 番目の引数 dup）
 注意: common.py の既定の経路は andrew の位置（/home/ubuntu/slocal2/...）。DIA_BODY、DIA_STORE、DIA_DEST、DIA_DET_CKPT で差し替える。
 検出塔の重みの sha256 は score.py が 30d199b1...（DET_SHA256）と照合する。
 """

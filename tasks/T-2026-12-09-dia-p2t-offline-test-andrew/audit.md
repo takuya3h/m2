@@ -113,3 +113,13 @@
   test の順序の規則（塔単独と全ての空の腕の後に入れ替え、w の記録の後に予測）だけを外す。`score.py` に `--order-override <理由>` を足し（既定は従来どおり）、外した理由と時刻を採点の記録に残す。予測の腕を w の記録より前に読むので、完了判定 j は満たさない（逸脱）
 - 選定（8 本）: empty 42・123 は学習前（epoch −1、丸めで全 epoch 同点）、pred_noCF 42・123 は epoch 3、pred_CF 42・123 は epoch 2、shuffle 42 は epoch 1、123 は epoch 2。検出塔の凍結部の要約値は 8 本とも前後一致
 - seed 456 の 4 本は終わってから同じ道具で選定を足す（8 本の行は変わらない。選定は run ごとに独立）
+
+## 契約の修正（2026-12-09、利用者の決定）を受け取った後
+
+- 11:3x JST に受け取った。spec.yaml の meta.amendments に日付・理由・変更点を書き、`make task-validate` → OK（0 failed）
+- 受け取った時点: 交差適合ありの seed 42 の test の採点（11:29:15 開始）が走っていた。止めずに終え、「4 epoch の値」として残す（修正の前に始めた採点）。それ以後、P2L の test は延長と選び直しの push まで採点しない
+- 延長の方式: 4 epoch の界面の重みには最適化（AdamW）の状態と乱数の状態が無く、train_t1b.py のデータの順序は学習の始めに seed で初期化した大域の乱数が epoch をまたいで進む。続きからでは最初から 8 epoch と同じにならないので、最初から 8 epoch で回す。学習率は一定（sched なし）で epoch の総数に依らないので、最初の 4 epoch の val は元の run と一致するはずで、一致を記録する（extend.py prefix）
+- 道具: common.run_name に epoch 数（4 以外は _ep<n>）、common.primary_name（extend_decision.json から主の run を引く）、select_epoch.trigger と記録の trigger、extend.py（decide・prefix・対照）、plan.py extend（延長の run を計画に足す。最後の波が一枚に二本に満たないときは同じ設定の相方 _dup を同じ GPU に載せる）、run_plan.py（DIA_EPOCHS と mode を渡す）
+- 対照: `extend.py --controls` → 最後が最良で延ばす、途中が最良で延ばさない、学習前で延ばさない、途中が最良で最後が丸めで同点なら延ばす、型の判定（一本も当たらなければ 4 epoch、一本当たれば学ぶ腕を 8 epoch、空は延ばさない）の 6 件すべて期待どおり。`select_epoch.py --controls` も 7 件とも通る
+- 事故の手前（記録のため）: run_arm.sh に DIA_EPOCHS を足す変更を、第 3 波の 4 本の bash が実行中のファイルへ書いた（Python の書き込みで同じ実体を書き換え、続く sed -i で新しい実体に置き換え）。bash はスクリプトを逐次読むので、学習の後に続きを読む位置（5416 バイト目）が足した版では `python scripts/train_t1b.py ...` の前の行の途中に当たり、学習をもう一度起こして第 3 波の記録を上書きする恐れがあった。
+  走っている bash が開いている実体（/proc/<pid>/fd/255、消えた inode 47732143）へ元の中身を書き戻し、4 本とも sha256 143ed578...（HEAD と同じ）、読む位置 5416 の先が `RC=$?` になったことを確かめた。経路の run_arm.sh も HEAD の中身に戻した。直した版は第 3 波が終わってから置く。第 1・2 波は書き換えの前に終わっていた

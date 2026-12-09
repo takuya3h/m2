@@ -5,6 +5,8 @@ test と val の両方から同じ式で出す。val は全ての構成でまと
 「プールした seed 内の SD」と同じ式）も併記する。test の全構成の w は、予測の腕の test の後に aggregate.py が出す。
 
 予測の腕の test の採点が一つでも在れば書かない（w は予測の腕の test の値より前に固定する）。
+契約の修正（2026-12-09）の後は、主の run（C.primary_name。延ばした腕は延長の run）で読む。修正の前に採点した
+4 epoch の予測の腕の test は主ではないので、書くのを妨げない（記録の test_scores_present_at_write に残る）。
 書いた w.json を commit して push してから、予測の腕の test を採点する（score.py が確かめる）。
 
     .venv/bin/python .../w_record.py [--arm shuffle] [--type P2L]
@@ -42,23 +44,27 @@ def main():
     a = ap.parse_args()
     dest = Path(a.dest)
     tests = sorted((dest / "scores/test").glob("*.json"))
-    if any("_pred_" in p.name for p in tests):
-        raise SystemExit("[w_record] 予測の腕の test の採点が在る。w はその前に固定する")
+    primary_pred = {f"{C.primary_name(a.type, x, s, dest)}.json" for x in C.ARMS if x.startswith("pred") for s in C.SEEDS}
+    if any(p.name in primary_pred for p in tests):
+        raise SystemExit("[w_record] 予測の腕（主の run）の test の採点が在る。w はその前に固定する")
     out = {"task_id": C.TASK_ID, "rule": "w = sqrt(標本分散 ddof=1)。差の絶対値が w 以下なら「中」、超えたら「外」",
            "w_from_arm": a.arm, "type": a.type, "written_at": dt.datetime.now(JST).isoformat(timespec="seconds")}
     for split in ("test", "val"):
         vals = {}
         for seed in C.SEEDS:
-            p = dest / "scores" / split / f"{C.run_name(a.type, a.arm, seed)}.json"
+            p = dest / "scores" / split / f"{C.primary_name(a.type, a.arm, seed, dest)}.json"
             if not p.exists():
                 raise SystemExit(f"[w_record] 無い: {p}")
             vals[seed] = C.read_json(p)["metrics"]["AP"]
         out[split] = {"values_by_seed": vals, "mean": float(np.mean(list(vals.values()))), "w": sd(list(vals.values()))}
     groups = {}
-    for p in sorted((dest / "scores/val").glob(f"dia_{a.type}_*_seed*.json")):
-        arm = next(x for x in C.ARMS if f"_{x}_seed" in p.name)
-        groups.setdefault(arm, []).append(C.read_json(p)["metrics"]["AP"])
+    for arm in C.ARMS:
+        for seed in C.SEEDS:
+            p = dest / "scores/val" / f"{C.primary_name(a.type, arm, seed, dest)}.json"
+            if p.exists():
+                groups.setdefault(arm, []).append(C.read_json(p)["metrics"]["AP"])
     out["val_pooled_all_configs"] = pooled(groups)
+    out["runs_used"] = {split: [C.primary_name(a.type, a.arm, s, dest) for s in C.SEEDS] for split in ("test", "val")}
     out["test_scores_present_at_write"] = [p.name for p in tests]
     C.write_json(dest / "w.json", out)
     print({k: out[k] for k in ("w_from_arm",)}, "test w", out["test"]["w"], "val w", out["val"]["w"],
