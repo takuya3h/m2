@@ -38,12 +38,16 @@ def make_plan(omit: dict[str, str]) -> dict:
             "empty_arm_seeds_note": "空の腕は SPEC 2.3 節で seed 42 の一本だが、P2L の空の腕は bias が学ぶ（Task B で確かめた）ので三つの seed を回す"}
 
 
-def extend_plan(plan: dict, decision: dict, gpus: int = 2, per_gpu: int = 2) -> dict:
-    """契約の修正（2026-12-09）: 延ばす型の学ぶ腕の全部を延長の run として計画に足す。並べ方は一枚に二本のまま。
-    最後の波が一枚に二本に満たないときは、同じ設定の相方（mode dup。結果に使わない）を同じ GPU に載せて本数を揃える。"""
+def extend_plan(plan: dict, decision: dict, gpus: int = 2, per_gpu: int = 2, note: str | None = None) -> dict:
+    """契約の修正（2026-12-09）: 延ばす型の学ぶ腕の全部を延長の run として計画に足す。並べ方は一枚に per_gpu 本。
+    最後の波が一枚に per_gpu 本に満たないときは、同じ設定の相方（mode dup。結果に使わない）を同じ GPU に載せて本数を揃える。
+    すでに足した延長の行（epochs が 4 でない行）は外してから足し直す（並べ方を変えて計画を書き直すため）。"""
     t = decision["types"][TYPE]
     if not t["extend"]:
         return plan
+    plan = {**plan, "runs": [r for r in plan["runs"] if r.get("epochs", C.EPOCHS) == C.EPOCHS]}
+    keep = {r["wave"] for r in plan["runs"]}
+    plan["waves"] = [w for w in plan["waves"] if w["wave"] in keep]
     rows = [{"run": C.run_name(TYPE, a, s, t["epochs"]), "type": TYPE, "arm": a, "seed": s, "epochs": t["epochs"]}
             for s in C.SEEDS for a in t["arms_extended"]]
     w0, slots = max(w["wave"] for w in plan["waves"]), gpus * per_gpu
@@ -59,8 +63,10 @@ def extend_plan(plan: dict, decision: dict, gpus: int = 2, per_gpu: int = 2) -> 
     return {**plan, "runs": runs, "waves": waves,
             "amendment_2026_12_09": {"extend": True, "epochs": t["epochs"], "arms_extended": t["arms_extended"],
                                      "triggered_runs": t["triggered_runs"],
+                                     "per_gpu": per_gpu,
                                      "note": "延長の run は最初から 8 epoch で回す（4 epoch の重みには最適化の状態と乱数の状態が無い）。"
-                                             "_dup は並べ方（一枚に二本）を揃えるための相方で、結果に使わない"}}
+                                             f"_dup は並べ方（一枚に {per_gpu} 本）を揃えるための相方で、結果に使わない",
+                                     **({"arrangement_note": note} if note else {})}}
 
 
 def diff(plan: dict, completed: set[str]) -> dict:
@@ -84,6 +90,8 @@ def main():
     ap.add_argument("cmd", nargs="?", choices=("write", "diff", "extend"))
     ap.add_argument("--omit", action="append", default=[])
     ap.add_argument("--controls", action="store_true")
+    ap.add_argument("--per-gpu", type=int, default=2, help="extend: 延長の run を一枚に同時に載せる本数")
+    ap.add_argument("--note", default=None, help="extend: 並べ方を変えた理由（計画に書く）")
     a = ap.parse_args()
     if a.controls:
         plan = make_plan({})
@@ -96,7 +104,8 @@ def main():
         print(out["pass"], one_less["planned_not_completed"])
         return
     if a.cmd == "extend":
-        plan = extend_plan(C.read_json(C.DEST / "plan.json"), C.read_json(C.DEST / "extend_decision.json"))
+        plan = extend_plan(C.read_json(C.DEST / "plan.json"), C.read_json(C.DEST / "extend_decision.json"),
+                           per_gpu=a.per_gpu, note=a.note)
         C.write_json(C.DEST / "plan.json", plan)
         for w in plan["waves"]:
             print(w)

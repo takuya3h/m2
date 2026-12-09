@@ -126,7 +126,7 @@
    "seed": 42,
    "epochs": 8,
    "wave": 4,
-   "gpu": 1
+   "gpu": 0
   },
   {
    "run": "dia_P2L_pred_noCF_seed123_ep8",
@@ -135,7 +135,7 @@
    "seed": 123,
    "epochs": 8,
    "wave": 4,
-   "gpu": 1
+   "gpu": 0
   },
   {
    "run": "dia_P2L_pred_CF_seed123_ep8",
@@ -143,7 +143,7 @@
    "arm": "pred_CF",
    "seed": 123,
    "epochs": 8,
-   "wave": 5,
+   "wave": 4,
    "gpu": 0
   },
   {
@@ -152,8 +152,8 @@
    "arm": "shuffle",
    "seed": 123,
    "epochs": 8,
-   "wave": 5,
-   "gpu": 0
+   "wave": 4,
+   "gpu": 1
   },
   {
    "run": "dia_P2L_pred_noCF_seed456_ep8",
@@ -161,7 +161,7 @@
    "arm": "pred_noCF",
    "seed": 456,
    "epochs": 8,
-   "wave": 5,
+   "wave": 4,
    "gpu": 1
   },
   {
@@ -170,7 +170,7 @@
    "arm": "pred_CF",
    "seed": 456,
    "epochs": 8,
-   "wave": 5,
+   "wave": 4,
    "gpu": 1
   },
   {
@@ -179,8 +179,8 @@
    "arm": "shuffle",
    "seed": 456,
    "epochs": 8,
-   "wave": 6,
-   "gpu": 0
+   "wave": 4,
+   "gpu": 1
   },
   {
    "run": "dia_P2L_shuffle_seed456_ep8_dup",
@@ -190,8 +190,8 @@
    "epochs": 8,
    "mode": "dup",
    "role": "companion",
-   "wave": 6,
-   "gpu": 0
+   "wave": 4,
+   "gpu": 1
   }
  ],
  "waves": [
@@ -229,34 +229,18 @@
    "wave": 4,
    "seed": [
     42,
-    123
+    123,
+    456
    ],
    "runs": [
     "dia_P2L_pred_noCF_seed42_ep8",
     "dia_P2L_pred_CF_seed42_ep8",
     "dia_P2L_shuffle_seed42_ep8",
-    "dia_P2L_pred_noCF_seed123_ep8"
-   ]
-  },
-  {
-   "wave": 5,
-   "seed": [
-    123,
-    456
-   ],
-   "runs": [
+    "dia_P2L_pred_noCF_seed123_ep8",
     "dia_P2L_pred_CF_seed123_ep8",
     "dia_P2L_shuffle_seed123_ep8",
     "dia_P2L_pred_noCF_seed456_ep8",
-    "dia_P2L_pred_CF_seed456_ep8"
-   ]
-  },
-  {
-   "wave": 6,
-   "seed": [
-    456
-   ],
-   "runs": [
+    "dia_P2L_pred_CF_seed456_ep8",
     "dia_P2L_shuffle_seed456_ep8",
     "dia_P2L_shuffle_seed456_ep8_dup"
    ]
@@ -280,6 +264,8 @@
    "dia_P2L_pred_noCF_seed42",
    "dia_P2L_pred_noCF_seed456"
   ],
-  "note": "延長の run は最初から 8 epoch で回す（4 epoch の重みには最適化の状態と乱数の状態が無い）。_dup は並べ方（一枚に二本）を揃えるための相方で、結果に使わない"
+  "per_gpu": 5,
+  "note": "延長の run は最初から 8 epoch で回す（4 epoch の重みには最適化の状態と乱数の状態が無い）。_dup は並べ方（一枚に 5 本）を揃えるための相方で、結果に使わない",
+  "arrangement_note": "利用者の決定（2026-12-09 15:3x JST）: 一枚に二本の延長の第 1 回（波 4〜6）は、前のセッションが終わった 15:34 JST に波 4 の 4 本が 6 epoch 目で止まった（最適化の状態が無いので続けられない）。やり直しは VRAM の余裕を使って一枚に五本、9 本と相方 1 本を一度に回す。空の腕（4 epoch、一枚に二本）とは並べ方が違う。並べ方が値を動かしたかは、最初の 4 epoch の val が元の run（一枚に二本）と全桁で一致するかで確かめる"
  }
 }
