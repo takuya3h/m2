@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
 TOOL_FILES = ["common.py", "run_arm.sh", "select_epoch.py", "score.py", "metrics.py", "w_record.py", "order_check.py",
-              "signals_check.py", "plan.py", "aggregate.py", "extend.py", "run_plan.py",
+              "signals_check.py", "plan.py", "aggregate.py", "extend.py", "run_plan.py", "lr_select.py",
               "configs/pd_clsbias_lin_d8.py", "configs/pd_film_d8.py"]
 EXTRA = ["scripts/train_t1b.py", "scripts/stage2pilot/pd_model.py", "scripts/stage2pilot/det_metrics.py",
          "scripts/stage2pilot/pd_eval.py",
@@ -46,6 +46,13 @@ USAGE = """\
    全部の run（4 epoch と _ep8）を plan.json に足して選定をやり直し、extend.py prefix で最初の 4 epoch の一致を記録する。
    以後の score.py・w_record.py・order_check.py・aggregate.py は extend_decision.json から主の run（_ep8）を引く
    （plan.py extend は P2L の計画に足す道具。P1 では plan.json を自分で書く。並べ方を揃える相方は run_arm.sh の 4 番目の引数 dup）
+8. interface の学習率の探索（契約の修正 2、2026-12-09）: DIA_EPOCHS=8 DIA_LR=<d3|x3|x10|x30|d10|x100> bash <tools>/run_arm.sh P1 <腕> <seed>
+   （run 名に _ep8_lr<水準>。x1 は渡さない＝ --film-lr の既定値 5e-4。値は common.LR_VALUE）。全部の run を plan.json（行に lr）に足して
+   選定をやり直し、DIA_DEST=... .venv/bin/python <tools>/lr_select.py decide --type P1 → <出力先>/lr_selection.json
+   （腕ごとの状態: incomplete・add_outer・ambiguous・chosen。ambiguous は利用者に諮る）。lr_select.py next が次に回す run
+   （外側の水準、採った水準の seed 123・456）を出す。lr_select.py check-lr --plan <plan.json> が記録の film_lr と計画の値を照合する。
+   lr_selection.json が在れば、score.py・w_record.py・order_check.py・aggregate.py は採った水準の run を主にする（common.primary_name）。
+   発散した run（"[t1b] loss not finite, stop" で exit 1）は run_plan.py が記録して続け、その水準の値は学習前の値
 注意: common.py の既定の経路は andrew の位置（/home/ubuntu/slocal2/...）。DIA_BODY、DIA_STORE、DIA_DEST、DIA_DET_CKPT で差し替える。
 検出塔の重みの sha256 は score.py が 30d199b1...（DET_SHA256）と照合する。
 """
