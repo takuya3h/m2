@@ -234,3 +234,33 @@ P1 の並べ方を乱さないため GPU は見せない（CUDA_VISIBLE_DEVICES=
       始点: 12 failed, 1036 passed, 21 skipped（95.5 秒） / 今: 12 failed, 1036 passed, 21 skipped（95.6 秒）
       失敗の名前の集合は同じ（test_check_spec 1、test_engines 1、test_fetch_task 1、test_research_logger 4、
       test_stage1_ptower_heads 4、test_stage1_ptower_r3 1）。本契約が変えた追跡下のコード（scripts/stage2pilot/extract_det_signals.py）を参照する試験は無い
+
+### H の続き（二回目の採点、決定論の設定で）
+
+    10:17 JST〜 塔単独と空の腕 39 件（GPU1、P1 の波と並べて）。val の再計算は 39 件すべて記録と一致
+    w_calc.py baseline --write: test の w 0.012718（6 構成）、val の w 0.016906（6 構成）。004f1af4 で push
+    予測と入れ替えの腕 108 件。val の再計算は 147 件すべて一致。w_calc.py order: j・k とも通る。c8f928cd で push
+
+### G の修正（2026-12-09 12:28 JST に受け取った。spec.yaml meta.amendments の 2026-12-09）
+
+利用者の決定。P→T の学習の長さを 4 epoch 固定から「引き金に当たれば型の学ぶ腕の全部を 8 epoch」に変える。受け取った時点で
+P1 の test は一本も採点していない（4 epoch の値として残す test は無い）。spec.yaml に足して make task-validate → OK。
+
+    引き金の道具: tools/p1_extend.py（選び方は対の道具 select_epoch.choose をそのまま呼ぶ）
+    対照（p1_e8/trigger_controls.json）: 最後が最良 → 延ばす、最後が途中の最良と丸めで同点 → 延ばす、途中が最良 → 延ばさない、
+      学習前が選ばれる → 延ばさない（最後が学習前と丸めで同点でも）。6 件とも期待どおり
+    4 epoch の 6 本（p1/trigger_4ep.json）:
+      seed 42  : 空 ep1 0.7298（最後 0.7264）、予測 ep1 0.7318（最後 0.7304）、入れ替え ep1 0.7293（最後 0.7261） → 当たらない
+      seed 123 : 空 ep3 0.7293、予測 ep3 0.7343、入れ替え ep3 0.7289（三本とも最後が最良） → 当たる
+      → P1 は型として 8 epoch。P1 の空の腕は界面の bias が学ぶ（seed 42 で 0.7273 → 0.7298）ので延ばす腕に入る
+    延ばし方（判断）: 最初から 8 epoch。train_t1b.py は epoch ごとに界面の重みと epoch 番号だけを保存し（torch.save の 494 行）、
+      AdamW の状態とデータの順序の状態を保存しないので、4 epoch 目の続きからは同じ学習にならない。修正の (4) の後段に従い、
+      最初の 4 epoch の val を元の run と比べて p1_e8/first4_vs_4ep.json に記録する
+    包む道具: tools/run_arm_e8.sh。p1_tools/run_arm.sh との差は EPOCHS=8、設定を読む TOOLS を p1_tools に向けた行、説明の一行の三つ
+    名前と置き場（判断）: 元の run と同じ名前で、置き場を $O/p1_e8、記録を $A/p1_e8 に分ける。対の道具（w_record.py、aggregate.py）は
+      run の名前を固定の形（dia_P1_<腕>_seed<seed>）で引くため、名前に印を足すと対の道具を変えることになる。4 epoch の run は $O/p1 に残す
+    seed 456（判断）: 4 epoch では回さず、最初から 8 epoch で回す。修正の (1) が止めずに終えるのは回っていた run だけで、(3) は全 seed を
+      8 epoch にする。4 epoch 時点の val は 8 epoch の run の epoch 3 から読む（元の run が無い旨を記録する）
+    計画: p1_e8/plan.json（9 本、4 epoch で回さない三本を replaced_4ep_not_run に記録）。回す前に commit・push する
+    並べ方: 4 epoch と同じ（RTX A6000 一枚に一つの seed の三つの腕）。seed 42（GPU0）と seed 123（GPU1）を同時に、seed 456 は seed 42 の後に GPU0
+    待ち受けの道具（busi3pdnm）が exit 1 で終わったのは zsh の glob の不一致による。6 本の exit_code はすべて 0
