@@ -292,6 +292,108 @@
    "lr": "x3",
    "wave": 5,
    "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx10",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x10",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx30",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x30",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrd3",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "d3",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx3",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x3",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx10",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x10",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx30",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x30",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x1",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed123_ep8",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "lr": "x1",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed456_ep8",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 456,
+   "epochs": 8,
+   "lr": "x1",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed456_ep8_dup",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 456,
+   "epochs": 8,
+   "lr": "x1",
+   "mode": "dup",
+   "role": "companion",
+   "wave": 6,
+   "gpu": 1
   }
  ],
  "waves": [
@@ -362,6 +464,26 @@
     "dia_P2L_shuffle_seed42_ep8_lrd3",
     "dia_P2L_shuffle_seed42_ep8_lrx3"
    ]
+  },
+  {
+   "wave": 6,
+   "seed": [
+    42,
+    123,
+    456
+   ],
+   "runs": [
+    "dia_P2L_shuffle_seed42_ep8_lrx10",
+    "dia_P2L_shuffle_seed42_ep8_lrx30",
+    "dia_P2L_empty_seed42_ep8_lrd3",
+    "dia_P2L_empty_seed42_ep8_lrx3",
+    "dia_P2L_empty_seed42_ep8_lrx10",
+    "dia_P2L_empty_seed42_ep8_lrx30",
+    "dia_P2L_empty_seed42_ep8",
+    "dia_P2L_empty_seed123_ep8",
+    "dia_P2L_empty_seed456_ep8",
+    "dia_P2L_empty_seed456_ep8_dup"
+   ]
   }
  ],
  "omitted": [],
@@ -392,6 +514,10 @@
    "5": {
     "per_gpu": 5,
     "note": "seed 42 の探索の 1 回目。1 倍の 8 epoch（波 4）が終わってから起動する"
+   },
+   "6": {
+    "per_gpu": 5,
+    "note": "修正 2 の固定の run の残り 9 本（seed 42 の入れ替えの x10 x30、空の d3 x3 x10 x30、空の 1 倍の 8 epoch を三つの seed）と相方 1 本。波 5 の後に自動で起動する。条件つきの run は波 6 の後に足す"
    }
   }
  }
