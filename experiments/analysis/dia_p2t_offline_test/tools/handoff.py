@@ -17,6 +17,7 @@ import common as C  # noqa: E402
 
 TOOL_FILES = ["common.py", "run_arm.sh", "select_epoch.py", "score.py", "metrics.py", "w_record.py", "order_check.py",
               "signals_check.py", "plan.py", "aggregate.py", "extend.py", "run_plan.py", "lr_select.py",
+              "gt_signals.py", "b_iface_controls.py", "w2.py",
               "configs/pd_clsbias_lin_d8.py", "configs/pd_film_d8.py"]
 EXTRA = ["scripts/train_t1b.py", "scripts/stage2pilot/pd_model.py", "scripts/stage2pilot/det_metrics.py",
          "scripts/stage2pilot/pd_eval.py",
@@ -53,6 +54,16 @@ USAGE = """\
    （外側の水準、採った水準の seed 123・456）を出す。lr_select.py check-lr --plan <plan.json> が記録の film_lr と計画の値を照合する。
    lr_selection.json が在れば、score.py・w_record.py・order_check.py・aggregate.py は採った水準の run を主にする（common.primary_name）。
    発散した run（"[t1b] loss not finite, stop" で exit 1）は run_plan.py が記録して続け、その水準の値は学習前の値
+9. P1 の W2（契約の修正 4、2026-12-10）: 正解の信号を DIA_STORE=... .venv/bin/python <tools>/gt_signals.py make → check
+   （<置き場>/signals/gt/gt_{train,val,test}.npz。八工程、disinfection は零。hash は <出力先>/gt_signals.json）。学習:
+   DIA_TRAINABLE=w2 DIA_DET_LR=<x1|d3|d10|x3|d30> bash <tools>/run_arm.sh P1 <empty|pred_noCF|shuffle|gt> <seed>
+   （run 名 dia_P1_<腕>_seed<seed>_w2_dlr<水準>。--trainable w2、--lr は common.DET_LR_VALUE、--film-lr は既定 5e-4、4 epoch）。
+   計画: plan.py w2-wave --rows <腕>:<seed>:<水準>,... --per-gpu <n>（自分の plan.json に足す。run_plan.py --waves <波> で回す）。
+   対照: .venv-relation-detr/bin/python <tools>/b_iface_controls.py --part w2（学ぶ重みの集合・凍結部・学習率の群）。
+   run ごとの確かめ: .venv/bin/python <tools>/w2.py check --waves <波>（学習率・学ぶ重み・凍結部の前後・学習前の予測と塔単独の一致。
+   塔単独の val の予測 <置き場>/plain/plain_val_preds.json.gz と <出力先>/scores/val/plain.json が要る）。
+   表: w2.py table --waves <波> → <出力先>/w2_table.md（andrew と同じ様式）。選定: select_epoch.py --plan <plan.json> --waves <波>
+   --out <出力先>/selection_w2.json
 注意: common.py の既定の経路は andrew の位置（/home/ubuntu/slocal2/...）。DIA_BODY、DIA_STORE、DIA_DEST、DIA_DET_CKPT で差し替える。
 検出塔の重みの sha256 は score.py が 30d199b1...（DET_SHA256）と照合する。
 """
