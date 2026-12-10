@@ -104,10 +104,19 @@ def parse_rows(spec: str, typ: str = TYPE) -> list[dict]:
     return out
 
 
-def diff(plan: dict, completed: set[str]) -> dict:
+def diff(plan: dict, completed: set[str], stopped: dict | None = None) -> dict:
+    """stopped: run 名 → 状態（stopped・not_started。契約の修正 4 の A で止めた run と起動しなかった run。stopped_runs.json）。
+    これらは「止めた」「起動しない」として一覧に残し、完了を求めない。"""
+    stopped = stopped or {}
     planned = {r["run"] for r in plan["runs"]}
-    return {"planned": len(planned), "completed": len(completed & planned), "planned_not_completed": sorted(planned - completed),
-            "completed_not_planned": sorted(completed - planned), "empty": planned == completed}
+    active = planned - set(stopped)
+    return {"planned": len(planned), "completed": len(completed & active),
+            "stopped": sorted(n for n, s in stopped.items() if s == "stopped"),
+            "not_started": sorted(n for n, s in stopped.items() if s == "not_started"),
+            "stopped_not_planned": sorted(set(stopped) - planned),
+            "planned_not_completed": sorted(active - completed),
+            "completed_not_planned": sorted(completed - planned),
+            "empty": active == completed and not (set(stopped) - planned)}
 
 
 def completed_runs(store: Path, selection: Path) -> set[str]:
@@ -137,8 +146,12 @@ def main():
         done = {r["run"] for r in plan["runs"]}
         full = diff(plan, done)
         one_less = diff(plan, done - {plan["runs"][0]["run"]})
-        out = {"full": full, "one_less": one_less,
-               "pass": full["empty"] and len(one_less["planned_not_completed"]) == 1 and not one_less["empty"]}
+        first = plan["runs"][0]["run"]
+        stopped_ok = diff(plan, done - {first}, {first: "stopped"})  # 止めた run は一覧に在れば完了を求めない（修正 4）
+        stopped_bad = diff(plan, done, {"dia_X_not_in_plan": "stopped"})  # 計画に無い run を止めたと書いた作り物
+        out = {"full": full, "one_less": one_less, "stopped_listed": stopped_ok, "stopped_not_planned": stopped_bad,
+               "pass": full["empty"] and len(one_less["planned_not_completed"]) == 1 and not one_less["empty"]
+               and stopped_ok["empty"] and stopped_ok["stopped"] == [first] and not stopped_bad["empty"]}
         C.write_json(C.DEST / "b_plan_controls.json", out)
         print(out["pass"], one_less["planned_not_completed"])
         return
@@ -168,7 +181,9 @@ def main():
             print(w)
     else:
         plan = C.read_json(C.DEST / "plan.json")
-        out = diff(plan, completed_runs(C.STORE, C.DEST / "selection.json"))
+        sp = C.DEST / "stopped_runs.json"
+        stopped = {r["run"]: r["status"] for r in C.read_json(sp)["runs"]} if sp.exists() else {}
+        out = diff(plan, completed_runs(C.STORE, C.DEST / "selection.json"), stopped)
         out["omitted"] = plan["omitted"]
         C.write_json(C.DEST / "plan_diff.json", out)
         print(out)
