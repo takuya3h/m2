@@ -335,8 +335,9 @@ def progress(r):
     done = len(re.findall(r"\[t1b\]\[ep\d+\] val mAP=", log))
     if not m:
         return 0, 0, None, done
-    e, st, rate = m[-1]
-    return int(e), int(st), float(rate), done
+    e, st, _ = m[-1]
+    rates = [float(x[2]) for x in m if int(x[1]) > 0]   # epoch の始め（step 0）の速さは評価の直後で当てにならないので除く
+    return int(e), int(st), (rates[-1] if rates else None), done
 
 
 def gpu_of(r):

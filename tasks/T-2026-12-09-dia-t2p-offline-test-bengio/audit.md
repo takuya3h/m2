@@ -447,3 +447,7 @@ spec.yaml に足して make task-validate → OK。
       8 epoch の走行中の run は 5 epoch 目の学習が始まった後に保存済みの val の予測を det_metrics.summary で採点して判定する（$O/p1_w2/cache）。
       見張り（monitor）は 60 秒ごとに異常と状態の変化を一行出し、15 分ごとに状態と終わりの見込みを出す。前の待ち行列（pid 1485557）と見張り（pid 1486687）は
       PID を指定して止める（束の処理は別のセッションなので止まらない。TaskStop は配下まで止めるので使わない）
+    W1 の test の二段目（p1_score.py stage2 --gpu 0、14:13〜16:2x JST、W2 の学習と同じ GPU の空きで）: 入れ替えと予測の腕の六本。
+      順序の検査（order_check.py）: n_scores 10、each_once・i_ok・j_ok・test_preds_match_scores すべて True。最初の test の採点は 13:10:44 JST
+      （選定の push 274b2f52 の後、w の push a0c85032 は入れ替えと予測の採点の前）
+    見張りの見込みの計算: epoch の始め（step 0）の速さを除いた（評価の直後で遅く出て、見込みが 2 時間ずれて見えた。16:04 JST）
