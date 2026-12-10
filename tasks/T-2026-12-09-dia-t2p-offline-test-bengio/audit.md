@@ -326,3 +326,29 @@ spec.yaml に足して make task-validate → OK。
       作業用の置き場で 1 倍の 9 本をリンクで集めて対の select_epoch.py を回し、9 本とも読めることを確かめた（記録は作業用の場所だけ）
     報告: report.py の P1 の節を p1_final から読むように直し、修正 1・2 の小節（水準ごとの val、採った水準、印、選んだ epoch、
       4 epoch・1 倍の 8 epoch・採った水準の val、検査、計画の差分、先回りと埋め）を足した
+
+### 修正 3（2026-12-10 11 時台 JST に受け取った。spec.yaml meta.amendments の三件目。P→T の学習なしの見積もり）
+
+利用者の決定。修正 1・2 は有効のまま、回っている学習（seed 42 の 1/3 倍と 3 倍）は止めない。spec.yaml に足して make task-validate → OK。
+受け取った時点で P→T の test は一本も採点していない。結果を見る前に、道具（tools/probe.py）と次の判断をこの commit に置く。
+
+    S1（判断）: 時間ヘッド（TeCNO、二段）の最後の段の出力層（refine_stages[-1].conv_out、1×1 の畳み込み）の入力。64 次元。
+      確定の塔（tower_selection.json の final、seed ごと）を CPU で順伝播し、前向きの hook で取る。同じ順伝播の softmax が P8（S0）を
+      再現することを確かめる（P8 は GPU で cuDNN の TF32 を許して作ったので、差の最大 1e-2 未満を同じ塔とみなす）
+    S2: 工程塔の backbone の特徴（D.PT_CACHE、2048 次元）。三つの seed の確定の塔は同じ特徴を入力にしたので S2 は一つ
+    test を読まない（判断）: 特徴のファイルは train・val・test が一つの非圧縮の npz（15,437 行）。名前の列（frame_ids）だけを読み、
+      train・val の行だけを位置で読む（memmap、大きさの整合を確かめる）。開いたファイルを sys.addaudithook の open で記録し、
+      test の注釈・予測・信号の名前の形のファイルが無いことを確かめる（probe/checks.json）
+    当てはめ（判断）: クラスごとに独立の L2 のロジスティック回帰（標準化してから）。C は 1e-4〜1e2 の 7 点。train の 10 動画を
+      動画単位の 5 分割（GroupKFold）にし、折りの外の予測をまとめた log loss が最小の C を採る（点数に確率を掛けるので、確率の当たり方を
+      測る指標で選ぶ）。val は選定に使わない。train で一定のクラスは無い（15 クラスとも train に在る）。val に枠が無い Retractor は当たり具合から除く
+    正解の工程（one-hot）は九工程（disinfection を含む）。正解の在否は当てはめをせず、そのまま確率（0 か 1）とする
+    点数の直し: 主は点数 × 確率、0.5 乗と 2 乗を併記。「val で最も良かった乗数」（参考）は 0.25、0.5、1、2、4 乗の中の最良（判断）
+    採点: 記録と同じ scripts/stage2pilot/det_metrics.summary（score.py の plain の val と同じ計算）。直す前の値が 0.7273450248398429 に
+      一致することは事前に確かめた。陽性対照は点数の並びを逆にした写し
+    過去の (d) の再現: 正解の在否が偽の (画像, クラス) の予測を除く（dtower_class_error_breakdown/tools/c_fix.py の (d) と同じ規則）。
+      差を小数第四位に丸めて +0.0276 と一致するかを見る。点数 × 正解の在否（0 か 1）が除いた場合と同じ値になるかも並べる
+    規則の seed の扱い（判断）: 修正の文は書いていないので、S0 と S1 は三つの seed の平均で比べる（S2 は一つ）。seed ごとの差も並べる
+    比べる値: P1 は記録（4 epoch と 1 倍の 8 epoch）の val の予測の腕と検出塔単独・空の腕・入れ替えの腕の差。P2L は対の契約の分岐の
+      selection.json（origin/feat/dia-p2t-offline-test-andrew、749f632d）の予測の腕（交差適合なし・あり）と検出塔単独の差（読むだけ）
+    並列: BLAS と torch のスレッドを 4 本、nice 10。フレームごとの値（S1、val の確率）は $O/probe に置き、repo には集計だけを置く
