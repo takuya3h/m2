@@ -400,3 +400,26 @@ spec.yaml に足して make task-validate → OK。
       検出塔の最大の点数の在否 平均適合率 0.9350 / AUROC 0.9861（S0 平均 0.6273、S1 平均 0.6295、S2 0.7643）
       足し合わせの主の値: (i) 0.5399、(ii) 平均 0.5912（+0.0513）、(iii) 0.6068（+0.0668）。(ii)・(iii) とも (i) を上回った。
       主の値のクラスは両向きとも 8 個（16 組）。参考の最大の点数そのものは同じ組で 0.8133
+
+## 修正 4（2026-12-10 12:2x JST 受け取り、利用者の決定）
+
+    spec.yaml meta.amendments に四つ目として記録（task-validate OK）。修正 1 は有効、修正 2 は打ち切り、修正 3 は出ている分で終わり
+    A 止めたもの: 12:25 JST、見張り（p1_lr.py watch）と待ち行列（p1_lr.py queue）を止めた。待ち行列の配下の束
+      s42_m0.333（GPU1、film_lr 1.6667e-4）と s42_m3（GPU0、film_lr 1.5e-3）の学習の六本（空・予測・入れ替えの seed 42）も一緒に終わった。
+      止める前に ps で、二つの束が p1_lr.py run --batch s42_m0.333 / s42_m3 とその配下の train_t1b.py（--run-name dia_P1_{arm}_seed42、
+      --film-lr が水準の値）だけであることを確かめた。ほかの処理には触れていない。s42_m10 は未起動のまま起動しない。
+      出力と epoch ごとの val の予測は消していない。一覧は $A/p1_lr/stopped.json（p1_w2.py stopped。保存済みの val の予測を記録と同じ計算で採点）
+    B W1 の確定（判断）: p1_w2.py w1final。1 倍・8 epoch の run（$O/p1_e8、三つの腕 × 三つの seed、全部完了）を $O/p1_final/runs へリンクし、
+      select_epoch.py で選ぶ（選び方は変えない）。8 epoch の run が無い腕は無い。test の採点は W2 の起動の後
+    C P1 の W2（判断）:
+      学習範囲: train_t1b.py --trainable w2（scripts/stage2pilot/pd_model.w2_parameter_names。decoder の最後の層とその層のクラスと枠のヘッド）
+      検出塔の側の学習率の基準: train_t1b.py の --lr の既定値 1e-4（param_dict.finetune_t1b の群ごとの倍率 0.1 はそのまま）。1/3 倍 3.33e-5、1/10 倍 1e-5
+      interface の学習率: 5e-4（--film-lr の既定値、W1 の 1 倍と同じ）
+      正解の信号: 工程の正解（dt_common.sequences、工程塔の学習と同じ出所）を八工程の one-hot に、disinfection は零。
+        $O/p1_w2/signals_gt/gt_{train,val}.npz（hash と確かめは $A/p1_w2/signals_gt.json。train の零の行 11、val 0）
+      並べ方: 一枚の GPU に同時に三本。束は w1_l0.333（空・予測・正解の 1/3 倍）、w1_l0.1（同 1/10 倍）、w2_l1（同 1 倍）、
+        w2_shuffle（入れ替えの 1/3・1/10・1 倍）。最初の波は w1 の二束を GPU0・GPU1 に同時に
+      起動の殻: tools/run_arm_w2.sh（run_arm_lr.sh との差は殻の冒頭に記した六つだけ）。道具: tools/p1_w2.py
+      試走（12:30 JST 頃、GPU0、正解の腕の 1/10 倍、1 epoch・6 step・val 20 枚）: rc 0。学ぶ重みは W2 の定義（30 個）と一致、
+        定義の外の重みを一つ混ぜた集合とは一致しない、凍結の hash は前後で同じ、検出塔の側の学習率 1e-05・interface 5e-4 が計画と一致
+        （$A/p1_w2/smoke_checks.json）
