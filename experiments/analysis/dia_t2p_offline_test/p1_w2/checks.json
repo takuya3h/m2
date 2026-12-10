@@ -1,0 +1,217 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "written_at": "2026-12-10 18:51:45 JST",
+  "git_head": "f16406314f71feca17618f9fa813bc688b5c64db",
+  "runs": {
+    "dia_P1W2_empty_seed42@0.333": {
+      "trainable_equals_W2": true,
+      "n_trainable_det_side": 30,
+      "n_W2": 30,
+      "iface_keys": [
+        "phase_iface.mlp.0.bias",
+        "phase_iface.mlp.0.weight",
+        "phase_iface.mlp.2.bias",
+        "phase_iface.mlp.2.weight"
+      ],
+      "iface_only_phase_iface": true,
+      "with_one_outside_weight_equals": false,
+      "outside_weight_used": "transformer.decoder.layers.0.cross_attn.attention_weights.bias",
+      "frozen_digest_unchanged": true,
+      "det_lr_recorded": 3.3333333333333335e-05,
+      "det_lr_planned": 3.3333333333333335e-05,
+      "det_lr_ok": true,
+      "film_lr_recorded": 0.0005,
+      "film_lr_ok": true,
+      "trainable_flag": "w2",
+      "init_mAP": 0.7273450248398429,
+      "init_equals_record": true,
+      "init_preds_equal_plain_rounded": true,
+      "n_init_preds": 454500,
+      "n_plain_preds": 454500,
+      "ok": true
+    },
+    "dia_P1W2_pred_noCF_seed42@0.333": {
+      "trainable_equals_W2": true,
+      "n_trainable_det_side": 30,
+      "n_W2": 30,
+      "iface_keys": [
+        "phase_iface.mlp.0.bias",
+        "phase_iface.mlp.0.weight",
+        "phase_iface.mlp.2.bias",
+        "phase_iface.mlp.2.weight"
+      ],
+      "iface_only_phase_iface": true,
+      "with_one_outside_weight_equals": false,
+      "outside_weight_used": "transformer.decoder.layers.0.cross_attn.attention_weights.bias",
+      "frozen_digest_unchanged": true,
+      "det_lr_recorded": 3.3333333333333335e-05,
+      "det_lr_planned": 3.3333333333333335e-05,
+      "det_lr_ok": true,
+      "film_lr_recorded": 0.0005,
+      "film_lr_ok": true,
+      "trainable_flag": "w2",
+      "init_mAP": 0.7273450248398429,
+      "init_equals_record": true,
+      "init_preds_equal_plain_rounded": true,
+      "n_init_preds": 454500,
+      "n_plain_preds": 454500,
+      "ok": true
+    },
+    "dia_P1W2_gt_seed42@0.333": {
+      "trainable_equals_W2": true,
+      "n_trainable_det_side": 30,
+      "n_W2": 30,
+      "iface_keys": [
+        "phase_iface.mlp.0.bias",
+        "phase_iface.mlp.0.weight",
+        "phase_iface.mlp.2.bias",
+        "phase_iface.mlp.2.weight"
+      ],
+      "iface_only_phase_iface": true,
+      "with_one_outside_weight_equals": false,
+      "outside_weight_used": "transformer.decoder.layers.0.cross_attn.attention_weights.bias",
+      "frozen_digest_unchanged": true,
+      "det_lr_recorded": 3.3333333333333335e-05,
+      "det_lr_planned": 3.3333333333333335e-05,
+      "det_lr_ok": true,
+      "film_lr_recorded": 0.0005,
+      "film_lr_ok": true,
+      "trainable_flag": "w2",
+      "init_mAP": 0.7273450248398429,
+      "init_equals_record": true,
+      "init_preds_equal_plain_rounded": true,
+      "n_init_preds": 454500,
+      "n_plain_preds": 454500,
+      "ok": true
+    },
+    "dia_P1W2_empty_seed42@0.1": {
+      "trainable_equals_W2": true,
+      "n_trainable_det_side": 30,
+      "n_W2": 30,
+      "iface_keys": [
+        "phase_iface.mlp.0.bias",
+        "phase_iface.mlp.0.weight",
+        "phase_iface.mlp.2.bias",
+        "phase_iface.mlp.2.weight"
+      ],
+      "iface_only_phase_iface": true,
+      "with_one_outside_weight_equals": false,
+      "outside_weight_used": "transformer.decoder.layers.0.cross_attn.attention_weights.bias",
+      "frozen_digest_unchanged": true,
+      "det_lr_recorded": 1e-05,
+      "det_lr_planned": 1e-05,
+      "det_lr_ok": true,
+      "film_lr_recorded": 0.0005,
+      "film_lr_ok": true,
+      "trainable_flag": "w2",
+      "init_mAP": 0.7273450248398429,
+      "init_equals_record": true,
+      "init_preds_equal_plain_rounded": true,
+      "n_init_preds": 454500,
+      "n_plain_preds": 454500,
+      "ok": true
+    },
+    "dia_P1W2_pred_noCF_seed42@0.1": {
+      "trainable_equals_W2": true,
+      "n_trainable_det_side": 30,
+      "n_W2": 30,
+      "iface_keys": [
+        "phase_iface.mlp.0.bias",
+        "phase_iface.mlp.0.weight",
+        "phase_iface.mlp.2.bias",
+        "phase_iface.mlp.2.weight"
+      ],
+      "iface_only_phase_iface": true,
+      "with_one_outside_weight_equals": false,
+      "outside_weight_used": "transformer.decoder.layers.0.cross_attn.attention_weights.bias",
+      "frozen_digest_unchanged": true,
+      "det_lr_recorded": 1e-05,
+      "det_lr_planned": 1e-05,
+      "det_lr_ok": true,
+      "film_lr_recorded": 0.0005,
+      "film_lr_ok": true,
+      "trainable_flag": "w2",
+      "init_mAP": 0.7273450248398429,
+      "init_equals_record": true,
+      "init_preds_equal_plain_rounded": true,
+      "n_init_preds": 454500,
+      "n_plain_preds": 454500,
+      "ok": true
+    },
+    "dia_P1W2_gt_seed42@0.1": {
+      "trainable_equals_W2": true,
+      "n_trainable_det_side": 30,
+      "n_W2": 30,
+      "iface_keys": [
+        "phase_iface.mlp.0.bias",
+        "phase_iface.mlp.0.weight",
+        "phase_iface.mlp.2.bias",
+        "phase_iface.mlp.2.weight"
+      ],
+      "iface_only_phase_iface": true,
+      "with_one_outside_weight_equals": false,
+      "outside_weight_used": "transformer.decoder.layers.0.cross_attn.attention_weights.bias",
+      "frozen_digest_unchanged": true,
+      "det_lr_recorded": 1e-05,
+      "det_lr_planned": 1e-05,
+      "det_lr_ok": true,
+      "film_lr_recorded": 0.0005,
+      "film_lr_ok": true,
+      "trainable_flag": "w2",
+      "init_mAP": 0.7273450248398429,
+      "init_equals_record": true,
+      "init_preds_equal_plain_rounded": true,
+      "n_init_preds": 454500,
+      "n_plain_preds": 454500,
+      "ok": true
+    }
+  },
+  "gt_signal": {
+    "train": {
+      "matches_phase_gt": true,
+      "one_frame_changed_copy_matches": false,
+      "sha256": "59b7107c5109536450b6a8ffc06970d22fe2327a10f612a128c1da5e0dfaed61"
+    },
+    "val": {
+      "matches_phase_gt": true,
+      "one_frame_changed_copy_matches": false,
+      "sha256": "204751812e4421980abc5ffd00cbc54e84ebe7c9e38eb49f8402d47d39641f66"
+    }
+  },
+  "level_trigger": {
+    "1": "未定",
+    "0.333": "当たり",
+    "0.1": "未定"
+  },
+  "conditional_not_needed": [],
+  "plan_minus_done": [
+    "dia_P1W2_empty_seed42@0.1_e8",
+    "dia_P1W2_empty_seed42@0.333_e8",
+    "dia_P1W2_empty_seed42@1_e8",
+    "dia_P1W2_gt_seed42@0.1_e8",
+    "dia_P1W2_gt_seed42@0.333_e8",
+    "dia_P1W2_gt_seed42@1_e8",
+    "dia_P1W2_pred_noCF_seed42@0.1_e8",
+    "dia_P1W2_pred_noCF_seed42@0.333_e8",
+    "dia_P1W2_pred_noCF_seed42@1_e8",
+    "dia_P1W2_shuffle_seed42@0.1_e8",
+    "dia_P1W2_shuffle_seed42@0.333_e8",
+    "dia_P1W2_shuffle_seed42@1_e8"
+  ],
+  "done_minus_plan": [],
+  "plan_diff_empty": false,
+  "lr_search_stopped_listed": [
+    "dia_P1_empty_seed42@0.333",
+    "dia_P1_empty_seed42@3",
+    "dia_P1_pred_noCF_seed42@0.333",
+    "dia_P1_pred_noCF_seed42@3",
+    "dia_P1_shuffle_seed42@0.333",
+    "dia_P1_shuffle_seed42@3"
+  ],
+  "lr_search_not_started_listed": [
+    "dia_P1_empty_seed42@10",
+    "dia_P1_pred_noCF_seed42@10",
+    "dia_P1_shuffle_seed42@10"
+  ],
+  "all_runs_ok": true
+}

@@ -413,7 +413,7 @@ def status_lines(plan):
 
 def cmd_monitor(a):
     """60 秒ごとに異常と状態の変化を見て、変化があればすぐ一行出す。a.every 秒ごとに状態をまとめて出す。"""
-    last_states, last_trig, suspect, idle, last_report = {}, {}, set(), {0: 0, 1: 0}, 0.0
+    last_states, last_trig, suspect, idle, last_report = {}, {}, {}, {0: 0, 1: 0}, 0.0
     w1_scores = D.ANALYSIS / "p1_final/scores/test"
     last_scores = None
     while True:
@@ -429,12 +429,12 @@ def cmd_monitor(a):
                 bad.append(f"{k} {st}")
             if st == "走行中":
                 alive = any(f"--run-name {r['run']} " in x and f"--lr {r['det_lr']!r} " in x and f"--epochs {r['epochs']} " in x for x in procs)
-                if not alive:
-                    if k in suspect:
-                        bad.append(f"{k} プロセスが無い（二回続けて）")
-                    suspect.add(k)
+                if not alive:   # 起動の直後（拡張の読み込み）はまだ学習のプロセスが無いので、5 分続けて無いときだけ異常とする
+                    suspect[k] = suspect.get(k, 0) + 1
+                    if suspect[k] == 5:
+                        bad.append(f"{k} プロセスが無い（5 分続けて）")
                 else:
-                    suspect.discard(k)
+                    suspect.pop(k, None)
                 log = D.Path(r["store"]) / "runs" / r["run"] / "train.log"
                 if log.exists() and re.search(r"L=(nan|inf)", log.read_text(errors="replace"), re.I):
                     bad.append(f"{k} 損失が nan か inf")
@@ -601,14 +601,18 @@ def cmd_check(a):
     runs = {}
     for r in plan["runs"]:
         if run_state(r) == "完了":
-            runs[r["run"] + "@" + r["level"]] = run_checks(D.Path(r["store"]) / "runs" / r["run"], dk, r["det_lr"])
+            runs[key(r)] = run_checks(D.Path(r["store"]) / "runs" / r["run"], dk, r["det_lr"])
     gt = D.read_json(DEST / "signals_gt.json")
-    planned = {r["run"] + "@" + r["level"] for r in plan["runs"]}
-    done = {k for k in planned if run_state(next(r for r in plan["runs"] if r["run"] + "@" + r["level"] == k)) == "完了"}
+    trig = {t: level_trigger(plan, t)["status"] for t in LEVELS}
+    # 条件つきの run は、その水準の引き金が外れたら計画から外れる（「条件に当たらず回さない」）
+    planned = {key(r) for r in plan["runs"] if "condition" not in r or trig[r["level"]] != "外れ"}
+    not_needed = sorted(key(r) for r in plan["runs"] if "condition" in r and trig[r["level"]] == "外れ")
+    done = {key(r) for r in plan["runs"] if run_state(r) == "完了"}
     stopped = D.read_json(L.DEST / "stopped.json")
     out = {"task_id": D.TASK_ID, "written_at": now(), "git_head": D.git_head(), "runs": runs,
            "gt_signal": {p: {k: v[k] for k in ("matches_phase_gt", "one_frame_changed_copy_matches", "sha256")} for p, v in gt["parts"].items()},
-           "plan_minus_done": sorted(planned - done), "plan_diff_empty": planned == done,
+           "level_trigger": trig, "conditional_not_needed": not_needed,
+           "plan_minus_done": sorted(planned - done), "done_minus_plan": sorted(done - planned), "plan_diff_empty": planned == done,
            "lr_search_stopped_listed": sorted(f"{x['run']}@{x['level']}" for x in stopped["runs"] if x["state"] == "止めた"),
            "lr_search_not_started_listed": sorted(f"{x['run']}@{x['level']}" for x in stopped["runs"] if x["state"].startswith("未起動"))}
     out["all_runs_ok"] = bool(runs) and all(v["ok"] for v in runs.values())
