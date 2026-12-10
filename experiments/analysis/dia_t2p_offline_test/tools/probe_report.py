@@ -140,6 +140,63 @@ def main():
                 f"- 規則の結果が変わるか: {SS['rule_changes']}。test のファイルを開いていない: {SS['no_test_files_opened']['ok']}",
                 "- 採った C の折りの外の log loss と、ほかの C の最小との差（クラス順）: "
                 + "、".join(f"{m['class']} {m['next_best_gap']:.4f}" for m in SS["oof_logloss_margin"])]
+    kp = OUT / "stack.json"
+    if kp.exists():
+        T = json.loads(kp.read_text())
+        p1, p2 = T["part1_presence"], T["part2_stack"]
+        out += ["", "## 8. 修正 3 の続きの確かめ（利用者の指示 2026-12-10。学習なし、val と保存済みの予測だけ。点数を直す手順は行わない）", "",
+                "### 8.1 検出塔自身の在否", "",
+                "検出塔単独の val の予測（一枚 300 個）から、フレームごと・クラスごとの最大の点数（予測の無いクラスは 0）を在否の予測とした。"
+                "S0・S1・S2・正解の工程は 1 節と同じ（train で当てはめ、val で測る）。val、Retractor を除く 14 クラス。", "",
+                "| 在否の予測 | 平均適合率 | AUROC |", "|---|---|---|"]
+        out.append(f"| 検出塔の最大の点数 | {f(p1['detector_max_score']['mean_AP'])} | {f(p1['detector_max_score']['mean_AUROC'])} |")
+        for prefix, lab in (("S0", "S0"), ("S1", "S1")):
+            for sd in SEEDS:
+                out.append(f"| {lab} seed {sd} | {f(p1[f'{prefix}_s{sd}']['mean_AP'])} | {f(p1[f'{prefix}_s{sd}']['mean_AUROC'])} |")
+            out.append(f"| **{lab} 平均** | {f(float(np.mean([p1[f'{prefix}_s{sd}']['mean_AP'] for sd in SEEDS])))} | "
+                       f"{f(float(np.mean([p1[f'{prefix}_s{sd}']['mean_AUROC'] for sd in SEEDS])))} |")
+        out.append(f"| S2 | {f(p1['S2']['mean_AP'])} | {f(p1['S2']['mean_AUROC'])} |")
+        out.append(f"| 正解の工程（one-hot） | {f(p1['PH_onehot']['mean_AP'])} | {f(p1['PH_onehot']['mean_AUROC'])} |")
+        out += ["", "| クラス | 検出塔の最大の点数 | S0 平均 | S1 平均 | S2 |", "|---|---|---|---|---|"]
+        for c in names:
+            dv = p1["detector_max_score"]["per_class"][c]
+            if "AP" not in dv:
+                out.append(f"| {c} | 評価集合に無い | | | |")
+                continue
+            s0 = float(np.mean([p1[f"S0_s{sd}"]["per_class_AP"][c] for sd in SEEDS]))
+            s1 = float(np.mean([p1[f"S1_s{sd}"]["per_class_AP"][c] for sd in SEEDS]))
+            out.append(f"| {c} | {f(dv['AP'])} | {f(s0)} | {f(s1)} | {f(p1['S2']['per_class_AP'][c])} |")
+        out += ["", "### 8.2 足し合わせ（val の二本の動画を入れ替える）", ""]
+        for dn, d in p2["directions"].items():
+            out.append(f"- {dn}: 動画 {d['fit_video']}（{d['n_fit']} フレーム）で当てはめ、動画 {d['eval_video']}（{d['n_eval']} フレーム）で測る。"
+                       f"主の値のクラス {len(d['main_classes'])} 個（{'、'.join(d['main_classes'])}）。"
+                       f"測れるが当てはめられないクラス: {'、'.join(d['evaluable_not_fittable']) or 'なし'}")
+        out += ["", "主の値は、当てはめられ（当てはめる動画に在と不在の両方）、測れる（測る動画に在と不在の両方）(向き, クラス) の組の平均適合率の平均。"
+                "C は当てはめる動画を時間の順に 5 つの連続した塊に分けて選んだ。", "",
+                "| 入力 | 主の平均適合率 | 主の AUROC | 組の数 | 09→10 | 10→09 |", "|---|---|---|---|---|---|"]
+        I = p2["inputs"]
+
+        def srow(lab, v):
+            bd = v["by_direction"]
+            out.append(f"| {lab} | {f(v['main_mean_AP'])} | {f(v['main_mean_AUROC'])} | {v['n_pairs']} | "
+                       f"{f(bd['09->10']['main_mean_AP'])} | {f(bd['10->09']['main_mean_AP'])} |")
+        srow("参考: 最大の点数そのもの（当てはめなし）", I["raw_det_max"])
+        srow("(i) 最大の点数 15 個", I["i_det"])
+        for sd in SEEDS:
+            srow(f"(ii) (i) + S0 seed {sd}", I[f"ii_det+S0_s{sd}"])
+        mean_ii = {"main_mean_AP": float(np.mean([I[f"ii_det+S0_s{sd}"]["main_mean_AP"] for sd in SEEDS])),
+                   "main_mean_AUROC": float(np.mean([I[f"ii_det+S0_s{sd}"]["main_mean_AUROC"] for sd in SEEDS])),
+                   "n_pairs": I["ii_det+S0_s42"]["n_pairs"],
+                   "by_direction": {dn: {"main_mean_AP": float(np.mean([I[f"ii_det+S0_s{sd}"]["by_direction"][dn]["main_mean_AP"] for sd in SEEDS]))}
+                                    for dn in p2["directions"]}}
+        srow("**(ii) (i) + S0 平均**", mean_ii)
+        srow("(iii) (i) + S2", I["iii_det+S2"])
+        cp = p2["comparison"]
+        out += ["", f"- (ii) − (i) = {cp['ii_minus_i']:+.4f}（seed ごと: " + "、".join(f"{k} {v:+.4f}" for k, v in cp["ii_per_seed_minus_i"].items())
+                + f"）→ (ii) が (i) を上回った: {cp['ii_above_i']}",
+                f"- (iii) − (i) = {cp['iii_minus_i']:+.4f} → (iii) が (i) を上回った: {cp['iii_above_i']}",
+                "- 向きごと: " + "、".join(f"{dn} (ii)−(i) {v['ii_minus_i']:+.4f} / (iii)−(i) {v['iii_minus_i']:+.4f}" for dn, v in cp["by_direction"].items()),
+                f"- test のファイルを開いていない: {T['no_test_files_opened']['ok']}"]
     (OUT / "REPORT.md").write_text("\n".join(out) + "\n")
     print(f"wrote {OUT / 'REPORT.md'} ({len(out)} lines)")
 
