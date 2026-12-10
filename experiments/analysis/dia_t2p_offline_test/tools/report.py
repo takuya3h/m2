@@ -15,7 +15,8 @@ import numpy as np
 import w_calc as W
 
 A = D.ANALYSIS
-P1 = A / "p1"
+P1 = A / "p1_final"  # 修正 2 の水準の選定の後の P1（選定・採点・w）
+P1_4 = A / "p1"  # 最初の計画（4 epoch）
 PAIR = "origin/feat/dia-p2t-offline-test-andrew"
 PAIR_DEST = "experiments/analysis/dia_p2t_offline_test"
 REF_1207 = D.ROOT / "experiments/analysis/reclass1_offline_ptower_folda/aggregate.json"
@@ -279,8 +280,67 @@ def sec_marks(d, out, vals):
             "- 勾配が届かない W1 の空の腕（どの epoch でも出発点と同じ値・学ぶ重みが不変）: " + "、".join(f"{k} {ok}" for k, ok in nograd), ""]
 
 
+LV_ORDER = ("0.1", "0.333", "1", "3", "10", "30", "100")
+LV_NAME = {"0.1": "1/10", "0.333": "1/3", "1": "1", "3": "3", "10": "10", "30": "30", "100": "100"}
+
+
+def sec_p1_amend(out, vals):
+    """修正 1（学習の長さ）と修正 2（界面の学習率）の記録。"""
+    t4, t8, c4 = rj(P1_4 / "trigger_4ep.json"), rj(A / "p1_e8/trigger_8ep.json"), rj(A / "p1_e8/first4_vs_4ep.json")
+    sm, ck, pd = rj(P1 / "summary.json"), rj(P1 / "checks.json"), rj(P1 / "plan_diff_all.json")
+    out += ["### 学習の長さと界面の学習率（spec.yaml meta.amendments の修正 1・2、利用者の決定 2026-12-09）", "",
+            "修正を受け取った時点（12:28 JST と 17:09 JST）で、P1 の test は一本も採点していない。", ""]
+    if t4:
+        out.append(f"- 修正 1: 4 epoch で引き金に当たった run: {'、'.join(t4['fired']) or 'なし'}"
+                   f" → 型として 8 epoch: {'はい' if t4['extend_type_to_8'] else 'いいえ'}")
+    if t8:
+        out.append(f"- 8 epoch でも引き金に当たる run（1 倍）: {'、'.join(t8['marked']) or 'なし'}")
+    if c4:
+        rows = [(r, v) for r, v in c4["runs"].items() if "all_equal" in v]
+        out.append("- 8 epoch の run の最初の 4 epoch と元の 4 epoch の run の一致（完全 / 4 桁の丸め / 差の絶対値の最大）: "
+                   + "、".join(f"{r.removeprefix('dia_P1_')} {v['all_equal']} / {v['all_equal_rounded4']} / {v['max_abs_diff']:.5f}" for r, v in rows)
+                   + "。seed 456 は元の 4 epoch の run が無い")
+    out.append("")
+    if sm is None:
+        out += [f"{MISSING}（修正 2 の水準の選定の記録 p1_final/summary.json が無い）", ""]
+        vals["p1_lr"] = None
+        return
+    lv = sm["levels"]
+    tags = [t for t in LV_ORDER if any(t in v["values_seed42"] for v in lv.values())]
+    out += ["seed 42 の水準ごとの val の overall mAP（学習前と 8 つの epoch の終わりの最良。発散した水準は学習前の値）:", "",
+            "| 腕 | " + " | ".join(f"×{LV_NAME[t]}" for t in tags) + " | 最初に採った水準 | 足した外側 | 採った水準 | 印（外側を採った） |",
+            "|---|" + "---|" * (len(tags) + 4)]
+    for arm, v in lv.items():
+        cells = [f(v["values_seed42"].get(t)) + ("（発散）" if v["states_seed42"].get(t) == "発散" else "") for t in tags]
+        out.append(f"| {arm} | " + " | ".join(cells) + f" | ×{LV_NAME[v['chosen_first']]} | "
+                   + (f"×{LV_NAME[v['extra']]}" if v["extra"] else "なし") + f" | ×{LV_NAME[v['chosen']]} | {'印' if v['extra_chosen'] else ''} |")
+    out += ["", "run ごとの val の overall mAP（4 epoch、1 倍の 8 epoch、採った水準。epoch は採った水準の run で選んだもの）:", "",
+            "| 腕 | seed | 採った水準 | epoch | 4 epoch | 1 倍の 8 epoch | 採った水準 | 印（最良が最後の epoch） |", "|---|---|---|---|---|---|---|---|"]
+    for run, v in sm["runs"].items():
+        out.append(f"| {v['arm']} | {v['seed']} | ×{LV_NAME[v['level']]} | {v['chosen_epoch']} | {f(v['val_4ep'])}"
+                   + ("※" if v["val_4ep_source"] != "4 epoch の run" else "") + f" | {f(v['val_1x_8ep'])} | {f(v['val_chosen_level'])} | "
+                   + ("印" if v["mark_best_at_last_epoch"] else "") + " |")
+    out += ["", "※ 4 epoch の run が無い（seed 456 は最初から 8 epoch）。1 倍の 8 epoch の run の学習前〜epoch 3 から選んだ値", ""]
+    if ck:
+        out.append("- 検査（全ての採った run）: 学習率が計画の値と一致 {lr_all}、凍結部の要約値が前後で一致 {frozen_all}、"
+                   "学ぶ重みが界面（phase_iface.）だけ {iface_only_all}、学ぶ重みの名前が全 run で同じ {iface_keys_same_all}".format(**ck["ok"]))
+    if pd:
+        out.append(f"- 計画と完了の差（4 epoch・1 倍の 8 epoch・水準の探索の全 run）: 計画 {pd['planned']} 本、終わった {pd['ended']} 本、"
+                   f"計画に無い run {len(pd['present_not_planned'])} 本、発散 {len(pd['diverged'])} 本 → 空: {pd['empty']}")
+    spec = sm.get("speculative", [])
+    if spec:
+        out.append("- 先回りの run（採られなかった水準のものは使わない）: " + "、".join(
+            f"×{LV_NAME[x['level']]} {x['run'].removeprefix('dia_P1_')}（{'使った' if x['used'] else '使わない'}）" for x in spec))
+    for run, v in sm.get("fills_vs_1x", {}).items():
+        out.append(f"- 埋めの run（1 倍の回し直し）{run.removeprefix('dia_P1_')}: 元の run と epoch ごとの val が完全に一致 {v['all_equal']}、"
+                   f"4 桁の丸めで一致 {v['all_equal_rounded4']}、差の絶対値の最大 {v['max_abs_diff']:.5f}")
+    out.append("")
+    vals["p1_lr"] = {"levels": lv, "runs": sm["runs"], "checks_ok": (ck or {}).get("ok"), "plan_diff_empty": (pd or {}).get("empty")}
+
+
 def sec_p1(d, out, vals):
     out += ["## 6. 工程塔から検出塔へ渡す P1 の腕（Task G、bengio）", ""]
+    sec_p1_amend(out, vals)
     sel = rj(P1 / "selection.json")
     if sel is None:
         out += [f"{MISSING}（P1 の選定の記録が無い）", ""]
@@ -369,7 +429,7 @@ def sec_predictions(d, out, vals):
 
 
 def sec_omitted(d, out):
-    p1plan = rj(P1 / "plan.json")
+    p1plan = rj(P1_4 / "plan.json")
     out += ["## 8. 省いた組と未測定", "",
             f"- 腕の計画の省いた組: {d.plan['omitted'] or 'なし'}（W1 の勾配が届かない空の腕 3 構成は SPEC 2.5 節の規則で 1 倍の一本だけ。残りの水準は省いた）",
             f"- P1: {', '.join(o['arm'] + '（' + o['reason'] + '）' for o in (p1plan or {}).get('omitted', [])) or 'なし'}"]
