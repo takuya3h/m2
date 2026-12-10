@@ -443,7 +443,7 @@ def progress(r):
 def _rate_now(r, log, e, st):
     """修正 9: いまの速さ。学習の道具の速さは epoch の始めからの平均なので、同じ GPU の本数が途中で変わると今の速さとずれる。
     そこで、ログの最後の行（step と、その行を書いた時刻 = ログの更新時刻）を呼ばれるたびに記録し、同じ epoch の中の直近の二つの
-    記録（300 秒以上離れたもの）から step の差 ÷ 時刻の差を返す。記録は保存先の logs/progress_samples.json（repo の外）。無ければ None。"""
+    記録のうち 300 秒以上 2 時間以内に離れた一番古いものとの step の差 ÷ 時刻の差を返す。記録は保存先の logs/progress_samples.json（repo の外）。無ければ None。"""
     f = LOGS / "progress_samples.json"
     try:
         smp = json.loads(f.read_text()) if f.exists() else {}
@@ -459,9 +459,10 @@ def _rate_now(r, log, e, st):
         tmp.write_text(json.dumps(smp))
         tmp.replace(f)
     cur = lst[-1]
-    for old in reversed(lst[:-1]):
-        if old[1] == cur[1] and old[2] > 0 and cur[0] - old[0] >= 300:
-            return round((cur[2] - old[2]) / (cur[0] - old[0]), 2)
+    # 同じ GPU のほかの run の val の間だけ遅くなるので、直近の二つではなく、同じ epoch の中で 2 時間以内の一番古い記録からの平均にする
+    olds = [o for o in lst[:-1] if o[1] == cur[1] and o[2] > 0 and 300 <= cur[0] - o[0] <= 7200]
+    if olds:
+        return round((cur[2] - olds[0][2]) / (cur[0] - olds[0][0]), 2)
     return None
 
 
