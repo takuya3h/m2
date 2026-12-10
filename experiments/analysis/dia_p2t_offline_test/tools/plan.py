@@ -5,7 +5,7 @@
     plan.py extend                             契約の修正（2026-12-09）: extend_decision.json が延ばす腕の延長の run を計画に足す
     plan.py lr-wave --rows <腕>:<seed>:<水準>,... --per-gpu 5 [--note ...] [--rule ...]
                                                契約の修正 2: 学習率の探索の run を一つの波として計画に足す
-    plan.py w2-wave --rows <腕>:<seed>:<検出塔の側の学習率の水準>,... --per-gpu 3 [--note ...] [--rule ...]
+    plan.py w2-wave --rows <腕>:<seed>:<検出塔の側の学習率の水準>,... --per-gpu 3 [--epochs 8] [--note ...] [--rule ...]
                                                契約の修正 4: P1 の W2 の run を一つの波として計画に足す
     plan.py --controls                         記録を一件外した写しで差が一件になることを示す
 
@@ -133,14 +133,16 @@ def completed_runs(store: Path, selection: Path) -> set[str]:
     return out
 
 
-def add_w2_wave(plan: dict, rows: list[dict], per_gpu: int, gpus: int = 2, note: str | None = None) -> dict:
+def add_w2_wave(plan: dict, rows: list[dict], per_gpu: int, gpus: int = 2, note: str | None = None,
+                epochs: int = C.EPOCHS) -> dict:
     """契約の修正 4（2026-12-10）: P1 の W2 の run を一つの波として計画に足す。rows の各行は arm、seed、det_lr。
     長さは 4 epoch、interface の学習率は 1 倍。一枚に per_gpu 本ずつ GPU0 から詰め、最後に使う GPU が per_gpu 本に満たなければ、
-    同じ設定の相方（mode dup。結果に使わない）で埋める（同じ seed の四つの腕を同じ並べ方で回す。修正 4 の C）。"""
+    同じ設定の相方（mode dup。結果に使わない）で埋める（同じ seed の四つの腕を同じ並べ方で回す。修正 4 の C）。
+    epochs: 利用者の決定（2026-12-10）で、これから起こす W2 の run は最初から 8 epoch で回す（4 epoch の値は epoch 3 までの候補から読む）。"""
     assert 0 < len(rows) <= gpus * per_gpu, len(rows)
     have = {r["run"] for r in plan["runs"]}
-    full = [{"run": C.run_name("P1", r["arm"], r["seed"], trainable="w2", det_lr=r["det_lr"]), "type": "P1", "arm": r["arm"],
-             "seed": r["seed"], "epochs": C.EPOCHS, "trainable": "w2", "det_lr": r["det_lr"],
+    full = [{"run": C.run_name("P1", r["arm"], r["seed"], epochs=epochs, trainable="w2", det_lr=r["det_lr"]), "type": "P1",
+             "arm": r["arm"], "seed": r["seed"], "epochs": epochs, "trainable": "w2", "det_lr": r["det_lr"],
              "det_lr_value": C.DET_LR_VALUE[r["det_lr"]]} for r in rows]
     dup = [r["run"] for r in full if r["run"] in have]
     assert not dup, f"計画に既に在る: {dup}"
@@ -176,6 +178,7 @@ def main():
     ap.add_argument("--controls", action="store_true")
     ap.add_argument("--per-gpu", type=int, default=2, help="extend: 延長の run を一枚に同時に載せる本数")
     ap.add_argument("--note", default=None, help="extend: 並べ方を変えた理由（計画に書く）")
+    ap.add_argument("--epochs", type=int, default=C.EPOCHS, help="w2-wave: 学習の長さ（既定 4）")
     a = ap.parse_args()
     if a.controls:
         plan = make_plan({})
@@ -195,7 +198,7 @@ def main():
         plan = C.read_json(C.DEST / "plan.json")
         if a.rule:
             plan["amendment4_2026_12_10"] = {**plan.get("amendment4_2026_12_10", {}), "rule": a.rule}
-        plan = add_w2_wave(plan, parse_w2_rows(a.rows), per_gpu=a.per_gpu, note=a.note)
+        plan = add_w2_wave(plan, parse_w2_rows(a.rows), per_gpu=a.per_gpu, note=a.note, epochs=a.epochs)
         C.write_json(C.DEST / "plan.json", plan)
         for w in plan["waves"]:
             print(w)

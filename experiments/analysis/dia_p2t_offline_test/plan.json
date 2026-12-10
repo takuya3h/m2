@@ -538,6 +538,78 @@
    "det_lr_value": "1e-05",
    "wave": 8,
    "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 9,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 9,
+   "gpu": 1
   }
  ],
  "waves": [
@@ -656,6 +728,20 @@
     "dia_P1_shuffle_seed123_w2_dlrd3",
     "dia_P1_shuffle_seed123_w2_dlrd10"
    ]
+  },
+  {
+   "wave": 9,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrx1",
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrx1",
+    "dia_P1_gt_seed123_ep8_w2_dlrx1",
+    "dia_P1_shuffle_seed123_ep8_w2_dlrx1",
+    "dia_P1_shuffle_seed123_ep8_w2_dlrd3",
+    "dia_P1_shuffle_seed123_ep8_w2_dlrd10"
+   ]
   }
  ],
  "omitted": [],
@@ -703,6 +789,10 @@
    "8": {
     "per_gpu": 3,
     "note": "契約の修正 4 の C の二つ目の波（1 倍の空・予測・正解と、入れ替えの三水準）"
+   },
+   "9": {
+    "per_gpu": 3,
+    "note": "利用者の決定（2026-12-10 14:2x JST）: 波 8（4 epoch、波 7 の後に一枚 3 本）を起こさず、同じ 6 本を最初から 8 epoch で回す（4 epoch の値は epoch 3 までの候補から読む）。波を待たずに、計画の GPU で学習が 5 本未満かつ空きが 13000 MiB 以上のときに一本ずつ起こす（run_fill.py。波 7 と相乗り）"
    }
   }
  }
