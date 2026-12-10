@@ -483,11 +483,18 @@ def forecast(plan, worst=False):
     return first_free, ends, max(free.values())
 
 
+START_MIN = 11.0         # 修正 9: 起動から最初の step までの実測（重みの読み込みと学習前の val。2026-12-10 21:58 起動 → 22:09）
+
+
 def forecast_packed(plan, worst=False):
-    """修正 9: GPU ごとに、走行中の run の残りの step の合計を、その GPU の合計の速さ（走行中の run の速さの和）で割った目安。
-    未着手の run（計画の束と、引き金が当たった条件つきの束。worst なら未定の条件つきの束も）は、空きの早い GPU に足す。"""
+    """修正 9: GPU ごとに、run が GPU の合計の速さを分け合うとみて 1 分刻みで進める目安。
+    合計の速さは、その GPU で走行中の run の速さの実測の和（実測が無い run は RATE_REF）。一本の速さは 合計/本数 で、
+    3 本未満になっても 合計/3 を超えないとみる（少ない本数の速さは測っていないので控えめにする）。val は 1 epoch あたり
+    VAL_MIN 分を、その時の一本の速さの step に直して足す。未着手の run（計画の束と、引き金が当たった条件つきの束。
+    worst なら未定の条件つきの束も）は、本数が MAX_PER_GPU 未満になった GPU（本数の少ない方）に、START_MIN 分後から載せる。"""
     t0 = dt.datetime.now(JST)
-    work, rate, ep_left = {0: 0.0, 1: 0.0}, {0: 0.0, 1: 0.0}, {0: 0, 1: 0}
+    val_steps = VAL_MIN * 60 * RATE_REF
+    jobs, agg = [], {0: 0.0, 1: 0.0}
     for r in plan["runs"]:
         if run_state(r) != "走行中":
             continue
@@ -496,19 +503,35 @@ def forecast_packed(plan, worst=False):
             continue
         e, st, rt, done = progress(r)
         n = planned_epochs(plan, r, worst)
-        work[g] += max(0, (n - 1 - e) * STEPS + (STEPS - st))
-        rate[g] += rt if rt and rt > 0.2 else RATE_REF
-        ep_left[g] = max(ep_left[g], n - done)
+        left = max(0, (n - 1 - e) * STEPS + (STEPS - st)) + max(0, n - done) * val_steps
+        jobs.append({"g": g, "left": left, "start": 0.0})
+        agg[g] += rt if rt and rt > 0.2 else RATE_REF
+    agg = {g: (agg[g] if agg[g] > 0 else 3 * RATE_REF) for g in (0, 1)}
     ids = [b["id"] for b in plan["batches"]] + active_conditionals(plan)
     if worst:
         ids += [b["id"] for b in plan.get("conditional_batches", []) if level_trigger(plan, b["level"])["status"] == "未定"]
-    agg = {g: (rate[g] if rate[g] > 0 else 3 * RATE_REF) for g in (0, 1)}
-    for r in plan["runs"]:
-        if r["batch"] in ids and run_state(r) == "未着手":
-            g = min((0, 1), key=lambda x: work[x] / agg[x])
-            work[g] += r["epochs"] * STEPS
-            ep_left[g] = max(ep_left[g], r["epochs"])
-    ends = {g: t0 + dt.timedelta(minutes=work[g] / agg[g] / 60 + ep_left[g] * VAL_MIN) for g in (0, 1)}
+    pend = [r["epochs"] * (STEPS + val_steps) for r in plan["runs"] if r["batch"] in ids and run_state(r) == "未着手"]
+    end = {0: 0.0, 1: 0.0}
+    t = 0.0
+    while (pend or any(jb["left"] > 0 for jb in jobs)) and t < 7 * 24 * 60:
+        for _ in range(len(pend)):
+            cnt = {g: sum(1 for jb in jobs if jb["g"] == g and jb["left"] > 0) for g in (0, 1)}
+            free = [g for g in (0, 1) if cnt[g] < MAX_PER_GPU]
+            if not free:
+                break
+            g = min(free, key=lambda x: cnt[x])
+            jobs.append({"g": g, "left": pend.pop(0), "start": t + START_MIN})
+        for g in (0, 1):
+            act = [jb for jb in jobs if jb["g"] == g and jb["left"] > 0 and jb["start"] <= t]
+            if not act:
+                continue
+            per = agg[g] / max(len(act), 3)
+            for jb in act:
+                jb["left"] -= per * 60
+                if jb["left"] <= 0:
+                    end[g] = t + 1
+        t += 1
+    ends = {g: t0 + dt.timedelta(minutes=end[g]) for g in (0, 1)}
     return ends, max(ends.values())
 
 
