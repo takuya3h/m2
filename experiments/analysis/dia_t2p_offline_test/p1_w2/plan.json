@@ -107,7 +107,8 @@
         "dia_P1W2_empty_seed42@0.1_e8",
         "dia_P1W2_pred_noCF_seed42@0.1_e8",
         "dia_P1W2_gt_seed42@0.1_e8"
-      ]
+      ],
+      "forced_by": "修正 7（利用者の決定）。引き金によらず回す"
     }
   ],
   "revisions": [
@@ -130,6 +131,11 @@
       "rev": 4,
       "at": "2026-12-10 19:53:45 JST",
       "note": "修正 6 の (3) の文を測った事実に合わせて直した（rev 3 の「終わった run ではそのまま一致し、ずらすと一致しない」は測ると違った）。止めた run の凍結は未確認、作り直しの差は参考。止める規則は変えない"
+    },
+    {
+      "rev": 5,
+      "at": "2026-12-10 21:04:23 JST",
+      "note": "修正 7（利用者の決定 2026-12-10 21 時台 JST）。1/10 倍を、引き金によらず全部の腕 8 epoch の水準にした（c_l0.1_e8 を回す。入れ替えの 1/10 倍は止めない）。run と束は変えない"
     }
   ],
   "runs": [
@@ -343,7 +349,7 @@
       "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
       "batch": "c_l0.1_e8",
       "wave": 3,
-      "condition": "水準 0.1 の引き金が当たったとき"
+      "condition": "水準 0.1 の引き金が当たったとき。修正 7 で引き金によらず回す"
     },
     {
       "run": "dia_P1W2_pred_noCF_seed42",
@@ -357,7 +363,7 @@
       "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
       "batch": "c_l0.1_e8",
       "wave": 3,
-      "condition": "水準 0.1 の引き金が当たったとき"
+      "condition": "水準 0.1 の引き金が当たったとき。修正 7 で引き金によらず回す"
     },
     {
       "run": "dia_P1W2_gt_seed42",
@@ -371,7 +377,7 @@
       "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
       "batch": "c_l0.1_e8",
       "wave": 3,
-      "condition": "水準 0.1 の引き金が当たったとき"
+      "condition": "水準 0.1 の引き金が当たったとき。修正 7 で引き金によらず回す"
     }
   ],
   "unchanged": "検出塔、工程塔、予測と入れ替えの信号、増強、batch、数値精度（学習 bf16・評価 単精度）、指標、同点規則、読み方の規則",
@@ -383,5 +389,12 @@
     "candidates": "止めた run の候補は学習前と最初の 4 つの epoch の終わり（修正 5 の (5) と同じ）",
     "frozen_check": "止めた run は学習の終わりの凍結の hash（t1b_result.json）を持たず、epoch ごとの保存は学ぶ重みだけ（train_t1b.py の trainable_state）なので、hash の比較はできない。止めた run の凍結した重みは「未確認」と書く。参考として、検出塔の重みに 4 epoch 目の学ぶ重みを重ねて val を作り直し、学習中の 4 epoch 目の val の予測との差を量で記録する（w2_proxy.py、frozen_proxy.json）。作り直しは終わった run の学習前の重みでも完全には一致しない（原因は UNKNOWN）ので、確かめには使わない",
     "risk_accepted": "引き金は水準ごとで、どれかの run（andrew の seed 123、後の seed 456 を含む）が当たれば、その水準の全部の腕を 8 epoch にする。止めた run は途中から再開できないので、そのときは最初から 8 epoch で回し直す（節約した時間は損に変わる）。利用者がこの危険を受け入れた"
+  },
+  "forced_8_levels": {
+    "0.1": {
+      "amendment": "修正 7（spec.yaml meta.amendments 2026-12-10 の七つ目）",
+      "rule": "1/10 倍（検出塔の側の学習率 1e-05）は、引き金によらず全部の腕を 8 epoch にする。空・予測・正解は条件つきの束 c_l0.1_e8 で最初から 8 epoch で回し直す。入れ替えの腕（8 epoch で走行中）は修正 6 で止めず、8 epoch まで回す。候補は学習前と 8 つの epoch の終わり（引き金が当たった水準と同じ扱い）。4 epoch の run（束 w1_l0.1）は記録として残し、選び方には使わない",
+      "trigger_still_recorded": "1/10 倍の引き金（最初の 4 epoch）は判定して記録するが、扱いは変えない"
+    }
   }
 }

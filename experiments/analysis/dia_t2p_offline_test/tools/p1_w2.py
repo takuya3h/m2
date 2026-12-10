@@ -12,6 +12,7 @@
     plan6          修正 6 の規則（外れた水準の 8 epoch の run を 4 epoch で止める）を plan.json に足す（rev 3。止める前に commit・push する）
     stopper [--dry-run]   修正 6。引き金が外れた水準の 8 epoch の run を、4 epoch 目の val の記録と引き金の判定の後で止め、
                    $A/p1_w2/stopped.json に載せる。止めた後に、凍結の確かめの代わり（proxy）を走らせる
+    plan7          修正 7（利用者の決定 2026-12-10 21 時台 JST）。1/10 倍を、引き金によらず全部の腕 8 epoch の水準にする（rev 5）
     proxy --gpu G [--control]   修正 6 の (3)。止めた run の 4 epoch 目の重みで val を作り直し、学習中の予測との差を参考の値として記録する
                    （w2_proxy.py。止めた run の凍結は未確認）。--control は終わった run での対照（学習前・4 epoch 目・凍結した重みに 1% の揺れ）
 """
@@ -283,8 +284,14 @@ def level_trigger(plan, tag) -> dict:
     return {"status": status, "fired": fired, "runs": per}
 
 
+def forced8(plan, tag) -> bool:
+    """修正 7: 利用者の決定で、引き金によらず全部の腕を 8 epoch にする水準（その水準の 8 epoch の run は止めず、8 つの epoch を候補にする）。"""
+    return tag in plan.get("forced_8_levels", {})
+
+
 def active_conditionals(plan) -> list[str]:
-    return [b["id"] for b in plan.get("conditional_batches", []) if level_trigger(plan, b["level"])["status"] == "当たり"]
+    return [b["id"] for b in plan.get("conditional_batches", [])
+            if forced8(plan, b["level"]) or level_trigger(plan, b["level"])["status"] == "当たり"]
 
 
 def cmd_run(a):
@@ -374,7 +381,7 @@ def remaining_min(r, epochs=None):
 
 def planned_epochs(plan, r, worst=False):
     """修正 6: 引き金が外れた水準の 8 epoch の run（条件つきでないもの）は 4 epoch で止まる。worst でなければ、未定の水準も外れるとみる。"""
-    if "early_stop" not in plan or r["epochs"] <= STOP_AFTER or "condition" in r:
+    if "early_stop" not in plan or r["epochs"] <= STOP_AFTER or "condition" in r or forced8(plan, r["level"]):
         return r["epochs"]
     stt = level_trigger(plan, r["level"])["status"]
     return STOP_AFTER if stt == "外れ" or (stt == "未定" and not worst) else r["epochs"]
@@ -394,7 +401,8 @@ def forecast(plan, worst=False):
             free[g] = max(free[g], t0 + dt.timedelta(minutes=max(remaining_min(r, planned_epochs(plan, r, worst)) for r in rs)))
     first_free = dict(free)
     ends = {}
-    extra = [b["id"] for b in plan.get("conditional_batches", []) if worst and level_trigger(plan, b["level"])["status"] == "未定"]
+    extra = [b["id"] for b in plan.get("conditional_batches", [])
+             if worst and not forced8(plan, b["level"]) and level_trigger(plan, b["level"])["status"] == "未定"]
     for bid in pending_batches(plan, set(by_batch)) + extra:
         ep = max(r["epochs"] for r in plan["runs"] if r["batch"] == bid)
         g = min(free, key=free.get)
@@ -414,7 +422,7 @@ def status_lines(plan):
         if st == "走行中":
             e, s_, rate, _ = progress(r)
             out.append(f"  GPU{gpu_of(r)} {key(r)} ep{e + 1}/{r['epochs']} {s_}/{STEPS} {rate}it/s")
-    trig = {t: level_trigger(plan, t)["status"] for t in LEVELS}
+    trig = {t: level_trigger(plan, t)["status"] + ("・修正 7 で 8 epoch" if forced8(plan, t) else "") for t in LEVELS}
     first_free, ends, end_all = forecast(plan)
     _, _, end_worst = forecast(plan, worst=True)
     n = {}
@@ -651,13 +659,15 @@ def cmd_check(a):
     gt = D.read_json(DEST / "signals_gt.json")
     trig = {t: level_trigger(plan, t)["status"] for t in LEVELS}
     # 条件つきの run は、その水準の引き金が外れたら計画から外れる（「条件に当たらず回さない」）
-    planned = {key(r) for r in plan["runs"] if "condition" not in r or trig[r["level"]] != "外れ"}
-    not_needed = sorted(key(r) for r in plan["runs"] if "condition" in r and trig[r["level"]] == "外れ")
+    def unneeded(r):
+        return "condition" in r and trig[r["level"]] == "外れ" and not forced8(plan, r["level"])
+    planned = {key(r) for r in plan["runs"] if not unneeded(r)}
+    not_needed = sorted(key(r) for r in plan["runs"] if unneeded(r))
     done = {key(r) for r in plan["runs"] if run_state(r) in ("完了", "止めた")}
     stopped = D.read_json(L.DEST / "stopped.json")
     out = {"task_id": D.TASK_ID, "written_at": now(), "git_head": D.git_head(), "runs": runs,
            "gt_signal": {p: {k: v[k] for k in ("matches_phase_gt", "one_frame_changed_copy_matches", "sha256")} for p, v in gt["parts"].items()},
-           "level_trigger": trig, "conditional_not_needed": not_needed,
+           "level_trigger": trig, "forced_8_levels": sorted(plan.get("forced_8_levels", {})), "conditional_not_needed": not_needed,
            "plan_minus_done": sorted(planned - done), "done_minus_plan": sorted(done - planned), "plan_diff_empty": planned == done,
            "stopped_at_4_listed": sorted(sr), "frozen_unverified_runs": sorted(k for k, v in runs.items() if v.get("frozen_unverified")),
            "frozen_proxy": px,
@@ -679,7 +689,7 @@ def candidates(plan, r):
     """選び方の候補（学習前と各 epoch の終わりの val の overall mAP）。まだ揃っていなければ None。
     修正 5 の (5): 引き金が外れた水準の 8 epoch の run は、学習前と最初の 4 つの epoch の終わりだけ（修正 6 で止めた run も同じ）。"""
     st = run_state(r)
-    if r["epochs"] > STOP_AFTER and level_trigger(plan, r["level"])["status"] == "外れ":
+    if r["epochs"] > STOP_AFTER and not forced8(plan, r["level"]) and level_trigger(plan, r["level"])["status"] == "外れ":
         return first4(r)
     if st != "完了":
         return None
@@ -772,6 +782,30 @@ def cmd_plan6(_):
     print("wrote", DEST / "plan.json", "rev", max(r["rev"] for r in revs))
 
 
+def cmd_plan7(_):
+    """修正 7（利用者の決定 2026-12-10 21 時台 JST「bengio の seed 42 の d10 の空・予測・正解も 8 epoch で回しなおして」）を plan.json に足す（rev 5）。
+    何度呼んでも同じ。"""
+    plan = D.read_json(DEST / "plan.json")
+    plan["forced_8_levels"] = {"0.1": {
+        "amendment": "修正 7（spec.yaml meta.amendments 2026-12-10 の七つ目）",
+        "rule": "1/10 倍（検出塔の側の学習率 1e-05）は、引き金によらず全部の腕を 8 epoch にする。空・予測・正解は条件つきの束 c_l0.1_e8 で"
+                "最初から 8 epoch で回し直す。入れ替えの腕（8 epoch で走行中）は修正 6 で止めず、8 epoch まで回す。候補は学習前と 8 つの epoch の終わり"
+                "（引き金が当たった水準と同じ扱い）。4 epoch の run（束 w1_l0.1）は記録として残し、選び方には使わない",
+        "trigger_still_recorded": "1/10 倍の引き金（最初の 4 epoch）は判定して記録するが、扱いは変えない"}}
+    for b in plan["conditional_batches"]:
+        if b["level"] == "0.1":
+            b["forced_by"] = "修正 7（利用者の決定）。引き金によらず回す"
+    for r in plan["runs"]:
+        if r.get("batch") == "c_l0.1_e8":
+            r["condition"] = "水準 0.1 の引き金が当たったとき。修正 7 で引き金によらず回す"
+    revs = plan["revisions"]
+    if not any(x["rev"] == 5 for x in revs):
+        revs.append({"rev": 5, "at": now(), "note": "修正 7（利用者の決定 2026-12-10 21 時台 JST）。1/10 倍を、引き金によらず全部の腕 8 epoch の水準にした"
+                                                     "（c_l0.1_e8 を回す。入れ替えの 1/10 倍は止めない）。run と束は変えない"})
+    D.write_json(DEST / "plan.json", plan)
+    print("wrote", DEST / "plan.json", "rev", max(x["rev"] for x in revs))
+
+
 def find_pid(r):
     """run r の学習のプロセス（train_t1b.py）の pid。引数の --run-name・--lr・--epochs・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で
     一つに定まるときだけ返す（名前の部分一致では止めない）。"""
@@ -804,6 +838,8 @@ def stop_ready(plan, r):
         return "計画に修正 6 が無い", False
     if r["epochs"] <= STOP_AFTER or "condition" in r or run_state(r) != "走行中":
         return "対象でない", False
+    if forced8(plan, r["level"]):
+        return f"水準 {r['level']} は修正 7 で 8 epoch（止めない）", False
     trig = level_trigger(plan, r["level"])
     if trig["status"] != "外れ":
         return f"水準 {r['level']} の引き金が {trig['status']}", False
@@ -869,7 +905,8 @@ def cmd_stopper(a):
             busy = sorted({gpu_of(r) for r in plan["runs"] if run_state(r) == "走行中"} - {None})
             g = busy[0] if busy else 0
             subprocess.run([sys.executable, str(D.Path(__file__).resolve()), "proxy", "--gpu", str(g)])
-        left = [r for r in targets if run_state(r) == "走行中" and level_trigger(plan, r["level"])["status"] != "当たり"]
+        left = [r for r in targets if run_state(r) == "走行中" and not forced8(plan, r["level"])
+                and level_trigger(plan, r["level"])["status"] != "当たり"]
         if not left or a.dry_run:
             print(f"[p1_w2 stopper] {now()} 止める候補が残っていないので終わる" if not left else f"[p1_w2 stopper] {now()} 試しの終わり", flush=True)
             return
@@ -919,7 +956,7 @@ def cmd_smoke(a):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("stopped", "signals", "plan", "queue", "w1final", "plan6"):
+    for c in ("stopped", "signals", "plan", "queue", "w1final", "plan6", "plan7"):
         sub.add_parser(c)
     so = sub.add_parser("stopper")
     so.add_argument("--dry-run", action="store_true")
@@ -939,7 +976,7 @@ def main():
     c.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     {"stopped": cmd_stopped, "signals": cmd_signals, "plan": cmd_plan, "run": cmd_run, "queue": cmd_queue, "monitor": cmd_monitor,
-     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "stopper": cmd_stopper,
+     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "stopper": cmd_stopper,
      "proxy": cmd_proxy}[a.cmd](a)
 
 
