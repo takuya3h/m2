@@ -30,8 +30,8 @@
       "mult": 0.03333333333333333
     }
   },
-  "epochs": 4,
-  "extension_rule": "修正 1 の引き金（選んだ epoch が学習前でなく、最後の epoch の値が選んだ値と同じ）に当たれば、その水準の全部の腕を 8 epoch で回し直す",
+  "epochs": "最初の波は 4、ほかは 8（修正 5。spec.yaml meta.amendments 2026-12-10 の五つ目）",
+  "extension_rule": "修正 1 の引き金（選んだ候補が学習前でなく、最後の epoch の値が選んだ値と小数第四位までの丸めで同じ）を、4 epoch の run は自身の候補で、8 epoch の run は学習前と最初の 4 つの epoch の終わりで判定する。水準のどれかの run が当たれば、その水準の全部の腕を 8 epoch にする（8 epoch の run は 8 つの epoch を候補に、4 epoch の run は条件つきの束で最初から 8 epoch で回し直す）。当たらない水準では 8 epoch の run も学習前と最初の 4 つの epoch の終わりだけを候補にする（残りは回すが使わない）",
   "candidates": "学習前と各 epoch の終わり。val の overall mAP が最良。同点は早い方（p1_tools/select_epoch.py）",
   "level_rule": "腕ごとに seed 42 の三水準の最高を採る。同点は 1 倍に近い方。端（1 倍か 1/10 倍）が採られた腕は外側（3 倍か 1/30 倍）を seed 42 で一度だけ足す",
   "signals": {
@@ -49,7 +49,7 @@
       }
     }
   },
-  "arrangement": "RTX A6000 一枚に同時に三本。束の順に、空いた GPU に載せる（最初の波の二束を GPU0・GPU1 に同時に）",
+  "arrangement": "RTX A6000 一枚に同時に三本。束の順に、空いた GPU に載せる（最初の波の二束を GPU0・GPU1 に同時に）。条件つきの束は、その水準の引き金が当たった時点で待ち行列に入る",
   "batches": [
     {
       "id": "w1_l0.333",
@@ -70,22 +70,56 @@
       ]
     },
     {
-      "id": "w2_l1",
-      "wave": 2,
-      "members": [
-        "dia_P1W2_empty_seed42@1",
-        "dia_P1W2_pred_noCF_seed42@1",
-        "dia_P1W2_gt_seed42@1"
-      ]
-    },
-    {
       "id": "w2_shuffle",
       "wave": 2,
       "members": [
-        "dia_P1W2_shuffle_seed42@0.333",
-        "dia_P1W2_shuffle_seed42@0.1",
-        "dia_P1W2_shuffle_seed42@1"
+        "dia_P1W2_shuffle_seed42@0.333_e8",
+        "dia_P1W2_shuffle_seed42@0.1_e8",
+        "dia_P1W2_shuffle_seed42@1_e8"
       ]
+    },
+    {
+      "id": "w2_l1",
+      "wave": 2,
+      "members": [
+        "dia_P1W2_empty_seed42@1_e8",
+        "dia_P1W2_pred_noCF_seed42@1_e8",
+        "dia_P1W2_gt_seed42@1_e8"
+      ]
+    }
+  ],
+  "conditional_batches": [
+    {
+      "id": "c_l0.333_e8",
+      "wave": 3,
+      "level": "0.333",
+      "members": [
+        "dia_P1W2_empty_seed42@0.333_e8",
+        "dia_P1W2_pred_noCF_seed42@0.333_e8",
+        "dia_P1W2_gt_seed42@0.333_e8"
+      ]
+    },
+    {
+      "id": "c_l0.1_e8",
+      "wave": 3,
+      "level": "0.1",
+      "members": [
+        "dia_P1W2_empty_seed42@0.1_e8",
+        "dia_P1W2_pred_noCF_seed42@0.1_e8",
+        "dia_P1W2_gt_seed42@0.1_e8"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "rev": 1,
+      "commit": "36dd5652",
+      "note": "全部 4 epoch、束の順は w2_l1・w2_shuffle"
+    },
+    {
+      "rev": 2,
+      "at": "2026-12-10 14:26:32 JST",
+      "note": "修正 5（利用者の決定 2026-12-10 14:3x JST）。未起動の束を 8 epoch に、入れ替えの束を先に、条件つきの回し直しの束を足した。最初の波（起動済み）は変えない"
     }
   ],
   "runs": [
@@ -168,45 +202,6 @@
       "wave": 1
     },
     {
-      "run": "dia_P1W2_empty_seed42",
-      "arm": "empty",
-      "seed": 42,
-      "level": "1",
-      "mult": 1.0,
-      "det_lr": 0.0001,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1",
-      "batch": "w2_l1",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_pred_noCF_seed42",
-      "arm": "pred_noCF",
-      "seed": 42,
-      "level": "1",
-      "mult": 1.0,
-      "det_lr": 0.0001,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1",
-      "batch": "w2_l1",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_gt_seed42",
-      "arm": "gt",
-      "seed": 42,
-      "level": "1",
-      "mult": 1.0,
-      "det_lr": 0.0001,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1",
-      "batch": "w2_l1",
-      "wave": 2
-    },
-    {
       "run": "dia_P1W2_shuffle_seed42",
       "arm": "shuffle",
       "seed": 42,
@@ -214,8 +209,8 @@
       "mult": 0.3333333333333333,
       "det_lr": 3.3333333333333335e-05,
       "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333",
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
       "batch": "w2_shuffle",
       "wave": 2
     },
@@ -227,8 +222,8 @@
       "mult": 0.1,
       "det_lr": 1e-05,
       "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1",
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
       "batch": "w2_shuffle",
       "wave": 2
     },
@@ -240,12 +235,135 @@
       "mult": 1.0,
       "det_lr": 0.0001,
       "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1",
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
       "batch": "w2_shuffle",
       "wave": 2
+    },
+    {
+      "run": "dia_P1W2_empty_seed42",
+      "arm": "empty",
+      "seed": 42,
+      "level": "1",
+      "mult": 1.0,
+      "det_lr": 0.0001,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
+      "batch": "w2_l1",
+      "wave": 2
+    },
+    {
+      "run": "dia_P1W2_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "1",
+      "mult": 1.0,
+      "det_lr": 0.0001,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
+      "batch": "w2_l1",
+      "wave": 2
+    },
+    {
+      "run": "dia_P1W2_gt_seed42",
+      "arm": "gt",
+      "seed": 42,
+      "level": "1",
+      "mult": 1.0,
+      "det_lr": 0.0001,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
+      "batch": "w2_l1",
+      "wave": 2
+    },
+    {
+      "run": "dia_P1W2_empty_seed42",
+      "arm": "empty",
+      "seed": 42,
+      "level": "0.333",
+      "mult": 0.3333333333333333,
+      "det_lr": 3.3333333333333335e-05,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
+      "batch": "c_l0.333_e8",
+      "wave": 3,
+      "condition": "水準 0.333 の引き金が当たったとき"
+    },
+    {
+      "run": "dia_P1W2_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "0.333",
+      "mult": 0.3333333333333333,
+      "det_lr": 3.3333333333333335e-05,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
+      "batch": "c_l0.333_e8",
+      "wave": 3,
+      "condition": "水準 0.333 の引き金が当たったとき"
+    },
+    {
+      "run": "dia_P1W2_gt_seed42",
+      "arm": "gt",
+      "seed": 42,
+      "level": "0.333",
+      "mult": 0.3333333333333333,
+      "det_lr": 3.3333333333333335e-05,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
+      "batch": "c_l0.333_e8",
+      "wave": 3,
+      "condition": "水準 0.333 の引き金が当たったとき"
+    },
+    {
+      "run": "dia_P1W2_empty_seed42",
+      "arm": "empty",
+      "seed": 42,
+      "level": "0.1",
+      "mult": 0.1,
+      "det_lr": 1e-05,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+      "batch": "c_l0.1_e8",
+      "wave": 3,
+      "condition": "水準 0.1 の引き金が当たったとき"
+    },
+    {
+      "run": "dia_P1W2_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "0.1",
+      "mult": 0.1,
+      "det_lr": 1e-05,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+      "batch": "c_l0.1_e8",
+      "wave": 3,
+      "condition": "水準 0.1 の引き金が当たったとき"
+    },
+    {
+      "run": "dia_P1W2_gt_seed42",
+      "arm": "gt",
+      "seed": 42,
+      "level": "0.1",
+      "mult": 0.1,
+      "det_lr": 1e-05,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+      "batch": "c_l0.1_e8",
+      "wave": 3,
+      "condition": "水準 0.1 の引き金が当たったとき"
     }
   ],
   "unchanged": "検出塔、工程塔、予測と入れ替えの信号、増強、batch、数値精度（学習 bf16・評価 単精度）、指標、同点規則、読み方の規則",
-  "git_head_at_write": "7c5330c31c83da56b3be0b2c20ffa9f04bcce6d4"
+  "git_head_at_write": "a0c85032954b2f02cdfddad2621a74d93adce141"
 }

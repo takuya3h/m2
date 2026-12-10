@@ -434,3 +434,16 @@ spec.yaml に足して make task-validate → OK。
       val は検出塔単独と九本（保存済みの予測から）。val の採点と選定の値の差の最大 0.0。w（空の腕の test の seed 間の SD）= 0.0018178。
       記録は $A/p1_final/{scores,w.json,val_vs_selection.json}。対の道具（印の commit のまま）は記録の task_id に対の契約の識別子を書く（p1_tools/common.py の
       TASK_ID）。道具は変えずにそのまま使い、置き場が本契約の出力先であることで区別する
+
+## 修正 5（2026-12-10 14:3x JST、利用者の決定。15 分ごとの確認と終わりの短縮の指示を受けて）
+
+    問い: W2 の長さの扱い（未起動だけ 8 epoch で始める / 最初の波も 8 epoch で起動し直す / 計画どおり）→ 回答「未起動だけ 8ep 始め」
+    根拠に使った事実: run_arm_w2.sh は --fixed-epochs を渡す（train_t1b.py は sched = None、学習率は一定）。データの順序は torch.manual_seed(seed) だけで決まる。
+      W1 の 8 epoch の run の最初の 4 epoch は 4 epoch の run と値が一致しない（$A/p1_e8/first4_vs_4ep.json、差は ±0.001 の程度。GPU の非決定性）。
+      したがって「同じ手続き」であって「同じ値」ではない。spec.yaml meta.amendments の五つ目に記録（task-validate OK）
+    計画の改訂（$A/p1_w2/plan.json rev 2）: 最初の波は変えない。w2_shuffle（入れ替えの三水準、8 epoch）を w2_l1（1 倍の三つの腕、8 epoch）より先に。
+      条件つきの束 c_l0.333_e8・c_l0.1_e8（空・予測・正解を最初から 8 epoch）を、その水準の引き金が当たった時点で待ち行列に入れる
+    道具（p1_w2.py）: 待ち行列は計画を毎回読み直し、push 済みのときだけ載せる（条件つきの束は自動で入る）。引き金は 4 epoch の run は自身の候補、
+      8 epoch の走行中の run は 5 epoch 目の学習が始まった後に保存済みの val の予測を det_metrics.summary で採点して判定する（$O/p1_w2/cache）。
+      見張り（monitor）は 60 秒ごとに異常と状態の変化を一行出し、15 分ごとに状態と終わりの見込みを出す。前の待ち行列（pid 1485557）と見張り（pid 1486687）は
+      PID を指定して止める（束の処理は別のセッションなので止まらない。TaskStop は配下まで止めるので使わない）
