@@ -9,6 +9,11 @@
     monitor        60 秒ごとに異常と状態の変化を見て一行出し、--every 秒（既定 15 分）ごとに状態と終わりの見込みを出す
     smoke          正解の腕の 1/10 倍で試走（1 epoch・6 step・val 20 枚。置き場は $O/p1_w2/smoke）
     w1final        修正 4 の B。W1 を 1 倍・8 epoch の run で確定する（$A/p1_final の plan・selection・checks・summary）
+    plan6          修正 6 の規則（外れた水準の 8 epoch の run を 4 epoch で止める）を plan.json に足す（rev 3。止める前に commit・push する）
+    stopper [--dry-run]   修正 6。引き金が外れた水準の 8 epoch の run を、4 epoch 目の val の記録と引き金の判定の後で止め、
+                   $A/p1_w2/stopped.json に載せる。止めた後に、凍結の確かめの代わり（proxy）を走らせる
+    proxy --gpu G [--control]   修正 6 の (3)。止めた run の 4 epoch 目の重みで val を作り直し、学習中の予測と比べる（w2_proxy.py）。
+                   --control は終わった run での対照（そのままなら一致、凍結した重みを一つずらせば不一致）
 """
 from __future__ import annotations
 
@@ -32,6 +37,10 @@ STORE = D.O / "p1_w2"
 GT_DIR = STORE / "signals_gt"
 SIG_DIR = D.O / "p1" / "signals"          # 予測と入れ替えの信号は W1 と同じ（変えないもの）
 RUNNER = D.ANALYSIS / "tools/run_arm_w2.sh"
+STOPPED = DEST / "stopped.json"           # 修正 6: 引き金が外れた水準の 8 epoch の run を 4 epoch で止めた一覧
+PROXY = DEST / "frozen_proxy.json"        # 修正 6 の (3): 止めた run の凍結の確かめの代わり
+PROXY_TOOL = D.ANALYSIS / "tools/w2_proxy.py"
+STOP_AFTER = 4                            # 修正 6: 止めるのは 4 epoch 目の val の記録（ログの "[t1b][ep4 "）の後
 ARMS = ("empty", "pred_noCF", "shuffle", "gt")
 DET_LR = 1e-4                             # train_t1b.py の --lr の既定値（検出塔の側の学ぶ重みの学習率。群ごとの倍率は param_dict.finetune_t1b のまま）
 FILM_LR = 5e-4                            # interface の学習率の 1 倍（train_t1b.py の --film-lr の既定値。W1 の 1 倍と同じ）
@@ -221,7 +230,15 @@ def run_state(m):
         return "未着手"
     if not ec.exists():
         return "走行中"
-    return "完了" if ec.read_text().strip() == "0" else f"exit {ec.read_text().strip()}"
+    rc = ec.read_text().strip()
+    if rc == "0":
+        return "完了"
+    return "止めた" if key(m) in stopped_runs() else f"exit {rc}"
+
+
+def stopped_runs() -> dict:
+    """修正 6 で止めた run（key -> 記録）。"""
+    return {x["key"]: x for x in D.read_json(STOPPED)["runs"]} if STOPPED.exists() else {}
 
 
 CACHE = STORE / "cache"
@@ -236,7 +253,7 @@ def first4(r):
     if st == "完了":
         res = json.loads((d / "work/t1b_result.json").read_text())
         return [{"epoch": e["epoch"], "mAP": e["mAP"]} for e in res["per_epoch_eval"] if e["epoch"] <= 3]
-    if st != "走行中" or r["epochs"] <= 4:
+    if st not in ("走行中", "止めた") or r["epochs"] <= 4:
         return None
     log = (d / "train.log").read_text(errors="replace") if (d / "train.log").exists() else ""
     if "[t1b][ep4 " not in log:
@@ -347,11 +364,20 @@ def gpu_of(r):
     return int(m.group(1)) if m else None
 
 
-def remaining_min(r):
+def remaining_min(r, epochs=None):
     e, st, rate, done = progress(r)
     rate = rate if rate and rate > 0.2 else RATE_REF
-    steps = (r["epochs"] - 1 - e) * STEPS + (STEPS - st)
-    return steps / rate / 60 + (r["epochs"] - done) * VAL_MIN
+    n = epochs or r["epochs"]
+    steps = max(0, (n - 1 - e) * STEPS + (STEPS - st))
+    return steps / rate / 60 + max(0, n - done) * VAL_MIN
+
+
+def planned_epochs(plan, r, worst=False):
+    """修正 6: 引き金が外れた水準の 8 epoch の run（条件つきでないもの）は 4 epoch で止まる。worst でなければ、未定の水準も外れるとみる。"""
+    if "early_stop" not in plan or r["epochs"] <= STOP_AFTER or "condition" in r:
+        return r["epochs"]
+    stt = level_trigger(plan, r["level"])["status"]
+    return STOP_AFTER if stt == "外れ" or (stt == "未定" and not worst) else r["epochs"]
 
 
 def forecast(plan, worst=False):
@@ -365,7 +391,7 @@ def forecast(plan, worst=False):
     for bid, rs in by_batch.items():
         g = gpu_of(rs[0])
         if g is not None:
-            free[g] = max(free[g], t0 + dt.timedelta(minutes=max(remaining_min(r) for r in rs)))
+            free[g] = max(free[g], t0 + dt.timedelta(minutes=max(remaining_min(r, planned_epochs(plan, r, worst)) for r in rs)))
     first_free = dict(free)
     ends = {}
     extra = [b["id"] for b in plan.get("conditional_batches", []) if worst and level_trigger(plan, b["level"])["status"] == "未定"]
@@ -450,8 +476,8 @@ def cmd_monitor(a):
         apps = subprocess.run(["nvidia-smi", "--query-compute-apps=gpu_uuid", "--format=csv,noheader"], capture_output=True, text=True).stdout
         for g in (0, 1):
             idle[g] = idle[g] + 1 if L.gpu_uuid(g) not in apps else 0
-            if idle[g] == 3:
-                events.append(f"GPU{g} が 3 分続けて空いている")
+            if idle[g] == 10:   # 束の起動の直後（重みの読み込み、学習前の評価の準備）は数分 GPU に載らないので 10 分で見る
+                events.append(f"GPU{g} が 10 分続けて空いている")
         if bad:
             print(f"[p1_w2 monitor] {now()} 異常: " + " / ".join(bad), flush=True)
         if events:
@@ -550,7 +576,7 @@ def w2_expected(det_keys) -> set:
     return {k for k in det_keys if k.startswith(pre)}
 
 
-def run_checks(d, det_keys, det_lr, smoke=False) -> dict:
+def run_checks(d, det_keys, det_lr, smoke=False, stopped=None, proxy=None) -> dict:
     """修正 4 の E の確かめを一本の run について。"""
     import torch
     sys.path.insert(0, str(D.ROOT / "scripts"))
@@ -560,12 +586,24 @@ def run_checks(d, det_keys, det_lr, smoke=False) -> dict:
     keys = set(ck)
     det_side = {k for k in keys if not k.startswith("phase_")}
     outside = sorted(k for k in det_keys if k.startswith("transformer.decoder.layers.") and k not in exp)[0]
-    res = json.loads((d / "work/t1b_result.json").read_text())
+    if stopped is None:
+        res = json.loads((d / "work/t1b_result.json").read_text())
+    else:
+        # 修正 6 で止めた run: t1b_result.json は学習の終わりにだけ書かれる。学習率は止める直前に記録したプロセスの引数から、
+        # 学習前の val は保存済みの予測から（記録と同じ計算。終わった run で t1b_result の init_mAP と完全に一致することを確かめた）
+        cl = stopped["cmdline"]
+        tag0 = "ctrl" if "--zero-ctx" in cl or d.name.startswith("dia_P1W2_empty") else "inj"
+        res = {"lr": float(cl[cl.index("--lr") + 1]), "film_lr": float(cl[cl.index("--film-lr") + 1]),
+               "trainable": cl[cl.index("--trainable") + 1], "zero_ctx": tag0 == "ctrl",
+               "init_mAP": _summ(d / "work/predictions" / f"val_{tag0}_ep-1.json.gz")["AP"],
+               "frozen_digest_before": None, "frozen_digest_after": None}
     out = {"trainable_equals_W2": det_side == exp, "n_trainable_det_side": len(det_side), "n_W2": len(exp),
            "iface_keys": sorted(k for k in keys if k.startswith("phase_")),
            "iface_only_phase_iface": all(k.startswith("phase_iface.") for k in keys if k.startswith("phase_")),
            "with_one_outside_weight_equals": det_side == exp | {outside}, "outside_weight_used": outside,
-           "frozen_digest_unchanged": res["frozen_digest_before"] == res["frozen_digest_after"],
+           "frozen_digest_unchanged": (res["frozen_digest_before"] == res["frozen_digest_after"]) if stopped is None else None,
+           "frozen_check": "hash" if stopped is None else "proxy",
+           "frozen_proxy_preds_equal": None if stopped is None else (proxy or {}).get("preds_equal_rounded"),
            "det_lr_recorded": res["lr"], "det_lr_planned": det_lr, "det_lr_ok": res["lr"] == det_lr,
            "film_lr_recorded": res["film_lr"], "film_lr_ok": res["film_lr"] == FILM_LR, "trainable_flag": res["trainable"]}
     if not smoke:
@@ -577,8 +615,9 @@ def run_checks(d, det_keys, det_lr, smoke=False) -> dict:
             return sorted((r["image_id"], r["category_id"], round(r["score"], 5), *[round(v, 2) for v in r["bbox"]]) for r in rs)
         out.update(init_mAP=res["init_mAP"], init_equals_record=res["init_mAP"] == RECORD_INIT,
                    init_preds_equal_plain_rounded=norm(init) == norm(plain), n_init_preds=len(init), n_plain_preds=len(plain))
+    frozen_ok = out["frozen_digest_unchanged"] if stopped is None else out["frozen_proxy_preds_equal"] is True
     out["ok"] = (out["trainable_equals_W2"] and out["iface_only_phase_iface"] and not out["with_one_outside_weight_equals"]
-                 and out["frozen_digest_unchanged"] and out["det_lr_ok"] and out["film_lr_ok"]
+                 and frozen_ok and out["det_lr_ok"] and out["film_lr_ok"]
                  and (smoke or (out["init_equals_record"] and out["init_preds_equal_plain_rounded"])))
     return out
 
@@ -599,20 +638,25 @@ def cmd_check(a):
         return
     plan = D.read_json(DEST / "plan.json")
     runs = {}
+    sr = stopped_runs()
+    px = D.read_json(PROXY)["runs"] if PROXY.exists() else {}
     for r in plan["runs"]:
         if run_state(r) == "完了":
             runs[key(r)] = run_checks(D.Path(r["store"]) / "runs" / r["run"], dk, r["det_lr"])
+        elif run_state(r) == "止めた":
+            runs[key(r)] = run_checks(D.Path(r["store"]) / "runs" / r["run"], dk, r["det_lr"], stopped=sr[key(r)], proxy=px.get(key(r)))
     gt = D.read_json(DEST / "signals_gt.json")
     trig = {t: level_trigger(plan, t)["status"] for t in LEVELS}
     # 条件つきの run は、その水準の引き金が外れたら計画から外れる（「条件に当たらず回さない」）
     planned = {key(r) for r in plan["runs"] if "condition" not in r or trig[r["level"]] != "外れ"}
     not_needed = sorted(key(r) for r in plan["runs"] if "condition" in r and trig[r["level"]] == "外れ")
-    done = {key(r) for r in plan["runs"] if run_state(r) == "完了"}
+    done = {key(r) for r in plan["runs"] if run_state(r) in ("完了", "止めた")}
     stopped = D.read_json(L.DEST / "stopped.json")
     out = {"task_id": D.TASK_ID, "written_at": now(), "git_head": D.git_head(), "runs": runs,
            "gt_signal": {p: {k: v[k] for k in ("matches_phase_gt", "one_frame_changed_copy_matches", "sha256")} for p, v in gt["parts"].items()},
            "level_trigger": trig, "conditional_not_needed": not_needed,
            "plan_minus_done": sorted(planned - done), "done_minus_plan": sorted(done - planned), "plan_diff_empty": planned == done,
+           "stopped_at_4_listed": sorted(sr), "frozen_proxy": px,
            "lr_search_stopped_listed": sorted(f"{x['run']}@{x['level']}" for x in stopped["runs"] if x["state"] == "止めた"),
            "lr_search_not_started_listed": sorted(f"{x['run']}@{x['level']}" for x in stopped["runs"] if x["state"].startswith("未起動"))}
     out["all_runs_ok"] = bool(runs) and all(v["ok"] for v in runs.values())
@@ -627,6 +671,18 @@ def _summ(path):
     return {k: r[k] for k in ("AP", "AP50", "target_AP", "control_AP")}
 
 
+def candidates(plan, r):
+    """選び方の候補（学習前と各 epoch の終わりの val の overall mAP）。まだ揃っていなければ None。
+    修正 5 の (5): 引き金が外れた水準の 8 epoch の run は、学習前と最初の 4 つの epoch の終わりだけ（修正 6 で止めた run も同じ）。"""
+    st = run_state(r)
+    if r["epochs"] > STOP_AFTER and level_trigger(plan, r["level"])["status"] == "外れ":
+        return first4(r)
+    if st != "完了":
+        return None
+    res = json.loads((D.Path(r["store"]) / "runs" / r["run"] / "work/t1b_result.json").read_text())
+    return [{"epoch": e["epoch"], "mAP": e["mAP"]} for e in res["per_epoch_eval"]]
+
+
 def cmd_table(a):
     """修正 4 の D: 波 N（0 なら全部）の、腕と水準ごとの val の値（学習前との差、予測と空の差、正解と空の差、選んだ epoch、
     signature class の AP と陰性対照群の AP）。選び方は select_epoch.choose（学習前を含む最良、同点は早い方）。"""
@@ -637,17 +693,19 @@ def cmd_table(a):
     for r in sel:
         key = f"{r['arm']}@{r['level']}"
         st = run_state(r)
-        if st != "完了":
+        v = candidates(plan, r)
+        if v is None:
             rows[key] = {"arm": r["arm"], "level": r["level"], "state": st}
             continue
         d = D.Path(r["store"]) / "runs" / r["run"]
-        res = json.loads((d / "work/t1b_result.json").read_text())
-        j = L.E.judge(res["per_epoch_eval"])
-        tag = "ctrl" if res["zero_ctx"] else "inj"
-        rows[key] = {"arm": r["arm"], "level": r["level"], "det_lr": res["lr"], "state": st, "epochs": res["epochs"],
-                     "init_mAP": res["init_mAP"], "chosen_epoch": j["chosen_epoch"], "chosen_mAP": j["chosen_mAP"],
-                     "delta_vs_init": j["chosen_mAP"] - res["init_mAP"], "mark_best_at_last_epoch": j["trigger"],
-                     "per_epoch": {str(e["epoch"]): e["mAP"] for e in res["per_epoch_eval"]}}
+        j = L.E.judge(v)
+        init = next(e["mAP"] for e in v if e["epoch"] == -1)
+        tag = "ctrl" if r["arm"] == "empty" else "inj"
+        rows[key] = {"arm": r["arm"], "level": r["level"], "det_lr": r["det_lr"], "state": st, "epochs": r["epochs"],
+                     "epochs_used": max(e["epoch"] for e in v) + 1,
+                     "init_mAP": init, "chosen_epoch": j["chosen_epoch"], "chosen_mAP": j["chosen_mAP"],
+                     "delta_vs_init": j["chosen_mAP"] - init, "mark_best_at_last_epoch": j["trigger"],
+                     "per_epoch": {str(e["epoch"]): e["mAP"] for e in v}}
         jobs[(key, "chosen")] = d / "work/predictions" / f"val_{tag}_ep{j['chosen_epoch']}.json.gz"
         jobs[(key, "init")] = d / "work/predictions" / f"val_{tag}_ep-1.json.gz"
     with ProcessPoolExecutor(max_workers=8) as ex:
@@ -683,6 +741,163 @@ def cmd_table(a):
     print("\n".join(md))
 
 
+def cmd_plan6(_):
+    """修正 6（利用者の決定 2026-12-10 19 時台 JST）を plan.json に足す（rev 3）。何度呼んでも同じ。"""
+    plan = D.read_json(DEST / "plan.json")
+    plan["early_stop"] = {
+        "amendment": "修正 6（spec.yaml meta.amendments 2026-12-10 の六つ目）",
+        "rule": "引き金が外れた水準の 8 epoch の run（条件つきでないもの: 1 倍の四つの腕、入れ替えの三水準）は、4 epoch 目の val の記録"
+                "（ログに 5 epoch 目の学習の始まり \"[t1b][ep4 \" が出て、4 epoch 目の予測と重みの保存が終わった後）と、その水準の引き金の判定"
+                "（p1_w2.level_trigger が「外れ」）が終わってから止める。当たった水準の run は止めない",
+        "how": "p1_w2.py stopper が 60 秒ごとに判定し、条件を満たした run の学習のプロセス（引数の --run-name・--lr・--ckpt-dir と"
+               "環境の CUDA_VISIBLE_DEVICES で一つに定めたもの）だけに SIGTERM を送る。送る前に $A/p1_w2/stopped.json に、判定の写し、"
+               "最初の 4 epoch の val、止めた位置、プロセスの引数を書く",
+        "candidates": "止めた run の候補は学習前と最初の 4 つの epoch の終わり（修正 5 の (5) と同じ）",
+        "frozen_check": "止めた run は学習の終わりの凍結の hash（t1b_result.json）を持たず、epoch ごとの保存は学ぶ重みだけ（train_t1b.py の "
+                        "trainable_state）なので、hash の比較はできない。代わりに、検出塔の重みに 4 epoch 目の学ぶ重みを重ねて val を作り直し、"
+                        "学習中に保存した 4 epoch 目の val の予測と比べる（w2_proxy.py。対照: 終わった run ではそのまま一致し、凍結した重みを"
+                        "一つずらすと一致しない）。一致しなければ、その run は「未確認」と報告に書く",
+        "risk_accepted": "引き金は水準ごとで、どれかの run（andrew の seed 123、後の seed 456 を含む）が当たれば、その水準の全部の腕を 8 epoch に"
+                         "する。止めた run は途中から再開できないので、そのときは最初から 8 epoch で回し直す（節約した時間は損に変わる）。"
+                         "利用者がこの危険を受け入れた"}
+    revs = plan["revisions"]
+    if not any(r["rev"] == 3 for r in revs):
+        revs.append({"rev": 3, "at": now(), "note": "修正 6（利用者の決定 2026-12-10 19 時台 JST）。引き金が外れた水準の 8 epoch の run を、"
+                                                     "4 epoch 目の val の記録と引き金の判定の後で止める。run と束は変えない"})
+    D.write_json(DEST / "plan.json", plan)
+    print("wrote", DEST / "plan.json", "rev", max(r["rev"] for r in revs))
+
+
+def find_pid(r):
+    """run r の学習のプロセス（train_t1b.py）の pid。引数の --run-name・--lr・--epochs・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で
+    一つに定まるときだけ返す（名前の部分一致では止めない）。"""
+    d = D.Path(r["store"]) / "runs" / r["run"]
+    g = str(gpu_of(r))
+    hits = []
+    for p in D.Path("/proc").iterdir():
+        if not p.name.isdigit():
+            continue
+        try:
+            cl = (p / "cmdline").read_bytes().split(b"\0")
+            cl = [x.decode() for x in cl if x]
+            if "scripts/train_t1b.py" not in cl or "--run-name" not in cl:
+                continue
+            env = dict(x.decode(errors="replace").split("=", 1) for x in (p / "environ").read_bytes().split(b"\0") if b"=" in x)
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            continue
+        if (cl[cl.index("--run-name") + 1] == r["run"] and float(cl[cl.index("--lr") + 1]) == r["det_lr"]
+                and cl[cl.index("--epochs") + 1] == str(r["epochs"]) and cl[cl.index("--ckpt-dir") + 1].startswith(str(d))
+                and env.get("CUDA_VISIBLE_DEVICES") == g):
+            hits.append((int(p.name), cl, int((p / "stat").read_text().rsplit(")", 1)[1].split()[1])))
+    pids = {h[0] for h in hits}
+    # DataLoader の worker は同じ引数と環境を持つ子なので除き、親（学習の本体）だけを返す
+    return [(pid, cl) for pid, cl, ppid in hits if ppid not in pids]
+
+
+def stop_ready(plan, r):
+    """修正 6 の止める条件。(理由, 満たすか)。"""
+    if "early_stop" not in plan:
+        return "計画に修正 6 が無い", False
+    if r["epochs"] <= STOP_AFTER or "condition" in r or run_state(r) != "走行中":
+        return "対象でない", False
+    trig = level_trigger(plan, r["level"])
+    if trig["status"] != "外れ":
+        return f"水準 {r['level']} の引き金が {trig['status']}", False
+    d = D.Path(r["store"]) / "runs" / r["run"]
+    log = (d / "train.log").read_text(errors="replace")
+    tag = "ctrl" if r["arm"] == "empty" else "inj"
+    need = [d / "work/predictions" / f"val_{tag}_ep{STOP_AFTER - 1}.json.gz", d / "ckpt" / f"epoch{STOP_AFTER - 1}.pth"]
+    if f"[t1b][ep{STOP_AFTER} " not in log or not all(x.exists() for x in need):
+        return "4 epoch 目の記録がまだ", False
+    return "止める", True
+
+
+def cmd_stopper(a):
+    """修正 6。60 秒ごとに、引き金が外れた水準の 8 epoch の run を、4 epoch 目の記録と判定の後で止める。止めた後に proxy を走らせる。"""
+    import signal
+    said = {}
+    while True:
+        plan = D.read_json(DEST / "plan.json")
+        if not plan_pushed():
+            print(f"[p1_w2 stopper] {now()} 計画が push されていないので待つ", flush=True)
+            time.sleep(60)
+            continue
+        stopped_now = []
+        targets = [r for r in plan["runs"] if r["epochs"] > STOP_AFTER and "condition" not in r]
+        for r in targets:
+            why, ok = stop_ready(plan, r)
+            if said.get(key(r)) != why:
+                print(f"[p1_w2 stopper] {now()} {key(r)}: {why}", flush=True)
+                said[key(r)] = why
+            if not ok:
+                continue
+            hits = find_pid(r)
+            if len(hits) != 1:
+                print(f"[p1_w2 stopper] {now()} 異常: {key(r)} の学習のプロセスが一つに定まらない（{[h[0] for h in hits]}）。止めない", flush=True)
+                continue
+            pid, cl = hits[0]
+            trig = level_trigger(plan, r["level"])
+            e, st, rate, done = progress(r)
+            rec = {"key": key(r), "run": r["run"], "level": r["level"], "det_lr": r["det_lr"], "epochs_planned": r["epochs"],
+                   "batch": r["batch"], "store": r["store"], "state": "止めた", "stopped_at": now(),
+                   "stopped_in": {"epoch_index": e, "step": st, "steps_per_epoch": STEPS, "val_done": done},
+                   "first4": first4(r), "judge": L.E.judge(first4(r)), "level_trigger": trig,
+                   "pid": pid, "cmdline": cl, "gpu": gpu_of(r), "dry_run": bool(a.dry_run)}
+            if a.dry_run:
+                print(f"[p1_w2 stopper] {now()} 試し: 止めるはず {key(r)} pid {pid}", json.dumps(rec, ensure_ascii=False)[:400], flush=True)
+                continue
+            cur = D.read_json(STOPPED) if STOPPED.exists() else {"task_id": D.TASK_ID, "amendment": "修正 6", "runs": []}
+            cur["runs"] = [x for x in cur["runs"] if x["key"] != rec["key"]] + [rec]
+            cur["written_at"] = now()
+            D.write_json(STOPPED, cur)
+            os.kill(pid, signal.SIGTERM)
+            print(f"[p1_w2 stopper] {now()} 止めた {key(r)} pid {pid}（{e + 1} epoch 目の step {st}）", flush=True)
+            stopped_now.append(r)
+        if stopped_now and not a.dry_run:
+            for r in stopped_now:   # 学習のプロセスが消え、包みの sh が終わりの記録を書くまで待つ
+                ec = D.Path(r["store"]) / "runs" / r["run"] / "exit_code.txt"
+                for _ in range(120):
+                    if ec.exists():
+                        break
+                    time.sleep(5)
+                print(f"[p1_w2 stopper] {now()} {key(r)}: 状態 {run_state(r)}", flush=True)
+            # 待ち行列が次の束を載せる GPU（止めて空いた GPU）を塞がないよう、学習が続いている GPU で走らせる
+            busy = sorted({gpu_of(r) for r in plan["runs"] if run_state(r) == "走行中"} - {None})
+            g = busy[0] if busy else 0
+            subprocess.run([sys.executable, str(D.Path(__file__).resolve()), "proxy", "--gpu", str(g)])
+        left = [r for r in targets if run_state(r) == "走行中" and level_trigger(plan, r["level"])["status"] != "当たり"]
+        if not left or a.dry_run:
+            print(f"[p1_w2 stopper] {now()} 止める候補が残っていないので終わる" if not left else f"[p1_w2 stopper] {now()} 試しの終わり", flush=True)
+            return
+        time.sleep(60)
+
+
+def cmd_proxy(a):
+    """修正 6 の (3)。止めた run（--control なら終わった run 一本で対照）の、4 epoch 目の重みでの val の作り直しと学習中の予測の比較。"""
+    py = f"{p1.BODY}/.venv-relation-detr/bin/python"
+    env = {**p1.env(), "CUDA_VISIBLE_DEVICES": str(a.gpu)}
+    cur = D.read_json(PROXY) if PROXY.exists() else {"task_id": D.TASK_ID, "amendment": "修正 6 の (3)", "runs": {}, "controls": {}}
+    tmp = STORE / "proxy"
+    tmp.mkdir(parents=True, exist_ok=True)
+    if a.control:
+        d = STORE / "l0.1/runs" / run_name("gt", SEED)   # 終わった run（凍結の hash の前後が一致している）
+        for name, extra in (("as_is", []), ("frozen_weight_shifted", ["--perturb"])):
+            out = tmp / f"control_{name}.json"
+            subprocess.run([py, str(PROXY_TOOL), "--run-dir", str(d), "--epoch", str(STOP_AFTER - 1), "--out", str(out), *extra], env=env, check=True)
+            cur["controls"][name] = {**D.read_json(out), "expected": name == "as_is", "at": now()}
+    else:
+        for k, rec in stopped_runs().items():
+            if k in cur["runs"] or rec.get("dry_run"):
+                continue
+            d = D.Path(rec["store"]) / "runs" / rec["run"]
+            out = tmp / (k.replace("@", "__") + ".json")
+            rc = subprocess.run([py, str(PROXY_TOOL), "--run-dir", str(d), "--epoch", str(STOP_AFTER - 1), "--out", str(out)], env=env).returncode
+            cur["runs"][k] = {**(D.read_json(out) if rc == 0 else {"preds_equal_rounded": None, "error_rc": rc}), "at": now()}
+            print(f"[p1_w2 proxy] {now()} {k}: 一致 {cur['runs'][k].get('preds_equal_rounded')}", flush=True)
+    cur["written_at"] = now()
+    D.write_json(PROXY, cur)
+
+
 def cmd_smoke(a):
     m = {"run": run_name("gt", SEED), "arm": "gt", "seed": SEED, "level": "0.1", "det_lr": DET_LR * 0.1, "film_lr": FILM_LR, "epochs": EPOCHS,
          "store": str(STORE / "smoke")}
@@ -693,8 +908,13 @@ def cmd_smoke(a):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("stopped", "signals", "plan", "queue", "w1final"):
+    for c in ("stopped", "signals", "plan", "queue", "w1final", "plan6"):
         sub.add_parser(c)
+    so = sub.add_parser("stopper")
+    so.add_argument("--dry-run", action="store_true")
+    px = sub.add_parser("proxy")
+    px.add_argument("--gpu", type=int, required=True)
+    px.add_argument("--control", action="store_true")
     mo = sub.add_parser("monitor")
     mo.add_argument("--every", type=int, default=900)
     r = sub.add_parser("run")
@@ -708,7 +928,8 @@ def main():
     c.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     {"stopped": cmd_stopped, "signals": cmd_signals, "plan": cmd_plan, "run": cmd_run, "queue": cmd_queue, "monitor": cmd_monitor,
-     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table}[a.cmd](a)
+     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "stopper": cmd_stopper,
+     "proxy": cmd_proxy}[a.cmd](a)
 
 
 if __name__ == "__main__":
