@@ -610,6 +610,42 @@
    "det_lr_value": "1e-05",
    "wave": 9,
    "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 10,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 10,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 10,
+   "gpu": 1
   }
  ],
  "waves": [
@@ -742,6 +778,17 @@
     "dia_P1_shuffle_seed123_ep8_w2_dlrd3",
     "dia_P1_shuffle_seed123_ep8_w2_dlrd10"
    ]
+  },
+  {
+   "wave": 10,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrd3",
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrd3",
+    "dia_P1_gt_seed123_ep8_w2_dlrd3"
+   ]
   }
  ],
  "omitted": [],
@@ -793,6 +840,10 @@
    "9": {
     "per_gpu": 3,
     "note": "利用者の決定（2026-12-10 14:2x JST）: 波 8（4 epoch、波 7 の後に一枚 3 本）を起こさず、同じ 6 本を最初から 8 epoch で回す（4 epoch の値は epoch 3 までの候補から読む）。波を待たずに、計画の GPU で学習が 5 本未満かつ空きが 13000 MiB 以上のときに一本ずつ起こす（run_fill.py。波 7 と相乗り）"
+   },
+   "10": {
+    "per_gpu": 2,
+    "note": "契約の修正 4 の C の引き金（2026-12-10 19:2x JST）: bengio の dia_P1W2_gt_seed42（d3）が epoch 3 で最良（0.7348。w2_trigger_bengio.json）。d3 の全部の腕を 8 epoch にする。入れ替えの d3 は波 9 で 8 epoch。相方なし、GPU の空きに随時起こす（run_fill.py --any-gpu）"
    }
   }
  }
