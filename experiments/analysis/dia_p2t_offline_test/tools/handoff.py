@@ -36,7 +36,9 @@ USAGE = """\
    → <出力先>/selection.json を commit して push
 4. val の値: DIA_DEST=... .venv/bin/python <tools>/score.py --split val --plain（塔単独の val の予測は
    pd_eval.py --cfg plain --save-preds <置き場>/plain/plain_val_preds.json.gz で作る）と --split val --run <run>
-5. test: DIA_DEST=... DIA_STORE=... DIA_SIG_DIR=... .venv-relation-detr/bin/python <tools>/score.py --split test --w-from empty \\
+5. test: source .venv-relation-detr/bin/activate（有効化しないと PATH に ninja が無く MS-Deform-Attn の CUDA 拡張が読み込めず、
+   代わりの実装で予測が少し変わる。score.py は拡張が無ければ採点しない）してから DIA_DEST=... DIA_STORE=... DIA_SIG_DIR=... \\
+   python <tools>/score.py --split test --w-from empty \\
    --plain、続けて --run <空の腕>。w: .venv/bin/python <tools>/w_record.py --arm empty --type P1 → w.json を commit して push。
    その後 --run <入れ替え>、--run <予測>（score.py が選定の記録と w の記録の commit と push を確かめ、無ければ採点しない）
 6. 順序の検査: order_check.py。計画との差: plan.py diff（plan.py write は P2L の計画を作るので P1 では使わず、plan.json を自分で書く）

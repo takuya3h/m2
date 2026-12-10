@@ -1,0 +1,106 @@
+{
+ "split": "val",
+ "name": "dia_P2L_pred_noCF_seed456_ep8",
+ "epoch": 7,
+ "preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_noCF_seed456_ep8/work/predictions/val_inj_ep7.json.gz",
+ "preds_sha256": "f7fb6aae6cc42f806b6e5dfe5e061ac80f21dfaca60cdd6aa8b6a7915a0c9047",
+ "n_images_with_preds": 1515,
+ "covers_all_images": true,
+ "metrics": {
+  "AP": 0.73090708005073,
+  "AP50": 0.856844608976979,
+  "per_class_ap": {
+   "Bipolar Forceps": 0.7965627353602879,
+   "Electric Cautery": 0.9679769669679812,
+   "Forceps": 0.3583795664670044,
+   "Gauze": 0.2694176494547829,
+   "Hook": 0.6385289042976781,
+   "Mouth Gag": 0.7993791614522662,
+   "Needle Holders": 0.8395879047324405,
+   "Raspatory": 0.8156291891810794,
+   "Retractor": NaN,
+   "Scalpel": 0.9222338016168277,
+   "Scissors": 0.7098895326636683,
+   "Skewer": 0.9475699688477395,
+   "Suction Cannula": 0.8344231903864309,
+   "Syringe": 0.5456453535332274,
+   "Tweezers": 0.7874751957488072
+  },
+  "n_images": 1515,
+  "target_AP": 0.8055282097078325,
+  "target_missing": [],
+  "control_AP": 0.6726737992605718,
+  "control_missing": [],
+  "per_video_AP": {
+   "09": 0.7054486691489448,
+   "10": 0.6520321346955861
+  },
+  "n_frames": 1515,
+  "confusion_gt_side": {
+   "r1": {
+    "count": 259,
+    "per_frame": 0.17095709570957096
+   },
+   "r2": {
+    "count": 47,
+    "per_frame": 0.031023102310231022
+   }
+  },
+  "confusion_pred_side": {
+   "count": 7890,
+   "per_frame": 5.207920792079208
+  },
+  "decomp_totals": {
+   "r1": {
+    "correct": 4269,
+    "confusion": 259,
+    "localization": 135,
+    "missed": 44
+   },
+   "r2": {
+    "correct": 4481,
+    "confusion": 47,
+    "localization": 135,
+    "missed": 44
+   },
+   "pred": {
+    "hit": 4479,
+    "duplicate": 1455,
+    "confusion": 7890,
+    "localization": 3219,
+    "background": 4163,
+    "other": 2384
+   }
+  },
+  "decomp_all_sums_ok": true,
+  "n_pred_ge_0.05": 23590,
+  "phase_mismatch": {
+   "count": 415,
+   "count_in_phases_not_in_train": 0,
+   "preds_without_phase": 0,
+   "count_readB": 415,
+   "images_without_phase": 0,
+   "by_class": {
+    "Scalpel": 80,
+    "Needle Holders": 76,
+    "Syringe": 5,
+    "Hook": 5,
+    "Skewer": 22,
+    "Bipolar Forceps": 6,
+    "Raspatory": 86,
+    "Electric Cautery": 47,
+    "Scissors": 17,
+    "Mouth Gag": 58,
+    "Retractor": 2,
+    "Suction Cannula": 8,
+    "Forceps": 3
+   },
+   "per_frame": 0.2739273927392739,
+   "per_frame_readB": 0.2739273927392739
+  }
+ },
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "started_at": "2026-12-10T13:28:33+09:00",
+ "scored_at": "2026-12-10T13:28:53+09:00",
+ "head": "1268e20c8104bca5769cd33007cc4a4bc9421b65"
+}

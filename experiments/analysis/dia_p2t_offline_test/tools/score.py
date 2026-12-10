@@ -4,7 +4,7 @@ val（GPU を使わない。本体の .venv）:
     score.py --split val --plain                 塔単独の val の予測（pd_eval.py --cfg plain の保存）から
     score.py --split val --run <run>             選定の記録の epoch の val の予測（学習中に保存したもの）から
 
-test（GPU。.venv-relation-detr）:
+test（GPU。.venv-relation-detr を有効化して回す。MS-Deform-Attn の CUDA 拡張が読み込めなければ採点しない）:
     score.py --split test --plain
     score.py --split test --run <run>
 
@@ -113,10 +113,16 @@ def score_test(name: str, a, info: dict) -> dict:
     import train_t1b as t1b  # noqa: I001  import 時に cwd を third_party/Relation-DETR へ移し、sys.path を通す
 
     import metrics as MT
+    import models.bricks.ms_deform_attn as msda
     from datasets.coco import CocoDetection
     from torch.utils import data
     from util.collate_fn import collate_fn
 
+    # 学習と val の評価は MS-Deform-Attn の CUDA 拡張で計算している。拡張が読み込めないと（仮想環境を有効化せず PATH に ninja が
+    # 無いなど）PyTorch の代わりの実装に黙って切り替わり、予測が少し変わる（2026-12-10 に判明）。採点はしない
+    if msda._C is None:
+        raise SystemExit("[score] MS-Deform-Attn の CUDA 拡張が読み込まれていない（source .venv-relation-detr/bin/activate してから回す）")
+    info["ms_deform_attn_ext"] = True
     device = torch.device("cuda")
     torch.manual_seed(0)
     ann = Path(t1b.ANN_DIR) / "instances_test.json"
