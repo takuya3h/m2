@@ -580,12 +580,70 @@ def cmd_run(_):
     log("確かめ", {k: v.get("ok") for k, v in checks.items() if isinstance(v, dict)})
 
 
+def cmd_sens(_):
+    """S2 の C をクラスごとに一段ずらす確かめ（利用者の指示 2026-12-10「確かめて」。解き方の照合が基準を満たさなかったため）。
+    採った C・一段下（C/10、格子の端 1e-4 では格子の外の 1e-5）・一段上（C×10）で、scikit-learn の最後の当てはめをやり直して採点する。
+    採った C のやり直しは陽性対照（run の値を再現するはず）。GPU は使わない。"""
+    t0 = time.time()
+    R = json.loads((OUT / "probe_results.json").read_text())
+    ids, _, _ = frames("train")
+    idv, _, _ = frames("val")
+    Y, names, _, _ = presence("train", ids)
+    Xtr, _ = read_rows(D.PT_CACHE, ids)
+    Xva, _ = read_rows(D.PT_CACHE, idv)
+    fit = R["probe"]["S2"]["fit"]
+    chosen = [f["C"] for f in fit]
+    variants = {"chosen": chosen, "down": [c / 10 for c in chosen], "up": [c * 10 for c in chosen]}
+    pool = Parallel(n_jobs=N_JOBS)
+    jobs = [(v, c) for v in variants for c in range(len(names))]
+    got = pool(delayed(_refit_job)(Xtr, Y[:, c], variants[v][c], Xva) for v, c in jobs)
+    worker_opened = set()
+    P = {v: np.zeros((len(idv), len(names))) for v in variants}
+    for (v, c), (pv, op) in zip(jobs, got):
+        P[v][:, c] = pv
+        worker_opened.update(op)
+    log("当てはめ直し", f"{time.time() - t0:.0f}s")
+    with np.load(STORE / "probs_S2.npz") as z:
+        p_run = z["p"]
+    ev = pool(delayed(_eval_job)(P[v], 1.0, True) for v in variants)
+    before = R["before"]
+    s0 = R["rule"]["S0_mean"]
+    out = {"task_id": D.TASK_ID, "written_at": now(), "git_head": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+           "why": "解き方の照合（GPU と scikit-learn の最後の当てはめの確率の差）が基準 1e-2 を満たさなかったので、S2 の採る C がずれた場合に規則の結果が変わるかを見る",
+           "C": variants, "S0_mean": s0, "margin": MARGIN, "variants": {}}
+    for v, (e, op) in zip(variants, ev):
+        worker_opened.update(op)
+        out["variants"][v] = {"AP": e["AP"], "delta": e["AP"] - before["AP"], "S2_minus_S0": e["AP"] - s0,
+                              "S2_meets": e["AP"] - s0 >= MARGIN, "AP50": e["AP50"], "target_AP": e["target_AP"], "control_AP": e["control_AP"]}
+        log(v, round(e["AP"], 5), "S2 − S0", round(e["AP"] - s0, 5))
+    Yv, _, _, _ = presence("val", idv)
+    for v in variants:
+        q = probe_quality(Yv, P[v], names)
+        out["variants"][v]["presence"] = {"mean_AP": q["mean_AP"], "mean_AUROC": q["mean_AUROC"]}
+    out["positive_control"] = {"chosen_refit_vs_run_max_abs_prob_diff": float(np.abs(P["chosen"] - p_run).max()),
+                               "chosen_AP_vs_run": [out["variants"]["chosen"]["AP"], R["scores"]["S2"]["powers"]["1.0"]["AP"]],
+                               "ok": out["variants"]["chosen"]["AP"] == R["scores"]["S2"]["powers"]["1.0"]["AP"]}
+    margins = []
+    for c, f in enumerate(fit):
+        ll = {float(k): v for k, v in f["oof_logloss"].items()}
+        nb = [ll[x] for x in ll if x != f["C"]]
+        margins.append({"class": names[c], "C": f["C"], "oof_logloss": ll[f["C"]], "next_best_gap": min(nb) - ll[f["C"]]})
+    out["oof_logloss_margin"] = margins
+    opened = sorted(set(data_opened()) | worker_opened)
+    out["no_test_files_opened"] = {"test_like": [x for x in opened if TEST_PAT.search(x)], "ok": not any(TEST_PAT.search(x) for x in opened)}
+    out["rule_changes"] = any(out["variants"][v]["S2_meets"] for v in variants)
+    out["elapsed_s"] = round(time.time() - t0, 1)
+    (OUT / "sensitivity_S2_C.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    log("書いた", OUT / "sensitivity_S2_C.json", "規則が変わるか", out["rule_changes"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("run")
+    sub.add_parser("sens")
     a = ap.parse_args()
-    {"run": cmd_run}[a.cmd](a)
+    {"run": cmd_run, "sens": cmd_sens}[a.cmd](a)
 
 
 if __name__ == "__main__":
