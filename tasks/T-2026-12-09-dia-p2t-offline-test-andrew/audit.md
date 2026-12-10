@@ -185,3 +185,16 @@
 - A（止める）: 12:25:42 に after_wave5.sh（pid 4107075。引数の完全一致を確かめて SIGTERM）を止め、波 6 を起こさないようにした。12:25:43 に波 5 の 10 本の本体（--run-name と --task-id の完全一致で特定。DataLoader の子は親が同じ run のものとして除いた）へ SIGTERM。10 本とも exit 143。run_plan.py は「波 5 に失敗がある」で止まり、after_wave4.sh も終わった。学習・起動の道具・仕掛けのプロセスが残っていないこと、GPU 2 枚が空いたことを確かめた。ほかのプロセスには触れていない
 - 止めた位置: 10 本とも val は epoch 0〜6 まで済み、epoch 7 の途中（交差適合なしの 4 本と交差適合ありの d3 は 2500/4809、残りの 5 本は 1500/4809 まで表示）。出力（train.log、ckpt の epoch-1〜6、work の下の val の記録）は消していない。一覧は stopped_runs.json（波 6 の 10 本は not_started）
 - plan.py diff は stopped_runs.json を読み、止めた run と起動しない run を一覧に残して完了を求めない（対照: 止めた run を一覧に入れれば差が空、計画に無い run を止めたと書いた作り物では空でない。b_plan_controls.json）
+
+### gpu-acquire（2026-12-10 12:38:42 JST、道具が追記）
+
+```
+[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-10 12:38:42 JST 〜 2026-12-10 12:38:42 JST、判定 1 回）
+[gpu-acquire] 埋めていたもの: なし
+[gpu-acquire] 止めた常駐: なし
+```
+- B・C の準備（12:3x〜12:5x JST）: P1 の W2 の道具を足した（指定しなければ今の挙動）。run_arm.sh に DIA_TRAINABLE（既定 film。w2 は train_t1b.py --trainable w2）、DIA_DET_LR（既定 x1。d30 d10 d3 x3 を --lr に渡す。値は common.py の DET_LR_VALUE と同じ文字列）、腕 gt（$DIA_GT_DIR の gt_{train,val}.npz）。W2 の run 名は _w2_dlr<水準>（1 倍も付ける。W1 の _lr<水準> と重ならない）。run_plan.py は行の trainable と det_lr を渡す。plan.py に w2-wave、diff は selection_w2.json も完了に数える
+- 正解の信号（gt_signals.py make。置き場は repo の外 signals/gt/）: 出所は metrics.frame_phase と同じ phase_manifest。列は九工程の語彙から disinfection を外した順（対の契約の dt_common.phase8() と同じ。対の契約の印の class_order は null だった）。train 9657 行（disinfection 11 行は零）、val 1515、test 4265。check: 三つの split で出所と完全一致、一フレームを書き換えた写しは一致しない、受け取った予測の val の最大の列と正解の一致率は seed 42・123・456 で 0.935・0.900・0.903（disinfection を外さない並びの読みでは 0.483・0.435・0.431）→ 並びはこの順で正しい。gt_signals.json
+- W2 の対照（b_iface_controls.py --part w2、CPU）: 学ぶ重みの集合が W2 の定義（設定の transformer_dec_layers から作る）と一致（34 テンソル、1,949,139）。定義の外の decoder の重みを一つ混ぜた集合では一致しない。凍結部の要約値は定義の外を一つずらすと変わり、定義の中をずらしても変わらない。param_dict.finetune_t1b の群: interface は 5e-4、検出塔の側は水準の値とその 0.1 倍（sampling_offsets など）。w2_iface_controls.json
+- 試走（12:38 JST、GPU0、dia_P1_gt_seed123_w2_dlrd10_smoke、置き場 b_runs/）: rc 0、config の lr 1e-05・film_lr 0.0005・trainable w2、学ぶ重み 1,949,139、凍結部の前後一致、GPU のメモリの最大は約 6 GB（2 秒ごとの標本）。`make gpu-acquire` は 12:38:42 に 0 秒で GPU 0,1
+- 計画（回す前に置いた）: plan.json の波 7・8（seed 123 の 12 本。一枚に 3 本）。波 7 = 空・予測・正解 × d3（GPU0）と d10（GPU1）。波 8 = 空・予測・正解 × x1（GPU0）と入れ替え × x1 d3 d10（GPU1）

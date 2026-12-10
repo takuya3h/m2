@@ -3,7 +3,7 @@
 #
 #   run_arm.sh <型> <腕> <seed> [smoke]
 #     型:   P2L（clsbias_lin）か P1（film）。学習範囲は W1（界面だけ。--trainable film）
-#     腕:   empty（--zero-ctx）、pred_noCF、pred_CF、shuffle
+#     腕:   empty（--zero-ctx）、pred_noCF、pred_CF、shuffle、gt（正解の工程の one-hot。契約の修正 4。$DIA_GT_DIR の gt_{train,val}.npz）
 #     seed: interface の seed。送り手の工程塔の seed と同じ番号の信号を使う
 #     smoke を付けると 1 epoch・6 step・val 20 枚の試走（run 名に _smoke）
 #     dup を付けると同じ設定をもう一本（run 名に _dup）。並べ方を揃えるための相方で、結果には使わない
@@ -27,6 +27,11 @@
 #   DIA_LR       interface の学習率の水準（契約の修正 2。既定 x1 = train_t1b.py の --film-lr の既定値 5e-4。
 #                d10 d3 x3 x10 x30 x100 は 1/10 1/3 3 10 30 100 倍。x1 以外は run 名に _lr<水準> を付け、--film-lr を渡す。
 #                値は common.py の LR_VALUE と同じ文字列。lr_select.py check-lr が config.yaml の film_lr と計画の値を照合する）
+#   DIA_TRAINABLE 学習範囲（契約の修正 4。既定 film = W1 で、今の挙動）。w2 は interface と decoder の最後の層とそのクラスと枠のヘッド
+#                （train_t1b.py --trainable w2）。w2 の run 名には _w2_dlr<DIA_DET_LR> を付ける
+#   DIA_DET_LR   検出塔の側の学習率の水準（契約の修正 4。W2 だけ。既定 x1 = train_t1b.py の --lr の既定値 1e-4）。
+#                d30 d10 d3 x3 は 1/30 1/10 1/3 3 倍で、--lr に渡す。値は common.py の DET_LR_VALUE と同じ文字列
+#   DIA_GT_DIR   正解の信号の置き場（既定 $DIA_STORE/signals/gt。gt_signals.py make が書く）
 set -euo pipefail
 TYPE="$1"; ARM="$2"; SEED="$3"; MODE="${4:-}"
 TOOLS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -38,6 +43,19 @@ TASK=${DIA_TASK_ID:-T-2026-12-09-dia-p2t-offline-test-andrew}
 DIM=${DIA_DIM:-8}
 EPOCHS=${DIA_EPOCHS:-4}
 LR=${DIA_LR:-x1}
+TRAINABLE=${DIA_TRAINABLE:-film}
+DET_LR=${DIA_DET_LR:-x1}
+GT=${DIA_GT_DIR:-$STORE/signals/gt}
+case "$TRAINABLE" in film|w2) ;; *) echo "学習範囲が不明: $TRAINABLE" >&2; exit 2 ;; esac
+case "$DET_LR" in
+  x1)  DLR_VAL="" ;;
+  d30) DLR_VAL=3.3333333333333333e-06 ;;
+  d10) DLR_VAL=1e-05 ;;
+  d3)  DLR_VAL=3.3333333333333335e-05 ;;
+  x3)  DLR_VAL=0.00030000000000000003 ;;
+  *) echo "検出塔の側の学習率の水準が不明: $DET_LR" >&2; exit 2 ;;
+esac
+[ "$TRAINABLE" = w2 ] || [ "$DET_LR" = x1 ] || { echo "検出塔の側の学習率の水準は W2 だけ" >&2; exit 2; }
 case "$LR" in
   x1)   FILM_LR="" ;;
   d10)  FILM_LR=5e-05 ;;
@@ -61,6 +79,7 @@ case "$ARM" in
   pred_noCF) TR=$SIG/pred_train.npz;    VA=$SIG/pred_val.npz ;;
   pred_CF)   TR=$SIG/cf_train.npz;      VA=$SIG/pred_val.npz ;;
   shuffle)   TR=$SIG/shuffle_train.npz; VA=$SIG/shuffle_val.npz ;;
+  gt)        TR=$GT/gt_train.npz;       VA=$GT/gt_val.npz ;;
   *) echo "腕が不明: $ARM" >&2; exit 2 ;;
 esac
 for f in "$TR" "$VA" "$DET"; do [ -f "$f" ] || { echo "無い: $f" >&2; exit 3; }; done
@@ -74,12 +93,14 @@ fi
 EPSUF=""; [ "$EPOCHS" = 4 ] || EPSUF="_ep$EPOCHS"
 case "$MODE" in ""|smoke|dup) ;; *) echo "mode が不明: $MODE" >&2; exit 2 ;; esac
 LRSUF=""; [ "$LR" = x1 ] || LRSUF="_lr$LR"
-RUN="dia_${TYPE}_${ARM}_seed${SEED}${EPSUF}${LRSUF}${MODE:+_$MODE}"
+W2SUF=""; [ "$TRAINABLE" = w2 ] && W2SUF="_w2_dlr$DET_LR"
+RUN="dia_${TYPE}_${ARM}_seed${SEED}${EPSUF}${LRSUF}${W2SUF}${MODE:+_$MODE}"
 OUT=$STORE/runs/$RUN
 [ -e "$OUT" ] && { echo "既に在る: $OUT" >&2; exit 4; }
 EXTRA=(--epochs "$EPOCHS" --fixed-epochs --amp bf16)
 [ "$MODE" = smoke ] && EXTRA=(--epochs 1 --fixed-epochs --amp bf16 --smoke)
 [ -n "$FILM_LR" ] && EXTRA+=(--film-lr "$FILM_LR")
+[ -n "$DLR_VAL" ] && EXTRA+=(--lr "$DLR_VAL")
 
 mkdir -p "$OUT"
 cd "$BODY"
@@ -93,6 +114,7 @@ export T1B_MODEL_CFG=$CFG
 export T1B_WORK_DIR=$OUT/work
 {
   echo "type=$TYPE iface=$IFACE arm=$ARM seed=$SEED dim=$DIM epochs=$EPOCHS lr=$LR film_lr=${FILM_LR:-default} mode=${MODE:-full}"
+  echo "trainable=$TRAINABLE det_lr=$DET_LR det_lr_value=${DLR_VAL:-default}"
   echo "signal_train=$TR"; echo "signal_val=$VA"; echo "det_ckpt=$DET"; echo "cfg=$CFG"
   echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-}"
   echo "tools_commit=$(git -C "$TOOLS" rev-parse HEAD 2>/dev/null || echo UNKNOWN)"
@@ -103,7 +125,7 @@ nvidia-smi --query-compute-apps=pid,used_memory,gpu_uuid --format=csv > "$OUT/gp
 set +e
 (cd "$BODY/third_party/Relation-DETR" && python -c "import torch, models.bricks.ms_deform_attn as m; print('[env] torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'ms_deform_attn_ext', m._C is not None, 'device', torch.cuda.get_device_name(0))") \
   > "$OUT/env_check.txt" 2>&1
-python scripts/train_t1b.py --seed "$SEED" --trainable film --task-id "$TASK" --run-name "$RUN" \
+python scripts/train_t1b.py --seed "$SEED" --trainable "$TRAINABLE" --task-id "$TASK" --run-name "$RUN" \
   --det-ckpt "$DET" --signal-train "$TR" --signal-val "$VA" "${ZERO[@]}" "${EXTRA[@]}" \
   --ckpt-dir "$OUT/ckpt" --save-trainable-only --save-trainable-each-epoch --save-predictions-all \
   --print-freq 500 > "$OUT/train.log" 2>&1

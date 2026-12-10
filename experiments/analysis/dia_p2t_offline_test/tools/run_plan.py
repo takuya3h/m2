@@ -41,7 +41,7 @@ def main():
         procs = []
         for r in rows:
             env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(r["gpu"]), DIA_EPOCHS=str(r.get("epochs", C.EPOCHS)),
-                       DIA_LR=r.get("lr", "x1"))
+                       DIA_LR=r.get("lr", "x1"), DIA_TRAINABLE=r.get("trainable", "film"), DIA_DET_LR=r.get("det_lr", "x1"))
             mode = [r["mode"]] if r.get("mode") else []
             p = subprocess.Popen(["bash", str(tool), r["type"], r["arm"], str(r["seed"])] + mode, env=env,
                                  stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)

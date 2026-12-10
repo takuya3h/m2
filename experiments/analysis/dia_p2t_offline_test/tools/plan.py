@@ -5,6 +5,8 @@
     plan.py extend                             契約の修正（2026-12-09）: extend_decision.json が延ばす腕の延長の run を計画に足す
     plan.py lr-wave --rows <腕>:<seed>:<水準>,... --per-gpu 5 [--note ...] [--rule ...]
                                                契約の修正 2: 学習率の探索の run を一つの波として計画に足す
+    plan.py w2-wave --rows <腕>:<seed>:<検出塔の側の学習率の水準>,... --per-gpu 3 [--note ...] [--rule ...]
+                                               契約の修正 4: P1 の W2 の run を一つの波として計画に足す
     plan.py --controls                         記録を一件外した写しで差が一件になることを示す
 
 並べ方: 一枚の GPU（RTX A6000）に同時に二本。三つの波で、波ごとに一つの seed の四つの腕を GPU0 と GPU1 に二本ずつ載せる。
@@ -131,9 +133,43 @@ def completed_runs(store: Path, selection: Path) -> set[str]:
     return out
 
 
+def add_w2_wave(plan: dict, rows: list[dict], per_gpu: int, gpus: int = 2, note: str | None = None) -> dict:
+    """契約の修正 4（2026-12-10）: P1 の W2 の run を一つの波として計画に足す。rows の各行は arm、seed、det_lr。
+    長さは 4 epoch、interface の学習率は 1 倍。一枚に per_gpu 本ずつ GPU0 から詰め、最後に使う GPU が per_gpu 本に満たなければ、
+    同じ設定の相方（mode dup。結果に使わない）で埋める（同じ seed の四つの腕を同じ並べ方で回す。修正 4 の C）。"""
+    assert 0 < len(rows) <= gpus * per_gpu, len(rows)
+    have = {r["run"] for r in plan["runs"]}
+    full = [{"run": C.run_name("P1", r["arm"], r["seed"], trainable="w2", det_lr=r["det_lr"]), "type": "P1", "arm": r["arm"],
+             "seed": r["seed"], "epochs": C.EPOCHS, "trainable": "w2", "det_lr": r["det_lr"],
+             "det_lr_value": C.DET_LR_VALUE[r["det_lr"]]} for r in rows]
+    dup = [r["run"] for r in full if r["run"] in have]
+    assert not dup, f"計画に既に在る: {dup}"
+    real = list(full)
+    k = (-len(full)) % per_gpu
+    assert k <= len(real), "相方の元が足りない"
+    for src in real[::-1][:k]:
+        full.append({**src, "run": src["run"] + "_dup", "mode": "dup", "role": "companion"})
+    wave = max(w["wave"] for w in plan["waves"]) + 1
+    runs = list(plan["runs"]) + [{**r, "wave": wave, "gpu": j // per_gpu} for j, r in enumerate(full)]
+    waves = list(plan["waves"]) + [{"wave": wave, "seed": sorted({r["seed"] for r in full}), "runs": [r["run"] for r in full]}]
+    a4 = dict(plan.get("amendment4_2026_12_10", {}))
+    a4.setdefault("waves", {})[str(wave)] = {"per_gpu": per_gpu, **({"note": note} if note else {})}
+    return {**plan, "runs": runs, "waves": waves, "amendment4_2026_12_10": a4}
+
+
+def parse_w2_rows(spec: str) -> list[dict]:
+    """"<腕>:<seed>:<検出塔の側の学習率の水準>,..." を行に。"""
+    out = []
+    for item in spec.split(","):
+        arm, seed, lv = item.strip().split(":")
+        assert arm in C.W2_ARMS and int(seed) in C.SEEDS and lv in C.DET_LR_MULT, item
+        out.append({"arm": arm, "seed": int(seed), "det_lr": lv})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", nargs="?", choices=("write", "diff", "extend", "lr-wave"))
+    ap.add_argument("cmd", nargs="?", choices=("write", "diff", "extend", "lr-wave", "w2-wave"))
     ap.add_argument("--rows", default=None, help="lr-wave: <腕>:<seed>:<水準>,...")
     ap.add_argument("--rule", default=None, help="lr-wave: 修正 2 の計画の規則（計画に書く。初回だけ）")
     ap.add_argument("--omit", action="append", default=[])
@@ -154,6 +190,15 @@ def main():
                and stopped_ok["empty"] and stopped_ok["stopped"] == [first] and not stopped_bad["empty"]}
         C.write_json(C.DEST / "b_plan_controls.json", out)
         print(out["pass"], one_less["planned_not_completed"])
+        return
+    if a.cmd == "w2-wave":
+        plan = C.read_json(C.DEST / "plan.json")
+        if a.rule:
+            plan["amendment4_2026_12_10"] = {**plan.get("amendment4_2026_12_10", {}), "rule": a.rule}
+        plan = add_w2_wave(plan, parse_w2_rows(a.rows), per_gpu=a.per_gpu, note=a.note)
+        C.write_json(C.DEST / "plan.json", plan)
+        for w in plan["waves"]:
+            print(w)
         return
     if a.cmd == "lr-wave":
         plan = C.read_json(C.DEST / "plan.json")
@@ -183,7 +228,8 @@ def main():
         plan = C.read_json(C.DEST / "plan.json")
         sp = C.DEST / "stopped_runs.json"
         stopped = {r["run"]: r["status"] for r in C.read_json(sp)["runs"]} if sp.exists() else {}
-        out = diff(plan, completed_runs(C.STORE, C.DEST / "selection.json"), stopped)
+        done = completed_runs(C.STORE, C.DEST / "selection.json") | completed_runs(C.STORE, C.DEST / "selection_w2.json")
+        out = diff(plan, done, stopped)
         out["omitted"] = plan["omitted"]
         C.write_json(C.DEST / "plan_diff.json", out)
         print(out)

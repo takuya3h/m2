@@ -49,6 +49,16 @@ LR_MAIN = ("d3", "x1", "x3", "x10", "x30")  # 五水準。端は d3 と x30
 LR_OUTER = {"d3": "d10", "x30": "x100"}      # 端が採られたときに一度だけ足す外側
 LR_EPOCHS = 8
 
+# 契約の修正 4（2026-12-10）: P1 の W2。学ぶ範囲は interface と decoder の最後の層とそのクラスと枠のヘッド（train_t1b.py --trainable w2）。
+# 検出塔の側の学習率は interface 以外の学ぶ重みの学習率で、train_t1b.py の --lr（既定 1e-4。param_dict.finetune_t1b の 0.1 倍の群も
+# 同じ比で動く）。interface の学習率（--film-lr）は既定のまま。値は文字列で持ち、run_arm.sh が --lr にそのまま渡す。
+W2_ARMS = ("empty", "pred_noCF", "shuffle", "gt")
+DET_LR_BASE = 1e-4
+DET_LR_MULT = {"d30": 1 / 30, "d10": 1 / 10, "d3": 1 / 3, "x1": 1.0, "x3": 3.0}
+DET_LR_VALUE = {k: repr(DET_LR_BASE * m) if k != "x1" else repr(DET_LR_BASE) for k, m in DET_LR_MULT.items()}
+DET_LR_MAIN = ("x1", "d3", "d10")          # 三水準。端は x1 と d10
+DET_LR_OUTER = {"x1": "x3", "d10": "d30"}  # 端が採られたときに seed 42 で一度だけ足す外側（bengio）
+
 
 def sha256(path) -> str:
     h = hashlib.sha256()
@@ -82,12 +92,15 @@ def video_of(name) -> str:
     return Path(str(name)).stem.split("_")[0]
 
 
-def run_name(typ: str, arm: str, seed: int, epochs: int = EPOCHS, lr: str = "x1") -> str:
+def run_name(typ: str, arm: str, seed: int, epochs: int = EPOCHS, lr: str = "x1", trainable: str = "film",
+             det_lr: str = "x1") -> str:
     """4 epoch の run は従来の名前。延長の run（契約の修正 2026-12-09）は _ep<epochs> を付ける。
-    学習率の水準（契約の修正 2）は 1 倍（x1）以外で _lr<水準> を付ける（例 _ep8_lrx3、_ep8_lrd3）。"""
-    assert lr in LR_MULT, lr
+    学習率の水準（契約の修正 2）は 1 倍（x1）以外で _lr<水準> を付ける（例 _ep8_lrx3、_ep8_lrd3）。
+    W2（契約の修正 4）は _w2_dlr<検出塔の側の学習率の水準> を付ける（1 倍も _w2_dlrx1。W1 の名前と重ならない）。"""
+    assert lr in LR_MULT and trainable in ("film", "w2") and det_lr in DET_LR_MULT, (lr, trainable, det_lr)
+    assert trainable == "w2" or det_lr == "x1", "検出塔の側の学習率の水準は W2 だけ"
     return (f"dia_{typ}_{arm}_seed{seed}" + ("" if epochs == EPOCHS else f"_ep{epochs}")
-            + ("" if lr == "x1" else f"_lr{lr}"))
+            + ("" if lr == "x1" else f"_lr{lr}") + (f"_w2_dlr{det_lr}" if trainable == "w2" else ""))
 
 
 def primary_name(typ: str, arm: str, seed: int, dest: Path | None = None) -> str:

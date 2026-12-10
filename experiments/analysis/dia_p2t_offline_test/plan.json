@@ -394,6 +394,150 @@
    "role": "companion",
    "wave": 6,
    "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 7,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 7,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 7,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_empty_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 7,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 7,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_gt_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 7,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 8,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 8,
+   "gpu": 1
   }
  ],
  "waves": [
@@ -484,6 +628,34 @@
     "dia_P2L_empty_seed456_ep8",
     "dia_P2L_empty_seed456_ep8_dup"
    ]
+  },
+  {
+   "wave": 7,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_w2_dlrd3",
+    "dia_P1_pred_noCF_seed123_w2_dlrd3",
+    "dia_P1_gt_seed123_w2_dlrd3",
+    "dia_P1_empty_seed123_w2_dlrd10",
+    "dia_P1_pred_noCF_seed123_w2_dlrd10",
+    "dia_P1_gt_seed123_w2_dlrd10"
+   ]
+  },
+  {
+   "wave": 8,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_w2_dlrx1",
+    "dia_P1_pred_noCF_seed123_w2_dlrx1",
+    "dia_P1_gt_seed123_w2_dlrx1",
+    "dia_P1_shuffle_seed123_w2_dlrx1",
+    "dia_P1_shuffle_seed123_w2_dlrd3",
+    "dia_P1_shuffle_seed123_w2_dlrd10"
+   ]
   }
  ],
  "omitted": [],
@@ -518,6 +690,19 @@
    "6": {
     "per_gpu": 5,
     "note": "修正 2 の固定の run の残り 9 本（seed 42 の入れ替えの x10 x30、空の d3 x3 x10 x30、空の 1 倍の 8 epoch を三つの seed）と相方 1 本。波 5 の後に自動で起動する。条件つきの run は波 6 の後に足す"
+   }
+  }
+ },
+ "amendment4_2026_12_10": {
+  "rule": "契約の修正 4（2026-12-10）の C。型 P1（film）、学習範囲 W2（train_t1b.py --trainable w2: interface と decoder の最後の層とそのクラスと枠のヘッド）。腕: 空（--zero-ctx）、予測（交差適合なし）、入れ替え、正解（gt_signals.py。正解の工程の one-hot、八工程、disinfection は零）。andrew は seed 123（bengio が seed 42）。検出塔の側の学習率（train_t1b.py の --lr、既定 1e-4）を 1 倍・1/3 倍・1/10 倍（x1 d3 d10）、interface の学習率は 1 倍（--film-lr 既定 5e-4）。ほかの学習設定は W1 と同じ（4 epoch を止めずに学ぶ、学習率は一定、学習の順伝播は bf16、評価は単精度、増強と batch は既定）。候補は学習前と各 epoch の終わりで、val の overall mAP が最良（同点は早い方）。修正 1 の引き金に当たれば、その水準の全部の腕を 8 epoch にする。並べ方: RTX A6000 に一枚 3 本。seed 123 の 12 本を二つの波で回す（同じ seed の四つの腕を同じ並べ方で）。seed 456 と外側の水準と延長は、水準の選定（bengio の seed 42）の後に足す",
+  "waves": {
+   "7": {
+    "per_gpu": 3,
+    "note": "契約の修正 4 の C の最初の波（空・予測・正解の 1/3 倍と 1/10 倍）。同じ水準の三つの腕を同じ GPU に載せる"
+   },
+   "8": {
+    "per_gpu": 3,
+    "note": "契約の修正 4 の C の二つ目の波（1 倍の空・予測・正解と、入れ替えの三水準）"
    }
   }
  }

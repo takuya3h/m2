@@ -6,7 +6,13 @@ d: 学ぶパラメータの名前の集合（train_t1b.set_trainable(model, "fil
    陰性対照として検出塔のパラメータを一つ混ぜた集合では一致しない。凍結部の要約値（train_t1b.frozen_digest）は、試走の前後で一致し
    （t1b_result.json）、検出塔の重みを一つずらすと変わる
 
+w2（契約の修正 4 の E）: P1 の W2 の学ぶパラメータの名前の集合（train_t1b.set_trainable(model, "w2")）が、W2 の定義（界面
+   phase_iface.* と、decoder の最後の層とそのクラスと枠のヘッド。最後の層の番号は設定の transformer_dec_layers から読む）と一致する。
+   陰性対照として定義の外の検出塔のパラメータを一つ混ぜた集合では一致しない。凍結部の要約値は、定義の外の重みを一つずらすと変わり、
+   定義の中の重みをずらしても変わらない。検出塔の側の学習率の水準ごとに param_dict.finetune_t1b の群の学習率を記録する
+
     CUDA_VISIBLE_DEVICES=0 .venv-relation-detr/bin/python .../b_iface_controls.py --part d
+    .venv-relation-detr/bin/python .../b_iface_controls.py --part w2
     .venv-relation-detr/bin/python .../b_iface_controls.py --part c-collect   （pd_eval の出力を集める）
 """
 from __future__ import annotations
@@ -54,6 +60,66 @@ def part_d() -> dict:
     return res
 
 
+def w2_definition(names: list[str], cfg: Path) -> list[str]:
+    """W2 の定義（train_t1b.py の w2_parameter_names とは別に、設定の層の数から作る）。"""
+    import re
+    n_dec = int(re.search(r"^transformer_dec_layers\s*=\s*(\d+)", cfg.read_text(), re.M).group(1))
+    last = n_dec - 1
+    pre = ("phase_iface.", f"transformer.decoder.layers.{last}.", f"transformer.decoder.class_head.{last}.",
+           f"transformer.decoder.bbox_head.{last}.")
+    return sorted(n for n in names if n.startswith(pre))
+
+
+def part_w2() -> dict:
+    sys.path.insert(0, str(C.BODY / "scripts"))
+    os.environ.setdefault("EGO_BODY", str(C.BODY))
+    import torch
+    import train_t1b as t1b
+    from optimizer import param_dict
+    cfg = C.TOOLS / "configs" / "pd_film_d8.py"
+    model = t1b.build_model(torch.device("cpu"), 123, str(cfg), ckpt_override=str(C.DET_CKPT))
+    t1b.set_trainable(model, "w2")
+    params = dict(model.named_parameters())
+    trainable = sorted(n for n, p in params.items() if p.requires_grad)
+    definition = w2_definition(list(params), cfg)
+    outside = next(n for n in params if n.startswith("transformer.decoder.layers.") and n not in definition)
+    inside = next(n for n in definition if not n.startswith("phase"))
+    before = t1b.frozen_digest(model)
+    with torch.no_grad():
+        params[inside].view(-1)[0] += 1e-3
+    after_inside = t1b.frozen_digest(model)
+    with torch.no_grad():
+        params[outside].view(-1)[0] += 1e-3
+    after_outside = t1b.frozen_digest(model)
+    groups = {}
+    for lv, val in C.DET_LR_VALUE.items():
+        g = param_dict.finetune_t1b(model, lr=float(val), film_lr=5e-4)
+        by_name = {id(p): n for n, p in params.items()}
+        rows = []
+        for grp in g:
+            names = [by_name[id(p)] for p in grp["params"]]
+            if names:
+                rows.append({"lr": grp.get("lr", float(val)), "n_tensors": len(names),
+                             "n_params": int(sum(params[n].numel() for n in names)),
+                             "interface": all(n.startswith("phase") for n in names), "examples": names[:3]})
+        det = [r for r in rows if not r["interface"]]
+        groups[lv] = {"value": val, "groups": rows,
+                      "interface_lr_is_default": all(r["lr"] == 5e-4 for r in rows if r["interface"]),
+                      "detector_lrs": sorted({r["lr"] for r in det}),
+                      "detector_lrs_are_value_or_tenth": all(r["lr"] in (float(val), float(val) * 0.1) for r in det)}
+    res = {"cfg": str(cfg), "n_trainable_tensors": len(trainable),
+           "n_trainable_params": int(sum(params[n].numel() for n in trainable)),
+           "trainable": trainable, "definition": definition, "match": trainable == definition,
+           "control_with_outside_param": outside, "control_match": sorted(trainable + [outside]) == definition,
+           "frozen_digest_unchanged_when_inside_shifted": before == after_inside,
+           "frozen_digest_changes_when_outside_shifted": after_inside != after_outside,
+           "lr_groups": groups}
+    res["pass"] = (res["match"] and not res["control_match"] and res["frozen_digest_unchanged_when_inside_shifted"]
+                   and res["frozen_digest_changes_when_outside_shifted"]
+                   and all(v["interface_lr_is_default"] and v["detector_lrs_are_value_or_tenth"] for v in groups.values()))
+    return res
+
+
 def part_c_collect() -> dict:
     plain = C.read_json(C.STORE / "plain/pd_plain_val.json")
     res = {"plain_AP": plain["metrics"]["AP"]}
@@ -80,8 +146,14 @@ def part_c_collect() -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=("d", "c-collect"), required=True)
+    ap.add_argument("--part", choices=("d", "c-collect", "w2"), required=True)
     a = ap.parse_args()
+    if a.part == "w2":
+        res = part_w2()
+        C.write_json(C.DEST / "w2_iface_controls.json", res)
+        print({k: v for k, v in res.items() if k not in ("trainable", "definition", "lr_groups")},
+              {lv: v["detector_lrs"] for lv, v in res["lr_groups"].items()})
+        return
     if a.part == "d":
         res = part_d()
         C.write_json(C.DEST / "b_iface_d.json", res)
