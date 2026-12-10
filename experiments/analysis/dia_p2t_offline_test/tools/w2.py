@@ -113,24 +113,70 @@ def group_aps(preds_path) -> dict:
     return {"AP": m["AP"], "target_AP": m["target_AP"], "control_AP": m["control_AP"]}
 
 
+LOGVAL = re.compile(r"\[t1b\]\[ep(\d+)\] val mAP=([\d.]+)")
+LOGINIT = re.compile(r"\[t1b\] warm-start init mAP=([\d.]+)")
+
+
+def _ap(path: str) -> float:
+    return MT.full("val", MT.load_results(path))["AP"]
+
+
+def per_epoch(d: Path) -> tuple[list[dict], str, str]:
+    """epoch ごとの val の overall mAP（学習前を含む）、予測の記録の名前の印、出所。
+    終わった run は t1b_result.json から。学習の途中の run は、epoch ごとの val の予測の記録から計算する
+    （終わった run で t1b_result.json の値と完全に一致することを確かめた。2026-12-10）。train.log の小数第四位の値と照合して書く。"""
+    if (d / "work/t1b_result.json").exists():
+        res = C.read_json(d / "work/t1b_result.json")
+        return [{"epoch": e["epoch"], "mAP": e["mAP"]} for e in res["per_epoch_eval"]], tag(res), "t1b_result.json"
+    from concurrent.futures import ProcessPoolExecutor
+    pdir = d / "work/predictions"
+    tg = "ctrl" if (pdir / "val_ctrl_ep-1.json.gz").exists() else "inj"
+    eps = []
+    while (pdir / f"val_{tg}_ep{len(eps) - 1}.json.gz").exists():
+        eps.append(len(eps) - 1)
+    with ProcessPoolExecutor(max_workers=max(1, min(8, len(eps)))) as ex:
+        aps = list(ex.map(_ap, [str(pdir / f"val_{tg}_ep{e}.json.gz") for e in eps]))
+    txt = (d / "train.log").read_text(errors="replace")
+    logv = {int(e): float(v) for e, v in LOGVAL.findall(txt)}
+    m = LOGINIT.search(txt)
+    if m:
+        logv[-1] = float(m[1])
+    cand = []
+    for e, ap in zip(eps, aps):
+        c = {"epoch": e, "mAP": ap}
+        if e in logv:
+            c.update(log_4dp=logv[e], log_match=round(ap, 4) == logv[e])
+        cand.append(c)
+    return cand, tg, "val の予測の記録から計算（学習の途中）"
+
+
 def table(waves: list[int] | None) -> dict:
+    """読み: 4 epoch の run は 4 epoch。8 epoch の run（利用者の決定 2026-12-10、最初から 8 epoch）は、epoch 3 までの候補で
+    4 epoch の値を、全部の候補で 8 epoch の値を読む。読みの候補が揃っていない run は載せない。引き金は 4 epoch の読みだけで見る。"""
     plain = C.read_json(C.DEST / "scores/val/plain.json")["metrics"]
     base = {"AP": plain["AP"], "target_AP": plain["target_AP"], "control_AP": plain["control_AP"]}
     rows = {}
     for r in w2_rows(waves):
         d = C.STORE / "runs" / r["run"]
-        if not (d / "work/t1b_result.json").exists():
+        if not (d / "work/predictions").exists():
             continue
-        res = C.read_json(d / "work/t1b_result.json")
-        cand = [{"epoch": e["epoch"], "mAP": e["mAP"]} for e in res["per_epoch_eval"]]
-        sel = SE.choose(cand)
-        e = sel["epoch"]
-        g = dict(base) if e == -1 else group_aps(d / "work/predictions" / f"val_{tag(res)}_ep{e}.json.gz")
-        init = next(c["mAP"] for c in cand if c["epoch"] == -1)
-        rows[r["run"]] = {"arm": r["arm"], "det_lr": r["det_lr"], "seed": r["seed"], "epochs": r["epochs"], "candidates": cand,
-                          "init": init, "epoch": e, "val": sel["mAP"], "d_init": sel["mAP"] - init, "trigger": SE.trigger(sel),
-                          "target_AP": g["target_AP"], "control_AP": g["control_AP"], "AP_from_preds": g["AP"],
-                          "d_target_init": g["target_AP"] - base["target_AP"], "d_control_init": g["control_AP"] - base["control_AP"]}
+        allc, tg, src = per_epoch(d)
+        done = (d / "work/t1b_result.json").exists()
+        for reading in sorted({4, r["epochs"]}):
+            cand = [c for c in allc if c["epoch"] <= reading - 1]
+            if not cand or cand[-1]["epoch"] != reading - 1 or (reading == r["epochs"] and not done):
+                continue
+            sel = SE.choose([{"epoch": c["epoch"], "mAP": c["mAP"]} for c in cand])
+            e = sel["epoch"]
+            g = dict(base) if e == -1 else group_aps(d / "work/predictions" / f"val_{tg}_ep{e}.json.gz")
+            init = next(c["mAP"] for c in cand if c["epoch"] == -1)
+            key = r["run"] if reading == r["epochs"] == 4 else f"{r['run']}@{reading}ep"
+            rows[key] = {"run": r["run"], "arm": r["arm"], "det_lr": r["det_lr"], "seed": r["seed"], "epochs": reading,
+                         "run_epochs": r["epochs"], "source": src, "candidates": cand,
+                         "init": init, "epoch": e, "val": sel["mAP"], "d_init": sel["mAP"] - init,
+                         "trigger": SE.trigger(sel) if reading == 4 else None,
+                         "target_AP": g["target_AP"], "control_AP": g["control_AP"], "AP_from_preds": g["AP"],
+                         "d_target_init": g["target_AP"] - base["target_AP"], "d_control_init": g["control_AP"] - base["control_AP"]}
     for v in rows.values():
         emp = next((w for w in rows.values() if w["arm"] == "empty" and w["det_lr"] == v["det_lr"] and w["seed"] == v["seed"]
                     and w["epochs"] == v["epochs"]), None)
@@ -139,9 +185,10 @@ def table(waves: list[int] | None) -> dict:
         v["d_control_empty"] = None if emp is None or v["arm"] == "empty" else v["control_AP"] - emp["control_AP"]
     levels = sorted({v["det_lr"] for v in rows.values()}, key=lambda x: C.DET_LR_MULT[x], reverse=True)
     trig = {lv: sorted(n for n, v in rows.items() if v["det_lr"] == lv and v["trigger"]) for lv in levels}
+    bad_log = sorted(n for n, v in rows.items() for c in v["candidates"] if c.get("log_match") is False)
     out = {"task_id": C.TASK_ID, "waves": waves, "plain_val": base,
            "rule": "選んだ epoch は val の overall mAP が最良（学習前を含む、小数第四位までの丸めで同点は早い方）。差は丸める前の値で取る",
-           "triggered_by_level": trig, "runs": rows}
+           "triggered_by_level": trig, "log_mismatch": bad_log, "runs": rows}
     C.write_json(C.DEST / "w2_table.json", out)
     (C.DEST / "w2_table.md").write_text(markdown(out, levels))
     return out
@@ -169,7 +216,7 @@ def markdown(out: dict, levels: list[str]) -> str:
         lines.append(f"| {v['det_lr']} | {v['arm']} | {v['seed']} | {v['epochs']} | {f4(v['init'])} | {'学習前' if v['epoch'] == -1 else v['epoch']} "
                      f"| {f4(v['val'])} | {s4(v['d_init'])} | {s4(v['d_empty'])} | {f4(v['target_AP'])} | {s4(v['d_target_init'])} "
                      f"| {s4(v['d_target_empty'])} | {f4(v['control_AP'])} | {s4(v['d_control_init'])} | {s4(v['d_control_empty'])} "
-                     f"| {'当たる' if v['trigger'] else '—'} |")
+                     f"| {'当たる' if v['trigger'] else ('—' if v['trigger'] is False else '（8 epoch の読み）')} |")
     lines += ["", "epoch ごとの val（学習前、epoch 0、1、…）:", ""]
     for n, v in sorted(out["runs"].items(), key=lambda kv: (levels.index(kv[1]["det_lr"]), order[kv[1]["arm"]])):
         lines.append(f"- {n}: " + "、".join(f"{c['mAP']:.4f}" for c in sorted(v["candidates"], key=lambda c: c["epoch"])))
