@@ -430,3 +430,7 @@ spec.yaml に足して make task-validate → OK。
     W1 の確定（p1_w2.py w1final）: 九本とも 1 倍・8 epoch の run（選んだ epoch はどれも 0〜3。最後の epoch が最良の run は無い）。
       検査（界面の学習率が計画の値、凍結の hash が前後で同じ、学ぶ重みが界面だけで全 run で同じ、8 epoch）は全部通った。
       選定と参考の表（打ち切った水準の途中までの val）は $A/p1_final。test の採点はこの記録の push の後に、GPU の空きで行う
+    W1 の test の一段目（p1_score.py stage1 --gpu 1、12:51〜14:12 JST、W2 の学習と同じ GPU の空きで）: test は検出塔単独と空の腕の三つの seed、
+      val は検出塔単独と九本（保存済みの予測から）。val の採点と選定の値の差の最大 0.0。w（空の腕の test の seed 間の SD）= 0.0018178。
+      記録は $A/p1_final/{scores,w.json,val_vs_selection.json}。対の道具（印の commit のまま）は記録の task_id に対の契約の識別子を書く（p1_tools/common.py の
+      TASK_ID）。道具は変えずにそのまま使い、置き場が本契約の出力先であることで区別する
