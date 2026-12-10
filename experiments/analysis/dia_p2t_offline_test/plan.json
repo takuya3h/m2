@@ -646,6 +646,42 @@
    "det_lr_value": "3.3333333333333335e-05",
    "wave": 10,
    "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 11,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 11,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 11,
+   "gpu": 1
   }
  ],
  "waves": [
@@ -789,6 +825,17 @@
     "dia_P1_pred_noCF_seed123_ep8_w2_dlrd3",
     "dia_P1_gt_seed123_ep8_w2_dlrd3"
    ]
+  },
+  {
+   "wave": 11,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrd10",
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10",
+    "dia_P1_gt_seed123_ep8_w2_dlrd10"
+   ]
   }
  ],
  "omitted": [],
@@ -844,6 +891,10 @@
    "10": {
     "per_gpu": 2,
     "note": "契約の修正 4 の C の引き金（2026-12-10 19:2x JST）: bengio の dia_P1W2_gt_seed42（d3）が epoch 3 で最良（0.7348。w2_trigger_bengio.json）。d3 の全部の腕を 8 epoch にする。入れ替えの d3 は波 9 で 8 epoch。相方なし、GPU の空きに随時起こす（run_fill.py --any-gpu）"
+   },
+   "11": {
+    "per_gpu": 2,
+    "note": "契約の修正 4 の C の引き金（2026-12-10 20:3x JST）: andrew の dia_P1_pred_noCF_seed123_w2_dlrd10 が epoch 3 で最良（train.log の val 0.7273・0.7276・0.7304・0.7296・0.7321）。d10 の全部の腕を 8 epoch にする。入れ替えの d10 は波 9 で 8 epoch。相方なし、GPU の空きに随時起こす（run_fill.py --any-gpu）"
    }
   }
  }
