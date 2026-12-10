@@ -13,6 +13,8 @@
     stopper [--dry-run]   修正 6。引き金が外れた水準の 8 epoch の run を、4 epoch 目の val の記録と引き金の判定の後で止め、
                    $A/p1_w2/stopped.json に載せる。止めた後に、凍結の確かめの代わり（proxy）を走らせる
     plan7          修正 7（利用者の決定 2026-12-10 21 時台 JST）。1/10 倍を、引き金によらず全部の腕 8 epoch の水準にする（rev 5）
+    plan9          修正 9（andrew の知らせ 2026-12-10 21 時台 JST）。他の seed の引き金（plan.json の external_triggers）と、一枚 5 本までの並べ方（rev 7）
+    pack           修正 9 の待ち行列。計画の run を一本ずつ、学習の run が 5 本未満でメモリが空いている GPU に載せる（queue の代わり）
     plan8          修正 8（利用者の決定 2026-12-10 21 時台 JST）。修正 7 を取り消し、1/10 倍を修正 5・6 の扱いに戻す（rev 6）
     proxy --gpu G [--control]   修正 6 の (3)。止めた run の 4 epoch 目の重みで val を作り直し、学習中の予測との差を参考の値として記録する
                    （w2_proxy.py。止めた run の凍結は未確認）。--control は終わった run での対照（学習前・4 epoch 目・凍結した重みに 1% の揺れ）
@@ -281,6 +283,10 @@ def level_trigger(plan, tag) -> dict:
         v = first4(r)
         per[key(r)] = None if v is None else L.E.judge(v)
     fired = sorted(k for k, j in per.items() if j and j["trigger"])
+    # 修正 9: 他の seed（andrew の seed 123 など）の run が当たれば、その水準の全部の腕・全部の seed を 8 epoch にする（修正 4 の C）
+    ext = plan.get("external_triggers", {}).get(tag)
+    if ext:
+        fired = fired + [f"{x}（{ext['source']}）" for x in ext["fired_runs"]]
     status = "当たり" if fired else ("外れ" if all(per.values()) else "未定")
     return {"status": status, "fired": fired, "runs": per}
 
@@ -297,7 +303,7 @@ def active_conditionals(plan) -> list[str]:
 
 def cmd_run(a):
     plan = D.read_json(DEST / "plan.json")
-    ms = [r for r in plan["runs"] if r["batch"] == a.batch]
+    ms = [r for r in plan["runs"] if r["batch"] == a.batch and (not a.only or r["arm"] in a.only.split(","))]
     procs = [subprocess.Popen(["bash", str(RUNNER), "P1", m["arm"], str(m["seed"])], env=env_for(m, a.gpu)) for m in ms]
     rcs = [p.wait() for p in procs]
     print(f"[p1_w2] {now()} batch {a.batch} gpu {a.gpu} rc {rcs} " + " ".join(f"{m['run']}@{m['level']}:{run_state(m)}" for m in ms), flush=True)
@@ -313,6 +319,71 @@ def plan_pushed() -> bool:
 def pending_batches(plan, launched) -> list[str]:
     ids = [b["id"] for b in plan["batches"]] + active_conditionals(plan)
     return [i for i in ids if i not in launched and all(run_state(r) == "未着手" for r in plan["runs"] if r["batch"] == i)]
+
+
+MAX_PER_GPU = 5          # 修正 9: 一枚の GPU に同時に載せる学習の run の上限（1 本約 8 GB、A6000 48 GB）
+MIN_FREE_MB = 10000      # 修正 9: 載せる前に要る空きメモリ
+
+
+def our_gpu_apps(g):
+    """GPU g の計算のプロセスが本契約の学習（train_t1b.py --task-id 本契約）と確かめの代わり（w2_proxy.py）だけなら、その数。ほかが居れば None。"""
+    uu = L.gpu_uuid(g)
+    rows = subprocess.run(["nvidia-smi", "--query-compute-apps=gpu_uuid,pid", "--format=csv,noheader"], capture_output=True, text=True).stdout
+    n = 0
+    for line in rows.strip().splitlines():
+        u, pid = [x.strip() for x in line.split(",")]
+        if u != uu:
+            continue
+        try:
+            cl = open(f"/proc/{pid}/cmdline", "rb").read()
+        except OSError:
+            continue
+        if (b"train_t1b.py" in cl and D.TASK_ID.encode() in cl) or b"w2_proxy.py" in cl:
+            n += 1
+        else:
+            return None
+    return n
+
+
+def gpu_free_mb(g) -> int:
+    return int(subprocess.run(["nvidia-smi", "-i", str(g), "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+                              capture_output=True, text=True).stdout.strip())
+
+
+def cmd_pack(_):
+    """修正 9 の待ち行列。計画を毎回読み直し、push 済みのときだけ、未着手の run（計画の束と、引き金が当たった条件つきの束）を一本ずつ、
+    本契約の学習の run が MAX_PER_GPU 本未満で、ほかのプロセスが居らず、空きメモリが MIN_FREE_MB 以上の GPU に載せる。止まらずに待つ。"""
+    LOGS.mkdir(parents=True, exist_ok=True)
+    launched, said = {}, None
+    while True:
+        plan = D.read_json(DEST / "plan.json")
+        if not plan_pushed():
+            if said != "unpushed":
+                print(f"[p1_w2 pack] {now()} 計画が push されていない。起動しない", flush=True)
+                said = "unpushed"
+            time.sleep(60)
+            continue
+        said = None
+        ids = [b["id"] for b in plan["batches"]] + active_conditionals(plan)
+        pend = [r for r in plan["runs"] if r["batch"] in ids and run_state(r) == "未着手" and key(r) not in launched]
+        if pend:
+            cnt = {}
+            for g in (0, 1):
+                n = our_gpu_apps(g)
+                recent = sum(1 for k, (gg, t) in launched.items() if gg == g and time.time() - t < 300)
+                cnt[g] = None if n is None else max(n, sum(1 for r in plan["runs"] if run_state(r) == "走行中" and gpu_of(r) == g)) + recent
+            ok = [g for g in (0, 1) if cnt[g] is not None and cnt[g] < MAX_PER_GPU and gpu_free_mb(g) >= MIN_FREE_MB]
+            if ok:
+                g = min(ok, key=lambda x: cnt[x])
+                r = pend[0]
+                log = open(LOGS / f"pack_{r['batch']}_{r['arm']}.log", "a")
+                pr = subprocess.Popen([sys.executable, str(D.Path(__file__).resolve()), "run", "--batch", r["batch"], "--gpu", str(g), "--only", r["arm"]],
+                                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+                launched[key(r)] = (g, time.time())
+                print(f"[p1_w2 pack] {now()} {key(r)} を GPU{g} で起動（pid {pr.pid}、その GPU の本数 {cnt[g]} → {cnt[g] + 1}、空き {gpu_free_mb(g)} MiB）", flush=True)
+                time.sleep(120)   # 重みと拡張の読み込みでメモリが埋まるのを待ってから次を見る
+                continue
+        time.sleep(60)
 
 
 def cmd_queue(_):
@@ -412,6 +483,35 @@ def forecast(plan, worst=False):
     return first_free, ends, max(free.values())
 
 
+def forecast_packed(plan, worst=False):
+    """修正 9: GPU ごとに、走行中の run の残りの step の合計を、その GPU の合計の速さ（走行中の run の速さの和）で割った目安。
+    未着手の run（計画の束と、引き金が当たった条件つきの束。worst なら未定の条件つきの束も）は、空きの早い GPU に足す。"""
+    t0 = dt.datetime.now(JST)
+    work, rate, ep_left = {0: 0.0, 1: 0.0}, {0: 0.0, 1: 0.0}, {0: 0, 1: 0}
+    for r in plan["runs"]:
+        if run_state(r) != "走行中":
+            continue
+        g = gpu_of(r)
+        if g is None:
+            continue
+        e, st, rt, done = progress(r)
+        n = planned_epochs(plan, r, worst)
+        work[g] += max(0, (n - 1 - e) * STEPS + (STEPS - st))
+        rate[g] += rt if rt and rt > 0.2 else RATE_REF
+        ep_left[g] = max(ep_left[g], n - done)
+    ids = [b["id"] for b in plan["batches"]] + active_conditionals(plan)
+    if worst:
+        ids += [b["id"] for b in plan.get("conditional_batches", []) if level_trigger(plan, b["level"])["status"] == "未定"]
+    agg = {g: (rate[g] if rate[g] > 0 else 3 * RATE_REF) for g in (0, 1)}
+    for r in plan["runs"]:
+        if r["batch"] in ids and run_state(r) == "未着手":
+            g = min((0, 1), key=lambda x: work[x] / agg[x])
+            work[g] += r["epochs"] * STEPS
+            ep_left[g] = max(ep_left[g], r["epochs"])
+    ends = {g: t0 + dt.timedelta(minutes=work[g] / agg[g] / 60 + ep_left[g] * VAL_MIN) for g in (0, 1)}
+    return ends, max(ends.values())
+
+
 def hm(t):
     return t.strftime("%m-%d %H:%M")
 
@@ -424,8 +524,13 @@ def status_lines(plan):
             e, s_, rate, _ = progress(r)
             out.append(f"  GPU{gpu_of(r)} {key(r)} ep{e + 1}/{r['epochs']} {s_}/{STEPS} {rate}it/s")
     trig = {t: level_trigger(plan, t)["status"] + ("・修正 7 で 8 epoch" if forced8(plan, t) else "") for t in LEVELS}
-    first_free, ends, end_all = forecast(plan)
-    _, _, end_worst = forecast(plan, worst=True)
+    if "arrangement" in plan.get("packing", {}):
+        ends_g, end_all = forecast_packed(plan)
+        _, end_worst = forecast_packed(plan, worst=True)
+        first_free, ends = ends_g, {}
+    else:
+        first_free, ends, end_all = forecast(plan)
+        _, _, end_worst = forecast(plan, worst=True)
     n = {}
     for r in plan["runs"]:
         st = run_state(r)
@@ -668,7 +773,7 @@ def cmd_check(a):
     stopped = D.read_json(L.DEST / "stopped.json")
     out = {"task_id": D.TASK_ID, "written_at": now(), "git_head": D.git_head(), "runs": runs,
            "gt_signal": {p: {k: v[k] for k in ("matches_phase_gt", "one_frame_changed_copy_matches", "sha256")} for p, v in gt["parts"].items()},
-           "level_trigger": trig, "forced_8_levels": sorted(plan.get("forced_8_levels", {})), "conditional_not_needed": not_needed,
+           "level_trigger": trig, "external_triggers": plan.get("external_triggers", {}), "forced_8_levels": sorted(plan.get("forced_8_levels", {})), "conditional_not_needed": not_needed,
            "plan_minus_done": sorted(planned - done), "done_minus_plan": sorted(done - planned), "plan_diff_empty": planned == done,
            "stopped_at_4_listed": sorted(sr), "frozen_unverified_runs": sorted(k for k, v in runs.items() if v.get("frozen_unverified")),
            "frozen_proxy": px,
@@ -828,6 +933,37 @@ def cmd_plan8(_):
     print("wrote", DEST / "plan.json", "rev", max(x["rev"] for x in revs))
 
 
+def cmd_plan9(_):
+    """修正 9（andrew からの知らせ 2026-12-10 21 時台 JST、利用者が貼り付けて渡した）を plan.json に足す（rev 7）。何度呼んでも同じ。
+    (1) 他の seed の引き金: andrew の seed 123 の d10（1/10 倍）と d3（1/3 倍）の予測と正解が修正 1 の引き金に当たった（andrew の分岐の
+    commit e37392e8 の w2_table.md と selection_w2.json で確かめた。学習率の値は同じ）。修正 4 の C により、その水準の全部の腕・全部の seed を
+    8 epoch にする。(2) 並べ方: 残りの run を一本ずつ、一枚 5 本まで詰めて載せる（pack）。"""
+    plan = D.read_json(DEST / "plan.json")
+    src = "andrew の seed 123（T-2026-12-09-dia-p2t-offline-test-andrew、分岐 feat/dia-p2t-offline-test-andrew の commit e37392e8 の w2_table.md・selection_w2.json）"
+    plan["external_triggers"] = {
+        "0.1": {"source": "andrew seed 123", "evidence": src, "det_lr_value": 1e-05,
+                "fired_runs": ["dia_P1_pred_noCF_seed123_w2_dlrd10", "dia_P1_gt_seed123_w2_dlrd10"],
+                "per_epoch_val": {"pred_noCF": [0.7273, 0.7276, 0.7304, 0.7296, 0.7321], "gt": [0.7273, 0.7300, 0.7335, 0.7341, 0.7361],
+                                  "empty": [0.7273, 0.7257, 0.7251, 0.7258, 0.7265]},
+                "checked_at": now()},
+        "0.333": {"source": "andrew seed 123", "evidence": src, "det_lr_value": 1 / 3 * 1e-4,
+                  "fired_runs": ["dia_P1_pred_noCF_seed123_w2_dlrd3", "dia_P1_gt_seed123_w2_dlrd3"],
+                  "per_epoch_val": {"pred_noCF": [0.7273, 0.7275, 0.7301, 0.7286, 0.7308], "gt": [0.7273, 0.7312, 0.7334, 0.7332, 0.7335],
+                                    "empty": [0.7273, 0.7256, 0.7262, 0.7242, 0.7214]},
+                  "checked_at": now()}}
+    plan["packing"] = {"arrangement": f"残りの run を一本ずつ、本契約の学習の run が {MAX_PER_GPU} 本未満でほかのプロセスが居らず、空きメモリが "
+                                      f"{MIN_FREE_MB} MiB 以上の GPU に載せる（p1_w2.py pack）。それまでの束（一枚 3 本）は変えない",
+                       "max_per_gpu": MAX_PER_GPU, "min_free_mb": MIN_FREE_MB,
+                       "why": "同じ GPU に載せる本数は学習の数値を変えない（batch、データの順、seed、精度は同じ）。速さだけが変わる"}
+    revs = plan["revisions"]
+    if not any(x["rev"] == 7 for x in revs):
+        revs.append({"rev": 7, "at": now(), "note": "修正 9（andrew の知らせ、利用者が渡した 2026-12-10 21 時台 JST）。andrew の seed 123 の d10 が引き金に"
+                                                     "当たったので 1/10 倍も当たり（c_l0.1_e8 を回し、入れ替えの 1/10 倍は止めない）。残りの run を一枚 5 本まで"
+                                                     "詰めて一本ずつ載せる。run は変えない"})
+    D.write_json(DEST / "plan.json", plan)
+    print("wrote", DEST / "plan.json", "rev", max(x["rev"] for x in revs))
+
+
 def find_pid(r):
     """run r の学習のプロセス（train_t1b.py）の pid。引数の --run-name・--lr・--epochs・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で
     一つに定まるときだけ返す（名前の部分一致では止めない）。"""
@@ -978,7 +1114,7 @@ def cmd_smoke(a):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("stopped", "signals", "plan", "queue", "w1final", "plan6", "plan7", "plan8"):
+    for c in ("stopped", "signals", "plan", "queue", "w1final", "plan6", "plan7", "plan8", "plan9"):
         sub.add_parser(c)
     so = sub.add_parser("stopper")
     so.add_argument("--dry-run", action="store_true")
@@ -990,6 +1126,8 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--batch", required=True)
     r.add_argument("--gpu", type=int, required=True)
+    r.add_argument("--only", default=None)
+    sub.add_parser("pack")
     s = sub.add_parser("smoke")
     s.add_argument("--gpu", type=int, default=0)
     t = sub.add_parser("table")
@@ -998,7 +1136,7 @@ def main():
     c.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     {"stopped": cmd_stopped, "signals": cmd_signals, "plan": cmd_plan, "run": cmd_run, "queue": cmd_queue, "monitor": cmd_monitor,
-     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "plan8": cmd_plan8, "stopper": cmd_stopper,
+     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "plan8": cmd_plan8, "plan9": cmd_plan9, "pack": cmd_pack, "stopper": cmd_stopper,
      "proxy": cmd_proxy}[a.cmd](a)
 
 

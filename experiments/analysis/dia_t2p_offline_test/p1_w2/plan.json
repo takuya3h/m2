@@ -140,6 +140,11 @@
       "rev": 6,
       "at": "2026-12-10 21:31:54 JST",
       "note": "修正 8（利用者の決定 2026-12-10 21 時台 JST）。修正 7 を取り消した。1/10 倍は修正 5・6 の扱い（候補は学習前と最初の 4 つの epoch の終わり、c_l0.1_e8 は引き金が当たったときだけ、入れ替えの 1/10 倍は外れなら 4 epoch で止める）。run と束は変えない"
+    },
+    {
+      "rev": 7,
+      "at": "2026-12-10 21:56:55 JST",
+      "note": "修正 9（andrew の知らせ、利用者が渡した 2026-12-10 21 時台 JST）。andrew の seed 123 の d10 が引き金に当たったので 1/10 倍も当たり（c_l0.1_e8 を回し、入れ替えの 1/10 倍は止めない）。残りの run を一枚 5 本まで詰めて一本ずつ載せる。run は変えない"
     }
   ],
   "runs": [
@@ -403,5 +408,79 @@
         "trigger_still_recorded": "1/10 倍の引き金（最初の 4 epoch）は判定して記録するが、扱いは変えない"
       }
     }
+  },
+  "external_triggers": {
+    "0.1": {
+      "source": "andrew seed 123",
+      "evidence": "andrew の seed 123（T-2026-12-09-dia-p2t-offline-test-andrew、分岐 feat/dia-p2t-offline-test-andrew の commit e37392e8 の w2_table.md・selection_w2.json）",
+      "det_lr_value": 1e-05,
+      "fired_runs": [
+        "dia_P1_pred_noCF_seed123_w2_dlrd10",
+        "dia_P1_gt_seed123_w2_dlrd10"
+      ],
+      "per_epoch_val": {
+        "pred_noCF": [
+          0.7273,
+          0.7276,
+          0.7304,
+          0.7296,
+          0.7321
+        ],
+        "gt": [
+          0.7273,
+          0.73,
+          0.7335,
+          0.7341,
+          0.7361
+        ],
+        "empty": [
+          0.7273,
+          0.7257,
+          0.7251,
+          0.7258,
+          0.7265
+        ]
+      },
+      "checked_at": "2026-12-10 21:56:55 JST"
+    },
+    "0.333": {
+      "source": "andrew seed 123",
+      "evidence": "andrew の seed 123（T-2026-12-09-dia-p2t-offline-test-andrew、分岐 feat/dia-p2t-offline-test-andrew の commit e37392e8 の w2_table.md・selection_w2.json）",
+      "det_lr_value": 3.3333333333333335e-05,
+      "fired_runs": [
+        "dia_P1_pred_noCF_seed123_w2_dlrd3",
+        "dia_P1_gt_seed123_w2_dlrd3"
+      ],
+      "per_epoch_val": {
+        "pred_noCF": [
+          0.7273,
+          0.7275,
+          0.7301,
+          0.7286,
+          0.7308
+        ],
+        "gt": [
+          0.7273,
+          0.7312,
+          0.7334,
+          0.7332,
+          0.7335
+        ],
+        "empty": [
+          0.7273,
+          0.7256,
+          0.7262,
+          0.7242,
+          0.7214
+        ]
+      },
+      "checked_at": "2026-12-10 21:56:55 JST"
+    }
+  },
+  "packing": {
+    "arrangement": "残りの run を一本ずつ、本契約の学習の run が 5 本未満でほかのプロセスが居らず、空きメモリが 10000 MiB 以上の GPU に載せる（p1_w2.py pack）。それまでの束（一枚 3 本）は変えない",
+    "max_per_gpu": 5,
+    "min_free_mb": 10000,
+    "why": "同じ GPU に載せる本数は学習の数値を変えない（batch、データの順、seed、精度は同じ）。速さだけが変わる"
   }
 }
