@@ -13,6 +13,7 @@
     stopper [--dry-run]   修正 6。引き金が外れた水準の 8 epoch の run を、4 epoch 目の val の記録と引き金の判定の後で止め、
                    $A/p1_w2/stopped.json に載せる。止めた後に、凍結の確かめの代わり（proxy）を走らせる
     plan7          修正 7（利用者の決定 2026-12-10 21 時台 JST）。1/10 倍を、引き金によらず全部の腕 8 epoch の水準にする（rev 5）
+    plan8          修正 8（利用者の決定 2026-12-10 21 時台 JST）。修正 7 を取り消し、1/10 倍を修正 5・6 の扱いに戻す（rev 6）
     proxy --gpu G [--control]   修正 6 の (3)。止めた run の 4 epoch 目の重みで val を作り直し、学習中の予測との差を参考の値として記録する
                    （w2_proxy.py。止めた run の凍結は未確認）。--control は終わった run での対照（学習前・4 epoch 目・凍結した重みに 1% の揺れ）
 """
@@ -806,6 +807,27 @@ def cmd_plan7(_):
     print("wrote", DEST / "plan.json", "rev", max(x["rev"] for x in revs))
 
 
+def cmd_plan8(_):
+    """修正 8（利用者の決定 2026-12-10 21 時台 JST: 1/10 倍は最初の 4 epoch だけを使い、回し直しをやめる）を plan.json に足す（rev 6）。
+    修正 7 の forced_8_levels を外し、条件つきの束 c_l0.1_e8 を引き金が当たったときだけ回す元の扱いに戻す。何度呼んでも同じ。"""
+    plan = D.read_json(DEST / "plan.json")
+    old = plan.pop("forced_8_levels", None)
+    if old is not None:
+        plan["withdrawn_forced_8_levels"] = {"by": "修正 8（利用者の決定）", "was": old}
+    for b in plan["conditional_batches"]:
+        b.pop("forced_by", None)
+    for r in plan["runs"]:
+        if r.get("batch") == "c_l0.1_e8":
+            r["condition"] = "水準 0.1 の引き金が当たったとき"
+    revs = plan["revisions"]
+    if not any(x["rev"] == 6 for x in revs):
+        revs.append({"rev": 6, "at": now(), "note": "修正 8（利用者の決定 2026-12-10 21 時台 JST）。修正 7 を取り消した。1/10 倍は修正 5・6 の扱い"
+                                                     "（候補は学習前と最初の 4 つの epoch の終わり、c_l0.1_e8 は引き金が当たったときだけ、入れ替えの "
+                                                     "1/10 倍は外れなら 4 epoch で止める）。run と束は変えない"})
+    D.write_json(DEST / "plan.json", plan)
+    print("wrote", DEST / "plan.json", "rev", max(x["rev"] for x in revs))
+
+
 def find_pid(r):
     """run r の学習のプロセス（train_t1b.py）の pid。引数の --run-name・--lr・--epochs・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で
     一つに定まるときだけ返す（名前の部分一致では止めない）。"""
@@ -956,7 +978,7 @@ def cmd_smoke(a):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("stopped", "signals", "plan", "queue", "w1final", "plan6", "plan7"):
+    for c in ("stopped", "signals", "plan", "queue", "w1final", "plan6", "plan7", "plan8"):
         sub.add_parser(c)
     so = sub.add_parser("stopper")
     so.add_argument("--dry-run", action="store_true")
@@ -976,7 +998,7 @@ def main():
     c.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     {"stopped": cmd_stopped, "signals": cmd_signals, "plan": cmd_plan, "run": cmd_run, "queue": cmd_queue, "monitor": cmd_monitor,
-     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "stopper": cmd_stopper,
+     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "plan8": cmd_plan8, "stopper": cmd_stopper,
      "proxy": cmd_proxy}[a.cmd](a)
 
 
