@@ -1,0 +1,289 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "waves": [
+  7
+ ],
+ "plain_val": {
+  "AP": 0.7273450248398429,
+  "target_AP": 0.7950748008550897,
+  "control_AP": 0.6726631817581498
+ },
+ "rule": "選んだ epoch は val の overall mAP が最良（学習前を含む、小数第四位までの丸めで同点は早い方）。差は丸める前の値で取る",
+ "triggered_by_level": {
+  "d3": [
+   "dia_P1_gt_seed123_w2_dlrd3",
+   "dia_P1_pred_noCF_seed123_w2_dlrd3"
+  ],
+  "d10": [
+   "dia_P1_gt_seed123_w2_dlrd10",
+   "dia_P1_pred_noCF_seed123_w2_dlrd10"
+  ]
+ },
+ "log_mismatch": [],
+ "runs": {
+  "dia_P1_empty_seed123_w2_dlrd3": {
+   "run": "dia_P1_empty_seed123_w2_dlrd3",
+   "arm": "empty",
+   "det_lr": "d3",
+   "seed": 123,
+   "epochs": 4,
+   "run_epochs": 4,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7255590034831028
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7262166171676361
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7241807490122034
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7214434151639075
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": -1,
+   "val": 0.7273450248398429,
+   "d_init": 0.0,
+   "trigger": false,
+   "target_AP": 0.7950748008550897,
+   "control_AP": 0.6726631817581498,
+   "AP_from_preds": 0.7273450248398429,
+   "d_target_init": 0.0,
+   "d_control_init": 0.0,
+   "d_empty": null,
+   "d_target_empty": null,
+   "d_control_empty": null
+  },
+  "dia_P1_pred_noCF_seed123_w2_dlrd3": {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrd3",
+   "arm": "pred_noCF",
+   "det_lr": "d3",
+   "seed": 123,
+   "epochs": 4,
+   "run_epochs": 4,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7275091179788358
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7300932756705082
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7286308254999047
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7307801896117705
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": 3,
+   "val": 0.7307801896117705,
+   "d_init": 0.0034351647719276235,
+   "trigger": true,
+   "target_AP": 0.8048161582729649,
+   "control_AP": 0.6779838679410378,
+   "AP_from_preds": 0.7307801896117705,
+   "d_target_init": 0.009741357417875185,
+   "d_control_init": 0.005320686182888057,
+   "d_empty": 0.0034351647719276235,
+   "d_target_empty": 0.009741357417875185,
+   "d_control_empty": 0.005320686182888057
+  },
+  "dia_P1_gt_seed123_w2_dlrd3": {
+   "run": "dia_P1_gt_seed123_w2_dlrd3",
+   "arm": "gt",
+   "det_lr": "d3",
+   "seed": 123,
+   "epochs": 4,
+   "run_epochs": 4,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7311837111734282
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7333824927165434
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7331847400393829
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7335268050556065
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": 3,
+   "val": 0.7335268050556065,
+   "d_init": 0.006181780215763655,
+   "trigger": true,
+   "target_AP": 0.8120931634175548,
+   "control_AP": 0.6772907944321797,
+   "AP_from_preds": 0.7335268050556065,
+   "d_target_init": 0.017018362562465028,
+   "d_control_init": 0.004627612674029891,
+   "d_empty": 0.006181780215763655,
+   "d_target_empty": 0.017018362562465028,
+   "d_control_empty": 0.004627612674029891
+  },
+  "dia_P1_empty_seed123_w2_dlrd10": {
+   "run": "dia_P1_empty_seed123_w2_dlrd10",
+   "arm": "empty",
+   "det_lr": "d10",
+   "seed": 123,
+   "epochs": 4,
+   "run_epochs": 4,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.725726146088161
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7251407559872864
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7257722097609651
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7265253458236105
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": -1,
+   "val": 0.7273450248398429,
+   "d_init": 0.0,
+   "trigger": false,
+   "target_AP": 0.7950748008550897,
+   "control_AP": 0.6726631817581498,
+   "AP_from_preds": 0.7273450248398429,
+   "d_target_init": 0.0,
+   "d_control_init": 0.0,
+   "d_empty": null,
+   "d_target_empty": null,
+   "d_control_empty": null
+  },
+  "dia_P1_pred_noCF_seed123_w2_dlrd10": {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrd10",
+   "arm": "pred_noCF",
+   "det_lr": "d10",
+   "seed": 123,
+   "epochs": 4,
+   "run_epochs": 4,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7276368723266472
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7304390761171132
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7295616837803746
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.732084074348517
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": 3,
+   "val": 0.732084074348517,
+   "d_init": 0.004739049508674098,
+   "trigger": true,
+   "target_AP": 0.8070543105837611,
+   "control_AP": 0.6758989997632674,
+   "AP_from_preds": 0.732084074348517,
+   "d_target_init": 0.011979509728671345,
+   "d_control_init": 0.00323581800511763,
+   "d_empty": 0.004739049508674098,
+   "d_target_empty": 0.011979509728671345,
+   "d_control_empty": 0.00323581800511763
+  },
+  "dia_P1_gt_seed123_w2_dlrd10": {
+   "run": "dia_P1_gt_seed123_w2_dlrd10",
+   "arm": "gt",
+   "det_lr": "d10",
+   "seed": 123,
+   "epochs": 4,
+   "run_epochs": 4,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.729990073666096
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.733475373673029
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7341438318067542
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7361352295265963
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": 3,
+   "val": 0.7361352295265963,
+   "d_init": 0.0087902046867534,
+   "trigger": true,
+   "target_AP": 0.8187682680657271,
+   "control_AP": 0.675073672816208,
+   "AP_from_preds": 0.7361352295265963,
+   "d_target_init": 0.023693467210637364,
+   "d_control_init": 0.0024104910580582395,
+   "d_empty": 0.0087902046867534,
+   "d_target_empty": 0.023693467210637364,
+   "d_control_empty": 0.0024104910580582395
+  }
+ }
+}
