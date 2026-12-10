@@ -21,7 +21,7 @@ from __future__ import annotations
 import os
 
 for _k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
-    os.environ[_k] = "4"  # 回っている学習と CPU を取り合わない
+    os.environ[_k] = "1"  # 並列は作業のプロセスの数で取る（一本一スレッド）。nice 10 で回し、学習を先に回す
 
 import sys  # noqa: E402
 
@@ -49,6 +49,7 @@ import dt_common as D  # noqa: E402
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from dt_common import C  # noqa: E402
+from joblib import Parallel, delayed  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.metrics import average_precision_score, log_loss, roc_auc_score  # noqa: E402
 from sklearn.model_selection import GroupKFold  # noqa: E402
@@ -68,6 +69,10 @@ NFOLD = 5
 POWERS_MAIN = (1.0, 0.5, 2.0)
 POWERS_REF = (0.25, 0.5, 1.0, 2.0, 4.0)                  # 「val で最も良かった乗数」を探す範囲（参考。判定に使わない）
 MARGIN = 0.005
+N_JOBS = int(os.environ.get("PROBE_JOBS", "16"))          # 利用者の指示（2026-12-10「見積もり優先」）で並列にした
+GPU_INPUTS = {"S2"}                                       # 利用者の指示（2026-12-10「GPU 片方だけ使っていい」）。GPU0 だけを使う
+CROSS_INPUTS = {"S0_s42", "S1_s42"}                       # GPU の道を scikit-learn の道と照合する入力（GPU が混んでいて一つ 40 秒ほどかかるので二つに絞る）
+DEV = None                                                # cmd_run で決める（作業のプロセスでは CUDA に触れない）
 JST = dt.timezone(dt.timedelta(hours=9))
 TEST_PAT = re.compile(r"instances_test|_test\.npz|test_preds|/test/|pred_test|shuffle_test")
 
@@ -163,34 +168,161 @@ def shuffle_with_map(part, ids, x):
 
 # ---- 当てはめ ----
 
-def fit_probe(Xtr, Ytr, groups, Xva):
-    """クラスごとに L2 のロジスティック回帰。C は train の中の動画単位の 5 分割の、折りの外の予測をまとめた log loss で選ぶ。"""
+def data_opened():
+    return sorted({p for p in OPENED if not ("/.venv" in p or "/lib/python" in p or p.endswith((".py", ".pyc", ".so")))})
+
+
+def _cv_job(Xtr, y, splits, Cv):
+    """一つのクラスと一つの C の、折りの外の予測をまとめた log loss（作業のプロセスで回す）。"""
+    oof = np.zeros(len(y))
+    for tr, te in splits:
+        if y[tr].min() == y[tr].max():
+            oof[te] = y[tr].mean()
+            continue
+        pipe = make_pipeline(StandardScaler(), LogisticRegression(C=Cv, max_iter=5000))
+        pipe.fit(Xtr[tr], y[tr])
+        oof[te] = pipe.predict_proba(Xtr[te])[:, 1]
+    return float(log_loss(y, np.clip(oof, 1e-7, 1 - 1e-7))), data_opened()
+
+
+def _refit_job(Xtr, y, Cv, Xva):
+    pipe = make_pipeline(StandardScaler(), LogisticRegression(C=Cv, max_iter=5000)).fit(Xtr, y)
+    return pipe.predict_proba(Xva)[:, 1], data_opened()
+
+
+def fit_probe(Xtr, Ytr, groups, Xva, pool, worker_opened):
+    """クラスごとに L2 のロジスティック回帰。C は train の中の動画単位の 5 分割の、折りの外の予測をまとめた log loss で選ぶ。
+    クラスと C の組を作業のプロセスに分けて回す（値は一本ずつ回した場合と同じ計算）。"""
     n, k = Ytr.shape
     P = np.zeros((len(Xva), k))
-    info = []
     splits = list(GroupKFold(n_splits=NFOLD).split(Xtr, Ytr[:, 0], groups))
+    classes = [c for c in range(k) if Ytr[:, c].min() != Ytr[:, c].max()]
+    jobs = [(c, Cv) for Cv in reversed(CGRID) for c in classes]  # 重い大きな C を先に配る
+    got = pool(delayed(_cv_job)(Xtr, Ytr[:, c], splits, Cv) for c, Cv in jobs)
+    ll = {}
+    for (c, Cv), (v, op) in zip(jobs, got):
+        ll.setdefault(c, {})[Cv] = v
+        worker_opened.update(op)
+    best = {c: min(CGRID, key=lambda v: (ll[c][v], v)) for c in classes}
+    refit = pool(delayed(_refit_job)(Xtr, Ytr[:, c], best[c], Xva) for c in classes)
+    info = []
     for c in range(k):
-        y = Ytr[:, c]
-        if y.min() == y.max():
-            P[:, c] = float(y[0])
+        if c not in best:
+            P[:, c] = float(Ytr[0, c])
             info.append({"C": None, "note": "train で一定"})
             continue
-        ll = {}
-        for Cv in CGRID:
-            oof = np.zeros(n)
-            for tr, te in splits:
-                if y[tr].min() == y[tr].max():
-                    oof[te] = y[tr].mean()
-                    continue
-                pipe = make_pipeline(StandardScaler(), LogisticRegression(C=Cv, max_iter=5000))
-                pipe.fit(Xtr[tr], y[tr])
-                oof[te] = pipe.predict_proba(Xtr[te])[:, 1]
-            ll[Cv] = float(log_loss(y, np.clip(oof, 1e-7, 1 - 1e-7)))
-        best = min(CGRID, key=lambda v: (ll[v], v))
-        pipe = make_pipeline(StandardScaler(), LogisticRegression(C=best, max_iter=5000)).fit(Xtr, y)
-        P[:, c] = pipe.predict_proba(Xva)[:, 1]
-        info.append({"C": best, "C_at_grid_edge": best in (CGRID[0], CGRID[-1]), "oof_logloss": ll})
+        pv, op = refit[classes.index(c)]
+        worker_opened.update(op)
+        P[:, c] = pv
+        info.append({"C": best[c], "C_at_grid_edge": best[c] in (CGRID[0], CGRID[-1]), "oof_logloss": {str(k_): v for k_, v in ll[c].items()}})
     return P, info
+
+
+# ---- GPU の解き方（利用者の指示 2026-12-10「GPU 片方だけ使っていい」）----
+# GPU は C の選定（train の中の 5 分割 × 7 つの C、重い部分）だけに使う。選んだ C での最後の当てはめ（val の確率）は
+# fit_probe と同じ scikit-learn で CPU の上で行う。低い次元の入力では両方の道で C を選び、選ぶ C と折りの外の log loss を照合する。
+
+def _std64(X, idx):
+    """StandardScaler と同じ（ddof 0、10·eps 未満の尺度は 1）。"""
+    mu = X[idx].mean(0)
+    sd = X[idx].std(0)
+    return mu, np.where(sd < 10 * np.finfo(np.float64).eps, 1.0, sd)
+
+
+def _torch_lr(Xs, M, Y, lam, R, Off):
+    """独立な L2 のロジスティック回帰を列にまとめて一度に解く。列 j の目的は scikit-learn と同じ
+    （列 j の学習の行の log loss の平均 + 0.5 lam_j ‖w_j‖²、w は列 j の標準化の空間、切片は罰しない）。列どうしは分かれているので最適点は列ごとに解いた場合と同じ。
+    Xs は train 全体の平均と尺度で標準化した float32。列 j の標準化へは R（尺度の比）と Off（平均のずれ）で直す。
+    大きな行列の積だけ float32、損失の和・係数・LBFGS は float64。止める基準は scikit-learn の lbfgs と同じ勾配の最大 1e-4、反復の上限 5000。"""
+    import torch.nn.functional as F
+    d, J = R.shape
+    W = torch.zeros(d, J, dtype=torch.float64, device=Xs.device, requires_grad=True)
+    b = torch.zeros(J, dtype=torch.float64, device=Xs.device, requires_grad=True)
+    opt = torch.optim.LBFGS([W, b], lr=1, max_iter=5000, max_eval=6250, history_size=10, tolerance_grad=1e-4,
+                            tolerance_change=1e-12, line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        z = (Xs @ (W * R).float()).double() + (Off * W).sum(0) + b
+        loss = (F.binary_cross_entropy_with_logits(z, Y, reduction="none") * M).sum() + 0.5 * (lam * (W * W).sum(0)).sum()
+        loss.backward()
+        return loss
+    opt.step(closure)
+    closure()
+    g = torch.maximum(W.grad.abs().amax(0), b.grad.abs()).cpu().numpy()
+    return W.detach(), b.detach(), g, int(opt.state[opt._params[0]]["n_iter"])
+
+
+def _torch_predict(Xs, W, b, R, Off):
+    with torch.no_grad():
+        return torch.sigmoid((Xs @ (W * R).float()).double() + (Off * W).sum(0) + b).cpu().numpy()
+
+
+def fit_probe_torch(Xtr, Ytr, groups, Xva, dev, pool, worker_opened):
+    """fit_probe と同じ手順（同じ分割、同じ C の格子、同じ選び方、同じ最後の当てはめ）。C の選定の当てはめだけを GPU で行う。
+    返す P は scikit-learn の最後の当てはめ。meta に GPU の最後の当てはめの確率（照合用）と収束の記録を入れる。"""
+    n, k = Ytr.shape
+    X64 = np.asarray(Xtr, np.float64)
+    d = X64.shape[1]
+    splits = list(GroupKFold(n_splits=NFOLD).split(Xtr, Ytr[:, 0], groups))
+    classes = [c for c in range(k) if Ytr[:, c].min() != Ytr[:, c].max()]
+    mu0, sd0 = _std64(X64, np.arange(n))
+    Xs = torch.from_numpy(((X64 - mu0) / sd0).astype(np.float32)).to(dev)
+    probs = [(f, c) for f in range(NFOLD) for c in classes]
+    J = len(probs)
+    Mw, Yb, R, Off, const = np.zeros((n, J)), np.zeros((n, J)), np.ones((d, J)), np.zeros((d, J)), {}
+    for j, (f, c) in enumerate(probs):
+        tr = splits[f][0]
+        Yb[:, j] = Ytr[:, c]
+        if Ytr[tr, c].min() == Ytr[tr, c].max():
+            const[j] = Ytr[tr, c].mean()          # fit_probe と同じく、折りの外を学習の行の平均で埋める（重みは 0 のまま）
+            continue
+        Mw[tr, j] = 1.0 / len(tr)
+        mu, sd = _std64(X64, tr)
+        R[:, j], Off[:, j] = sd0 / sd, (mu0 - mu) / sd
+
+    def to(a):
+        return torch.from_numpy(np.ascontiguousarray(a, np.float64)).to(dev)
+    tM, tY, tR, tO = to(Mw), to(Yb), to(R), to(Off)
+    ll, conv = {c: {} for c in classes}, {}
+    for Cv in CGRID:
+        lam = np.array([1.0 / (Cv * len(splits[f][0])) for f, _ in probs])
+        t = time.time()
+        W, b, g, it = _torch_lr(Xs, tM, tY, to(lam), tR, tO)
+        Pall = _torch_predict(Xs, W, b, tR, tO)
+        oof = np.zeros((n, k))
+        for j, (f, c) in enumerate(probs):
+            te = splits[f][1]
+            oof[te, c] = const[j] if j in const else Pall[te, j]
+        for c in classes:
+            ll[c][Cv] = float(log_loss(Ytr[:, c], np.clip(oof[:, c], 1e-7, 1 - 1e-7)))
+        conv[str(Cv)] = {"n_iter": it, "max_abs_grad": float(g.max()), "n_problems": J, "seconds": round(time.time() - t, 1)}
+        log(f"  GPU の C の選定 C={Cv}", conv[str(Cv)])
+    best = {c: min(CGRID, key=lambda v: (ll[c][v], v)) for c in classes}
+    refit = pool(delayed(_refit_job)(Xtr, Ytr[:, c], best[c], Xva) for c in classes)
+    Xv = torch.from_numpy(((np.asarray(Xva, np.float64) - mu0) / sd0).astype(np.float32)).to(dev)
+    P, Pg = np.zeros((len(Xva), k)), np.zeros((len(Xva), k))
+    ones, zeros = to(np.ones((d, 1))), to(np.zeros((d, 1)))
+    for Cv in sorted(set(best.values())):
+        cols = [c for c in classes if best[c] == Cv]
+        W, b, g, it = _torch_lr(Xs, to(np.full((n, len(cols)), 1.0 / n)), to(Ytr[:, cols]), to(np.full(len(cols), 1.0 / (Cv * n))),
+                                ones.expand(d, len(cols)), zeros.expand(d, len(cols)))
+        Pg[:, cols] = _torch_predict(Xv, W, b, ones.expand(d, len(cols)), zeros.expand(d, len(cols)))
+        conv[f"refit_C{Cv}"] = {"n_iter": it, "max_abs_grad": float(g.max()), "n_problems": len(cols)}
+    info = []
+    for c in range(k):
+        if c not in best:
+            P[:, c] = Pg[:, c] = float(Ytr[0, c])
+            info.append({"C": None, "note": "train で一定"})
+            continue
+        pv, op = refit[classes.index(c)]
+        worker_opened.update(op)
+        P[:, c] = pv
+        info.append({"C": best[c], "C_at_grid_edge": best[c] in (CGRID[0], CGRID[-1]),
+                     "oof_logloss": {str(k_): v for k_, v in ll[c].items()},
+                     "C_selection": "GPU（torch LBFGS、積は float32）", "refit": "scikit-learn"})
+    return P, info, {"P_gpu_refit": Pg, "convergence": conv,
+                     "max_abs_prob_diff_sklearn_vs_gpu_refit": float(np.abs(P - Pg).max())}
 
 
 def probe_quality(Yva, P, names):
@@ -224,6 +356,31 @@ def full_eval(results):
 
 def ap_only(gt, results):
     return float(M._eval(gt, results, sorted(gt.getImgIds())).stats[0])
+
+
+_CACHE = {}
+
+
+def _res_and_rows():
+    if "res" not in _CACHE:
+        ids, _, _ = frames("val")
+        _, _, img_row, _ = presence("val", ids)
+        _CACHE["res"], _CACHE["img_row"] = M.load_results(PLAIN_VAL), img_row
+    return _CACHE["res"], _CACHE["img_row"]
+
+
+def _eval_job(P, power, full):
+    """保存済みの val の予測の点数を P の power 乗で直して採点する（作業のプロセスで回す）。"""
+    res, img_row = _res_and_rows()
+    r = rescore(res, img_row, P, power)
+    if full:
+        return full_eval(r), data_opened()
+    import contextlib
+    import io
+    if "gt" not in _CACHE:
+        with contextlib.redirect_stdout(io.StringIO()):
+            _CACHE["gt"] = M.COCO(str(ANN / "instances_val.json"))
+    return ap_only(_CACHE["gt"], r), data_opened()
 
 
 def deltas(after, before):
@@ -266,6 +423,8 @@ def observed_val_diffs():
 # ---- 本体 ----
 
 def cmd_run(_):
+    global DEV
+    DEV = torch.device("cuda")
     t0 = time.time()
     STORE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -307,17 +466,39 @@ def cmd_run(_):
     checks["S0_reproduced_by_cpu_forward"] = {"max_abs_diff": repro, "ok": all(v < 1e-2 for r in repro.values() for v in r.values()),
                                                 "note": "P8 は GPU（cuDNN の TF32 を許す）で作った。CPU の順伝播との差は 1e-2 未満なら同じ塔とみなす"}
 
-    # 当てはめ
+    # 当てはめ（クラスと C の組を作業のプロセスに分ける。作業のプロセスが開いたファイルも集める）
+    pool = Parallel(n_jobs=N_JOBS)
+    worker_opened = set()
+    solver_info, cross = {}, {}
     probs, probe = {}, {}
-    order = ["S0_s42", "S0_s123", "S0_s456", "S1_s42", "S1_s123", "S1_s456", "S1shuf_s42", "S1shuf_s123", "S1shuf_s456",
-             "S2", "PH_onehot"]
+    order = ["S2", "S0_s42", "S0_s123", "S0_s456", "S1_s42", "S1_s123", "S1_s456", "S1shuf_s42", "S1shuf_s123", "S1shuf_s456",
+             "PH_onehot"]
     for name in order:
         t = time.time()
-        P, info = fit_probe(X[name][0], Y["train"], groups, X[name][1])
+        if name in GPU_INPUTS:
+            P, info, meta = fit_probe_torch(X[name][0], Y["train"], groups, X[name][1], DEV, pool, worker_opened)
+            solver_info[name] = {"convergence": meta["convergence"],
+                                 "max_abs_prob_diff_sklearn_vs_gpu_refit": meta["max_abs_prob_diff_sklearn_vs_gpu_refit"]}
+        else:
+            P, info = fit_probe(X[name][0], Y["train"], groups, X[name][1], pool, worker_opened)
+        if name in CROSS_INPUTS:
+            _, info_t, meta = fit_probe_torch(X[name][0], Y["train"], groups, X[name][1], DEV, pool, worker_opened)
+            lld = [abs(a["oof_logloss"][key] - b["oof_logloss"][key]) for a, b in zip(info, info_t) if a["C"] is not None for key in a["oof_logloss"]]
+            cross[name] = {"C_agree": sum(a["C"] == b["C"] for a, b in zip(info, info_t)), "n_classes": len(info),
+                           "max_abs_oof_logloss_diff": max(lld), "max_abs_prob_diff_sklearn_vs_gpu_refit": float(np.abs(P - meta["P_gpu_refit"]).max()),
+                           "gpu_max_abs_grad": max(v["max_abs_grad"] for v in meta["convergence"].values())}
         probs[name] = P
         probe[name] = {"dims": int(X[name][0].shape[1]), "fit": info, **probe_quality(Y["val"], P, names)}
         np.savez(STORE / f"probs_{name}.npz", val_ids=np.array(ids["val"]), p=P.astype(np.float32))
         log(f"当てはめ {name}", f"{time.time() - t:.0f}s", "平均 AP", round(probe[name]["mean_AP"], 4), "AUROC", round(probe[name]["mean_AUROC"], 4))
+    checks["solver_cross_check"] = {"gpu_inputs": sorted(GPU_INPUTS), "device": torch.cuda.get_device_name(DEV) if DEV.type == "cuda" else "cpu",
+                                    "by_input": cross, "gpu_fits": solver_info,
+                                    "cross_inputs": sorted(CROSS_INPUTS), "rule": "照合の入力で、scikit-learn と GPU の道の採る C が全クラスで同じで、最後の当てはめの val の確率の差の最大が 1e-2 未満。"
+                                            "S2 では最後の当てはめの val の確率の差の最大が 1e-2 未満（S2 の val の確率は scikit-learn の当てはめ）",
+                                    "ok": all(v["C_agree"] == v["n_classes"] and v["max_abs_prob_diff_sklearn_vs_gpu_refit"] < 1e-2 for v in cross.values())
+                                          and all(v["max_abs_prob_diff_sklearn_vs_gpu_refit"] < 1e-2 for v in solver_info.values())}
+    log("解き方の照合", {k: (v["C_agree"], f"{v['max_abs_oof_logloss_diff']:.1e}", f"{v['max_abs_prob_diff_sklearn_vs_gpu_refit']:.1e}") for k, v in cross.items()},
+        {k: f"{v['max_abs_prob_diff_sklearn_vs_gpu_refit']:.1e}" for k, v in solver_info.items()})
     probs["GT_presence"] = Y["val"].astype(np.float64)
     probe["GT_presence"] = {"dims": None, "fit": "当てはめなし（正解の在否そのもの）", **probe_quality(Y["val"], probs["GT_presence"], names)}
 
@@ -339,21 +520,25 @@ def cmd_run(_):
                                    "ok": round(d_rm["AP"] - before["AP"], 4) == PAST_D}
     log("直す前", before["AP"], "逆順", rev, "(d) の差", checks["past_d_reproduced"]["delta"])
     scores = {}
-    for name in [*order, "GT_presence"]:
-        t = time.time()
-        main = {}
-        for pw in POWERS_MAIN:
-            if name == "GT_presence" and pw != 1.0:
-                continue
-            ev = full_eval(rescore(res, img_row["val"], probs[name], pw))
-            main[str(pw)] = {**ev, "delta": deltas(ev, before)}
-        ref = {}
-        if name != "GT_presence":
-            for pw in POWERS_REF:
-                ref[str(pw)] = main[str(pw)]["AP"] if str(pw) in main else ap_only(gt, rescore(res, img_row["val"], probs[name], pw))
+    t = time.time()
+    names_all = [*order, "GT_presence"]
+    jobs = [(n, pw, True) for n in names_all for pw in POWERS_MAIN if not (n == "GT_presence" and pw != 1.0)]
+    jobs += [(n, pw, False) for n in names_all if n != "GT_presence" for pw in POWERS_REF if pw not in POWERS_MAIN]
+    got = pool(delayed(_eval_job)(probs[n], pw, full) for n, pw, full in jobs)
+    main_all, ref_all = {}, {}
+    for (n, pw, full), (v, op) in zip(jobs, got):
+        worker_opened.update(op)
+        if full:
+            main_all.setdefault(n, {})[str(pw)] = {**v, "delta": deltas(v, before)}
+        else:
+            ref_all.setdefault(n, {})[str(pw)] = v
+    for name in names_all:
+        main = main_all[name]
+        ref = {} if name == "GT_presence" else {str(pw): (main[str(pw)]["AP"] if str(pw) in main else ref_all[name][str(pw)]) for pw in POWERS_REF}
         best = max(ref, key=lambda k: ref[k]) if ref else None
         scores[name] = {"powers": main, "ref_powers_AP": ref, "best_power": best, "best_power_AP": ref.get(best) if best else None}
-        log(f"採点 {name}", f"{time.time() - t:.0f}s", "×p の AP", round(main["1.0"]["AP"], 5), "差", round(main["1.0"]["delta"]["AP"], 5))
+        log(f"採点 {name}", "×p の AP", round(main["1.0"]["AP"], 5), "差", round(main["1.0"]["delta"]["AP"], 5))
+    log(f"採点 {len(jobs)} 件", f"{time.time() - t:.0f}s")
     gtp = scores["GT_presence"]["powers"]["1.0"]["AP"]
     checks["gt_presence_times_score_equals_removal"] = {"times_AP": gtp, "removal_AP": d_rm["AP"], "abs_diff": abs(gtp - d_rm["AP"])}
 
@@ -376,9 +561,13 @@ def cmd_run(_):
     checks["shuffle_not_above_S1"] = {"by_seed": shuf, "ok": all(v["S1shuf"] <= v["S1"] for v in shuf.values())}
     checks["observed_val_diffs"] = observed_val_diffs()
     checks["S0_estimate_vs_observed"] = {"S0_mean_delta": s0 - before["AP"], "observed": checks["observed_val_diffs"]}
-    data_opened = sorted({p for p in OPENED if not ("/.venv" in p or "/lib/python" in p or p.endswith((".py", ".pyc", ".so")))})
-    bad = [p for p in data_opened if TEST_PAT.search(p)]
-    checks["no_test_files_opened"] = {"data_files_opened": data_opened, "test_like": bad, "ok": not bad,
+    opened_all = sorted(set(data_opened()) | worker_opened)
+    bad = [p for p in opened_all if TEST_PAT.search(p)]
+    checks["no_test_files_opened"] = {"data_files_opened": opened_all, "test_like": bad, "ok": not bad,
+                                      "workers_included": True, "n_jobs": N_JOBS,
+                                      "split_lists_opened": [p for p in opened_all if "/data/splits/" in p],
+                                      "split_lists_note": "data/splits/ego_*.txt は動画の番号の一覧（ego_test.txt は 04・05・07 の三行）。"
+                                                          "既存の fold の関数が test の動画を除くために読む。test の注釈・予測・特徴ではない",
                                       "note": "特徴のファイルは train・val・test が一つの非圧縮の npz。名前の列だけを読み、train・val の行だけを位置で読んだ"}
     D.write_json(OUT / "probe_results.json", {"task_id": D.TASK_ID, "amendment": "spec.yaml meta.amendments 2026-12-10 の修正 3",
                                               "written_at": now(), "git_head": D.git_head(), "class_names": names,
