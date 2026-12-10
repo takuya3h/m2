@@ -172,11 +172,10 @@ def cmd_compare4(_):
 def cmd_plan_diff(_):
     plan4, plan8 = D.read_json(DEST4 / "plan.json"), D.read_json(DEST8 / "plan.json")
     replaced = {x["run"] for x in plan8["replaced_4ep_not_run"]}
-    sel8 = D.read_json(DEST8 / "selection.json")["runs"] if (DEST8 / "selection.json").exists() else {}
     t4 = D.read_json(DEST4 / "trigger_4ep.json")["runs"]
     planned = {("4ep", r["run"]) for r in plan4["runs"] if r["run"] not in replaced} | {("8ep", r["run"]) for r in plan8["runs"]}
     done = {("4ep", r) for r, v in t4.items() if v["state"] == "完了"}
-    done |= {("8ep", r["run"]) for r in plan8["runs"] if run_state(STORE8, r["run"])[1] == "完了" and r["run"] in sel8}
+    done |= {("8ep", r["run"]) for r in plan8["runs"] if run_state(STORE8, r["run"])[1] == "完了"}  # 選定は修正 2 の水準の選定（p1_lr.py）へ移った
     res = {"planned": len(planned), "completed": len(done & planned), "planned_not_completed": sorted(map(list, planned - done)),
            "completed_not_planned": sorted(map(list, done - planned)), "replaced_4ep_not_run": sorted(replaced),
            "empty": planned == done}
