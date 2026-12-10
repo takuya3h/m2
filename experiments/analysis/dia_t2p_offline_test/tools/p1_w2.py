@@ -436,7 +436,33 @@ def progress(r):
         return 0, 0, None, done
     e, st, _ = m[-1]
     rates = [float(x[2]) for x in m if int(x[1]) > 0]   # epoch の始め（step 0）の速さは評価の直後で当てにならないので除く
-    return int(e), int(st), (rates[-1] if rates else None), done
+    inst = _rate_now(r, d / "train.log", int(e), int(st))
+    return int(e), int(st), (inst if inst is not None else (rates[-1] if rates else None)), done
+
+
+def _rate_now(r, log, e, st):
+    """修正 9: いまの速さ。学習の道具の速さは epoch の始めからの平均なので、同じ GPU の本数が途中で変わると今の速さとずれる。
+    そこで、ログの最後の行（step と、その行を書いた時刻 = ログの更新時刻）を呼ばれるたびに記録し、同じ epoch の中の直近の二つの
+    記録（300 秒以上離れたもの）から step の差 ÷ 時刻の差を返す。記録は保存先の logs/progress_samples.json（repo の外）。無ければ None。"""
+    f = LOGS / "progress_samples.json"
+    try:
+        smp = json.loads(f.read_text()) if f.exists() else {}
+    except (OSError, ValueError):
+        smp = {}
+    k = key(r)
+    mt = log.stat().st_mtime
+    lst = smp.get(k, [])
+    if not lst or lst[-1][1:] != [e, st]:
+        lst.append([mt, e, st])
+        smp[k] = lst[-20:]
+        tmp = f.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(smp))
+        tmp.replace(f)
+    cur = lst[-1]
+    for old in reversed(lst[:-1]):
+        if old[1] == cur[1] and old[2] > 0 and cur[0] - old[0] >= 300:
+            return round((cur[2] - old[2]) / (cur[0] - old[0]), 2)
+    return None
 
 
 def gpu_of(r):
