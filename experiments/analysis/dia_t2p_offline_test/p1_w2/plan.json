@@ -1,382 +1,387 @@
 {
-  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
-  "amendment": "spec.yaml meta.amendments 2026-12-10（修正 4）の C・D",
-  "type": "P1",
-  "trainable": "W2（--trainable w2: interface と、decoder の最後の層とその層のクラスと枠のヘッド。scripts/stage2pilot/pd_model.w2_parameter_names）",
-  "arms": [
-    "empty",
-    "pred_noCF",
-    "shuffle",
-    "gt"
-  ],
-  "seed": 42,
-  "seed_split": "bengio が 42、andrew が 123。seed 456 は水準の選定の後に先に空いたホストで四つの腕をまとめて",
-  "det_lr_base": 0.0001,
-  "det_lr_base_source": "train_t1b.py の --lr の既定値（param_dict.finetune_t1b の群ごとの倍率はそのまま）",
-  "film_lr": 0.0005,
-  "film_lr_source": "train_t1b.py の --film-lr の既定値（interface の 1 倍。W1 の 1 倍と同じ）",
-  "levels": {
-    "1": 1.0,
-    "0.333": 0.3333333333333333,
-    "0.1": 0.1
+ "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+ "amendment": "spec.yaml meta.amendments 2026-12-10（修正 4）の C・D",
+ "type": "P1",
+ "trainable": "W2（--trainable w2: interface と、decoder の最後の層とその層のクラスと枠のヘッド。scripts/stage2pilot/pd_model.w2_parameter_names）",
+ "arms": [
+  "empty",
+  "pred_noCF",
+  "shuffle",
+  "gt"
+ ],
+ "seed": 42,
+ "seed_split": "bengio が 42、andrew が 123。seed 456 は水準の選定の後に先に空いたホストで四つの腕をまとめて",
+ "det_lr_base": 0.0001,
+ "det_lr_base_source": "train_t1b.py の --lr の既定値（param_dict.finetune_t1b の群ごとの倍率はそのまま）",
+ "film_lr": 0.0005,
+ "film_lr_source": "train_t1b.py の --film-lr の既定値（interface の 1 倍。W1 の 1 倍と同じ）",
+ "levels": {
+  "1": 1.0,
+  "0.333": 0.3333333333333333,
+  "0.1": 0.1
+ },
+ "outer": {
+  "1": {
+   "tag": "3",
+   "mult": 3.0
   },
-  "outer": {
-    "1": {
-      "tag": "3",
-      "mult": 3.0
-    },
-    "0.1": {
-      "tag": "0.0333",
-      "mult": 0.03333333333333333
-    }
-  },
-  "epochs": "最初の波は 4、ほかは 8（修正 5。spec.yaml meta.amendments 2026-12-10 の五つ目）",
-  "extension_rule": "修正 1 の引き金（選んだ候補が学習前でなく、最後の epoch の値が選んだ値と小数第四位までの丸めで同じ）を、4 epoch の run は自身の候補で、8 epoch の run は学習前と最初の 4 つの epoch の終わりで判定する。水準のどれかの run が当たれば、その水準の全部の腕を 8 epoch にする（8 epoch の run は 8 つの epoch を候補に、4 epoch の run は条件つきの束で最初から 8 epoch で回し直す）。当たらない水準では 8 epoch の run も学習前と最初の 4 つの epoch の終わりだけを候補にする（残りは回すが使わない）",
-  "candidates": "学習前と各 epoch の終わり。val の overall mAP が最良。同点は早い方（p1_tools/select_epoch.py）",
-  "level_rule": "腕ごとに seed 42 の三水準の最高を採る。同点は 1 倍に近い方。端（1 倍か 1/10 倍）が採られた腕は外側（3 倍か 1/30 倍）を seed 42 で一度だけ足す",
-  "signals": {
-    "pred_noCF": "W1 と同じ（$O/p1/signals/seed42/pred_*）",
-    "shuffle": "W1 と同じ（$O/p1/signals/seed42/shuffle_*）",
-    "empty": "W1 と同じ（--zero-ctx）",
-    "gt": {
-      "train": {
-        "file": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/signals_gt/gt_train.npz",
-        "sha256": "59b7107c5109536450b6a8ffc06970d22fe2327a10f612a128c1da5e0dfaed61"
-      },
-      "val": {
-        "file": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/signals_gt/gt_val.npz",
-        "sha256": "204751812e4421980abc5ffd00cbc54e84ebe7c9e38eb49f8402d47d39641f66"
-      }
-    }
-  },
-  "arrangement": "RTX A6000 一枚に同時に三本。束の順に、空いた GPU に載せる（最初の波の二束を GPU0・GPU1 に同時に）。条件つきの束は、その水準の引き金が当たった時点で待ち行列に入る",
-  "batches": [
-    {
-      "id": "w1_l0.333",
-      "wave": 1,
-      "members": [
-        "dia_P1W2_empty_seed42@0.333",
-        "dia_P1W2_pred_noCF_seed42@0.333",
-        "dia_P1W2_gt_seed42@0.333"
-      ]
-    },
-    {
-      "id": "w1_l0.1",
-      "wave": 1,
-      "members": [
-        "dia_P1W2_empty_seed42@0.1",
-        "dia_P1W2_pred_noCF_seed42@0.1",
-        "dia_P1W2_gt_seed42@0.1"
-      ]
-    },
-    {
-      "id": "w2_shuffle",
-      "wave": 2,
-      "members": [
-        "dia_P1W2_shuffle_seed42@0.333_e8",
-        "dia_P1W2_shuffle_seed42@0.1_e8",
-        "dia_P1W2_shuffle_seed42@1_e8"
-      ]
-    },
-    {
-      "id": "w2_l1",
-      "wave": 2,
-      "members": [
-        "dia_P1W2_empty_seed42@1_e8",
-        "dia_P1W2_pred_noCF_seed42@1_e8",
-        "dia_P1W2_gt_seed42@1_e8"
-      ]
-    }
-  ],
-  "conditional_batches": [
-    {
-      "id": "c_l0.333_e8",
-      "wave": 3,
-      "level": "0.333",
-      "members": [
-        "dia_P1W2_empty_seed42@0.333_e8",
-        "dia_P1W2_pred_noCF_seed42@0.333_e8",
-        "dia_P1W2_gt_seed42@0.333_e8"
-      ]
-    },
-    {
-      "id": "c_l0.1_e8",
-      "wave": 3,
-      "level": "0.1",
-      "members": [
-        "dia_P1W2_empty_seed42@0.1_e8",
-        "dia_P1W2_pred_noCF_seed42@0.1_e8",
-        "dia_P1W2_gt_seed42@0.1_e8"
-      ]
-    }
-  ],
-  "revisions": [
-    {
-      "rev": 1,
-      "commit": "36dd5652",
-      "note": "全部 4 epoch、束の順は w2_l1・w2_shuffle"
-    },
-    {
-      "rev": 2,
-      "at": "2026-12-10 14:26:32 JST",
-      "note": "修正 5（利用者の決定 2026-12-10 14:3x JST）。未起動の束を 8 epoch に、入れ替えの束を先に、条件つきの回し直しの束を足した。最初の波（起動済み）は変えない"
-    },
-    {
-      "rev": 3,
-      "at": "2026-12-10 19:10:29 JST",
-      "note": "修正 6（利用者の決定 2026-12-10 19 時台 JST）。引き金が外れた水準の 8 epoch の run を、4 epoch 目の val の記録と引き金の判定の後で止める。run と束は変えない"
-    }
-  ],
-  "runs": [
-    {
-      "run": "dia_P1W2_empty_seed42",
-      "arm": "empty",
-      "seed": 42,
-      "level": "0.333",
-      "mult": 0.3333333333333333,
-      "det_lr": 3.3333333333333335e-05,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333",
-      "batch": "w1_l0.333",
-      "wave": 1
-    },
-    {
-      "run": "dia_P1W2_pred_noCF_seed42",
-      "arm": "pred_noCF",
-      "seed": 42,
-      "level": "0.333",
-      "mult": 0.3333333333333333,
-      "det_lr": 3.3333333333333335e-05,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333",
-      "batch": "w1_l0.333",
-      "wave": 1
-    },
-    {
-      "run": "dia_P1W2_gt_seed42",
-      "arm": "gt",
-      "seed": 42,
-      "level": "0.333",
-      "mult": 0.3333333333333333,
-      "det_lr": 3.3333333333333335e-05,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333",
-      "batch": "w1_l0.333",
-      "wave": 1
-    },
-    {
-      "run": "dia_P1W2_empty_seed42",
-      "arm": "empty",
-      "seed": 42,
-      "level": "0.1",
-      "mult": 0.1,
-      "det_lr": 1e-05,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1",
-      "batch": "w1_l0.1",
-      "wave": 1
-    },
-    {
-      "run": "dia_P1W2_pred_noCF_seed42",
-      "arm": "pred_noCF",
-      "seed": 42,
-      "level": "0.1",
-      "mult": 0.1,
-      "det_lr": 1e-05,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1",
-      "batch": "w1_l0.1",
-      "wave": 1
-    },
-    {
-      "run": "dia_P1W2_gt_seed42",
-      "arm": "gt",
-      "seed": 42,
-      "level": "0.1",
-      "mult": 0.1,
-      "det_lr": 1e-05,
-      "film_lr": 0.0005,
-      "epochs": 4,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1",
-      "batch": "w1_l0.1",
-      "wave": 1
-    },
-    {
-      "run": "dia_P1W2_shuffle_seed42",
-      "arm": "shuffle",
-      "seed": 42,
-      "level": "0.333",
-      "mult": 0.3333333333333333,
-      "det_lr": 3.3333333333333335e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
-      "batch": "w2_shuffle",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_shuffle_seed42",
-      "arm": "shuffle",
-      "seed": 42,
-      "level": "0.1",
-      "mult": 0.1,
-      "det_lr": 1e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
-      "batch": "w2_shuffle",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_shuffle_seed42",
-      "arm": "shuffle",
-      "seed": 42,
-      "level": "1",
-      "mult": 1.0,
-      "det_lr": 0.0001,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
-      "batch": "w2_shuffle",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_empty_seed42",
-      "arm": "empty",
-      "seed": 42,
-      "level": "1",
-      "mult": 1.0,
-      "det_lr": 0.0001,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
-      "batch": "w2_l1",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_pred_noCF_seed42",
-      "arm": "pred_noCF",
-      "seed": 42,
-      "level": "1",
-      "mult": 1.0,
-      "det_lr": 0.0001,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
-      "batch": "w2_l1",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_gt_seed42",
-      "arm": "gt",
-      "seed": 42,
-      "level": "1",
-      "mult": 1.0,
-      "det_lr": 0.0001,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
-      "batch": "w2_l1",
-      "wave": 2
-    },
-    {
-      "run": "dia_P1W2_empty_seed42",
-      "arm": "empty",
-      "seed": 42,
-      "level": "0.333",
-      "mult": 0.3333333333333333,
-      "det_lr": 3.3333333333333335e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
-      "batch": "c_l0.333_e8",
-      "wave": 3,
-      "condition": "水準 0.333 の引き金が当たったとき"
-    },
-    {
-      "run": "dia_P1W2_pred_noCF_seed42",
-      "arm": "pred_noCF",
-      "seed": 42,
-      "level": "0.333",
-      "mult": 0.3333333333333333,
-      "det_lr": 3.3333333333333335e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
-      "batch": "c_l0.333_e8",
-      "wave": 3,
-      "condition": "水準 0.333 の引き金が当たったとき"
-    },
-    {
-      "run": "dia_P1W2_gt_seed42",
-      "arm": "gt",
-      "seed": 42,
-      "level": "0.333",
-      "mult": 0.3333333333333333,
-      "det_lr": 3.3333333333333335e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
-      "batch": "c_l0.333_e8",
-      "wave": 3,
-      "condition": "水準 0.333 の引き金が当たったとき"
-    },
-    {
-      "run": "dia_P1W2_empty_seed42",
-      "arm": "empty",
-      "seed": 42,
-      "level": "0.1",
-      "mult": 0.1,
-      "det_lr": 1e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
-      "batch": "c_l0.1_e8",
-      "wave": 3,
-      "condition": "水準 0.1 の引き金が当たったとき"
-    },
-    {
-      "run": "dia_P1W2_pred_noCF_seed42",
-      "arm": "pred_noCF",
-      "seed": 42,
-      "level": "0.1",
-      "mult": 0.1,
-      "det_lr": 1e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
-      "batch": "c_l0.1_e8",
-      "wave": 3,
-      "condition": "水準 0.1 の引き金が当たったとき"
-    },
-    {
-      "run": "dia_P1W2_gt_seed42",
-      "arm": "gt",
-      "seed": 42,
-      "level": "0.1",
-      "mult": 0.1,
-      "det_lr": 1e-05,
-      "film_lr": 0.0005,
-      "epochs": 8,
-      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
-      "batch": "c_l0.1_e8",
-      "wave": 3,
-      "condition": "水準 0.1 の引き金が当たったとき"
-    }
-  ],
-  "unchanged": "検出塔、工程塔、予測と入れ替えの信号、増強、batch、数値精度（学習 bf16・評価 単精度）、指標、同点規則、読み方の規則",
-  "git_head_at_write": "a0c85032954b2f02cdfddad2621a74d93adce141",
-  "early_stop": {
-    "amendment": "修正 6（spec.yaml meta.amendments 2026-12-10 の六つ目）",
-    "rule": "引き金が外れた水準の 8 epoch の run（条件つきでないもの: 1 倍の四つの腕、入れ替えの三水準）は、4 epoch 目の val の記録（ログに 5 epoch 目の学習の始まり \"[t1b][ep4 \" が出て、4 epoch 目の予測と重みの保存が終わった後）と、その水準の引き金の判定（p1_w2.level_trigger が「外れ」）が終わってから止める。当たった水準の run は止めない",
-    "how": "p1_w2.py stopper が 60 秒ごとに判定し、条件を満たした run の学習のプロセス（引数の --run-name・--lr・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で一つに定めたもの）だけに SIGTERM を送る。送る前に $A/p1_w2/stopped.json に、判定の写し、最初の 4 epoch の val、止めた位置、プロセスの引数を書く",
-    "candidates": "止めた run の候補は学習前と最初の 4 つの epoch の終わり（修正 5 の (5) と同じ）",
-    "frozen_check": "止めた run は学習の終わりの凍結の hash（t1b_result.json）を持たず、epoch ごとの保存は学ぶ重みだけ（train_t1b.py の trainable_state）なので、hash の比較はできない。代わりに、検出塔の重みに 4 epoch 目の学ぶ重みを重ねて val を作り直し、学習中に保存した 4 epoch 目の val の予測と比べる（w2_proxy.py。対照: 終わった run ではそのまま一致し、凍結した重みを一つずらすと一致しない）。一致しなければ、その run は「未確認」と報告に書く",
-    "risk_accepted": "引き金は水準ごとで、どれかの run（andrew の seed 123、後の seed 456 を含む）が当たれば、その水準の全部の腕を 8 epoch にする。止めた run は途中から再開できないので、そのときは最初から 8 epoch で回し直す（節約した時間は損に変わる）。利用者がこの危険を受け入れた"
+  "0.1": {
+   "tag": "0.0333",
+   "mult": 0.03333333333333333
   }
+ },
+ "epochs": "最初の波は 4、ほかは 8（修正 5。spec.yaml meta.amendments 2026-12-10 の五つ目）",
+ "extension_rule": "修正 1 の引き金（選んだ候補が学習前でなく、最後の epoch の値が選んだ値と小数第四位までの丸めで同じ）を、4 epoch の run は自身の候補で、8 epoch の run は学習前と最初の 4 つの epoch の終わりで判定する。水準のどれかの run が当たれば、その水準の全部の腕を 8 epoch にする（8 epoch の run は 8 つの epoch を候補に、4 epoch の run は条件つきの束で最初から 8 epoch で回し直す）。当たらない水準では 8 epoch の run も学習前と最初の 4 つの epoch の終わりだけを候補にする（残りは回すが使わない）",
+ "candidates": "学習前と各 epoch の終わり。val の overall mAP が最良。同点は早い方（p1_tools/select_epoch.py）",
+ "level_rule": "腕ごとに seed 42 の三水準の最高を採る。同点は 1 倍に近い方。端（1 倍か 1/10 倍）が採られた腕は外側（3 倍か 1/30 倍）を seed 42 で一度だけ足す",
+ "signals": {
+  "pred_noCF": "W1 と同じ（$O/p1/signals/seed42/pred_*）",
+  "shuffle": "W1 と同じ（$O/p1/signals/seed42/shuffle_*）",
+  "empty": "W1 と同じ（--zero-ctx）",
+  "gt": {
+   "train": {
+    "file": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/signals_gt/gt_train.npz",
+    "sha256": "59b7107c5109536450b6a8ffc06970d22fe2327a10f612a128c1da5e0dfaed61"
+   },
+   "val": {
+    "file": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/signals_gt/gt_val.npz",
+    "sha256": "204751812e4421980abc5ffd00cbc54e84ebe7c9e38eb49f8402d47d39641f66"
+   }
+  }
+ },
+ "arrangement": "RTX A6000 一枚に同時に三本。束の順に、空いた GPU に載せる（最初の波の二束を GPU0・GPU1 に同時に）。条件つきの束は、その水準の引き金が当たった時点で待ち行列に入る",
+ "batches": [
+  {
+   "id": "w1_l0.333",
+   "wave": 1,
+   "members": [
+    "dia_P1W2_empty_seed42@0.333",
+    "dia_P1W2_pred_noCF_seed42@0.333",
+    "dia_P1W2_gt_seed42@0.333"
+   ]
+  },
+  {
+   "id": "w1_l0.1",
+   "wave": 1,
+   "members": [
+    "dia_P1W2_empty_seed42@0.1",
+    "dia_P1W2_pred_noCF_seed42@0.1",
+    "dia_P1W2_gt_seed42@0.1"
+   ]
+  },
+  {
+   "id": "w2_shuffle",
+   "wave": 2,
+   "members": [
+    "dia_P1W2_shuffle_seed42@0.333_e8",
+    "dia_P1W2_shuffle_seed42@0.1_e8",
+    "dia_P1W2_shuffle_seed42@1_e8"
+   ]
+  },
+  {
+   "id": "w2_l1",
+   "wave": 2,
+   "members": [
+    "dia_P1W2_empty_seed42@1_e8",
+    "dia_P1W2_pred_noCF_seed42@1_e8",
+    "dia_P1W2_gt_seed42@1_e8"
+   ]
+  }
+ ],
+ "conditional_batches": [
+  {
+   "id": "c_l0.333_e8",
+   "wave": 3,
+   "level": "0.333",
+   "members": [
+    "dia_P1W2_empty_seed42@0.333_e8",
+    "dia_P1W2_pred_noCF_seed42@0.333_e8",
+    "dia_P1W2_gt_seed42@0.333_e8"
+   ]
+  },
+  {
+   "id": "c_l0.1_e8",
+   "wave": 3,
+   "level": "0.1",
+   "members": [
+    "dia_P1W2_empty_seed42@0.1_e8",
+    "dia_P1W2_pred_noCF_seed42@0.1_e8",
+    "dia_P1W2_gt_seed42@0.1_e8"
+   ]
+  }
+ ],
+ "revisions": [
+  {
+   "rev": 1,
+   "commit": "36dd5652",
+   "note": "全部 4 epoch、束の順は w2_l1・w2_shuffle"
+  },
+  {
+   "rev": 2,
+   "at": "2026-12-10 14:26:32 JST",
+   "note": "修正 5（利用者の決定 2026-12-10 14:3x JST）。未起動の束を 8 epoch に、入れ替えの束を先に、条件つきの回し直しの束を足した。最初の波（起動済み）は変えない"
+  },
+  {
+   "rev": 3,
+   "at": "2026-12-10 19:10:29 JST",
+   "note": "修正 6（利用者の決定 2026-12-10 19 時台 JST）。引き金が外れた水準の 8 epoch の run を、4 epoch 目の val の記録と引き金の判定の後で止める。run と束は変えない"
+  },
+  {
+   "rev": 4,
+   "at": "2026-12-10 19:53:45 JST",
+   "note": "修正 6 の (3) の文を測った事実に合わせて直した（rev 3 の「終わった run ではそのまま一致し、ずらすと一致しない」は測ると違った）。止めた run の凍結は未確認、作り直しの差は参考。止める規則は変えない"
+  }
+ ],
+ "runs": [
+  {
+   "run": "dia_P1W2_empty_seed42",
+   "arm": "empty",
+   "seed": 42,
+   "level": "0.333",
+   "mult": 0.3333333333333333,
+   "det_lr": 3.3333333333333335e-05,
+   "film_lr": 0.0005,
+   "epochs": 4,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333",
+   "batch": "w1_l0.333",
+   "wave": 1
+  },
+  {
+   "run": "dia_P1W2_pred_noCF_seed42",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "level": "0.333",
+   "mult": 0.3333333333333333,
+   "det_lr": 3.3333333333333335e-05,
+   "film_lr": 0.0005,
+   "epochs": 4,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333",
+   "batch": "w1_l0.333",
+   "wave": 1
+  },
+  {
+   "run": "dia_P1W2_gt_seed42",
+   "arm": "gt",
+   "seed": 42,
+   "level": "0.333",
+   "mult": 0.3333333333333333,
+   "det_lr": 3.3333333333333335e-05,
+   "film_lr": 0.0005,
+   "epochs": 4,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333",
+   "batch": "w1_l0.333",
+   "wave": 1
+  },
+  {
+   "run": "dia_P1W2_empty_seed42",
+   "arm": "empty",
+   "seed": 42,
+   "level": "0.1",
+   "mult": 0.1,
+   "det_lr": 1e-05,
+   "film_lr": 0.0005,
+   "epochs": 4,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1",
+   "batch": "w1_l0.1",
+   "wave": 1
+  },
+  {
+   "run": "dia_P1W2_pred_noCF_seed42",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "level": "0.1",
+   "mult": 0.1,
+   "det_lr": 1e-05,
+   "film_lr": 0.0005,
+   "epochs": 4,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1",
+   "batch": "w1_l0.1",
+   "wave": 1
+  },
+  {
+   "run": "dia_P1W2_gt_seed42",
+   "arm": "gt",
+   "seed": 42,
+   "level": "0.1",
+   "mult": 0.1,
+   "det_lr": 1e-05,
+   "film_lr": 0.0005,
+   "epochs": 4,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1",
+   "batch": "w1_l0.1",
+   "wave": 1
+  },
+  {
+   "run": "dia_P1W2_shuffle_seed42",
+   "arm": "shuffle",
+   "seed": 42,
+   "level": "0.333",
+   "mult": 0.3333333333333333,
+   "det_lr": 3.3333333333333335e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
+   "batch": "w2_shuffle",
+   "wave": 2
+  },
+  {
+   "run": "dia_P1W2_shuffle_seed42",
+   "arm": "shuffle",
+   "seed": 42,
+   "level": "0.1",
+   "mult": 0.1,
+   "det_lr": 1e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+   "batch": "w2_shuffle",
+   "wave": 2
+  },
+  {
+   "run": "dia_P1W2_shuffle_seed42",
+   "arm": "shuffle",
+   "seed": 42,
+   "level": "1",
+   "mult": 1.0,
+   "det_lr": 0.0001,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
+   "batch": "w2_shuffle",
+   "wave": 2
+  },
+  {
+   "run": "dia_P1W2_empty_seed42",
+   "arm": "empty",
+   "seed": 42,
+   "level": "1",
+   "mult": 1.0,
+   "det_lr": 0.0001,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
+   "batch": "w2_l1",
+   "wave": 2
+  },
+  {
+   "run": "dia_P1W2_pred_noCF_seed42",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "level": "1",
+   "mult": 1.0,
+   "det_lr": 0.0001,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
+   "batch": "w2_l1",
+   "wave": 2
+  },
+  {
+   "run": "dia_P1W2_gt_seed42",
+   "arm": "gt",
+   "seed": 42,
+   "level": "1",
+   "mult": 1.0,
+   "det_lr": 0.0001,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8",
+   "batch": "w2_l1",
+   "wave": 2
+  },
+  {
+   "run": "dia_P1W2_empty_seed42",
+   "arm": "empty",
+   "seed": 42,
+   "level": "0.333",
+   "mult": 0.3333333333333333,
+   "det_lr": 3.3333333333333335e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
+   "batch": "c_l0.333_e8",
+   "wave": 3,
+   "condition": "水準 0.333 の引き金が当たったとき"
+  },
+  {
+   "run": "dia_P1W2_pred_noCF_seed42",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "level": "0.333",
+   "mult": 0.3333333333333333,
+   "det_lr": 3.3333333333333335e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
+   "batch": "c_l0.333_e8",
+   "wave": 3,
+   "condition": "水準 0.333 の引き金が当たったとき"
+  },
+  {
+   "run": "dia_P1W2_gt_seed42",
+   "arm": "gt",
+   "seed": 42,
+   "level": "0.333",
+   "mult": 0.3333333333333333,
+   "det_lr": 3.3333333333333335e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8",
+   "batch": "c_l0.333_e8",
+   "wave": 3,
+   "condition": "水準 0.333 の引き金が当たったとき"
+  },
+  {
+   "run": "dia_P1W2_empty_seed42",
+   "arm": "empty",
+   "seed": 42,
+   "level": "0.1",
+   "mult": 0.1,
+   "det_lr": 1e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+   "batch": "c_l0.1_e8",
+   "wave": 3,
+   "condition": "水準 0.1 の引き金が当たったとき"
+  },
+  {
+   "run": "dia_P1W2_pred_noCF_seed42",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "level": "0.1",
+   "mult": 0.1,
+   "det_lr": 1e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+   "batch": "c_l0.1_e8",
+   "wave": 3,
+   "condition": "水準 0.1 の引き金が当たったとき"
+  },
+  {
+   "run": "dia_P1W2_gt_seed42",
+   "arm": "gt",
+   "seed": 42,
+   "level": "0.1",
+   "mult": 0.1,
+   "det_lr": 1e-05,
+   "film_lr": 0.0005,
+   "epochs": 8,
+   "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+   "batch": "c_l0.1_e8",
+   "wave": 3,
+   "condition": "水準 0.1 の引き金が当たったとき"
+  }
+ ],
+ "unchanged": "検出塔、工程塔、予測と入れ替えの信号、増強、batch、数値精度（学習 bf16・評価 単精度）、指標、同点規則、読み方の規則",
+ "git_head_at_write": "a0c85032954b2f02cdfddad2621a74d93adce141",
+ "early_stop": {
+  "amendment": "修正 6（spec.yaml meta.amendments 2026-12-10 の六つ目）",
+  "rule": "引き金が外れた水準の 8 epoch の run（条件つきでないもの: 1 倍の四つの腕、入れ替えの三水準）は、4 epoch 目の val の記録（ログに 5 epoch 目の学習の始まり \"[t1b][ep4 \" が出て、4 epoch 目の予測と重みの保存が終わった後）と、その水準の引き金の判定（p1_w2.level_trigger が「外れ」）が終わってから止める。当たった水準の run は止めない",
+  "how": "p1_w2.py stopper が 60 秒ごとに判定し、条件を満たした run の学習のプロセス（引数の --run-name・--lr・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で一つに定めたもの）だけに SIGTERM を送る。送る前に $A/p1_w2/stopped.json に、判定の写し、最初の 4 epoch の val、止めた位置、プロセスの引数を書く",
+  "candidates": "止めた run の候補は学習前と最初の 4 つの epoch の終わり（修正 5 の (5) と同じ）",
+  "frozen_check": "止めた run は学習の終わりの凍結の hash（t1b_result.json）を持たず、epoch ごとの保存は学ぶ重みだけ（train_t1b.py の trainable_state）なので、hash の比較はできない。止めた run の凍結した重みは「未確認」と書く。参考として、検出塔の重みに 4 epoch 目の学ぶ重みを重ねて val を作り直し、学習中の 4 epoch 目の val の予測との差を量で記録する（w2_proxy.py、frozen_proxy.json）。作り直しは終わった run の学習前の重みでも完全には一致しない（原因は UNKNOWN）ので、確かめには使わない",
+  "risk_accepted": "引き金は水準ごとで、どれかの run（andrew の seed 123、後の seed 456 を含む）が当たれば、その水準の全部の腕を 8 epoch にする。止めた run は途中から再開できないので、そのときは最初から 8 epoch で回し直す（節約した時間は損に変わる）。利用者がこの危険を受け入れた"
+ }
 }

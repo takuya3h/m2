@@ -12,8 +12,8 @@
     plan6          修正 6 の規則（外れた水準の 8 epoch の run を 4 epoch で止める）を plan.json に足す（rev 3。止める前に commit・push する）
     stopper [--dry-run]   修正 6。引き金が外れた水準の 8 epoch の run を、4 epoch 目の val の記録と引き金の判定の後で止め、
                    $A/p1_w2/stopped.json に載せる。止めた後に、凍結の確かめの代わり（proxy）を走らせる
-    proxy --gpu G [--control]   修正 6 の (3)。止めた run の 4 epoch 目の重みで val を作り直し、学習中の予測と比べる（w2_proxy.py）。
-                   --control は終わった run での対照（そのままなら一致、凍結した重みを一つずらせば不一致）
+    proxy --gpu G [--control]   修正 6 の (3)。止めた run の 4 epoch 目の重みで val を作り直し、学習中の予測との差を参考の値として記録する
+                   （w2_proxy.py。止めた run の凍結は未確認）。--control は終わった run での対照（学習前・4 epoch 目・凍結した重みに 1% の揺れ）
 """
 from __future__ import annotations
 
@@ -602,8 +602,9 @@ def run_checks(d, det_keys, det_lr, smoke=False, stopped=None, proxy=None) -> di
            "iface_only_phase_iface": all(k.startswith("phase_iface.") for k in keys if k.startswith("phase_")),
            "with_one_outside_weight_equals": det_side == exp | {outside}, "outside_weight_used": outside,
            "frozen_digest_unchanged": (res["frozen_digest_before"] == res["frozen_digest_after"]) if stopped is None else None,
-           "frozen_check": "hash" if stopped is None else "proxy",
-           "frozen_proxy_preds_equal": None if stopped is None else (proxy or {}).get("preds_equal_rounded"),
+           "frozen_check": "hash" if stopped is None else "未確認（hash は不可。作り直しの差は参考）",
+           "frozen_proxy_reference": None if stopped is None else {k: (proxy or {}).get(k) for k in (
+               "frac_preds_equal_rounded", "score_diff_rank_aligned_mean", "score_diff_rank_aligned_max", "eval_detection_mAP")},
            "det_lr_recorded": res["lr"], "det_lr_planned": det_lr, "det_lr_ok": res["lr"] == det_lr,
            "film_lr_recorded": res["film_lr"], "film_lr_ok": res["film_lr"] == FILM_LR, "trainable_flag": res["trainable"]}
     if not smoke:
@@ -615,7 +616,9 @@ def run_checks(d, det_keys, det_lr, smoke=False, stopped=None, proxy=None) -> di
             return sorted((r["image_id"], r["category_id"], round(r["score"], 5), *[round(v, 2) for v in r["bbox"]]) for r in rs)
         out.update(init_mAP=res["init_mAP"], init_equals_record=res["init_mAP"] == RECORD_INIT,
                    init_preds_equal_plain_rounded=norm(init) == norm(plain), n_init_preds=len(init), n_plain_preds=len(plain))
-    frozen_ok = out["frozen_digest_unchanged"] if stopped is None else out["frozen_proxy_preds_equal"] is True
+    # 修正 6 の (3): 止めた run の凍結は「未確認」（ok には入れず、frozen_unverified で別に示す）
+    out["frozen_unverified"] = stopped is not None
+    frozen_ok = out["frozen_digest_unchanged"] if stopped is None else True
     out["ok"] = (out["trainable_equals_W2"] and out["iface_only_phase_iface"] and not out["with_one_outside_weight_equals"]
                  and frozen_ok and out["det_lr_ok"] and out["film_lr_ok"]
                  and (smoke or (out["init_equals_record"] and out["init_preds_equal_plain_rounded"])))
@@ -656,7 +659,8 @@ def cmd_check(a):
            "gt_signal": {p: {k: v[k] for k in ("matches_phase_gt", "one_frame_changed_copy_matches", "sha256")} for p, v in gt["parts"].items()},
            "level_trigger": trig, "conditional_not_needed": not_needed,
            "plan_minus_done": sorted(planned - done), "done_minus_plan": sorted(done - planned), "plan_diff_empty": planned == done,
-           "stopped_at_4_listed": sorted(sr), "frozen_proxy": px,
+           "stopped_at_4_listed": sorted(sr), "frozen_unverified_runs": sorted(k for k, v in runs.items() if v.get("frozen_unverified")),
+           "frozen_proxy": px,
            "lr_search_stopped_listed": sorted(f"{x['run']}@{x['level']}" for x in stopped["runs"] if x["state"] == "止めた"),
            "lr_search_not_started_listed": sorted(f"{x['run']}@{x['level']}" for x in stopped["runs"] if x["state"].startswith("未起動"))}
     out["all_runs_ok"] = bool(runs) and all(v["ok"] for v in runs.values())
@@ -881,19 +885,26 @@ def cmd_proxy(a):
     tmp.mkdir(parents=True, exist_ok=True)
     if a.control:
         d = STORE / "l0.1/runs" / run_name("gt", SEED)   # 終わった run（凍結の hash の前後が一致している）
-        for name, extra in (("as_is", []), ("frozen_weight_shifted", ["--perturb"])):
+        for name, ep, extra in (("epm1_as_is", -1, []), ("ep3_as_is", STOP_AFTER - 1, []), ("ep3_shifted", STOP_AFTER - 1, ["--perturb"])):
             out = tmp / f"control_{name}.json"
-            subprocess.run([py, str(PROXY_TOOL), "--run-dir", str(d), "--epoch", str(STOP_AFTER - 1), "--out", str(out), *extra], env=env, check=True)
-            cur["controls"][name] = {**D.read_json(out), "expected": name == "as_is", "at": now()}
+            if not out.exists():
+                subprocess.run([py, str(PROXY_TOOL), "--run-dir", str(d), "--epoch", str(ep), "--out", str(out),
+                                "--save-preds", str(out) + ".gz", *extra], env=env, check=True)
+            cur["controls"][name] = {**D.read_json(out), "recorded_at": now()}
     else:
         for k, rec in stopped_runs().items():
             if k in cur["runs"] or rec.get("dry_run"):
                 continue
             d = D.Path(rec["store"]) / "runs" / rec["run"]
             out = tmp / (k.replace("@", "__") + ".json")
-            rc = subprocess.run([py, str(PROXY_TOOL), "--run-dir", str(d), "--epoch", str(STOP_AFTER - 1), "--out", str(out)], env=env).returncode
-            cur["runs"][k] = {**(D.read_json(out) if rc == 0 else {"preds_equal_rounded": None, "error_rc": rc}), "at": now()}
-            print(f"[p1_w2 proxy] {now()} {k}: 一致 {cur['runs'][k].get('preds_equal_rounded')}", flush=True)
+            rc = subprocess.run([py, str(PROXY_TOOL), "--run-dir", str(d), "--epoch", str(STOP_AFTER - 1), "--out", str(out),
+                                 "--save-preds", str(out) + ".gz"], env=env).returncode
+            cur["runs"][k] = {**(D.read_json(out) if rc == 0 else {"error_rc": rc}), "at": now()}
+            print(f"[p1_w2 proxy] {now()} {k}: 参考の差 一致の割合 {cur['runs'][k].get('frac_preds_equal_rounded')}", flush=True)
+    cur["note"] = ("修正 6 の (3)。止めた run の凍結した重みは「未確認」（hash は学習の終わりにだけ書かれ、epoch ごとの保存は学ぶ重みだけ）。"
+                   "作り直しの差は参考の値: 作り直しの手順は学習中の評価と同じ関数・データ・仮想環境だが、終わった run の学習前の重みでも予測の約 3 割が "
+                   "5 桁の丸めで一致しない（作り直し同士は mAP が 16 桁まで同じ。違いの原因は UNKNOWN）。controls は終わった run "
+                   "（凍結の hash の前後が一致）の学習前・4 epoch 目と、4 epoch 目の凍結した重みに 1% の揺れを足したもの")
     cur["written_at"] = now()
     D.write_json(PROXY, cur)
 
