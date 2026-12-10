@@ -125,6 +125,21 @@ def main():
     for name in [k for k in P if k != "GT_presence"]:
         fit = P[name]["fit"]
         out.append(f"| {name} | {', '.join(str(x['C']) for x in fit)} | {sum(1 for x in fit if x.get('C_at_grid_edge'))} クラス |")
+    sp = OUT / "sensitivity_S2_C.json"
+    if sp.exists():
+        SS = json.loads(sp.read_text())
+        out += ["", "## 7. S2 の C を一段ずらす確かめ（利用者の指示 2026-12-10。解き方の照合が基準を満たさなかったため）", "",
+                "各クラスの採った C を一段下（C/10。格子の端 1e-4 では格子の外の 1e-5）・一段上（C×10）へずらし、scikit-learn の最後の当てはめをやり直した。"
+                "採った C のやり直しは陽性対照。", "",
+                "| C | 在否 AP | 在否 AUROC | ×p の overall mAP | 差 | S2 − S0 の平均 | +0.005 以上 |", "|---|---|---|---|---|---|---|"]
+        for v, lab in (("chosen", "採った C"), ("down", "一段下"), ("up", "一段上")):
+            d = SS["variants"][v]
+            out.append(f"| {lab} | {f(d['presence']['mean_AP'])} | {f(d['presence']['mean_AUROC'])} | {f(d['AP'])} | {s(d['delta'])} | {s(d['S2_minus_S0'], 5)} | {d['S2_meets']} |")
+        pc = SS["positive_control"]
+        out += ["", f"- 陽性対照: 採った C のやり直しの確率と run の確率の差の最大 {pc['chosen_refit_vs_run_max_abs_prob_diff']:.1e}、overall mAP の一致 {pc['ok']}",
+                f"- 規則の結果が変わるか: {SS['rule_changes']}。test のファイルを開いていない: {SS['no_test_files_opened']['ok']}",
+                "- 採った C の折りの外の log loss と、ほかの C の最小との差（クラス順）: "
+                + "、".join(f"{m['class']} {m['next_best_gap']:.4f}" for m in SS["oof_logloss_margin"])]
     (OUT / "REPORT.md").write_text("\n".join(out) + "\n")
     print(f"wrote {OUT / 'REPORT.md'} ({len(out)} lines)")
 
