@@ -637,13 +637,142 @@ def cmd_sens(_):
     log("書いた", OUT / "sensitivity_S2_C.json", "規則が変わるか", out["rule_changes"])
 
 
+def detector_max(res, img_row, n, k):
+    """検出塔単独の予測から、フレームごと・クラスごとの最大の点数（予測の無いクラスは 0。予測は一枚 300 個）。"""
+    S = np.zeros((n, k))
+    for r in res:
+        i, c = img_row[r["image_id"]], r["category_id"]
+        if r["score"] > S[i, c]:
+            S[i, c] = r["score"]
+    return S
+
+
+def cmd_stack(_):
+    """修正 3 の続きの確かめ（利用者の指示 2026-12-10）。学習なし、val と保存済みの予測だけ。点数を直して mAP を出す手順は行わない。
+    1. 検出塔自身の在否: val のフレームごと・クラスごとの最大の点数を在否の予測として、S0・S1・S2 と同じ指標（val、Retractor を除く 14 クラス）。
+    2. 足し合わせ: 入力 (i) 最大の点数 15 個、(ii) (i)+S0（seed ごと）、(iii) (i)+S2。val の二本の動画（09・10）を入れ替え、片方で当てはめ、もう片方で測る。
+       当てはめは run と同じ（標準化 + L2 のロジスティック回帰、同じ C の格子、折りの外の log loss で C を選ぶ）。動画が一本なので、
+       C の選定の分割は当てはめる動画を時間の順に 5 つの連続した塊に分けたもの（判断）。
+       当てはめる動画で一定のクラスは当てはめられない（その動画の平均を予測とする。三つの入力で同じ）。
+       主の値（判断、結果の前に置く）: 当てはめられ（当てはめる動画に在と不在の両方）、測れる（測る動画に在る）(向き, クラス) の組の平均適合率の平均。
+       S0 は三つの seed の平均で比べ、seed ごとも並べる。向きごとの値も並べる。"""
+    t0 = time.time()
+    R = json.loads((OUT / "probe_results.json").read_text())
+    idv, _, _ = frames("val")
+    Y, names, img_row, _ = presence("val", idv)
+    n, k = Y.shape
+    vids = np.array([C.video_of(f) for f in idv])
+    res = M.load_results(PLAIN_VAL)
+    S = detector_max(res, img_row, n, k)
+    q_det = probe_quality(Y, S, names)
+    part1 = {"detector_max_score": {"mean_AP": q_det["mean_AP"], "mean_AUROC": q_det["mean_AUROC"], "n_classes": q_det["n_classes"],
+                                    "per_class": q_det["per_class"], "preds_per_image": 300}}
+    for nm in [*[f"S0_s{sd}" for sd in D.SEEDS], *[f"S1_s{sd}" for sd in D.SEEDS], "S2", "PH_onehot"]:
+        pq = R["probe"][nm]
+        part1[nm] = {"mean_AP": pq["mean_AP"], "mean_AUROC": pq["mean_AUROC"], "n_classes": pq["n_classes"],
+                     "per_class_AP": {c: v.get("AP") for c, v in pq["per_class"].items()}}
+    log("検出塔自身の在否", round(q_det["mean_AP"], 4), round(q_det["mean_AUROC"], 4))
+
+    feats, _ = read_rows(D.PT_CACHE, idv)
+    inputs = {"i_det": S}
+    for sd in D.SEEDS:
+        with np.load(D.O / f"signals/phase/s{sd}/P8_val.npz") as z:
+            assert [str(x) for x in z["frame_ids"]] == idv
+            inputs[f"ii_det+S0_s{sd}"] = np.hstack([S, z["x"].astype(np.float64)])
+    inputs["iii_det+S2"] = np.hstack([S, feats.astype(np.float64)])
+    dirs = {"09->10": ("09", "10"), "10->09": ("10", "09")}
+    pool = Parallel(n_jobs=N_JOBS)
+    plan, cv_jobs = {}, []
+    for dn, (fv, ev) in dirs.items():
+        fi, ei = np.flatnonzero(vids == fv), np.flatnonzero(vids == ev)
+        blocks = np.zeros(len(fi), int)
+        for b, part in enumerate(np.array_split(np.arange(len(fi)), NFOLD)):
+            blocks[part] = b
+        splits = list(GroupKFold(n_splits=NFOLD).split(fi, groups=blocks))
+        fittable = [c for c in range(k) if Y[fi, c].min() != Y[fi, c].max()]
+        evaluable = [c for c in range(k) if Y[ei, c].sum() > 0 and Y[ei, c].min() != Y[ei, c].max()]
+        plan[dn] = {"fit_video": fv, "eval_video": ev, "fi": fi, "ei": ei, "splits": splits, "fittable": fittable, "evaluable": evaluable,
+                    "main": [c for c in evaluable if c in fittable]}
+        for inp, X in inputs.items():
+            for c in fittable:
+                for Cv in CGRID:
+                    cv_jobs.append((dn, inp, c, Cv))
+    got = pool(delayed(_cv_job)(inputs[inp][plan[dn]["fi"]], Y[plan[dn]["fi"], c], plan[dn]["splits"], Cv) for dn, inp, c, Cv in cv_jobs)
+    worker_opened = set()
+    ll = {}
+    for (dn, inp, c, Cv), (v, op) in zip(cv_jobs, got):
+        ll.setdefault((dn, inp, c), {})[Cv] = v
+        worker_opened.update(op)
+    best = {key: min(CGRID, key=lambda v: (d[v], v)) for key, d in ll.items()}
+    keys = sorted(best)
+    refit = pool(delayed(_refit_job)(inputs[inp][plan[dn]["fi"]], Y[plan[dn]["fi"], c], best[(dn, inp, c)], inputs[inp][plan[dn]["ei"]])
+                 for dn, inp, c in keys)
+    pred = {}
+    for (dn, inp, c), (pv, op) in zip(keys, refit):
+        pred[(dn, inp, c)] = pv
+        worker_opened.update(op)
+    log("足し合わせの当てはめ", len(cv_jobs), "件", f"{time.time() - t0:.0f}s")
+
+    part2 = {"directions": {}, "inputs": {}}
+    for dn, pl in plan.items():
+        ei, fi = pl["ei"], pl["fi"]
+        part2["directions"][dn] = {"fit_video": pl["fit_video"], "eval_video": pl["eval_video"], "n_fit": len(fi), "n_eval": len(ei),
+                                   "fittable": [names[c] for c in pl["fittable"]], "evaluable": [names[c] for c in pl["evaluable"]],
+                                   "main_classes": [names[c] for c in pl["main"]],
+                                   "evaluable_not_fittable": [names[c] for c in pl["evaluable"] if c not in pl["fittable"]]}
+    for inp in [*inputs, "raw_det_max"]:
+        rows, by_dir = [], {}
+        for dn, pl in plan.items():
+            ei, fi = pl["ei"], pl["fi"]
+            per = {}
+            for c in pl["evaluable"]:
+                y = Y[ei, c]
+                if inp == "raw_det_max":
+                    pv = S[ei, c]
+                elif c in pl["fittable"]:
+                    pv = pred[(dn, inp, c)]
+                else:
+                    pv = np.full(len(ei), Y[fi, c].mean())
+                per[names[c]] = {"AP": float(average_precision_score(y, pv)), "AUROC": float(roc_auc_score(y, pv)),
+                                 "positives": int(y.sum()), "fittable": c in pl["fittable"],
+                                 "C": best.get((dn, inp, c)) if inp != "raw_det_max" else None}
+            main = [per[names[c]] for c in pl["main"]]
+            by_dir[dn] = {"per_class": per, "main_mean_AP": float(np.mean([v["AP"] for v in main])),
+                          "main_mean_AUROC": float(np.mean([v["AUROC"] for v in main])), "n_main": len(main),
+                          "all_evaluable_mean_AP": float(np.mean([v["AP"] for v in per.values()]))}
+            rows += main
+        part2["inputs"][inp] = {"by_direction": by_dir, "main_mean_AP": float(np.mean([v["AP"] for v in rows])),
+                                "main_mean_AUROC": float(np.mean([v["AUROC"] for v in rows])), "n_pairs": len(rows)}
+    I = part2["inputs"]
+    ii = float(np.mean([I[f"ii_det+S0_s{sd}"]["main_mean_AP"] for sd in D.SEEDS]))
+    cmp_ = {"i": I["i_det"]["main_mean_AP"], "ii_seed_mean": ii, "iii": I["iii_det+S2"]["main_mean_AP"],
+            "ii_minus_i": ii - I["i_det"]["main_mean_AP"], "iii_minus_i": I["iii_det+S2"]["main_mean_AP"] - I["i_det"]["main_mean_AP"],
+            "ii_per_seed_minus_i": {sd: I[f"ii_det+S0_s{sd}"]["main_mean_AP"] - I["i_det"]["main_mean_AP"] for sd in D.SEEDS}}
+    cmp_["ii_above_i"], cmp_["iii_above_i"] = cmp_["ii_minus_i"] > 0, cmp_["iii_minus_i"] > 0
+    cmp_["by_direction"] = {dn: {"ii_minus_i": float(np.mean([I[f"ii_det+S0_s{sd}"]["by_direction"][dn]["main_mean_AP"] for sd in D.SEEDS]))
+                                 - I["i_det"]["by_direction"][dn]["main_mean_AP"],
+                                 "iii_minus_i": I["iii_det+S2"]["by_direction"][dn]["main_mean_AP"] - I["i_det"]["by_direction"][dn]["main_mean_AP"]}
+                            for dn in plan}
+    part2["comparison"] = cmp_
+    opened = sorted(set(data_opened()) | worker_opened)
+    out = {"task_id": D.TASK_ID, "written_at": now(), "elapsed_s": round(time.time() - t0, 1),
+           "git_head": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+           "instruction": "修正 3 の続きの確かめ（利用者の指示 2026-12-10）。学習なし、val と保存済みの予測だけ、test は読まない。点数を直す手順は行わない",
+           "part1_presence": part1, "part2_stack": part2,
+           "C_selection": "当てはめる動画を時間の順に 5 つの連続した塊に分け（GroupKFold）、折りの外の log loss で C を選ぶ。格子は run と同じ",
+           "no_test_files_opened": {"test_like": [x for x in opened if TEST_PAT.search(x)], "ok": not any(TEST_PAT.search(x) for x in opened)}}
+    (OUT / "stack.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    log("書いた", OUT / "stack.json", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in cmp_.items() if k != "by_direction"})
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("run")
     sub.add_parser("sens")
+    sub.add_parser("stack")
     a = ap.parse_args()
-    {"run": cmd_run, "sens": cmd_sens}[a.cmd](a)
+    {"run": cmd_run, "sens": cmd_sens, "stack": cmd_stack}[a.cmd](a)
 
 
 if __name__ == "__main__":
