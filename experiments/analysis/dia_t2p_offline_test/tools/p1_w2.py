@@ -374,7 +374,10 @@ def cmd_pack(_):
                 cnt[g] = None if n is None else max(n, sum(1 for r in plan["runs"] if run_state(r) == "走行中" and gpu_of(r) == g)) + recent
             ok = [g for g in (0, 1) if cnt[g] is not None and cnt[g] < MAX_PER_GPU and gpu_free_mb(g) >= MIN_FREE_MB]
             if ok:
-                g = min(ok, key=lambda x: cnt[x])
+                if len(ok) > 1:   # 二枚とも載せられるときは、それぞれへ載せた見込み（forecast_packed）を比べて早く終わる方へ
+                    g = min(ok, key=lambda x: (forecast_packed(plan, first=x)[1], cnt[x]))
+                else:
+                    g = ok[0]
                 r = pend[0]
                 log = open(LOGS / f"pack_{r['batch']}_{r['arm']}.log", "a")
                 pr = subprocess.Popen([sys.executable, str(D.Path(__file__).resolve()), "run", "--batch", r["batch"], "--gpu", str(g), "--only", r["arm"]],
@@ -486,12 +489,52 @@ def forecast(plan, worst=False):
 START_MIN = 11.0         # 修正 9: 起動から最初の step までの実測（重みの読み込みと学習前の val。2026-12-10 21:58 起動 → 22:09）
 
 
-def forecast_packed(plan, worst=False):
-    """修正 9: GPU ごとに、run が GPU の合計の速さを分け合うとみて 1 分刻みで進める目安。
+def _simulate(jobs, pend, agg, t, end, look, first=None):
+    """forecast_packed の 1 分刻みの計算。jobs と pend と end を書き換える。look なら、空いた GPU が二枚あるときに、
+    それぞれへ載せた先を最後まで計算して早く終わる方を選ぶ（待ち行列の pack と同じ選び方）。first は最初の一本の GPU を決める。"""
+    while (pend or any(jb["left"] > 0 or jb["grp"] is not None for jb in jobs)) and t < 7 * 24 * 60:
+        for _ in range(len(pend)):
+            cnt = {g: sum(1 for jb in jobs if jb["g"] == g and (jb["left"] > 0 or jb["grp"] is not None)) for g in (0, 1)}
+            free = [g for g in (0, 1) if cnt[g] < MAX_PER_GPU]
+            if not free:
+                break
+            if first is not None and first in free:
+                g, first = first, None
+            elif len(free) > 1 and look:
+                def try_g(x):
+                    jj = [dict(jb) for jb in jobs] + [{"g": x, "left": pend[0], "start": t + START_MIN, "grp": None}]
+                    e2 = dict(end)
+                    _simulate(jj, list(pend[1:]), agg, t, e2, False)
+                    return max(e2.values()), cnt[x]
+                g = min(free, key=try_g)
+            else:
+                g = min(free, key=lambda x: cnt[x])
+            jobs.append({"g": g, "left": pend.pop(0), "start": t + START_MIN, "grp": None})
+        held = {jb["grp"] for jb in jobs if jb["grp"] is not None and jb["left"] > 0}
+        for jb in jobs:
+            if jb["grp"] is not None and jb["left"] <= 0 and jb["grp"] not in held:
+                jb["grp"] = None   # 水準が決まったので止まる
+        for g in (0, 1):
+            act = [jb for jb in jobs if jb["g"] == g and (jb["left"] > 0 or jb["grp"] is not None) and jb["start"] <= t]
+            if not act:
+                continue
+            per = agg[g] / max(len(act), 3)
+            for jb in act:
+                jb["left"] -= per * 60
+                if jb["left"] <= 0 and jb["grp"] is None:
+                    end[g] = max(end[g], t + 1)
+        t += 1
+    return end
+
+
+def forecast_packed(plan, worst=False, first=None):
+    """修正 9: GPU ごとに、run が GPU の合計の速さを分け合うとみて 1 分刻みで進める目安（_simulate）。
     合計の速さは、その GPU で走行中の run の速さの実測の和（実測が無い run は RATE_REF）。一本の速さは 合計/本数 で、
     3 本未満になっても 合計/3 を超えないとみる（少ない本数の速さは測っていないので控えめにする）。val は 1 epoch あたり
     VAL_MIN 分を、その時の一本の速さの step に直して足す。未着手の run（計画の束と、引き金が当たった条件つきの束。
-    worst なら未定の条件つきの束も）は、本数が MAX_PER_GPU 未満になった GPU（本数の少ない方）に、START_MIN 分後から載せる。"""
+    worst なら未定の条件つきの束も）は、本数が MAX_PER_GPU 未満になった GPU に START_MIN 分後から載せる。二枚とも空いていれば、
+    それぞれへ載せた先を計算して早く終わる方へ載せる。4 epoch で止める予定の run は、止める見張りと同じく、
+    同じ水準の run が全部 4 epoch を終えるまで走り続ける（GPU を分け合う）とみる。first は最初の一本の GPU を決める（pack が使う）。"""
     t0 = dt.datetime.now(JST)
     val_steps = VAL_MIN * 60 * RATE_REF
     jobs, agg = [], {0: 0.0, 1: 0.0}
@@ -504,33 +547,14 @@ def forecast_packed(plan, worst=False):
         e, st, rt, done = progress(r)
         n = planned_epochs(plan, r, worst)
         left = max(0, (n - 1 - e) * STEPS + (STEPS - st)) + max(0, n - done) * val_steps
-        jobs.append({"g": g, "left": left, "start": 0.0})
+        jobs.append({"g": g, "left": left, "start": 0.0, "grp": r["level"] if n < r["epochs"] else None})
         agg[g] += rt if rt and rt > 0.2 else RATE_REF
     agg = {g: (agg[g] if agg[g] > 0 else 3 * RATE_REF) for g in (0, 1)}
     ids = [b["id"] for b in plan["batches"]] + active_conditionals(plan)
     if worst:
         ids += [b["id"] for b in plan.get("conditional_batches", []) if level_trigger(plan, b["level"])["status"] == "未定"]
     pend = [r["epochs"] * (STEPS + val_steps) for r in plan["runs"] if r["batch"] in ids and run_state(r) == "未着手"]
-    end = {0: 0.0, 1: 0.0}
-    t = 0.0
-    while (pend or any(jb["left"] > 0 for jb in jobs)) and t < 7 * 24 * 60:
-        for _ in range(len(pend)):
-            cnt = {g: sum(1 for jb in jobs if jb["g"] == g and jb["left"] > 0) for g in (0, 1)}
-            free = [g for g in (0, 1) if cnt[g] < MAX_PER_GPU]
-            if not free:
-                break
-            g = min(free, key=lambda x: cnt[x])
-            jobs.append({"g": g, "left": pend.pop(0), "start": t + START_MIN})
-        for g in (0, 1):
-            act = [jb for jb in jobs if jb["g"] == g and jb["left"] > 0 and jb["start"] <= t]
-            if not act:
-                continue
-            per = agg[g] / max(len(act), 3)
-            for jb in act:
-                jb["left"] -= per * 60
-                if jb["left"] <= 0:
-                    end[g] = t + 1
-        t += 1
+    end = _simulate(jobs, pend, agg, 0.0, {0: 0.0, 1: 0.0}, True, first)
     ends = {g: t0 + dt.timedelta(minutes=end[g]) for g in (0, 1)}
     return ends, max(ends.values())
 
