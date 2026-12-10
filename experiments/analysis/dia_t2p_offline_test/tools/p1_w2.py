@@ -323,6 +323,8 @@ def cmd_queue(_):
 
 VAL_MIN = 7.0          # epoch の終わりの val の評価の分（見込み。三本同時のときの目安）
 RATE_REF = 1.1         # 三本同時の step の速さ（it/s。最初の波の GPU0 の実測）
+TEST_MIN = 150         # W2 の test の採点（三つの seed、四つの腕と塔単独。GPU 二枚で）の目安の分
+REPORT_MIN = 60        # 報告と完了の手順の目安の分
 
 
 def progress(r):
@@ -351,8 +353,8 @@ def remaining_min(r):
     return steps / rate / 60 + (r["epochs"] - done) * VAL_MIN
 
 
-def forecast(plan):
-    """GPU ごとの空く時刻と、計画の束の終わりの見込み（条件つきの束は、引き金が当たったものだけ入れる）。"""
+def forecast(plan, worst=False):
+    """GPU ごとの空く時刻と、計画の束の終わりの見込み（条件つきの束は、引き金が当たったものだけ入れる。worst なら、まだ決まっていないものも入れる）。"""
     t0 = dt.datetime.now(JST)
     free = {0: t0, 1: t0}
     by_batch = {}
@@ -365,7 +367,8 @@ def forecast(plan):
             free[g] = max(free[g], t0 + dt.timedelta(minutes=max(remaining_min(r) for r in rs)))
     first_free = dict(free)
     ends = {}
-    for bid in pending_batches(plan, set(by_batch)):
+    extra = [b["id"] for b in plan.get("conditional_batches", []) if worst and level_trigger(plan, b["level"])["status"] == "未定"]
+    for bid in pending_batches(plan, set(by_batch)) + extra:
         ep = max(r["epochs"] for r in plan["runs"] if r["batch"] == bid)
         g = min(free, key=free.get)
         free[g] = free[g] + dt.timedelta(minutes=ep * (STEPS / RATE_REF / 60 + VAL_MIN))
@@ -386,13 +389,24 @@ def status_lines(plan):
             out.append(f"  GPU{gpu_of(r)} {key(r)} ep{e + 1}/{r['epochs']} {s_}/{STEPS} {rate}it/s")
     trig = {t: level_trigger(plan, t)["status"] for t in LEVELS}
     first_free, ends, end_all = forecast(plan)
+    _, _, end_worst = forecast(plan, worst=True)
     n = {}
     for r in plan["runs"]:
         st = run_state(r)
         n[st] = n.get(st, 0) + 1
     out.append(f"  run の状態 {n}  水準の引き金 {trig}")
     out.append("  見込み: 走行中の束の終わり " + "、".join(f"GPU{g} {hm(t)}" for g, t in first_free.items())
-               + "。次の束 " + ("、".join(f"{b}→GPU{g} {hm(t)}" for b, (g, t) in ends.items()) or "なし") + f"。計画の束の終わり {hm(end_all)}")
+               + "。次の束 " + ("、".join(f"{b}→GPU{g} {hm(t)}" for b, (g, t) in ends.items()) or "なし"))
+    out.append(f"  見込み: seed 42 の束の終わり {hm(end_all)}（引き金が当たって回し直しが全部要る場合 {hm(end_worst)}）")
+    b8 = dt.timedelta(minutes=8 * (STEPS / RATE_REF / 60 + VAL_MIN))
+    b4 = dt.timedelta(minutes=4 * (STEPS / RATE_REF / 60 + VAL_MIN))
+    tail = dt.timedelta(minutes=TEST_MIN + REPORT_MIN)
+    out.append(f"  見込み: 全体（外側の水準・seed 456・W2 の test・報告まで。andrew の seed 123 が間に合う前提）{hm(end_all + b4 + tail)}"
+               f" 〜 {hm(end_worst + b8 + b8 + tail)}")
+    sc = D.ANALYSIS / "p1_final/scores/test"
+    left = 6 - len([x for x in sc.glob("dia_P1_*.json") if "_empty_" not in x.name]) if sc.exists() else 6
+    if left > 0 and subprocess.run(["pgrep", "-f", "p1_score.py stage2"], capture_output=True).returncode == 0:
+        out.append(f"  見込み: W1 の test の二段目 残り {left} 本、{hm(dt.datetime.now(JST) + dt.timedelta(minutes=22 * left))} 頃")
     return out
 
 
