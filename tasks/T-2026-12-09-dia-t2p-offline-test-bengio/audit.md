@@ -423,3 +423,10 @@ spec.yaml に足して make task-validate → OK。
       試走（12:30 JST 頃、GPU0、正解の腕の 1/10 倍、1 epoch・6 step・val 20 枚）: rc 0。学ぶ重みは W2 の定義（30 個）と一致、
         定義の外の重みを一つ混ぜた集合とは一致しない、凍結の hash は前後で同じ、検出塔の側の学習率 1e-05・interface 5e-4 が計画と一致
         （$A/p1_w2/smoke_checks.json）
+    起動（12:35・12:37 JST）: p1_w2.py queue が w1_l0.333 を GPU0、w1_l0.1 を GPU1 に載せた。六本とも学習前の val 0.7273。見張り（p1_w2.py watch、10 分ごと）を同時に起動
+    止めた run の一覧（$A/p1_lr/stopped.json、12:48 JST）: 保存済みの val の予測を det_metrics.summary で採点し、train.log の 4 桁の値と
+      t1b_result.json（完了の 30 倍）に一致することを確かめた。1/3 倍の三本は 2 epoch を終えて 3 epoch 目の 500 step、3 倍の三本は 1 epoch を終えて
+      2 epoch 目の 1000 step で止めた。10 倍の三本は未起動
+    W1 の確定（p1_w2.py w1final）: 九本とも 1 倍・8 epoch の run（選んだ epoch はどれも 0〜3。最後の epoch が最良の run は無い）。
+      検査（界面の学習率が計画の値、凍結の hash が前後で同じ、学ぶ重みが界面だけで全 run で同じ、8 epoch）は全部通った。
+      選定と参考の表（打ち切った水準の途中までの val）は $A/p1_final。test の採点はこの記録の push の後に、GPU の空きで行う

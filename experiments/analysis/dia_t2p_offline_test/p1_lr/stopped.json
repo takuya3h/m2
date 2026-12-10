@@ -1,0 +1,387 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "amendment": "spec.yaml meta.amendments 2026-12-10（修正 4）の A",
+  "written_at": "2026-12-10 12:48:58 JST",
+  "git_head": "36dd5652b4793eec29295690562707138c78e736",
+  "note": "epoch の番号は 1 から数える（train_t1b.py の ep0 = 1 epoch 目の終わり）。val_by_epoch の -1 は学習前。値は保存済みの val の予測を記録と同じ計算（det_metrics.summary）で採点した値。1 倍の水準は修正 1 の 8 epoch の run（$O/p1_e8）で、この一覧の外",
+  "runs": [
+    {
+      "run": "dia_P1_empty_seed42",
+      "arm": "empty",
+      "seed": 42,
+      "level": "30",
+      "mult": 30.0,
+      "film_lr": 0.015,
+      "batch": "s42_m30",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m30",
+      "state": "完了",
+      "epochs_completed": 8,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.71833501984327,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep0.json.gz"
+        },
+        "1": {
+          "val_mAP": 0.7295656497692312,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep1.json.gz"
+        },
+        "2": {
+          "val_mAP": 0.7239636445440178,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep2.json.gz"
+        },
+        "3": {
+          "val_mAP": 0.7235992386117299,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep3.json.gz"
+        },
+        "4": {
+          "val_mAP": 0.7231690188796548,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep4.json.gz"
+        },
+        "5": {
+          "val_mAP": 0.7254411038214638,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep5.json.gz"
+        },
+        "6": {
+          "val_mAP": 0.7222675889942084,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep6.json.gz"
+        },
+        "7": {
+          "val_mAP": 0.7272218151556721,
+          "file": "p1_lr/m30/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep7.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": null,
+      "end_or_stop": "2026-12-10 00:24:14 UTC"
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "30",
+      "mult": 30.0,
+      "film_lr": 0.015,
+      "batch": "s42_m30",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m30",
+      "state": "完了",
+      "epochs_completed": 8,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.7233152941718783,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep0.json.gz"
+        },
+        "1": {
+          "val_mAP": 0.7300580338462627,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep1.json.gz"
+        },
+        "2": {
+          "val_mAP": 0.7246409997505426,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep2.json.gz"
+        },
+        "3": {
+          "val_mAP": 0.72219001789901,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep3.json.gz"
+        },
+        "4": {
+          "val_mAP": 0.7236391178055163,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep4.json.gz"
+        },
+        "5": {
+          "val_mAP": 0.7249906664712186,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep5.json.gz"
+        },
+        "6": {
+          "val_mAP": 0.7221156703878412,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep6.json.gz"
+        },
+        "7": {
+          "val_mAP": 0.7271500339969856,
+          "file": "p1_lr/m30/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep7.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": null,
+      "end_or_stop": "2026-12-10 00:24:49 UTC"
+    },
+    {
+      "run": "dia_P1_shuffle_seed42",
+      "arm": "shuffle",
+      "seed": 42,
+      "level": "30",
+      "mult": 30.0,
+      "film_lr": 0.015,
+      "batch": "s42_m30",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m30",
+      "state": "完了",
+      "epochs_completed": 8,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.7211251004105448,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep0.json.gz"
+        },
+        "1": {
+          "val_mAP": 0.7289833396068711,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep1.json.gz"
+        },
+        "2": {
+          "val_mAP": 0.726269386244205,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep2.json.gz"
+        },
+        "3": {
+          "val_mAP": 0.7216319330575055,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep3.json.gz"
+        },
+        "4": {
+          "val_mAP": 0.7227583437936729,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep4.json.gz"
+        },
+        "5": {
+          "val_mAP": 0.7263366788689258,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep5.json.gz"
+        },
+        "6": {
+          "val_mAP": 0.7231150954806576,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep6.json.gz"
+        },
+        "7": {
+          "val_mAP": 0.7280221177433055,
+          "file": "p1_lr/m30/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep7.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": null,
+      "end_or_stop": "2026-12-10 00:24:50 UTC"
+    },
+    {
+      "run": "dia_P1_empty_seed42",
+      "arm": "empty",
+      "seed": 42,
+      "level": "0.333",
+      "mult": 0.3333333333333333,
+      "film_lr": 0.00016666666666666666,
+      "batch": "s42_m0.333",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m0.333",
+      "state": "止めた",
+      "epochs_completed": 2,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m0.333/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.727195941272321,
+          "file": "p1_lr/m0.333/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep0.json.gz"
+        },
+        "1": {
+          "val_mAP": 0.7300080660515872,
+          "file": "p1_lr/m0.333/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep1.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": {
+        "epoch": 3,
+        "step": 500,
+        "steps_per_epoch": 4809
+      },
+      "end_or_stop": "2026-12-10 12:25 JST に止めた（待ち行列とその配下を止めた）"
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "0.333",
+      "mult": 0.3333333333333333,
+      "film_lr": 0.00016666666666666666,
+      "batch": "s42_m0.333",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m0.333",
+      "state": "止めた",
+      "epochs_completed": 2,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m0.333/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.7317033287067867,
+          "file": "p1_lr/m0.333/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep0.json.gz"
+        },
+        "1": {
+          "val_mAP": 0.7337580255428384,
+          "file": "p1_lr/m0.333/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep1.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": {
+        "epoch": 3,
+        "step": 500,
+        "steps_per_epoch": 4809
+      },
+      "end_or_stop": "2026-12-10 12:25 JST に止めた（待ち行列とその配下を止めた）"
+    },
+    {
+      "run": "dia_P1_shuffle_seed42",
+      "arm": "shuffle",
+      "seed": 42,
+      "level": "0.333",
+      "mult": 0.3333333333333333,
+      "film_lr": 0.00016666666666666666,
+      "batch": "s42_m0.333",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m0.333",
+      "state": "止めた",
+      "epochs_completed": 2,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m0.333/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.7259369638780264,
+          "file": "p1_lr/m0.333/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep0.json.gz"
+        },
+        "1": {
+          "val_mAP": 0.7287637833885781,
+          "file": "p1_lr/m0.333/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep1.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": {
+        "epoch": 3,
+        "step": 500,
+        "steps_per_epoch": 4809
+      },
+      "end_or_stop": "2026-12-10 12:25 JST に止めた（待ち行列とその配下を止めた）"
+    },
+    {
+      "run": "dia_P1_empty_seed42",
+      "arm": "empty",
+      "seed": 42,
+      "level": "3",
+      "mult": 3.0,
+      "film_lr": 0.0015,
+      "batch": "s42_m3",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m3",
+      "state": "止めた",
+      "epochs_completed": 1,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m3/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.7240898041649012,
+          "file": "p1_lr/m3/runs/dia_P1_empty_seed42/work/predictions/val_ctrl_ep0.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": {
+        "epoch": 2,
+        "step": 1000,
+        "steps_per_epoch": 4809
+      },
+      "end_or_stop": "2026-12-10 12:25 JST に止めた（待ち行列とその配下を止めた）"
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "3",
+      "mult": 3.0,
+      "film_lr": 0.0015,
+      "batch": "s42_m3",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m3",
+      "state": "止めた",
+      "epochs_completed": 1,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m3/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.7256347384676549,
+          "file": "p1_lr/m3/runs/dia_P1_pred_noCF_seed42/work/predictions/val_inj_ep0.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": {
+        "epoch": 2,
+        "step": 1000,
+        "steps_per_epoch": 4809
+      },
+      "end_or_stop": "2026-12-10 12:25 JST に止めた（待ち行列とその配下を止めた）"
+    },
+    {
+      "run": "dia_P1_shuffle_seed42",
+      "arm": "shuffle",
+      "seed": 42,
+      "level": "3",
+      "mult": 3.0,
+      "film_lr": 0.0015,
+      "batch": "s42_m3",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m3",
+      "state": "止めた",
+      "epochs_completed": 1,
+      "val_by_epoch": {
+        "-1": {
+          "val_mAP": 0.7273450248398429,
+          "file": "p1_lr/m3/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep-1.json.gz"
+        },
+        "0": {
+          "val_mAP": 0.7250374858308262,
+          "file": "p1_lr/m3/runs/dia_P1_shuffle_seed42/work/predictions/val_inj_ep0.json.gz"
+        }
+      },
+      "outputs_kept": true,
+      "stopped_in": {
+        "epoch": 2,
+        "step": 1000,
+        "steps_per_epoch": 4809
+      },
+      "end_or_stop": "2026-12-10 12:25 JST に止めた（待ち行列とその配下を止めた）"
+    },
+    {
+      "run": "dia_P1_empty_seed42",
+      "arm": "empty",
+      "seed": 42,
+      "level": "10",
+      "mult": 10.0,
+      "film_lr": 0.005,
+      "batch": "s42_m10",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m10",
+      "state": "未起動（起動しない）"
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "10",
+      "mult": 10.0,
+      "film_lr": 0.005,
+      "batch": "s42_m10",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m10",
+      "state": "未起動（起動しない）"
+    },
+    {
+      "run": "dia_P1_shuffle_seed42",
+      "arm": "shuffle",
+      "seed": 42,
+      "level": "10",
+      "mult": 10.0,
+      "film_lr": 0.005,
+      "batch": "s42_m10",
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_lr/m10",
+      "state": "未起動（起動しない）"
+    }
+  ]
+}
