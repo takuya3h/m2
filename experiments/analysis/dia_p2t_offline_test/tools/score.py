@@ -74,7 +74,9 @@ def guard_test(name: str, a) -> dict:
         return info
     if a.w_from == "shuffle" and arm == "shuffle":
         plan = C.read_json(a.plan)
-        need = ["plain"] + [r["run"] for r in plan["runs"] if r["arm"] == "empty"]
+        # 契約の修正 4: 計画には止めた run と W2 の run も在る。求めるのは W1 の主の空の腕（型ごと・seed ごと）だけ
+        need = ["plain"] + sorted({C.primary_name(r["type"], "empty", r["seed"], Path(a.dest)) for r in plan["runs"]
+                                   if r["arm"] == "empty" and r.get("trainable", "film") == "film" and r["type"] in C.TYPES})
         missing = [n for n in need if not (dest_scores / f"{n}.json").exists()]
         if missing:
             raise SystemExit(f"[score] 入れ替えの腕の前に塔単独と空の腕の test が要る。無い: {missing}")

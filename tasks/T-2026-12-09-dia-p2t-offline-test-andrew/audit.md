@@ -198,3 +198,11 @@
 - W2 の対照（b_iface_controls.py --part w2、CPU）: 学ぶ重みの集合が W2 の定義（設定の transformer_dec_layers から作る）と一致（34 テンソル、1,949,139）。定義の外の decoder の重みを一つ混ぜた集合では一致しない。凍結部の要約値は定義の外を一つずらすと変わり、定義の中をずらしても変わらない。param_dict.finetune_t1b の群: interface は 5e-4、検出塔の側は水準の値とその 0.1 倍（sampling_offsets など）。w2_iface_controls.json
 - 試走（12:38 JST、GPU0、dia_P1_gt_seed123_w2_dlrd10_smoke、置き場 b_runs/）: rc 0、config の lr 1e-05・film_lr 0.0005・trainable w2、学ぶ重み 1,949,139、凍結部の前後一致、GPU のメモリの最大は約 6 GB（2 秒ごとの標本）。`make gpu-acquire` は 12:38:42 に 0 秒で GPU 0,1
 - 計画（回す前に置いた）: plan.json の波 7・8（seed 123 の 12 本。一枚に 3 本）。波 7 = 空・予測・正解 × d3（GPU0）と d10（GPU1）。波 8 = 空・予測・正解 × x1（GPU0）と入れ替え × x1 d3 d10（GPU1）
+
+### gpu-acquire（2026-12-10 12:40:16 JST、道具が追記）
+
+```
+[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-10 12:40:16 JST 〜 2026-12-10 12:40:16 JST、判定 1 回）
+[gpu-acquire] 埋めていたもの: なし
+[gpu-acquire] 止めた常駐: なし
+```
