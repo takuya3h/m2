@@ -114,6 +114,34 @@
       "members": [
         "dia_P1W2_gt_seed42@0.0333_e8"
       ]
+    },
+    {
+      "id": "s456_empty",
+      "wave": 6,
+      "members": [
+        "dia_P1W2_empty_seed456@0.1_e8"
+      ]
+    },
+    {
+      "id": "s456_pred_noCF",
+      "wave": 6,
+      "members": [
+        "dia_P1W2_pred_noCF_seed456@0.0333_e8"
+      ]
+    },
+    {
+      "id": "s456_shuffle",
+      "wave": 6,
+      "members": [
+        "dia_P1W2_shuffle_seed456@0.0333_e8"
+      ]
+    },
+    {
+      "id": "s456_gt",
+      "wave": 6,
+      "members": [
+        "dia_P1W2_gt_seed456@0.0333_e8"
+      ]
     }
   ],
   "conditional_batches": [
@@ -193,6 +221,11 @@
       "rev": 11,
       "at": "2026-12-11 18:30:48 JST",
       "note": "修正 4 の C の水準の選定（seed 42、腕ごと、三水準の候補が確定した腕）: pred_noCF は 0.1（端なので外側の 0.0333 を seed 42 で 8 epoch で足す）、gt は 0.1（端なので外側の 0.0333 を seed 42 で 8 epoch で足す）"
+    },
+    {
+      "rev": 12,
+      "at": "2026-12-12 02:19:01 JST",
+      "note": "修正 4 の C の最後の選定（seed 42）: empty は 0.1、pred_noCF は 0.0333、shuffle は 0.0333、gt は 0.0333。四つの腕が確定したので seed 456 の四つの腕を採った水準・8 epoch で足した"
     }
   ],
   "runs": [
@@ -487,6 +520,58 @@
       "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
       "batch": "o_l0.0333_gt",
       "wave": 4
+    },
+    {
+      "run": "dia_P1W2_empty_seed456",
+      "arm": "empty",
+      "seed": 456,
+      "level": "0.1",
+      "mult": 0.1,
+      "det_lr": 1e-05,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+      "batch": "s456_empty",
+      "wave": 6
+    },
+    {
+      "run": "dia_P1W2_pred_noCF_seed456",
+      "arm": "pred_noCF",
+      "seed": 456,
+      "level": "0.0333",
+      "mult": 0.03333333333333333,
+      "det_lr": 3.3333333333333333e-06,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
+      "batch": "s456_pred_noCF",
+      "wave": 6
+    },
+    {
+      "run": "dia_P1W2_shuffle_seed456",
+      "arm": "shuffle",
+      "seed": 456,
+      "level": "0.0333",
+      "mult": 0.03333333333333333,
+      "det_lr": 3.3333333333333333e-06,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
+      "batch": "s456_shuffle",
+      "wave": 6
+    },
+    {
+      "run": "dia_P1W2_gt_seed456",
+      "arm": "gt",
+      "seed": 456,
+      "level": "0.0333",
+      "mult": 0.03333333333333333,
+      "det_lr": 3.3333333333333333e-06,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
+      "batch": "s456_gt",
+      "wave": 6
     }
   ],
   "unchanged": "検出塔、工程塔、予測と入れ替えの信号、増強、batch、数値精度（学習 bf16・評価 単精度）、指標、同点規則、読み方の規則",
@@ -701,5 +786,147 @@
       "outer_epochs": 8
     }
   },
-  "outer_epochs_rule": "修正 10（利用者の決定 2026-12-11 10:2x JST）: 外側の水準の run は最初から 8 epoch で回す。引き金は最初の 4 epoch で判定する（修正 5 の (3)）。当たらなければ候補は学習前と最初の 4 つの epoch の終わり（修正 5 の (5)）、残りは回すが使わない（修正 6 の止め方の対象外）"
+  "outer_epochs_rule": "修正 10（利用者の決定 2026-12-11 10:2x JST）: 外側の水準の run は最初から 8 epoch で回す。引き金は最初の 4 epoch で判定する（修正 5 の (3)）。当たらなければ候補は学習前と最初の 4 つの epoch の終わり（修正 5 の (5)）、残りは回すが使わない（修正 6 の止め方の対象外）",
+  "selection_final_seed42": {
+    "empty": {
+      "values": {
+        "1": {
+          "run": "dia_P1W2_empty_seed42@1_e8",
+          "chosen_epoch": -1,
+          "mAP": 0.7273450248398429,
+          "n_candidates": 9
+        },
+        "0.333": {
+          "run": "dia_P1W2_empty_seed42@0.333_e8",
+          "chosen_epoch": -1,
+          "mAP": 0.7273450248398429,
+          "n_candidates": 9
+        },
+        "0.1": {
+          "run": "dia_P1W2_empty_seed42@0.1_e8",
+          "chosen_epoch": 1,
+          "mAP": 0.7289146941466931,
+          "n_candidates": 9
+        },
+        "0.0333": {
+          "run": "dia_P1W2_empty_seed42@0.0333_e8",
+          "chosen_epoch": 1,
+          "mAP": 0.7276748800798768,
+          "n_candidates": 9,
+          "level_trigger": "当たり"
+        }
+      },
+      "first": "0.1",
+      "chosen": "0.1",
+      "outer_chosen": false,
+      "decided_at": "2026-12-12 02:19:01 JST",
+      "git_head": "ba1e584e8adf67a99f81c53331d26ead5c7c9827",
+      "rule": "端の腕は三水準と外側の値の最高を採る（choose_level。小数第四位までの丸め、同点は 1 倍に近い方）。外側は一度だけ"
+    },
+    "pred_noCF": {
+      "values": {
+        "1": {
+          "run": "dia_P1W2_pred_noCF_seed42@1_e8",
+          "chosen_epoch": 0,
+          "mAP": 0.7304317931167745,
+          "n_candidates": 9
+        },
+        "0.333": {
+          "run": "dia_P1W2_pred_noCF_seed42@0.333_e8",
+          "chosen_epoch": 3,
+          "mAP": 0.7308311949831976,
+          "n_candidates": 9
+        },
+        "0.1": {
+          "run": "dia_P1W2_pred_noCF_seed42@0.1_e8",
+          "chosen_epoch": 3,
+          "mAP": 0.7319655484469928,
+          "n_candidates": 9
+        },
+        "0.0333": {
+          "run": "dia_P1W2_pred_noCF_seed42@0.0333_e8",
+          "chosen_epoch": 6,
+          "mAP": 0.732285065972078,
+          "n_candidates": 9,
+          "level_trigger": "当たり"
+        }
+      },
+      "first": "0.1",
+      "chosen": "0.0333",
+      "outer_chosen": true,
+      "decided_at": "2026-12-12 02:19:01 JST",
+      "git_head": "ba1e584e8adf67a99f81c53331d26ead5c7c9827",
+      "rule": "端の腕は三水準と外側の値の最高を採る（choose_level。小数第四位までの丸め、同点は 1 倍に近い方）。外側は一度だけ"
+    },
+    "shuffle": {
+      "values": {
+        "1": {
+          "run": "dia_P1W2_shuffle_seed42@1_e8",
+          "chosen_epoch": -1,
+          "mAP": 0.7273450248398429,
+          "n_candidates": 9
+        },
+        "0.333": {
+          "run": "dia_P1W2_shuffle_seed42@0.333_e8",
+          "chosen_epoch": -1,
+          "mAP": 0.7273450248398429,
+          "n_candidates": 9
+        },
+        "0.1": {
+          "run": "dia_P1W2_shuffle_seed42@0.1_e8",
+          "chosen_epoch": 1,
+          "mAP": 0.7281230385144603,
+          "n_candidates": 9
+        },
+        "0.0333": {
+          "run": "dia_P1W2_shuffle_seed42@0.0333_e8",
+          "chosen_epoch": 1,
+          "mAP": 0.7289588811682198,
+          "n_candidates": 9,
+          "level_trigger": "当たり"
+        }
+      },
+      "first": "0.1",
+      "chosen": "0.0333",
+      "outer_chosen": true,
+      "decided_at": "2026-12-12 02:19:01 JST",
+      "git_head": "ba1e584e8adf67a99f81c53331d26ead5c7c9827",
+      "rule": "端の腕は三水準と外側の値の最高を採る（choose_level。小数第四位までの丸め、同点は 1 倍に近い方）。外側は一度だけ"
+    },
+    "gt": {
+      "values": {
+        "1": {
+          "run": "dia_P1W2_gt_seed42@1_e8",
+          "chosen_epoch": 5,
+          "mAP": 0.7334531351391184,
+          "n_candidates": 9
+        },
+        "0.333": {
+          "run": "dia_P1W2_gt_seed42@0.333_e8",
+          "chosen_epoch": 5,
+          "mAP": 0.7344384172803771,
+          "n_candidates": 9
+        },
+        "0.1": {
+          "run": "dia_P1W2_gt_seed42@0.1_e8",
+          "chosen_epoch": 5,
+          "mAP": 0.7354571410638009,
+          "n_candidates": 9
+        },
+        "0.0333": {
+          "run": "dia_P1W2_gt_seed42@0.0333_e8",
+          "chosen_epoch": 5,
+          "mAP": 0.7367625823288073,
+          "n_candidates": 9,
+          "level_trigger": "当たり"
+        }
+      },
+      "first": "0.1",
+      "chosen": "0.0333",
+      "outer_chosen": true,
+      "decided_at": "2026-12-12 02:19:01 JST",
+      "git_head": "ba1e584e8adf67a99f81c53331d26ead5c7c9827",
+      "rule": "端の腕は三水準と外側の値の最高を採る（choose_level。小数第四位までの丸め、同点は 1 倍に近い方）。外側は一度だけ"
+    }
+  }
 }
