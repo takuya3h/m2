@@ -672,3 +672,8 @@ spec.yaml に足して make task-validate → OK。
   出力先は消さずに `$O/p1_w2/aborted/l0.0333_e8__<run>__killed_20261211_1845` へ移した。組み立ての錠（MS-Deform-Attn）は残っていない
 - 待ち行列は直したコードで起こし直した（18:46）。待ち行列を起こし直すときは、待ち行列が起こした run が走っていないときだけ行う。
   止めるなら待ち行列の python のプロセスだけを PID で止める（TaskStop を使わない）
+- 18:47 JST、待ち行列を実行基盤の外へ出した。先に試した（scratchpad の試し）: 裏の命令の親だけを PID で止めても、start_new_session の子は
+  init の下へ移って残る。実行基盤が子をまとめて止めるのは TaskStop のときだけ。そこで実行基盤の下で起こし直した待ち行列（pid 1889944）だけを
+  PID で止め（そのとき走っていた入れ替えの腕の run pid 1890006 は残った。ほかに起動は無かった）、`setsid nohup python p1_w2.py pack`
+  で起こし直した（pid 1891120、出力 `$O/p1_w2/logs/pack_daemon.log`、PID は `pack_daemon.pid`）。監視（monitor と出力の追いかけ）は
+  run を起こさないので、実行基盤の下のままにする
