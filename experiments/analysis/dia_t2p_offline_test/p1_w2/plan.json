@@ -100,6 +100,20 @@
       "members": [
         "dia_P1W2_empty_seed42@0.0333_e8"
       ]
+    },
+    {
+      "id": "o_l0.0333_pred_noCF",
+      "wave": 4,
+      "members": [
+        "dia_P1W2_pred_noCF_seed42@0.0333_e8"
+      ]
+    },
+    {
+      "id": "o_l0.0333_gt",
+      "wave": 4,
+      "members": [
+        "dia_P1W2_gt_seed42@0.0333_e8"
+      ]
     }
   ],
   "conditional_batches": [
@@ -174,6 +188,11 @@
       "rev": 10,
       "at": "2026-12-11 13:45:39 JST",
       "note": "修正 4 の C の水準の選定（seed 42、腕ごと、三水準の候補が確定した腕）: empty は 0.1（端なので外側の 0.0333 を seed 42 で 8 epoch で足す）"
+    },
+    {
+      "rev": 11,
+      "at": "2026-12-11 18:30:48 JST",
+      "note": "修正 4 の C の水準の選定（seed 42、腕ごと、三水準の候補が確定した腕）: pred_noCF は 0.1（端なので外側の 0.0333 を seed 42 で 8 epoch で足す）、gt は 0.1（端なので外側の 0.0333 を seed 42 で 8 epoch で足す）"
     }
   ],
   "runs": [
@@ -442,6 +461,32 @@
       "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
       "batch": "o_l0.0333_empty",
       "wave": 4
+    },
+    {
+      "run": "dia_P1W2_pred_noCF_seed42",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "level": "0.0333",
+      "mult": 0.03333333333333333,
+      "det_lr": 3.3333333333333333e-06,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
+      "batch": "o_l0.0333_pred_noCF",
+      "wave": 4
+    },
+    {
+      "run": "dia_P1W2_gt_seed42",
+      "arm": "gt",
+      "seed": 42,
+      "level": "0.0333",
+      "mult": 0.03333333333333333,
+      "det_lr": 3.3333333333333333e-06,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
+      "batch": "o_l0.0333_gt",
+      "wave": 4
     }
   ],
   "unchanged": "検出塔、工程塔、予測と入れ替えの信号、増強、batch、数値精度（学習 bf16・評価 単精度）、指標、同点規則、読み方の規則",
@@ -593,6 +638,64 @@
       "edge": true,
       "decided_at": "2026-12-11 13:45:39 JST",
       "git_head": "01d0ce6f149de0a715ce7af404444ee271a13845",
+      "rule": "腕ごとに seed 42 の三水準の最高を採る。同点は 1 倍に近い方。端（1 倍か 1/10 倍）が採られた腕は外側（3 倍か 1/30 倍）を seed 42 で一度だけ足す",
+      "outer": "0.0333",
+      "outer_epochs": 8
+    },
+    "pred_noCF": {
+      "values": {
+        "1": {
+          "run": "dia_P1W2_pred_noCF_seed42@1_e8",
+          "chosen_epoch": 0,
+          "mAP": 0.7304317931167745,
+          "n_candidates": 9
+        },
+        "0.333": {
+          "run": "dia_P1W2_pred_noCF_seed42@0.333_e8",
+          "chosen_epoch": 3,
+          "mAP": 0.7308311949831976,
+          "n_candidates": 9
+        },
+        "0.1": {
+          "run": "dia_P1W2_pred_noCF_seed42@0.1_e8",
+          "chosen_epoch": 3,
+          "mAP": 0.7319655484469928,
+          "n_candidates": 9
+        }
+      },
+      "first": "0.1",
+      "edge": true,
+      "decided_at": "2026-12-11 18:30:48 JST",
+      "git_head": "9b766a60951306629c190a9cfe92e0c6f78eac0d",
+      "rule": "腕ごとに seed 42 の三水準の最高を採る。同点は 1 倍に近い方。端（1 倍か 1/10 倍）が採られた腕は外側（3 倍か 1/30 倍）を seed 42 で一度だけ足す",
+      "outer": "0.0333",
+      "outer_epochs": 8
+    },
+    "gt": {
+      "values": {
+        "1": {
+          "run": "dia_P1W2_gt_seed42@1_e8",
+          "chosen_epoch": 5,
+          "mAP": 0.7334531351391184,
+          "n_candidates": 9
+        },
+        "0.333": {
+          "run": "dia_P1W2_gt_seed42@0.333_e8",
+          "chosen_epoch": 5,
+          "mAP": 0.7344384172803771,
+          "n_candidates": 9
+        },
+        "0.1": {
+          "run": "dia_P1W2_gt_seed42@0.1_e8",
+          "chosen_epoch": 5,
+          "mAP": 0.7354571410638009,
+          "n_candidates": 9
+        }
+      },
+      "first": "0.1",
+      "edge": true,
+      "decided_at": "2026-12-11 18:30:48 JST",
+      "git_head": "9b766a60951306629c190a9cfe92e0c6f78eac0d",
       "rule": "腕ごとに seed 42 の三水準の最高を採る。同点は 1 倍に近い方。端（1 倍か 1/10 倍）が採られた腕は外側（3 倍か 1/30 倍）を seed 42 で一度だけ足す",
       "outer": "0.0333",
       "outer_epochs": 8
