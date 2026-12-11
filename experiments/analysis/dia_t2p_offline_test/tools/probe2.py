@@ -459,7 +459,8 @@ def cmd_p1(_):
 # （19。検出塔の間で意味がそろう）。埋め込み 256 を足した 275 は補足（train と val で別の検出塔の埋め込みの空間）。
 INST = {"train": D.F18 / "cf/D0-INST-UQ_train.npz", "val": D.F18 / "final/D0-INST-UQ_val.npz"}
 GTI = {part: D.F18 / f"final/D-GT-INST_{part}.npz" for part in ("train", "val")}
-BOX_CGRID = (1e-2, 1e-1, 1.0)
+BOX_CGRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0)
+BOX_CGRID_FIRST = (1e-2, 1e-1, 1.0)   # 最初の格子。全部が端の 1e-2 を選んだので下へ 1e-3・1e-4 を足した（選び方は同じ）。最初の結果は box_first_grid.json
 BG = 15
 
 
@@ -567,10 +568,11 @@ def cmd_box(_):
         for a in ("1a", "1b", "1c", "1e"):
             feats[(dv, a)] = {part: np.hstack([det[part], np.repeat(ph[a][part], K, 0)]) for part in ("train", "val")}
     pool = Parallel(n_jobs=JOBS)
-    jobs = [(k, Cv) for k in feats for Cv in BOX_CGRID]
+    prev = D.read_json(OUT / "box_first_grid.json")["results"] if (OUT / "box_first_grid.json").exists() else {}
+    ll = {k: {Cv: prev[f"{k[0]}|{k[1]}"]["oof_logloss"][str(Cv)] for Cv in BOX_CGRID_FIRST} for k in feats if f"{k[0]}|{k[1]}" in prev}
+    jobs = [(k, Cv) for k in feats for Cv in BOX_CGRID if Cv not in ll.get(k, {})]
     t = time.time()
     got = pool(delayed(_box_cv)(feats[k]["train"], y["train"], splits, Cv) for k, Cv in jobs)
-    ll = {}
     for (k, Cv), (v, op) in zip(jobs, got):
         ll.setdefault(k, {})[Cv] = v
         opened.update(op)
@@ -605,7 +607,9 @@ def cmd_box(_):
             v = res[f"{dv}|{a}"]
             lines.append(f"| {dn} | {'なし' if a == 'det' else a + ' ' + ARM_NAMES[a]} | {v['mean_AP']:.4f} | "
                          f"{'—' if a == 'det' else format(v['minus_det'], '+.4f')} | {v['C']}{'（端）' if v['C_at_grid_edge'] else ''} |")
-    lines += ["", "- 1e が 1b を上回らない: " + "、".join(f"{dv} 1b {v['1b']:.4f} / 1e {v['1e']:.4f} → {v['ok']}" for dv, v in chk["shuffle_not_above_1b"].items()),
+    lines += ["", f"- C の格子 {list(BOX_CGRID)}。最初の格子 {list(BOX_CGRID_FIRST)} で十本とも端の 1e-2 を選んだので、下へ 1e-3・1e-4 を足した"
+              "（選び方は同じ。最初の格子の値は box_first_grid.json）",
+              "- 1e が 1b を上回らない: " + "、".join(f"{dv} 1b {v['1b']:.4f} / 1e {v['1e']:.4f} → {v['ok']}" for dv, v in chk["shuffle_not_above_1b"].items()),
               f"- test のファイルを開いていない → {chk['no_test_files_opened']['ok']}。GPU を使っていない → {chk['no_gpu']['ok']}"]
     inputs = {k: {"path": str(v), "sha256": D.sha256(v)} for k, v in (("inst_train_cf", INST["train"]), ("inst_val", INST["val"]),
                                                                     ("gt_inst_train", GTI["train"]), ("gt_inst_val", GTI["val"]))}
