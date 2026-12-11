@@ -1,6 +1,6 @@
 {
  "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
- "written_at": "2026-12-11T14:02:11+09:00",
+ "written_at": "2026-12-11T18:40:52+09:00",
  "rule": "契約の修正 4 の C。腕ごとに seed 42 の三つの水準（x1・d3・d10）のうち値が最も高い水準を採る。値は run ごとの select_epoch.choose の最良（学習前を含む、小数第四位の丸めで同点は早い候補）を小数第四位で比べ、同点は 1 倍に近い方。端（x1 か d10）が採られた腕は、外側（x3 か d30）を seed 42 で一度だけ足し、四つの水準で選び直す。終わった run（exit_code 0）の t1b_result.json だけを使い、train.log の値は参考",
  "source": {
   "host": "bengio",
@@ -280,7 +280,12 @@
      "exists": true,
      "exit_code": null,
      "log_4dp": [
-      0.7273
+      0.7273,
+      0.7276,
+      0.7282,
+      0.7243,
+      0.7263,
+      0.7244
      ],
      "finished": false
     }
@@ -420,14 +425,63 @@
     "d10": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_pred_noCF_seed42",
      "exists": true,
-     "exit_code": null,
+     "exit_code": "0",
      "log_4dp": [
       0.7273,
       0.73,
       0.7298,
-      0.7267
+      0.7267,
+      0.732,
+      0.7293,
+      0.7291,
+      0.732,
+      0.7296
      ],
-     "finished": false
+     "finished": true,
+     "lr": 1e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7299884214877019
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7298145807269727
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7266778967898032
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7319655484469928
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7293301503399284
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7291370740738958
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7319658700348513
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7296074121170206
+      }
+     ],
+     "chosen_epoch": 3,
+     "best": 0.7319655484469928,
+     "best_4dp": 0.732
     },
     "x3": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_pred_noCF_seed42",
@@ -438,15 +492,21 @@
     },
     "d30": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_pred_noCF_seed42",
-     "exists": false,
+     "exists": true,
      "exit_code": null,
-     "log_4dp": null,
+     "log_4dp": [
+      0.7273
+     ],
      "finished": false
     }
    },
    "epochs": 8,
    "final": false,
-   "status": "seed 42 の三つの水準が終わっていない: d10"
+   "main_choice": "d10",
+   "main_choice_ambiguous": false,
+   "edge": true,
+   "outer": "d30",
+   "status": "端（d10）が採られた。外側の d30 の seed 42（bengio）が終わるまで確定しない"
   },
   "shuffle": {
    "levels": {
@@ -647,7 +707,12 @@
      "log_4dp": [
       0.7273,
       0.7261,
-      0.7286
+      0.7286,
+      0.7242,
+      0.7263,
+      0.7243,
+      0.725,
+      0.7256
      ],
      "finished": false
     }
@@ -787,14 +852,63 @@
     "d10": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_gt_seed42",
      "exists": true,
-     "exit_code": null,
+     "exit_code": "0",
      "log_4dp": [
       0.7273,
       0.7333,
       0.7343,
-      0.731
+      0.731,
+      0.7351,
+      0.7347,
+      0.7355,
+      0.7348,
+      0.7332
      ],
-     "finished": false
+     "finished": true,
+     "lr": 1e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7333003919903729
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7342748791561338
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7309815967472697
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7351329579338789
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7347198634766585
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7354571410638009
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7347886147716172
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.733240743727089
+      }
+     ],
+     "chosen_epoch": 5,
+     "best": 0.7354571410638009,
+     "best_4dp": 0.7355
     },
     "x3": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_gt_seed42",
@@ -805,15 +919,21 @@
     },
     "d30": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_gt_seed42",
-     "exists": false,
+     "exists": true,
      "exit_code": null,
-     "log_4dp": null,
+     "log_4dp": [
+      0.7273
+     ],
      "finished": false
     }
    },
    "epochs": 8,
    "final": false,
-   "status": "seed 42 の三つの水準が終わっていない: d10"
+   "main_choice": "d10",
+   "main_choice_ambiguous": false,
+   "edge": true,
+   "outer": "d30",
+   "status": "端（d10）が採られた。外側の d30 の seed 42（bengio）が終わるまで確定しない"
   }
  }
 }
