@@ -736,13 +736,13 @@ spec.yaml に足して make task-validate → OK。
 - 03:2x JST、対の契約と同じ様式の W2 の val の表（p1_w2/w2_table.md・json、p1_w2_test.py table。test は読まない）を seed 42 の完了した run で作った
   （38 行、完了していない 4 本 = seed 456 は表に入れない。選んだ epoch と学習前の AP は記録と一致）。seed 456 が終われば作り直す。
   CPU で 6 分（24 コア中およそ 8）。学習の速さは 1.53〜1.54 it/s（03:11 の監視）に少し下がった
-- 04:0x JST、時刻の書き違いを直す（RESULT の下書きで見つけた）: 6 行目の「開始（2026-12-08 19:00 ごろ）」と 30 行目の「回答（2026-12-08 19:10 ごろ）」は
+- 03:3x JST、時刻の書き違いを直す（RESULT の下書きで見つけた）: 6 行目の「開始（2026-12-08 19:00 ごろ）」と 30 行目の「回答（2026-12-08 19:10 ごろ）」は
   UTC で、JST では 2026-12-09 04:00 ごろと 04:10 ごろ（spec.yaml の created_at 2026-12-08T15:30Z = 12-09 00:30 JST、gpu-acquire の待ちの始まり
   04:02:18 JST、最初の commit 6e81951e 12-09 04:23 JST と辻褄が合うのはこちら）。元の行は書き換えない
-- 04:0x JST、受け渡しの印（handoff/handoff.json）に SPEC §3 の二行目の「選定の記録、w の記録」が入っていなかったので足した（handoff.py add）:
+- 03:4x JST、受け渡しの印（handoff/handoff.json）に SPEC §3 の二行目の「選定の記録、w の記録」が入っていなかったので足した（handoff.py add）:
   arm_selection（1398cee7）、w_record（004f1af4）、P1 の W1 の selection（274b2f52）と w（a0c85032）。W2 の選定と w は出たら足す。
   handoff.py verify --tamper: 32 件すべて印と実体が一致、一バイト変えた写し（phase_groups）は一致しない
-- 04:1x JST、終わりの試験（始点と同じ条件。HEAD ddef5967 を scratchpad の worktree に取り出し、追跡外の材料へのリンクを置き、GPU は見せない）:
+- 03:4x JST、終わりの試験（始点と同じ条件。HEAD ddef5967 を scratchpad の worktree に取り出し、追跡外の材料へのリンクを置き、GPU は見せない）:
   12 failed, 1036 passed, 21 skipped（72.6 秒）。失敗の名前の集合は始点と同じ 12 件（test_check_spec 1、test_engines 1、test_fetch_task 1、
   test_research_logger 4、test_stage1_ptower_heads 4、test_stage1_ptower_r3 1）。この後の commit は出力先の記録と文書だけで、試験の対象のコードは変えない。
   worktree は消した
