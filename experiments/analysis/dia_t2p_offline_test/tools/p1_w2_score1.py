@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -68,7 +69,10 @@ def main():
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"[score1] 採点済み: {out}")
+    started = dt.datetime.now(S.JST).isoformat(timespec="seconds")
     rec = S.score_test(a.name, ns, json.loads(a.info))
+    rec.update({"task_id": "T-2026-12-09-dia-t2p-offline-test-bengio", "started_at": started,
+                "scored_at": dt.datetime.now(S.JST).isoformat(timespec="seconds"), "head": C.git("rev-parse", "HEAD")})
     C.write_json(out, rec)
     print(f"[score1] {a.name} test AP {rec['metrics']['AP']:.6f}", flush=True)
 

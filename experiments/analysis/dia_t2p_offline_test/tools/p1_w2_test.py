@@ -11,6 +11,8 @@
     gt-test                    正解の腕の test の信号（$O/p1_w2/signals_gt/gt_test.npz）を作る（選定の記録が push 済みのときだけ）
     score --gpu G --arms A,..  test を採点する（腕ごとに seed 42 と 456。検出器の仮想環境で p1_w2_score1.py を呼ぶ）
     w --seed123-from andrew    w の記録を書く（空の腕の三つの seed の test。seed 123 は andrew の採点の記録を読む）
+    table                      対の w2_table.md と同じ様式の val の表（p1_w2/w2_table.md・json）
+    order                      順序の確かめ（p1_w2/order_check.json。順序を逆にした作り物で落ちることも示す）
 """
 from __future__ import annotations
 
@@ -239,6 +241,69 @@ def cmd_table(_):
           f"{out['all_chosen_AP_match_recorded']} {out['all_init_AP_match_recorded']}")
 
 
+def order_rows(scores, ancestor) -> dict:
+    """対の order_check.check と同じ条件。i: 選定の記録の commit が採点の始まりより前で、採点の時の HEAD の祖先。
+    j: 空でない腕（予測・入れ替え・正解）は w の記録の commit も同じ条件。一つの run に採点は一つ。"""
+    import datetime as dt
+    t = dt.datetime.fromisoformat
+    rows = []
+    for s in scores:
+        sel = s.get("selection") or {}
+        r = {"name": s["name"], "started_at": s.get("started_at"), "selection_commit": sel.get("commit"),
+             "selection_commit_time": sel.get("commit_time")}
+        r["i_ok"] = bool(sel.get("commit") and sel.get("pushed") and s.get("started_at") and t(sel["commit_time"]) < t(s["started_at"])
+                         and ancestor(sel["commit"], s["head"]))
+        if "_empty_" not in s["name"]:
+            w = s.get("w_record") or {}
+            r.update(w_commit=w.get("commit"), w_commit_time=w.get("commit_time"))
+            r["j_ok"] = bool(w.get("commit") and w.get("pushed") and t(w["commit_time"]) < t(s["started_at"]) and ancestor(w["commit"], s["head"]))
+        rows.append(r)
+    names = [s["name"] for s in scores]
+    once = len(names) == len(set(names))
+    return {"rows": rows, "each_once": once, "i_ok": once and all(r["i_ok"] for r in rows), "j_ok": all(r.get("j_ok", True) for r in rows),
+            "n_scores": len(rows), "first_test_scored_at": min((r["started_at"] for r in rows if r["started_at"]), default=None)}
+
+
+def cmd_order(_):
+    def anc(c, h):
+        return subprocess.run(["git", "merge-base", "--is-ancestor", c, h], cwd=D.ROOT).returncode == 0
+    scores = [D.read_json(p) for p in sorted(SCORES.glob("*.json"))]
+    out = order_rows(scores, anc)
+    sel = D.read_json(SEL)
+    want = sorted(f"{r['run']}.json.gz" for r in sel["runs"].values() if (SCORES / f"{r['run']}.json").exists())
+    have = sorted(p.name for r in sel["runs"].values() for p in (D.Path(r["store"]) / "test_preds").glob(f"{r['run']}.json.gz"))
+    out["test_preds_match_scores"] = want == have and len(want) == len(scores)
+    gtt = W.DEST / "signals_gt_test.json"
+    if gtt.exists():
+        g = D.read_json(gtt)
+        import datetime as dt
+        wa = dt.datetime.strptime(g["written_at"], "%Y-%m-%d %H:%M:%S JST").replace(tzinfo=dt.timezone(dt.timedelta(hours=9)))
+        out["gt_test_signal_after_selection_push"] = bool(g["selection_record"]["pushed"]
+                                                          and dt.datetime.fromisoformat(g["selection_record"]["commit_time"]) < wa)
+    # 陽性対照: 順序を逆にした作り物では落ちる
+    def rec(name, start, sel_time, w_time=None):
+        x = {"name": name, "started_at": start, "head": "H", "selection": {"commit": "S", "pushed": True, "commit_time": sel_time}}
+        if w_time:
+            x["w_record"] = {"commit": "W", "pushed": True, "commit_time": w_time}
+        return x
+    yes = lambda c, h: True  # noqa: E731
+    good = [rec("dia_P1W2_empty_seed42", "2026-12-12T10:00:00+09:00", "2026-12-12T09:50:00+09:00"),
+            rec("dia_P1W2_gt_seed42", "2026-12-12T11:00:00+09:00", "2026-12-12T09:50:00+09:00", "2026-12-12T10:50:00+09:00")]
+    ctl = {"good": order_rows(good, yes),
+           "selection_after_test": order_rows([rec("dia_P1W2_empty_seed42", "2026-12-12T10:00:00+09:00", "2026-12-12T10:30:00+09:00")], yes),
+           "w_after_gt": order_rows([good[0], rec("dia_P1W2_gt_seed42", "2026-12-12T11:00:00+09:00", "2026-12-12T09:50:00+09:00",
+                                                  "2026-12-12T11:30:00+09:00")], yes),
+           "gt_without_w": order_rows([good[0], rec("dia_P1W2_gt_seed42", "2026-12-12T11:00:00+09:00", "2026-12-12T09:50:00+09:00")], yes),
+           "scored_twice": order_rows([good[0], good[0]], yes), "not_ancestor": order_rows(good, lambda c, h: False)}
+    out["controls"] = {k: {"i_ok": v["i_ok"], "j_ok": v["j_ok"]} for k, v in ctl.items()}
+    out["controls_pass"] = (ctl["good"]["i_ok"] and ctl["good"]["j_ok"] and not ctl["selection_after_test"]["i_ok"]
+                            and not ctl["w_after_gt"]["j_ok"] and not ctl["gt_without_w"]["j_ok"] and not ctl["scored_twice"]["i_ok"]
+                            and not ctl["not_ancestor"]["i_ok"] and not ctl["not_ancestor"]["j_ok"])
+    D.write_json(W.DEST / "order_check.json", out)
+    print({k: out[k] for k in ("n_scores", "each_once", "i_ok", "j_ok", "test_preds_match_scores", "first_test_scored_at", "controls_pass")},
+          out.get("gt_test_signal_after_selection_push"))
+
+
 def pushed(path) -> dict:
     return tw().committed_and_pushed(path)
 
@@ -297,7 +362,7 @@ def cmd_score(a):
             if out.exists() or (D.Path(rec["store"]) / "test_preds" / f"{name}.json.gz").exists():
                 print(f"[w2test] {name} は採点済み（run ごとに一度）。飛ばす", flush=True)
                 continue
-            info = {**info0, "level": rec["level"], "scored_at": W.now(), "git_head": D.git_head()}
+            info = {**info0, "level": rec["level"]}
             cmd = [PY_RD, str(D.ANALYSIS / "tools/p1_w2_score1.py"), "--name", name, "--store", rec["store"], "--selection", str(SEL),
                    "--sig-dir", str(W.SIG_DIR), "--gt-dir", str(W.GT_DIR), "--out", str(out), "--info", json.dumps(info, ensure_ascii=False)]
             print("$", name, rec["level"], "epoch", rec["epoch"], flush=True)
@@ -343,13 +408,14 @@ def main():
     s.add_argument("--gpu", type=int, required=True, choices=(0, 1))
     s.add_argument("--arms", required=True)
     sub.add_parser("table")
+    sub.add_parser("order")
     sp = sub.add_parser("scorepath")
     sp.add_argument("--gpu", type=int, required=True, choices=(0, 1))
     sp.add_argument("--arms", required=True)
     w = sub.add_parser("w")
     w.add_argument("--seed123-from", choices=("andrew",), required=True)
     a = ap.parse_args()
-    {"copy": cmd_copy, "select": cmd_select, "scorepath": cmd_scorepath, "table": cmd_table, "gt-test": cmd_gt_test, "score": cmd_score, "w": cmd_w}[a.cmd](a)
+    {"copy": cmd_copy, "select": cmd_select, "scorepath": cmd_scorepath, "table": cmd_table, "order": cmd_order, "gt-test": cmd_gt_test, "score": cmd_score, "w": cmd_w}[a.cmd](a)
 
 
 if __name__ == "__main__":
