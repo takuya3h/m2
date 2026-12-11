@@ -451,7 +451,10 @@ def sec_p1_w2(out, vals):
             x = v["values"].get(t)
             cells.append(MISSING if x is None else f"{f(x['mAP'])}（{'学習前' if x['chosen_epoch'] == -1 else x['chosen_epoch']}）")
         out.append(f"| {arm} | " + " | ".join(cells) + f" | {W2_NAME[v['first']]} | {W2_NAME[v['chosen']]} |")
-    trig = (ck or {}).get("level_trigger")
+    trig = dict((ck or {}).get("level_trigger") or {})
+    outer = {v["values"]["0.0333"].get("level_trigger") for v in fin.values() if "0.0333" in v["values"]} - {None}
+    if outer:
+        trig["0.0333"] = "・".join(sorted(outer))  # 外側の水準の引き金は最後の選定の記録（selection_final_seed42）にある
     out += ["", "- 水準の引き金（修正 9、p1_w2.level_trigger。p1_w2/checks.json を書いた時点）: "
             + ("、".join(f"{W2_NAME.get(k, k)} {v}" for k, v in trig.items()) if trig else MISSING),
             "- 腕と水準ごと・epoch ごとの val の表は p1_w2/w2_table.md（対の契約の w2_table.md と同じ様式）", ""]
