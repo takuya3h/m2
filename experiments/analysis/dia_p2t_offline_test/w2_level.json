@@ -1,6 +1,6 @@
 {
  "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
- "written_at": "2026-12-11T18:40:52+09:00",
+ "written_at": "2026-12-12T02:11:57+09:00",
  "rule": "契約の修正 4 の C。腕ごとに seed 42 の三つの水準（x1・d3・d10）のうち値が最も高い水準を採る。値は run ごとの select_epoch.choose の最良（学習前を含む、小数第四位の丸めで同点は早い候補）を小数第四位で比べ、同点は 1 倍に近い方。端（x1 か d10）が採られた腕は、外側（x3 か d30）を seed 42 で一度だけ足し、四つの水準で選び直す。終わった run（exit_code 0）の t1b_result.json だけを使い、train.log の値は参考",
  "source": {
   "host": "bengio",
@@ -281,11 +281,13 @@
      "exit_code": null,
      "log_4dp": [
       0.7273,
-      0.7276,
-      0.7282,
-      0.7243,
-      0.7263,
-      0.7244
+      0.7272,
+      0.7277,
+      0.7249,
+      0.7261,
+      0.725,
+      0.7251,
+      0.7275
      ],
      "finished": false
     }
@@ -493,20 +495,75 @@
     "d30": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_pred_noCF_seed42",
      "exists": true,
-     "exit_code": null,
+     "exit_code": "0",
      "log_4dp": [
-      0.7273
+      0.7273,
+      0.7311,
+      0.7306,
+      0.7287,
+      0.731,
+      0.7306,
+      0.7303,
+      0.7323,
+      0.7299
      ],
-     "finished": false
+     "finished": true,
+     "lr": 3.3333333333333333e-06,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7311438463441973
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.730619186085007
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.72865747540439
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7310063469152465
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7305834915649724
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7303236841809694
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.732285065972078
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7298735610875958
+      }
+     ],
+     "chosen_epoch": 6,
+     "best": 0.732285065972078,
+     "best_4dp": 0.7323
     }
    },
    "epochs": 8,
-   "final": false,
+   "final": true,
    "main_choice": "d10",
    "main_choice_ambiguous": false,
    "edge": true,
    "outer": "d30",
-   "status": "端（d10）が採られた。外側の d30 の seed 42（bengio）が終わるまで確定しない"
+   "choice_with_outer": "d30",
+   "choice_with_outer_ambiguous": false,
+   "chosen_level": "d30",
+   "status": "確定（外側を足して選び直した。足すのは一度だけ）"
   },
   "shuffle": {
    "levels": {
@@ -706,13 +763,13 @@
      "exit_code": null,
      "log_4dp": [
       0.7273,
-      0.7261,
-      0.7286,
-      0.7242,
-      0.7263,
-      0.7243,
-      0.725,
-      0.7256
+      0.7276,
+      0.729,
+      0.7241,
+      0.7257,
+      0.7228,
+      0.7262,
+      0.7261
      ],
      "finished": false
     }
@@ -920,20 +977,75 @@
     "d30": {
      "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_gt_seed42",
      "exists": true,
-     "exit_code": null,
+     "exit_code": "0",
      "log_4dp": [
-      0.7273
+      0.7273,
+      0.7325,
+      0.7339,
+      0.7318,
+      0.7358,
+      0.7341,
+      0.7368,
+      0.7351,
+      0.7338
      ],
-     "finished": false
+     "finished": true,
+     "lr": 3.3333333333333333e-06,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7325383942233715
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7339231221725475
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7318396159170105
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7357537465057306
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7341433034407214
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7367625823288073
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7350644687542102
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7338434608761782
+      }
+     ],
+     "chosen_epoch": 5,
+     "best": 0.7367625823288073,
+     "best_4dp": 0.7368
     }
    },
    "epochs": 8,
-   "final": false,
+   "final": true,
    "main_choice": "d10",
    "main_choice_ambiguous": false,
    "edge": true,
    "outer": "d30",
-   "status": "端（d10）が採られた。外側の d30 の seed 42（bengio）が終わるまで確定しない"
+   "choice_with_outer": "d30",
+   "choice_with_outer_ambiguous": false,
+   "chosen_level": "d30",
+   "status": "確定（外側を足して選び直した。足すのは一度だけ）"
   }
  }
 }
