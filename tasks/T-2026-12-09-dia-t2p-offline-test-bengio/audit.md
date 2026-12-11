@@ -607,3 +607,6 @@ spec.yaml に足して make task-validate → OK。
 - 回し直しの log の loky の resource_tracker の Traceback（共有メモリの片付けの数え違い）は終了コード 0 で、値は書けていた。無害とみた。
   scikit-learn の「y_prob が 1 に和しない」警告 30 件は、折りの train に無いクラスの列が 0 で、log loss の前に 1e-7 で切るため。
   C の選定の log loss にだけ効き、すべての C と特徴の組に同じようにかかる
+- 空の腕の三水準（seed 42、8 epoch。三水準とも引き金が当たり）が 13:45 JST に揃った。選んだ候補の val: 1 倍 0.7273（学習前）、1/3 倍 0.7273
+  （学習前）、1/10 倍 0.7289（epoch 1）。三水準の最高で 1/10 倍。端なので外側の 1/30 倍（det_lr 3.33e-6、8 epoch）を seed 42 で足した
+  （`p1_w2.py outer`、束 o_l0.0333_empty）。二本とも exit 0
