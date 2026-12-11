@@ -264,7 +264,8 @@ def first4(r):
     if "[t1b][ep4 " not in log:
         return None
     c = CACHE / (D.Path(r["store"]).name + "__" + r["run"] + ".json")
-    if c.exists():
+    # 同じ名前で回し直した run（前の run を止めて aborted/ へ移した後）の写しを使わない: 写しが今の run の起動（start.txt）より古ければ作り直す
+    if c.exists() and c.stat().st_mtime > (d / "start.txt").stat().st_mtime:
         return D.read_json(c)["first4"]
     tag = "ctrl" if r["arm"] == "empty" else "inj"
     vals = [{"epoch": e, "mAP": _summ(d / "work/predictions" / f"val_{tag}_ep{e}.json.gz")["AP"]} for e in range(-1, 4)]
