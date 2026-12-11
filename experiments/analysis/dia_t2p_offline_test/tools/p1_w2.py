@@ -643,10 +643,13 @@ def status_lines(plan):
     out.append(f"  run の状態 {n}  水準の引き金 {trig}")
     out.append("  見込み: 走行中の束の終わり " + "、".join(f"GPU{g} {hm(t)}" for g, t in first_free.items())
                + "。次の束 " + ("、".join(f"{b}→GPU{g} {hm(t)}" for b, (g, t) in ends.items()) or "なし"))
-    out.append(f"  見込み: seed 42 の束の終わり {hm(end_all)}（引き金が当たって回し直しが全部要る場合 {hm(end_worst)}）")
+    has456 = any(r["seed"] == SEED_LAST for r in plan["runs"])   # seed 456 が計画に入った後は、計画の束の終わりに含まれる
+    out.append(f"  見込み: {'計画（seed 456 を含む）' if has456 else 'seed 42'} の束の終わり {hm(end_all)}（引き金が当たって回し直しが全部要る場合 {hm(end_worst)}）")
     b8 = dt.timedelta(minutes=8 * (STEPS / RATE_PAIR / 60 + VAL_MIN))   # seed 456 の四本は二枚に二本ずつ
     b4 = dt.timedelta(minutes=4 * (STEPS / RATE_REF / 60 + VAL_MIN))
     tail = dt.timedelta(minutes=TEST_MIN + REPORT_MIN)
+    if has456:
+        b8 = dt.timedelta(0)
     # seed 456 は 8 epoch（三水準とも引き金が当たり、未起動の run は 8 epoch）。外側の水準は、計画に足した分は end_all・end_worst に入る。
     # まだ選定していない腕が端を採れば、seed 42 の束の後に外側を足す（4 epoch で回して当たれば 8 epoch で回し直す、が最悪）
     und = [x for x in ARMS if x not in plan.get("selection_seed42", {})]
