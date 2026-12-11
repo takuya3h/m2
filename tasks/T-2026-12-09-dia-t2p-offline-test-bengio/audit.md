@@ -645,3 +645,7 @@ spec.yaml に足して make task-validate → OK。
   時間ヘッドの中間（seed ごとに表現の空間が違う）の腕は seed 42 だけ。工程の確率の腕（参考）は確率の意味が seed で揃うので三つの seed に当てる
 - 参考: 修正 11 の確かめ 2・3 の表（2a・2b・3_sig・3_gate・3_gate_sig、重み 3 つ）と修正 12 の表（4 つの付け直し方）。上限（正解のクラスを与える）と確かめ 1（在否の当てはめ。test の材料が無い）は入れない
 - 学習した P2L の test の記録（対の契約の分岐）は 4 epoch の版（名前に _ep8 が無い。pred_noCF・pred_CF・shuffle の seed 456 が無い）と 8 epoch の版（_ep8。empty は 4 epoch の版だけ）がある。両方を名前のとおり並べる
+- 諮った結果（2026-12-11 15 時台 JST、AskUserQuestion）: 時間ヘッドの中間の test は「CPU で作ってよい」。枠ごとの付け直しの seed は「seed 42 だけ」。
+  作り方は 12-10 の道具の tower_reprs（確定の工程塔 seed 42、CPU、保存済みの backbone の特徴）。val を作り直して保存値と一致すること、
+  test の softmax が保存済みの P8_test と 1e-2 未満で合うことを確かめる（`$O/probe2/S1_s42_test.json`）
+- 採点の順: main（主の値。時間ヘッドの中間の腕を除く）→ s1（S1 の test）→ s1box（main で当てた当てはめを保存して使い、時間ヘッドの腕の主の値）→ ref（参考）

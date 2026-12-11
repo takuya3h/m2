@@ -223,12 +223,171 @@ def sec_p12(x):
     return L
 
 
+SRC_NAMES = {"pred_s42": "予測 seed 42", "pred_s123": "予測 seed 123", "pred_s456": "予測 seed 456", "shuf_s42": "入れ替え seed 42",
+             "shuf_s123": "入れ替え seed 123", "shuf_s456": "入れ替え seed 456", "gt": "正解の工程", "-": "—"}
+VAR_NAMES = {"2a": "表引き・足すだけ（2a）", "2b": "表引き・内部の出やすさを引いて足す（2b）", "3_sig": "表引き・signature 5 クラスだけ（3_sig）"}
+BOX_ADD = {"det": "特徴だけ", "1a": "工程の確率", "1b": "時間ヘッドの中間", "1e": "入れ替え（時間ヘッドの中間）", "gtph": "正解の工程"}
+
+
+def _d(v, k="AP"):
+    return f"{v['delta'][k]:+.4f}" if v["delta"].get(k) is not None else "—"
+
+
+def _table_block(rows, summ, setting_keys, title_of):
+    L = ["| 設定 | 腕 | overall | 単独との差 | signature の差 | 陰性対照の差 |", "|---|---|---|---|---|---|"]
+    for (var, w) in setting_keys:
+        keys = [k for k in rows if k.split("|")[0] == var and k.split("|")[2] == str(w)]
+        by = {k.split("|")[1]: rows[k] for k in keys}
+        for src in ("pred_s42", "pred_s123", "pred_s456"):
+            if src in by:
+                v = by[src]
+                L.append(f"| {title_of(var, w)} | {SRC_NAMES[src]} | {v['AP']:.4f} | {_d(v)} | {_d(v, 'target_AP')} | {_d(v, 'control_AP')} |")
+        sm = summ.get(f"{var}|{w}", {}).get("table", {})
+        if "pred_mean" in sm:
+            m = sm["pred_mean"]
+            L.append(f"| {title_of(var, w)} | **予測 三つの seed の平均** | {m['AP']:.4f} | **{m['delta_AP']:+.4f}** | | |")
+        for src in ("shuf_s42", "shuf_s123", "shuf_s456"):
+            if src in by:
+                v = by[src]
+                L.append(f"| {title_of(var, w)} | {SRC_NAMES[src]} | {v['AP']:.4f} | {_d(v)} | {_d(v, 'target_AP')} | {_d(v, 'control_AP')} |")
+        if "shuf_mean" in sm:
+            m = sm["shuf_mean"]
+            L.append(f"| {title_of(var, w)} | 入れ替え 三つの seed の平均 | {m['AP']:.4f} | {m['delta_AP']:+.4f} | | |")
+        if "gt" in by:
+            v = by["gt"]
+            L.append(f"| {title_of(var, w)} | 正解の工程 | {v['AP']:.4f} | {_d(v)} | {_d(v, 'target_AP')} | {_d(v, 'control_AP')} |")
+        ps = sm.get("pred_minus_shuf", {})
+        if ps:
+            L.append(f"| {title_of(var, w)} | 予測 − 入れ替え | " + "、".join(f"seed {k} {v:+.4f}" for k, v in ps.items() if k != "mean")
+                     + (f"、**平均 {ps['mean']:+.4f}**" if "mean" in ps else "") + " | | | |")
+    return L
+
+
+def _box_block(rows, summ, dims_methods, adds):
+    L = ["| 設定 | 腕 | overall | 単独との差 | signature の差 | 陰性対照の差 |", "|---|---|---|---|---|---|"]
+    for dv, mth in dims_methods:
+        for add in adds:
+            for k, v in rows.items():
+                p = k.split("|")
+                if p[0] == "box" and p[1] == str(dv) and p[2] == add and p[4] == mth:
+                    L.append(f"| {dv} 次元・{mth} | {BOX_ADD[add]}（{SRC_NAMES[p[3]]}） | {v['AP']:.4f} | {_d(v)} | {_d(v, 'target_AP')} | {_d(v, 'control_AP')} |")
+        sm = summ.get(f"box|{dv}|{mth}", {})
+        if "1b_minus_1e" in sm:
+            L.append(f"| {dv} 次元・{mth} | 予測 − 入れ替え（時間ヘッドの中間 seed 42） | **{sm['1b_minus_1e']:+.4f}** | | | |")
+        if "pred_mean" in sm.get("1a", {}):
+            m = sm["1a"]["pred_mean"]
+            L.append(f"| {dv} 次元・{mth} | 工程の確率 三つの seed の平均 | {m['AP']:.4f} | {m['delta_AP']:+.4f} | | |")
+    return L
+
+
+def sec_p13(x):
+    r, pl, c = x["rows"], x["plain_test"], x["checks"]
+    L = ["## 6. 修正 13: 修正 11・12 の学習なしの形を test で採点する", "",
+         "tools/probe2_test.py が書いた p13.json から書いた。test は採点にだけ使い、設定を選んでいない。主の値は修正 13 の本文で test を見る前に固定した設定。"
+         "test の規則は置かれていないので、判定を書かない。決めたこと（test を見る前）:", ""]
+    L += ["> " + ln for ln in x["decisions"].splitlines()]
+    s1 = x.get("s1_test", {})
+    L += ["", "### 6.1 先に通す基準と確かめ", "", "| 確かめ | 値 | 通った |", "|---|---|---|",
+          f"| 点数を変えずに通す（確率の尺度・logit の尺度） | {c['pass_through_reproduces_test_record']['none']:.13f}・{c['pass_through_reproduces_test_record']['logit']:.13f}（記録 0.5085214694781） | {c['pass_through_reproduces_test_record']['ok']} |",
+          f"| 記録の一致（本契約の p1_final と対の契約の分岐） | {c['records_agree']['local_p1_final']}・{c['records_agree']['pair_branch']} | {c['records_agree']['ok']} |",
+          f"| test のフレームの集合 | {c['frames_test']['frames']} フレーム、注釈 {c['frames_test']['ann_images']} 枚 | {c['frames_test']['ok']} |",
+          f"| 検出塔の予測から作った在否の点数と保存済みの D0_test | 差の最大 {c['B_test_vs_D0_test']['max_abs_diff']:.1e} | {c['B_test_vs_D0_test']['ok']} |",
+          f"| 出やすさの表（val の logit の配列）が修正 11 の p23_inputs と一致 | {c['tables_reproduce_p23_inputs']['by_src']} | {c['tables_reproduce_p23_inputs']['ok']} |",
+          f"| 主の設定の val の値が修正 11・12 の記録と一致 | {sum(v['equal'] for v in c['val_main_reproduces_records']['rows'].values())} / {len(c['val_main_reproduces_records']['rows'])} 行 | {c['val_main_reproduces_records']['ok']} |",
+          f"| 当て直した枠ごとの当てはめの val の平均適合率が p12 と一致 | {sum(v['equal'] for v in c['box_refit_reproduces_p12']['by_model'].values())} / {len(c['box_refit_reproduces_p12']['by_model'])} 本 | {c['box_refit_reproduces_p12']['ok']} |",
+          f"| 付け直す対象（test） | {c['box_mapping']['test']['targets']} / {c['box_mapping']['test']['preds']} 件（{c['box_mapping']['test']['target_frac']:.3f}）、点数の差の最大 {c['box_mapping']['test']['max_abs_score_diff']:.1e} | {c['box_mapping']['ok']} |",
+          f"| 入れ替えの test が対応表を当てた予測と一致（三つの seed） | {all(v for k, v in c['shuffle_test_equals_mapping'].items() if k != 'ok')} | {c['shuffle_test_equals_mapping']['ok']} |"]
+    if s1.get("exists"):
+        L.append(f"| 時間ヘッドの中間の test（CPU の順伝播、利用者の決定） | val の作り直しと保存値の差の最大 {s1['val_equals_saved_S1_max_abs_diff']:.1e}、"
+                 f"test の softmax と P8_test の差の最大 {s1['test_softmax_vs_P8_test_max_abs_diff']:.1e} | {s1['ok']} |")
+    L += [f"| GPU を使っていない | CUDA_VISIBLE_DEVICES={c['no_gpu']['CUDA_VISIBLE_DEVICES']!r} | {c['no_gpu']['ok']} |", "",
+          "開いた test のファイル（採点の材料と、並べる記録）: " + "、".join(f"`{p.replace(str(D.ROOT) + '/', '').replace(str(D.O), '$O')}`" for p in sorted(set(x.get("test_files_opened", []) + x.get("test_files_opened_s1box", []) + x.get("test_files_opened_ref", [])))), "",
+          f"検出塔単独の test: overall {pl['AP']:.4f}、signature {pl['target_AP']:.4f}、陰性対照群 {pl['control_AP']:.4f}。差は付け直した後 − 検出塔単独。", "",
+          "### 6.2 主の値（test）", "", "#### 表引き", ""]
+    L += _table_block(r, x["summary"], [(v, w) for v, w in x["fixed_settings"]["table"]], lambda v, w: f"{VAR_NAMES[v]} 重み {w}")
+    L += ["", "#### 枠ごとの付け直し（時間ヘッドの中間・logit に足す・重み 0.25。当てはめは seed 42 の入力で当てたもので、seed 42 だけ）", ""]
+    L += _box_block(r, x["summary"], [(dv, m) for dv, _, m in x["fixed_settings"]["box"]], ("det", "1b", "1e", "gtph"))
+    lr = x["learned_reference"]
+    sm = x["summary"]
+
+    def lmean(typ, fmt, arm):
+        v = [lr[typ].get(fmt.format(arm=arm, sd=sd)) for sd in (42, 123, 456)]
+        return None if None in v else float(sum(e["AP"] for e in v) / 3 - pl["AP"])
+    comb = []
+    for v, w in x["fixed_settings"]["table"]:
+        e = sm.get(f"{v}|{w}", {}).get("table", {})
+        g = r.get(f"{v}|gt|{w}")
+        comb.append((f"学習なし・{VAR_NAMES[v]} 重み {w}", e.get("pred_mean", {}).get("delta_AP"), e.get("shuf_mean", {}).get("delta_AP"),
+                     e.get("pred_minus_shuf", {}).get("mean"), g["delta"]["AP"] if g else None, "三つの seed の平均"))
+    for dv, _, m in x["fixed_settings"]["box"]:
+        b1, b2, g = (r.get(f"box|{dv}|{a_}|{s_}|{m}") for a_, s_ in (("1b", "pred_s42"), ("1e", "shuf_s42"), ("gtph", "gt")))
+        comb.append((f"学習なし・枠ごとの付け直し {dv} 次元・時間ヘッドの中間・{m}", b1 and b1["delta"]["AP"], b2 and b2["delta"]["AP"],
+                     (b1["AP"] - b2["AP"]) if b1 and b2 else None, g and g["delta"]["AP"], "seed 42 だけ"))
+    for nm, typ, fmt, arms in (("学習した P2L（_ep8 の版）", "P2L", "dia_P2L_{arm}_seed{sd}_ep8", ("pred_noCF", "shuffle")),
+                               ("学習した P2L（_ep8 の版）・交差適合の予測", "P2L", "dia_P2L_{arm}_seed{sd}_ep8", ("pred_CF", "shuffle")),
+                               ("学習した P1 の W1", "P1_W1", "dia_P1_{arm}_seed{sd}", ("pred_noCF", "shuffle"))):
+        pm, shm = lmean(typ, fmt, arms[0]), lmean(typ, fmt, arms[1])
+        comb.append((nm, pm, shm, None if pm is None or shm is None else pm - shm, None, "三つの seed の平均（記録）"))
+    fm = lambda z: "—" if z is None else f"{z:+.4f}"  # noqa: E731
+    L += ["", "#### 主の値と学習した型の test を一つの表に（学習した型は参考。差は検出塔単独 0.5085 との差）", "",
+          "| 形 | 予測 | 入れ替え | 予測 − 入れ替え | 正解の工程 | seed |", "|---|---|---|---|---|---|"]
+    L += [f"| {a_} | {fm(p_)} | {fm(q_)} | {fm(d_)} | {fm(g_)} | {n_} |" for a_, p_, q_, d_, g_, n_ in comb]
+    L += ["", "学習した型の入れ替えは同じ型の shuffle の腕。P2L の名前に _ep8 が無い版は seed 456 の予測と入れ替えが無いので、この表には三つの seed が揃う _ep8 の版を置いた（全部の記録は 6.3）。"
+          "P1 と P2L はホストが違い、学習した型と学習なしの形は仕組みが違うので、差を処置の差として読まない。"]
+    L += ["", "### 6.3 学習した P2L と P1 の W1 の test（参考。記録を写した）", "",
+          "| 型 | 記録の名前 | epoch | overall | 単独との差 | signature | 陰性対照 |", "|---|---|---|---|---|---|---|"]
+    for typ in ("P2L", "P1_W1"):
+        for nm, v in lr[typ].items():
+            L.append(f"| {typ} | {nm} | {v['epoch']} | {v['AP']:.4f} | {v['AP'] - pl['AP']:+.4f} | {v['target_AP']:.4f} | {v['control_AP']:.4f} |")
+    L += ["", f"P2L は対の契約の分岐（{lr['pair_head'][:8]}）の scores/test、P1 は本契約の p1_final/scores/test。P2L の名前に _ep8 が付くものは対の契約の 8 epoch の計画の版（epoch の列は選ばれた epoch）。"
+          "P1 と P2L はホストが違い、学習した型と学習なしの形は仕組みが違うので、差を処置の差として読まない。", ""]
+    # クラス別
+    cols = []
+    for v, w in x["fixed_settings"]["table"]:
+        cols += [(f"{v} 予測 s42", f"{v}|pred_s42|{w}"), (f"{v} 正解", f"{v}|gt|{w}")]
+    for dv, _, m in x["fixed_settings"]["box"]:
+        cols += [(f"枠 {dv} 中間 s42", f"box|{dv}|1b|pred_s42|{m}"), (f"枠 {dv} 正解", f"box|{dv}|gtph|gt|{m}")]
+    cols = [(a, k) for a, k in cols if k in r]
+    L += ["クラス別の AP の差（test、主の設定の予測 seed 42 と正解の工程）", "", "| クラス | 単独 | " + " | ".join(a for a, _ in cols) + " |",
+          "|---|---|" + "---|" * len(cols)]
+    for cl, v0 in pl["per_class_ap"].items():
+        if v0 != v0:
+            continue
+        L.append(f"| {cl} | {v0:.4f} | " + " | ".join(f"{r[k]['delta']['per_class_ap'].get(cl, float('nan')):+.4f}" for _, k in cols) + " |")
+    ref = x.get("ref")
+    if ref:
+        rr, sm = ref["rows"], ref["summary"]
+        L += ["", "### 6.4 参考の値（test。修正 11・12 の表のほかの重みと版。ここから設定を選び直さない）", "",
+              "| 設定 | 予測 三つの seed の平均の差 | 入れ替え 平均の差 | 正解の工程の差 | 予測 − 入れ替え（平均） |", "|---|---|---|---|---|"]
+        for key in sorted(k for k in sm if not k.startswith("box|")):
+            e = sm[key].get("table", {})
+            var, w = key.split("|")
+            g = rr.get(f"{var}|gt|{w}")
+            L.append(f"| {var} 重み {w} | {e.get('pred_mean', {}).get('delta_AP', float('nan')):+.4f} | {e.get('shuf_mean', {}).get('delta_AP', float('nan')):+.4f} | "
+                     f"{(g['delta']['AP'] if g else float('nan')):+.4f} | {e.get('pred_minus_shuf', {}).get('mean', float('nan')):+.4f} |")
+        L += ["", "| 枠の設定 | 特徴だけ | 工程の確率 三つの seed の平均 | 時間ヘッドの中間 s42 | 入れ替え s42 | 正解の工程 |", "|---|---|---|---|---|---|"]
+        for dv in (19, 275):
+            for m in ("replace", "logit0.25", "logit0.5", "logit1.0"):
+                allr = {**rr, **r}
+
+                def g_(add, src, dv=dv, m=m, allr=allr):
+                    v = allr.get(f"box|{dv}|{add}|{src}|{m}")
+                    return f"{v['delta']['AP']:+.4f}" if v else "—"
+                pm = sm.get(f"box|{dv}|{m}", {}).get("1a", {}).get("pred_mean", {}).get("delta_AP")
+                L.append(f"| {dv} 次元・{m} | {g_('det', '-')} | {'—' if pm is None else f'{pm:+.4f}'} | {g_('1b', 'pred_s42')} | {g_('1e', 'shuf_s42')} | {g_('gtph', 'gt')} |")
+    else:
+        L += ["", "（参考の値はまだ出ていない）"]
+    L.append("")
+    return L
+
+
 def cmd_report(_):
-    b, p23, p1, box, p12 = (_load(n) for n in ("base", "p23", "p1", "box", "p12"))
-    L = ["# 修正 11・12 の学習なしの確かめ（probe2）", "",
+    b, p23, p1, box, p12, p13 = (_load(n) for n in ("base", "p23", "p1", "box", "p12", "p13"))
+    L = ["# 修正 11・12・13 の学習なしの確かめ（probe2）", "",
          "契約 T-2026-12-09-dia-t2p-offline-test-bengio、spec.yaml meta.amendments 2026-12-11 の修正 11。"
          "tools/probe2.py が書いた json から tools/probe2_report.py が書いた（手で写していない）。"
-         "塔も interface も学習していない。GPU を使っていない。Fold A の train と val だけを使い、test は開いていない。"
+         "塔も interface も学習していない。GPU を使っていない。修正 11・12 は Fold A の train と val だけを使い、test を開いていない。"
+         "修正 13（6 節）は test を採点にだけ使った。"
          "値と規則の結果だけを書く。", ""]
     if b:
         L += sec_base(b)
@@ -239,5 +398,7 @@ def cmd_report(_):
             L += [f"（{fn.__name__[4:]} はまだ出ていない）", ""]
     if p12:
         L += sec_p12(p12)
+    if p13:
+        L += sec_p13(p13)
     (OUT / "REPORT.md").write_text("\n".join(L) + "\n")
     print("書いた", OUT / "REPORT.md")
