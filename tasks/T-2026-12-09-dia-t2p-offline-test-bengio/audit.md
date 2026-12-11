@@ -742,3 +742,7 @@ spec.yaml に足して make task-validate → OK。
 - 04:0x JST、受け渡しの印（handoff/handoff.json）に SPEC §3 の二行目の「選定の記録、w の記録」が入っていなかったので足した（handoff.py add）:
   arm_selection（1398cee7）、w_record（004f1af4）、P1 の W1 の selection（274b2f52）と w（a0c85032）。W2 の選定と w は出たら足す。
   handoff.py verify --tamper: 32 件すべて印と実体が一致、一バイト変えた写し（phase_groups）は一致しない
+- 04:1x JST、終わりの試験（始点と同じ条件。HEAD ddef5967 を scratchpad の worktree に取り出し、追跡外の材料へのリンクを置き、GPU は見せない）:
+  12 failed, 1036 passed, 21 skipped（72.6 秒）。失敗の名前の集合は始点と同じ 12 件（test_check_spec 1、test_engines 1、test_fetch_task 1、
+  test_research_logger 4、test_stage1_ptower_heads 4、test_stage1_ptower_r3 1）。この後の commit は出力先の記録と文書だけで、試験の対象のコードは変えない。
+  worktree は消した
