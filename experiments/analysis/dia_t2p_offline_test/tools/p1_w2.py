@@ -495,8 +495,8 @@ def remaining_min(r, epochs=None):
 
 def planned_epochs(plan, r, worst=False):
     """修正 6: 引き金が外れた水準の 8 epoch の run（条件つきでないもの）は 4 epoch で止まる。worst でなければ、未定の水準も外れるとみる。"""
-    if "early_stop" not in plan or r["epochs"] <= STOP_AFTER or "condition" in r or forced8(plan, r["level"]):
-        return r["epochs"]
+    if "early_stop" not in plan or r["epochs"] <= STOP_AFTER or "condition" in r or forced8(plan, r["level"]) or r["level"] not in LEVELS:
+        return r["epochs"]   # 外側の水準の run は修正 6 の止める対象でない（修正 10）
     stt = level_trigger(plan, r["level"])["status"]
     return STOP_AFTER if stt == "外れ" or (stt == "未定" and not worst) else r["epochs"]
 
@@ -1308,7 +1308,7 @@ def main():
     r.add_argument("--only", default=None)
     sub.add_parser("pack")
     ou = sub.add_parser("outer")
-    ou.add_argument("--epochs", type=int, choices=(4, 8), default=4)
+    ou.add_argument("--epochs", type=int, choices=(4, 8), default=8)   # 修正 10: 外側の水準の run は最初から 8 epoch
     s = sub.add_parser("smoke")
     s.add_argument("--gpu", type=int, default=0)
     t = sub.add_parser("table")
