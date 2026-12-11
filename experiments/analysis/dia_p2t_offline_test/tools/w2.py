@@ -13,6 +13,11 @@
         学習前、選んだ epoch（select_epoch.choose。学習前を含む、同点は早い方）、その val の overall mAP、学習前との差、
         同じ水準と seed の空の腕との差、signature class（標的群）の AP と陰性対照群の AP（選んだ epoch の val の予測から。学習前は塔単独）、
         修正 1 の引き金。test は読まない
+    w2.py level                 水準の選定（修正 4 の C）を w2_level.json に書く。bengio の seed 42 の 8 epoch の run を読むだけで
+        読み（ssh は known_hosts を変えない設定。known_hosts の要約値を前後で確かめる）、終わった run（exit_code 0）の
+        t1b_result.json の候補から run ごとの最良（select_epoch.choose）を取り、腕ごとに最良の水準を採る（小数第四位で同点なら
+        1 倍に近い方）。端（x1 か d10）が採られた腕は、外側（x3 か d30）が終わってから四つの水準で選び直して確定する（一度だけ）。
+        終わっていない run は train.log の値を参考に並べるだけで、選定に使わない
 
 経路は common.py と同じ環境変数（DIA_STORE、DIA_DEST）で差し替える（対の契約の bengio も同じ様式で置ける）。
 """
@@ -224,13 +229,148 @@ def markdown(out: dict, levels: list[str]) -> str:
     return "\n".join(lines)
 
 
+BENGIO_HOST = "bengio"
+BENGIO_W2 = "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2"  # bengio の p1_w2.py の STORE
+BENGIO_TAG = {"x1": "1", "d3": "0.333", "d10": "0.1", "x3": "3", "d30": "0.0333"}  # bengio の p1_w2.py の LEVELS と OUTER
+KNOWN_HOSTS_MD5 = "ce3bd548745c"  # ~/.ssh/known_hosts の md5 の頭（契約の SPEC。読む前後で変わらないこと）
+SSH = ["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "UpdateHostKeys=no", "-o", "ConnectTimeout=15"]
+REMOTE = r"""
+import json, os, re, sys
+base, out = sys.argv[1], {}
+for key in sys.argv[2:]:
+    arm, tag = key.split(":")
+    d = f"{base}/l{tag}_e8/runs/dia_P1W2_{arm}_seed42"
+    r = {"dir": d, "exists": os.path.isdir(d)}
+    if r["exists"]:
+        p = f"{d}/exit_code.txt"
+        r["exit_code"] = open(p).read().strip() if os.path.exists(p) else None
+        p = f"{d}/work/t1b_result.json"
+        if os.path.exists(p):
+            res = json.load(open(p))
+            r["result"] = {"epochs": res["epochs"], "seed": res["seed"], "lr": res["lr"], "film_lr": res["film_lr"],
+                           "per_epoch_eval": [{"epoch": e["epoch"], "mAP": e["mAP"]} for e in res["per_epoch_eval"]]}
+        p = f"{d}/train.log"
+        if os.path.exists(p):
+            t = open(p, errors="replace").read()
+            m = re.search(r"init mAP=([\d.]+)", t)
+            r["log_4dp"] = ([float(m[1])] if m else []) + [float(v) for v in re.findall(r"\[t1b\]\[ep\d+\] val mAP=([\d.]+)", t)]
+    out[key] = r
+print(json.dumps(out))
+"""
+
+
+def known_hosts_md5() -> str:
+    import hashlib
+    return hashlib.md5((Path.home() / ".ssh/known_hosts").read_bytes()).hexdigest()
+
+
+def near_one(levels: list[str]) -> tuple[str, bool]:
+    """1 倍に最も近い水準と、近さが同じ水準が二つ以上あるか（x3 と d3 は近さが同じ。当たれば利用者に諮る）。"""
+    import math
+    dist = {lv: abs(math.log(C.DET_LR_MULT[lv])) for lv in levels}
+    best = min(dist.values())
+    near = [lv for lv in levels if math.isclose(dist[lv], best)]
+    return near[0], len(near) > 1
+
+
+def choose_level(best4: dict[str, float]) -> tuple[str, bool]:
+    top = max(best4.values())
+    return near_one([lv for lv, v in best4.items() if v == top])
+
+
+def level_controls() -> dict:
+    """水準の選び方の作り物（期待と違えば pass が False）。"""
+    cases = {"outer_edge_wins": ({"x1": 0.7273, "d3": 0.7273, "d10": 0.7281}, "d10", False),
+             "all_tie_goes_to_x1": ({"x1": 0.7273, "d3": 0.7273, "d10": 0.7273}, "x1", False),
+             "middle_wins": ({"x1": 0.7290, "d3": 0.7301, "d10": 0.7288}, "d3", False),
+             "tie_d3_d10_goes_to_d3": ({"x1": 0.7200, "d3": 0.7301, "d10": 0.7301}, "d3", False),
+             "tie_x3_d3_is_ambiguous": ({"x1": 0.7200, "d3": 0.7301, "d10": 0.7100, "x3": 0.7301}, "d3", True)}
+    out = {}
+    for n, (vals, exp, amb) in cases.items():
+        got, a = choose_level(vals)
+        out[n] = {"values": vals, "expected": exp, "expected_ambiguous": amb, "chosen": got, "ambiguous": a,
+                  "ok": got == exp and a == amb}
+    out["pass"] = all(v["ok"] for v in out.values())
+    return out
+
+
+def level() -> dict:
+    import datetime as dt
+    import json
+    import math
+    import subprocess
+    before = known_hosts_md5()
+    if not before.startswith(KNOWN_HOSTS_MD5):
+        raise SystemExit(f"[w2 level] known_hosts の要約値が違う（{before[:12]}）。読まない")
+    keys = [f"{arm}:{BENGIO_TAG[lv]}" for arm in C.W2_ARMS for lv in BENGIO_TAG]
+    r = subprocess.run([*SSH, BENGIO_HOST, "python3", "-", BENGIO_W2, *keys], input=REMOTE, capture_output=True, text=True,
+                       timeout=120, check=True)
+    raw = json.loads(r.stdout)
+    after = known_hosts_md5()
+    if after != before:
+        raise SystemExit(f"[w2 level] 読む間に known_hosts が変わった（{before[:12]} → {after[:12]}）")
+    arms = {}
+    for arm in C.W2_ARMS:
+        levels = {}
+        for lv, tag in BENGIO_TAG.items():
+            x = raw[f"{arm}:{tag}"]
+            rec = {"dir": x["dir"], "exists": x["exists"], "exit_code": x.get("exit_code"), "log_4dp": x.get("log_4dp")}
+            res = x.get("result")
+            rec["finished"] = bool(res) and x.get("exit_code") == "0"
+            if rec["finished"]:
+                assert res["seed"] == 42 and res["epochs"] == 8 and math.isclose(float(res["lr"]), float(C.DET_LR_VALUE[lv]), rel_tol=1e-9), (arm, lv, res["lr"])  # ホストで表記が違いうる（x3 は 0.0003 と 0.00030000000000000003）
+                sel = SE.choose(res["per_epoch_eval"])
+                rec.update(lr=res["lr"], film_lr=res["film_lr"], epochs=res["epochs"], candidates=sel["candidates"],
+                           chosen_epoch=sel["epoch"], best=sel["mAP"], best_4dp=sel["mAP_rounded"])
+            levels[lv] = rec
+        a = {"levels": levels, "epochs": 8, "final": False}
+        main = list(C.DET_LR_MAIN)
+        if all(levels[lv]["finished"] for lv in main):
+            c0, amb0 = choose_level({lv: levels[lv]["best_4dp"] for lv in main})
+            a.update(main_choice=c0, main_choice_ambiguous=amb0, edge=c0 in C.DET_LR_OUTER)
+            if amb0:
+                a["status"] = "1 倍からの近さが同じ水準が同点（利用者に諮る）"
+            elif c0 not in C.DET_LR_OUTER:
+                a.update(chosen_level=c0, final=True, status="確定（端でない）")
+            else:
+                outer = C.DET_LR_OUTER[c0]
+                a["outer"] = outer
+                if levels[outer]["finished"]:
+                    c1, amb1 = choose_level({lv: levels[lv]["best_4dp"] for lv in [*main, outer]})
+                    a.update(choice_with_outer=c1, choice_with_outer_ambiguous=amb1)
+                    if amb1:
+                        a["status"] = "外側を足した四つの水準で、1 倍からの近さが同じ水準が同点（利用者に諮る）"
+                    else:
+                        a.update(chosen_level=c1, final=True, status="確定（外側を足して選び直した。足すのは一度だけ）")
+                else:
+                    a["status"] = f"端（{c0}）が採られた。外側の {outer} の seed 42（bengio）が終わるまで確定しない"
+        else:
+            a["status"] = "seed 42 の三つの水準が終わっていない: " + "、".join(lv for lv in main if not levels[lv]["finished"])
+        arms[arm] = a
+    out = {"task_id": C.TASK_ID, "written_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds"),
+           "rule": "契約の修正 4 の C。腕ごとに seed 42 の三つの水準（x1・d3・d10）のうち値が最も高い水準を採る。値は run ごとの "
+                   "select_epoch.choose の最良（学習前を含む、小数第四位の丸めで同点は早い候補）を小数第四位で比べ、同点は 1 倍に近い方。"
+                   "端（x1 か d10）が採られた腕は、外側（x3 か d30）を seed 42 で一度だけ足し、四つの水準で選び直す。"
+                   "終わった run（exit_code 0）の t1b_result.json だけを使い、train.log の値は参考",
+           "source": {"host": BENGIO_HOST, "base": BENGIO_W2, "known_hosts_md5_before": before[:12], "known_hosts_md5_after": after[:12],
+                      "ssh_options": SSH[1:]},
+           "controls": level_controls(), "arms": arms}
+    C.write_json(C.DEST / "w2_level.json", out)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("check", "table"))
+    ap.add_argument("cmd", choices=("check", "table", "level"))
     ap.add_argument("--waves", default=None)
     a = ap.parse_args()
     waves = sorted(int(w) for w in a.waves.split(",")) if a.waves else None
-    if a.cmd == "check":
+    if a.cmd == "level":
+        r = level()
+        for arm, v in r["arms"].items():
+            print(arm, v.get("chosen_level"), v["final"], v["status"],
+                  {lv: x.get("best_4dp") for lv, x in v["levels"].items() if x["exists"]})
+    elif a.cmd == "check":
         r = check(waves)
         print(r["summary"], {n: v.get("ok") for n, v in r["runs"].items()})
     else:

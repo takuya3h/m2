@@ -18,6 +18,10 @@ test の採点の前提（満たさなければ採点しない。完了判定 i�
    - w-from が empty: 入れ替えと予測の腕は、w の記録が HEAD に在り push 済みであること
 採点の記録には、使った選定の記録と w の記録の commit、採点の時刻（JST）、HEAD を書く（order_check.py が順序を確かめる）。
 
+P1 の W2（契約の修正 4。名前に _w2_dlr を含む run）: 主の run は水準の選定（w2_level.json、w2.py level）で確定した腕の、採った水準の
+run だけ（common.w2_primary_name）。w は空の腕から取る（--w-from empty でなければ採点しない）。選定の記録と w の記録は W2 のもの
+（--selection と --w-record で渡す）。正解の腕の信号は --gt-dir の gt_test.npz（学習と同じ置き場。run_arm.sh の DIA_GT_DIR）。
+
 予測は repo の外（<store>/test_preds）に置き、repo には集計だけを置く。
 """
 from __future__ import annotations
@@ -41,7 +45,7 @@ def now() -> str:
 
 
 def arm_of(run: str) -> str:
-    for a in C.ARMS:
+    for a in dict.fromkeys(C.ARMS + C.W2_ARMS):
         if f"_{a}_seed" in run:
             return a
     raise ValueError(run)
@@ -61,7 +65,13 @@ def guard_test(name: str, a) -> dict:
     selection = C.read_json(a.selection)
     if name not in selection["runs"]:
         raise SystemExit(f"[score] 選定の記録に {name} が無い")
-    primary = {C.primary_name(t, x, s, Path(a.dest)) for t in C.TYPES for x in C.ARMS for s in C.SEEDS}
+    w2 = "_w2_dlr" in name
+    if w2:
+        if a.w_from != "empty":
+            raise SystemExit("[score] W2 の w は空の腕から取る（--w-from empty）")
+        primary = {C.w2_primary_name(x, s, Path(a.dest)) for x in C.W2_ARMS for s in C.SEEDS} - {None}
+    else:
+        primary = {C.primary_name(t, x, s, Path(a.dest)) for t in C.TYPES for x in C.ARMS for s in C.SEEDS}
     if name not in primary:
         # 契約の修正（2026-12-09）: 延長で置き換わった 4 epoch の run と、並べ方の相方（_dup）の test は採点しない
         raise SystemExit(f"[score] {name} は主の run ではない（延長の判定 extend_decision.json）。test は採点しない")
@@ -152,7 +162,10 @@ def score_test(name: str, a, info: dict) -> dict:
         assert not unexpected, unexpected
         assert all(not k.startswith("phase") for k in missing), [k for k in missing if k.startswith("phase")]
         zero_ctx = rec["zero_ctx"]
-        sig_path = Path(a.sig_dir) / f"seed{rec['seed']}" / ("shuffle_test.npz" if arm_of(name) == "shuffle" else "pred_test.npz")
+        if arm_of(name) == "gt":
+            sig_path = Path(a.gt_dir) / "gt_test.npz"
+        else:
+            sig_path = Path(a.sig_dir) / f"seed{rec['seed']}" / ("shuffle_test.npz" if arm_of(name) == "shuffle" else "pred_test.npz")
         sig = t1b.load_signal_npz(sig_path)
         dim = next(iter(sig.values())).shape[0]
         info["signal_test"] = {"path": str(sig_path), "sha256": C.sha256(sig_path)}
@@ -184,6 +197,7 @@ def main():
     ap.add_argument("--store", default=str(C.STORE))
     ap.add_argument("--dest", default=str(C.DEST))
     ap.add_argument("--sig-dir", default=os.environ.get("DIA_SIG_DIR", str(C.STORE / "signals")))
+    ap.add_argument("--gt-dir", default=os.environ.get("DIA_GT_DIR", str(C.STORE / "signals/gt")))
     ap.add_argument("--det-ckpt", default=os.environ.get("DIA_DET_CKPT", str(C.DET_CKPT)))
     ap.add_argument("--det-sha256", default=C.DET_SHA256)
     ap.add_argument("--dim", type=int, default=8)

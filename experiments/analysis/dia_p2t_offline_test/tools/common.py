@@ -120,6 +120,16 @@ def primary_name(typ: str, arm: str, seed: int, dest: Path | None = None) -> str
     return run_name(typ, arm, seed)
 
 
+def w2_primary_name(arm: str, seed: int, dest: Path | None = None) -> str | None:
+    """P1 の W2 の主の run の名前（契約の修正 4 の C）。水準の選定（<dest>/w2_level.json、w2.py level）でその腕が確定していれば、
+    採った水準の run。確定していなければ None。"""
+    q = Path(dest or DEST) / "w2_level.json"
+    a = read_json(q)["arms"].get(arm) if q.exists() else None
+    if not (a and a["final"]):
+        return None
+    return run_name("P1", arm, seed, a["epochs"], trainable="w2", det_lr=a["chosen_level"])
+
+
 def git(*args, cwd=ROOT) -> str:
     return subprocess.run(["git", "--no-pager", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 

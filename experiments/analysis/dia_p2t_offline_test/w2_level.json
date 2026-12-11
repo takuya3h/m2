@@ -1,0 +1,416 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "written_at": "2026-12-11T09:27:51+09:00",
+ "rule": "契約の修正 4 の C。腕ごとに seed 42 の三つの水準（x1・d3・d10）のうち値が最も高い水準を採る。値は run ごとの select_epoch.choose の最良（学習前を含む、小数第四位の丸めで同点は早い候補）を小数第四位で比べ、同点は 1 倍に近い方。端（x1 か d10）が採られた腕は、外側（x3 か d30）を seed 42 で一度だけ足し、四つの水準で選び直す。終わった run（exit_code 0）の t1b_result.json だけを使い、train.log の値は参考",
+ "source": {
+  "host": "bengio",
+  "base": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2",
+  "known_hosts_md5_before": "ce3bd548745c",
+  "known_hosts_md5_after": "ce3bd548745c",
+  "ssh_options": [
+   "-o",
+   "BatchMode=yes",
+   "-o",
+   "StrictHostKeyChecking=yes",
+   "-o",
+   "UpdateHostKeys=no",
+   "-o",
+   "ConnectTimeout=15"
+  ]
+ },
+ "arms": {
+  "empty": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_empty_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273,
+      0.7263,
+      0.7214,
+      0.7149,
+      0.7212,
+      0.7167,
+      0.7177,
+      0.7214
+     ],
+     "finished": false
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_empty_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273,
+      0.727,
+      0.727,
+      0.7219,
+      0.7246,
+      0.7218
+     ],
+     "finished": false
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_empty_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273,
+      0.7269,
+      0.7289,
+      0.7241,
+      0.7259,
+      0.7233
+     ],
+     "finished": false
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_empty_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_empty_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    }
+   },
+   "epochs": 8,
+   "final": false,
+   "status": "seed 42 の三つの水準が終わっていない: x1、d3、d10"
+  },
+  "pred_noCF": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273,
+      0.7304,
+      0.725,
+      0.723,
+      0.7284,
+      0.7259,
+      0.7268,
+      0.7296
+     ],
+     "finished": false
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273,
+      0.7297,
+      0.7296,
+      0.7271,
+      0.7308,
+      0.7272
+     ],
+     "finished": false
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273
+     ],
+     "finished": false
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    }
+   },
+   "epochs": 8,
+   "final": false,
+   "status": "seed 42 の三つの水準が終わっていない: x1、d3、d10"
+  },
+  "shuffle": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7257,
+      0.7208,
+      0.7158,
+      0.7215,
+      0.7189,
+      0.7213,
+      0.7212,
+      0.7206
+     ],
+     "finished": true,
+     "lr": 0.0001,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7257307118778518
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7208122705953647
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7158064291829461
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7214588723020277
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7189181183308024
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7212783656725182
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7212046923606755
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7205852883839685
+      }
+     ],
+     "chosen_epoch": -1,
+     "best": 0.7273450248398429,
+     "best_4dp": 0.7273
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7257,
+      0.7261,
+      0.7217,
+      0.7227,
+      0.7194,
+      0.7207,
+      0.7224,
+      0.7221
+     ],
+     "finished": true,
+     "lr": 3.3333333333333335e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7257324645416801
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7261444442661129
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7216892767298627
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7227348384648357
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7193519663634922
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.720700724025357
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.722437026143532
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7221154779449818
+      }
+     ],
+     "chosen_epoch": -1,
+     "best": 0.7273450248398429,
+     "best_4dp": 0.7273
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7266,
+      0.7281,
+      0.7232,
+      0.7254,
+      0.7225,
+      0.7243,
+      0.7254,
+      0.723
+     ],
+     "finished": true,
+     "lr": 1e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.726559358672085
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7281230385144603
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.723206966157153
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7253620933230288
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.722548042074527
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7242684062749193
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.725446461983689
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7230272807373973
+      }
+     ],
+     "chosen_epoch": 1,
+     "best": 0.7281230385144603,
+     "best_4dp": 0.7281
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    }
+   },
+   "epochs": 8,
+   "final": false,
+   "main_choice": "d10",
+   "main_choice_ambiguous": false,
+   "edge": true,
+   "outer": "d30",
+   "status": "端（d10）が採られた。外側の d30 の seed 42（bengio）が終わるまで確定しない"
+  },
+  "gt": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_gt_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273,
+      0.7323,
+      0.7283,
+      0.7269,
+      0.7334,
+      0.7313,
+      0.7335,
+      0.7332
+     ],
+     "finished": false
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_gt_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273,
+      0.7328,
+      0.7324,
+      0.7305,
+      0.7338,
+      0.7319
+     ],
+     "finished": false
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_gt_seed42",
+     "exists": true,
+     "exit_code": null,
+     "log_4dp": [
+      0.7273
+     ],
+     "finished": false
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_gt_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_gt_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    }
+   },
+   "epochs": 8,
+   "final": false,
+   "status": "seed 42 の三つの水準が終わっていない: x1、d3、d10"
+  }
+ }
+}
