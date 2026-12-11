@@ -706,6 +706,30 @@
    "det_lr_value": "3.3333333333333333e-06",
    "wave": 13,
    "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 14,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 14,
+   "gpu": 1
   }
  ],
  "waves": [
@@ -878,6 +902,16 @@
    "runs": [
     "dia_P1_empty_seed123_ep8_w2_dlrd30"
    ]
+  },
+  {
+   "wave": 14,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30",
+    "dia_P1_gt_seed123_ep8_w2_dlrd30"
+   ]
   }
  ],
  "omitted": [],
@@ -945,6 +979,10 @@
    "13": {
     "per_gpu": 1,
     "note": "利用者の決定（2026-12-11 10:4x JST の先回りの提案の続き。提案で『空の腕も d10 と決まれば同じく回す』とした）: 空の腕は seed 42 の三つの水準が終わり d10（端）が採られた（14:02 JST、w2_level.json）。seed 42 の d30（bengio）を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ使わない（記録は残す）"
+   },
+   "14": {
+    "per_gpu": 1,
+    "note": "利用者の決定（2026-12-11 17:4x JST、『今すぐ回す』）: 予測と正解の腕も seed 42 の d10 が終わった x1・d3 の最良を超え（予測 0.7320 対 0.7308、正解 0.7355 対 0.7344。最良は下がらない）、端の d10 に確定した。seed 42 の d30（bengio）を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ使わない（記録は残す）"
    }
   }
  }
