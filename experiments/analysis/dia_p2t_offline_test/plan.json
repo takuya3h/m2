@@ -694,6 +694,18 @@
    "det_lr_value": "3.3333333333333333e-06",
    "wave": 12,
    "gpu": 0
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 13,
+   "gpu": 0
   }
  ],
  "waves": [
@@ -857,6 +869,15 @@
    "runs": [
     "dia_P1_shuffle_seed123_ep8_w2_dlrd30"
    ]
+  },
+  {
+   "wave": 13,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrd30"
+   ]
   }
  ],
  "omitted": [],
@@ -920,6 +941,10 @@
    "12": {
     "per_gpu": 1,
     "note": "利用者の決定（2026-12-11 10:4x JST、終わりを早める）: 入れ替えの腕は seed 42 で d10（端）が採られ、外側の d30 の seed 42（bengio）待ち（w2_level.json）。その結果を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ、この run は主にせず使わない（記録は残す）。seed 456 は先回りしない（修正 4 の C の「四つの腕をまとめて」）"
+   },
+   "13": {
+    "per_gpu": 1,
+    "note": "利用者の決定（2026-12-11 10:4x JST の先回りの提案の続き。提案で『空の腕も d10 と決まれば同じく回す』とした）: 空の腕は seed 42 の三つの水準が終わり d10（端）が採られた（14:02 JST、w2_level.json）。seed 42 の d30（bengio）を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ使わない（記録は残す）"
    }
   }
  }
