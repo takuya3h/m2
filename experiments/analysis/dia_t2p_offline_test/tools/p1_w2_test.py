@@ -9,7 +9,7 @@
     scorepath --gpu G --arms A 採点の経路の陽性対照（val だけで回し、学習中の val の予測と一致し、別の epoch とは一致しないこと）
     select                     選定の記録を書く（8 本。val の予測を採点し直して選定の値と照合する。andrew の seed 123 の記録を参考に写す）
     gt-test                    正解の腕の test の信号（$O/p1_w2/signals_gt/gt_test.npz）を作る（選定の記録が push 済みのときだけ）
-    score --gpu G --arms A,..  test を採点する（腕ごとに seed 42 と 456。検出器の仮想環境で p1_w2_score1.py を呼ぶ）
+    score --gpu G --arms A,.. [--seeds 42,456]  test を採点する（検出器の仮想環境で p1_w2_score1.py を呼ぶ）
     w --seed123-from andrew    w の記録を書く（空の腕の三つの seed の test。seed 123 は andrew の採点の記録を読む）
     table                      対の w2_table.md と同じ様式の val の表（p1_w2/w2_table.md・json）
     order                      順序の確かめ（p1_w2/order_check.json。順序を逆にした作り物で落ちることも示す）
@@ -356,8 +356,9 @@ def cmd_score(a):
     SCORES.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(a.gpu), "PATH": f"{D.ROOT}/.venv-relation-detr/bin:" + os.environ["PATH"],
            "VIRTUAL_ENV": f"{D.ROOT}/.venv-relation-detr", "DIA_DEST": str(W.DEST), "DIA_STORE": str(W.STORE)}
+    seeds = {int(x) for x in a.seeds.split(",")}
     for arm in arms:
-        for rec in [v for v in sel["runs"].values() if v["arm"] == arm]:
+        for rec in [v for v in sel["runs"].values() if v["arm"] == arm and v["seed"] in seeds]:
             name, out = rec["run"], SCORES / f"{rec['run']}.json"
             if out.exists() or (D.Path(rec["store"]) / "test_preds" / f"{name}.json.gz").exists():
                 print(f"[w2test] {name} は採点済み（run ごとに一度）。飛ばす", flush=True)
@@ -407,6 +408,7 @@ def main():
     s = sub.add_parser("score")
     s.add_argument("--gpu", type=int, required=True, choices=(0, 1))
     s.add_argument("--arms", required=True)
+    s.add_argument("--seeds", default="42,456")
     sub.add_parser("table")
     sub.add_parser("order")
     sp = sub.add_parser("scorepath")
