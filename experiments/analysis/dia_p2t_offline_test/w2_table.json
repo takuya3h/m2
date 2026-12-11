@@ -5,7 +5,8 @@
   9,
   10,
   11,
-  12
+  12,
+  13
  ],
  "plain_val": {
   "AP": 0.7273450248398429,
@@ -1585,9 +1586,9 @@
    "AP_from_preds": 0.7273450248398429,
    "d_target_init": 0.0,
    "d_control_init": 0.0,
-   "d_empty": null,
-   "d_target_empty": null,
-   "d_control_empty": null
+   "d_empty": 0.0,
+   "d_target_empty": 0.0,
+   "d_control_empty": 0.0
   },
   "dia_P1_shuffle_seed123_ep8_w2_dlrd30@8ep": {
    "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd30",
@@ -1633,6 +1634,110 @@
     {
      "epoch": 7,
      "mAP": 0.7255456518519848
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": -1,
+   "val": 0.7273450248398429,
+   "d_init": 0.0,
+   "trigger": null,
+   "target_AP": 0.7950748008550897,
+   "control_AP": 0.6726631817581498,
+   "AP_from_preds": 0.7273450248398429,
+   "d_target_init": 0.0,
+   "d_control_init": 0.0,
+   "d_empty": 0.0,
+   "d_target_empty": 0.0,
+   "d_control_empty": 0.0
+  },
+  "dia_P1_empty_seed123_ep8_w2_dlrd30@4ep": {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd30",
+   "arm": "empty",
+   "det_lr": "d30",
+   "seed": 123,
+   "epochs": 4,
+   "run_epochs": 8,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7263340284632814
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7263099822249288
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7249240646266001
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7258861167647825
+    }
+   ],
+   "init": 0.7273450248398429,
+   "epoch": -1,
+   "val": 0.7273450248398429,
+   "d_init": 0.0,
+   "trigger": false,
+   "target_AP": 0.7950748008550897,
+   "control_AP": 0.6726631817581498,
+   "AP_from_preds": 0.7273450248398429,
+   "d_target_init": 0.0,
+   "d_control_init": 0.0,
+   "d_empty": null,
+   "d_target_empty": null,
+   "d_control_empty": null
+  },
+  "dia_P1_empty_seed123_ep8_w2_dlrd30@8ep": {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd30",
+   "arm": "empty",
+   "det_lr": "d30",
+   "seed": 123,
+   "epochs": 8,
+   "run_epochs": 8,
+   "source": "t1b_result.json",
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7263340284632814
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7263099822249288
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7249240646266001
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7258861167647825
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7245389111624176
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7245101492528814
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7255113033471868
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.725521827924611
     }
    ],
    "init": 0.7273450248398429,
