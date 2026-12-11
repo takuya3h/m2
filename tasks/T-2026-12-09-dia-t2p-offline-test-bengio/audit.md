@@ -562,3 +562,12 @@ spec.yaml に足して make task-validate → OK。
   入れ替えの 1/30 倍（起動前）を 4 epoch から 8 epoch に直し、条件つきの束 c_l0.0333_e8 を外した（plan.json rev 9）。`outer` の既定の長さを 8 にした。
   外側の水準の run は修正 6 の止める対象でないので、見込み（planned_epochs）でも 8 epoch まで走るとみる。計画を書き換えてから push するまで、
   待ち行列は「push されていない」で起動しなかった（10:34 JST）
+- 10:42 JST: 待ち行列が、外側の 1/30 倍（8 epoch）を GPU0 の空きを待たずに GPU1（5 本目）に載せた。原因は見込みの GPU の合計の速さの式。
+  合計を走行中の run の速さの実測の和にしていたので、GPU0 の 1 倍の 3 本が終わった直後は、残る 2 本の速さ（5 本で分け合っていた時の 0.66 it/s）の和
+  1.33 it/s が GPU0 の合計に見えた（GPU0 に載せると 12/12 13:20 に終わる見込みになり、GPU1 を選んだ）。速さが測れていない起動直後の run は
+  RATE_REF を合計に足していた（GPU1 を速く見せた）。直した: 合計 = max(実測の和, 3 × RATE_REF)、速さが測れていない run は足さない。
+  直した式で、GPU1 のままなら seed 42 の束の終わりは 22:25、GPU0 に載せ直すと 21:33（GPU1 は 20:34）
+- 載せ直し: 起動のたびに MS-Deform-Attn の拡張を共有の場所（~/.cache/torch_extensions/py311_cu118/MultiScaleDeformableAttention、錠 lock）で
+  組み立て直している（build.ninja をプロセスごとに書くため）。組み立ての途中で止めると錠が残り、後の run が待ち続けるので、錠が無く組み立ての
+  プロセスが居ないことを確かめてから、その run のプロセスの組（pack が start_new_session で起こした組 1783158）だけに SIGTERM を送った。
+  run の出力先（起動直後で学習の step は無い）は消さずに $O/p1_w2/aborted/ へ移し、待ち行列を直したコードで起こし直した

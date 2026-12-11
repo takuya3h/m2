@@ -598,8 +598,10 @@ def forecast_packed(plan, worst=False, first=None):
         left = max(0, (n - 1 - e) * STEPS + (STEPS - st)) + max(0, n - done) * val_steps
         left += chain.pop((r["arm"], r["level"]), 0) if "condition" not in r else 0
         jobs.append({"g": g, "left": left, "start": 0.0, "grp": r["level"] if n < r["epochs"] else None})
-        agg[g] += rt if rt and rt > 0.2 else RATE_REF
-    agg = {g: (agg[g] if agg[g] > 0 else 3 * RATE_REF) for g in (0, 1)}
+        agg[g] += rt if rt and rt > 0.2 else 0.0   # 速さが測れていない run（起動直後・val の最中）は足さない（下限は下で入れる）
+    # 一枚の合計の速さは 3 本以上でほぼ一定（3 本で約 3.3〜3.6、5 本で約 3.4〜3.6 it/s）。run が終わって本数が減った直後は、残りの run の
+    # 実測（分け合っていた時の速さ）の和が合計を小さく見せるので、3 本分の目安（3 × RATE_REF）を下限にする
+    agg = {g: max(agg[g], 3 * RATE_REF) for g in (0, 1)}
     ids = [b["id"] for b in plan["batches"]] + active_conditionals(plan)
     pend = [r["epochs"] * (STEPS + val_steps) + (chain.pop((r["arm"], r["level"]), 0) if "condition" not in r else 0)
             for r in plan["runs"] if r["batch"] in ids and run_state(r) == "未着手"]
