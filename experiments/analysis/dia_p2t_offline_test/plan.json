@@ -682,6 +682,18 @@
    "det_lr_value": "1e-05",
    "wave": 11,
    "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 12,
+   "gpu": 0
   }
  ],
  "waves": [
@@ -836,6 +848,15 @@
     "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10",
     "dia_P1_gt_seed123_ep8_w2_dlrd10"
    ]
+  },
+  {
+   "wave": 12,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_shuffle_seed123_ep8_w2_dlrd30"
+   ]
   }
  ],
  "omitted": [],
@@ -895,6 +916,10 @@
    "11": {
     "per_gpu": 2,
     "note": "契約の修正 4 の C の引き金（2026-12-10 20:3x JST）: andrew の dia_P1_pred_noCF_seed123_w2_dlrd10 が epoch 3 で最良（train.log の val 0.7273・0.7276・0.7304・0.7296・0.7321）。d10 の全部の腕を 8 epoch にする。入れ替えの d10 は波 9 で 8 epoch。相方なし、GPU の空きに随時起こす（run_fill.py --any-gpu）"
+   },
+   "12": {
+    "per_gpu": 1,
+    "note": "利用者の決定（2026-12-11 10:4x JST、終わりを早める）: 入れ替えの腕は seed 42 で d10（端）が採られ、外側の d30 の seed 42（bengio）待ち（w2_level.json）。その結果を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ、この run は主にせず使わない（記録は残す）。seed 456 は先回りしない（修正 4 の C の「四つの腕をまとめて」）"
    }
   }
  }
