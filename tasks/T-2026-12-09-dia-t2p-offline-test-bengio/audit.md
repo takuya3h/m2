@@ -721,3 +721,11 @@ spec.yaml に足して make task-validate → OK。
   空・予測・正解は波 13・14。いずれも exit_code 0、選定の記録 selection_w2_ep8.json）。andrew の w2.py level も 02:26 に同じ水準
   （空 d10、予測・入れ替え・正解 d30）を確定している。seed 456 は andrew では回さない（andrew の audit、二重に回さないため）。
   確かめずに「要る」と伝えたのは、andrew の分岐を読まずに推した誤り
+- 03:0x JST、W2 の test の道具（seed 456 の学習の待ちのあいだ。test はまだ一枚も読んでいない）: 対の契約の採点の道具の新しい版
+  （andrew の分岐 33f115a8 の score.py・common.py・metrics.py。読むだけ）を p1_tools_w2/ に写した（要約値は p1_tools_w2/SOURCE.json。
+  古い写し p1_tools/ は変えない）。tools/p1_w2_test.py（選定の記録・正解の腕の test の信号・採点・w）と tools/p1_w2_score1.py（検出器の
+  仮想環境で score.score_test を呼ぶ）を足した。順序は対の score.py の guard_test と同じ意味（選定の記録が push 済み → run ごとに一度 →
+  空の腕が先、w の記録が push 済みになってから予測・入れ替え・正解の腕）。andrew の seed 123 の水準は andrew の w2_level.json から読み、
+  本契約の最後の選定と違えば止まる
+- 03:0x JST、採点の経路の陽性対照（val だけ）を GPU0・1 で回し始めた（seed 42 の選んだ 4 本。作業用の置き場 $O/p1_w2/scorepath_check で、
+  test の名前の場所に val の注釈と信号を置く。test の注釈・信号は読まない）。学習中の 2 本ずつと GPU を分け合うので、seed 456 の学習が数分遅れる
