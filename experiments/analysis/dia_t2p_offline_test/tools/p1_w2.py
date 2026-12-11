@@ -434,7 +434,8 @@ def cmd_queue(_):
 
 VAL_MIN = 7.0          # epoch の終わりの val の評価の分（見込み。三本同時のときの目安）
 RATE_REF = 1.1         # 三本同時の step の速さ（it/s。最初の波の GPU0 の実測）
-SAT_N = 2              # GPU の合計の速さが頭打ちになる本数（12-11 14:19 の実測: 二本で 1.6 it/s ずつ、合計 3.2。三本で 1.1 ずつ、合計 3.3）
+RATE_SOLO = 2.9        # 一枚に一本だけのときの速さ（12-11 18:44 の実測、GPU1 の gt@1/30）。一本の速さは min(合計 / 本数, RATE_SOLO)
+                       # （実測: 一本 2.9、二本で 1.6 ずつ、三本で 1.1 ずつ。合計は二本から 3.2〜3.3 で頭打ち）
 TEST_MIN = 150         # W2 の test の採点（三つの seed、四つの腕と塔単独。GPU 二枚で）の目安の分
 REPORT_MIN = 60        # 報告と完了の手順の目安の分
 
@@ -560,7 +561,7 @@ def _simulate(jobs, pend, agg, t, end, look, first=None):
             act = [jb for jb in jobs if jb["g"] == g and (jb["left"] > 0 or jb["grp"] is not None) and jb["start"] <= t]
             if not act:
                 continue
-            per = agg[g] / max(len(act), SAT_N)
+            per = min(agg[g] / len(act), RATE_SOLO)
             for jb in act:
                 jb["left"] -= per * 60
                 if jb["left"] <= 0 and jb["grp"] is None:
