@@ -729,3 +729,10 @@ spec.yaml に足して make task-validate → OK。
   本契約の最後の選定と違えば止まる
 - 03:0x JST、採点の経路の陽性対照（val だけ）を GPU0・1 で回し始めた（seed 42 の選んだ 4 本。作業用の置き場 $O/p1_w2/scorepath_check で、
   test の名前の場所に val の注釈と信号を置く。test の注釈・信号は読まない）。学習中の 2 本ずつと GPU を分け合うので、seed 456 の学習が数分遅れる
+- 03:2x JST、採点の経路の陽性対照（val だけ）: 4 本とも pass（p1_w2/scorepath_check_gpu0.json・gpu1.json）。score.score_test（写した対の道具）を
+  val で走らせた予測が学習中の val の予測と完全に一致（score・枠の差の最大 0、クラスの不一致 0）し、一つ前の epoch の予測とは一致しない。
+  空 seed 42（epoch 1、信号は零）、予測（epoch 6、pred）、入れ替え（epoch 1、shuffle）、正解（epoch 5、gt）。背景の命令の終了コード 1 は
+  最後の確かめの表示（zsh の tail -4 に二つのファイル）の誤りで、二つの検査はどちらも exit 0
+- 03:2x JST、対の契約と同じ様式の W2 の val の表（p1_w2/w2_table.md・json、p1_w2_test.py table。test は読まない）を seed 42 の完了した run で作った
+  （38 行、完了していない 4 本 = seed 456 は表に入れない。選んだ epoch と学習前の AP は記録と一致）。seed 456 が終われば作り直す。
+  CPU で 6 分（24 コア中およそ 8）。学習の速さは 1.53〜1.54 it/s（03:11 の監視）に少し下がった
