@@ -54,6 +54,10 @@ def inout(d, w):
     return "中" if abs(d) <= w else "外"
 
 
+def n(x):
+    return len(x) if isinstance(x, (list, dict)) else x
+
+
 def pair_json(rel):
     r = subprocess.run(["git", "-C", str(D.ROOT), "show", f"{PAIR}:{rel}"], capture_output=True, text=True)
     return json.loads(r.stdout) if r.returncode == 0 else None
@@ -285,11 +289,11 @@ LV_NAME = {"0.1": "1/10", "0.333": "1/3", "1": "1", "3": "3", "10": "10", "30": 
 
 
 def sec_p1_amend(out, vals):
-    """修正 1（学習の長さ）と修正 2（界面の学習率）の記録。"""
+    """修正 1（学習の長さ）と修正 2・4 の A（界面の学習率。探索は途中で打ち切り、1 倍の 8 epoch で確定）の記録。"""
     t4, t8, c4 = rj(P1_4 / "trigger_4ep.json"), rj(A / "p1_e8/trigger_8ep.json"), rj(A / "p1_e8/first4_vs_4ep.json")
-    sm, ck, pd = rj(P1 / "summary.json"), rj(P1 / "checks.json"), rj(P1 / "plan_diff_all.json")
-    out += ["### 学習の長さと界面の学習率（spec.yaml meta.amendments の修正 1・2、利用者の決定 2026-12-09）", "",
-            "修正を受け取った時点（12:28 JST と 17:09 JST）で、P1 の test は一本も採点していない。", ""]
+    sm, ck, pd = rj(P1 / "summary.json"), rj(P1 / "checks.json"), rj(A / "p1_e8/plan_diff_all.json")
+    out += ["### 学習の長さと界面の学習率（spec.yaml meta.amendments の修正 1・2・4 の A）", "",
+            "修正 1・2 を受け取った時点（12-09 12:28 JST と 17:09 JST）で、P1 の test は一本も採点していない。", ""]
     if t4:
         out.append(f"- 修正 1: 4 epoch で引き金に当たった run: {'、'.join(t4['fired']) or 'なし'}"
                    f" → 型として 8 epoch: {'はい' if t4['extend_type_to_8'] else 'いいえ'}")
@@ -302,40 +306,42 @@ def sec_p1_amend(out, vals):
                    + "。seed 456 は元の 4 epoch の run が無い")
     out.append("")
     if sm is None:
-        out += [f"{MISSING}（修正 2 の水準の選定の記録 p1_final/summary.json が無い）", ""]
+        out += [f"{MISSING}（W1 の最終の記録 p1_final/summary.json が無い）", ""]
         vals["p1_lr"] = None
         return
-    lv = sm["levels"]
-    tags = [t for t in LV_ORDER if any(t in v["values_seed42"] for v in lv.values())]
-    out += ["seed 42 の水準ごとの val の overall mAP（学習前と 8 つの epoch の終わりの最良。発散した水準は学習前の値）:", "",
-            "| 腕 | " + " | ".join(f"×{LV_NAME[t]}" for t in tags) + " | 最初に採った水準 | 足した外側 | 採った水準 | 印（外側を採った） |",
-            "|---|" + "---|" * (len(tags) + 4)]
-    for arm, v in lv.items():
-        cells = [f(v["values_seed42"].get(t)) + ("（発散）" if v["states_seed42"].get(t) == "発散" else "") for t in tags]
-        out.append(f"| {arm} | " + " | ".join(cells) + f" | ×{LV_NAME[v['chosen_first']]} | "
-                   + (f"×{LV_NAME[v['extra']]}" if v["extra"] else "なし") + f" | ×{LV_NAME[v['chosen']]} | {'印' if v['extra_chosen'] else ''} |")
-    out += ["", "run ごとの val の overall mAP（4 epoch、1 倍の 8 epoch、採った水準。epoch は採った水準の run で選んだもの）:", "",
-            "| 腕 | seed | 採った水準 | epoch | 4 epoch | 1 倍の 8 epoch | 採った水準 | 印（最良が最後の epoch） |", "|---|---|---|---|---|---|---|---|"]
+    ref = sm["lr_search_aborted_reference_seed42"]
+    tags = [t for t in LV_ORDER if any(t in v for v in ref.values())]
+    out += [f"修正 4 の A: {sm['lr_search_note']}。各水準の最良（学習前を含む）と状態。参考で、選定には使わない:", "",
+            "| 腕 | " + " | ".join(f"×{LV_NAME[t]}" for t in tags) + " |", "|---|" + "---|" * len(tags)]
+    for arm, lv in ref.items():
+        cells = []
+        for t in tags:
+            x = lv.get(t)
+            if x is None:
+                cells.append("—")
+                continue
+            b = (x.get("best_so_far") or {})
+            ep = x.get("epochs_completed")
+            if b.get("mAP") is None:
+                cells.append(f"—（{x['state']}）")
+                continue
+            cells.append(f"{f(b.get('mAP'))}（{x['state']}" + (f"、{ep} epoch" if ep is not None and not x["state"].startswith("完了") else "") + "）")
+        out.append(f"| {arm} | " + " | ".join(cells) + " |")
+    out += ["", "W1 は 1 倍の 8 epoch の run で確定した（修正 4 の A）。run ごとの val の overall mAP:", "",
+            "| 腕 | seed | 選んだ epoch | val | 最後の epoch の val | 4 epoch の val | 印（最良が最後の epoch） |", "|---|---|---|---|---|---|---|"]
     for run, v in sm["runs"].items():
-        out.append(f"| {v['arm']} | {v['seed']} | ×{LV_NAME[v['level']]} | {v['chosen_epoch']} | {f(v['val_4ep'])}"
-                   + ("※" if v["val_4ep_source"] != "4 epoch の run" else "") + f" | {f(v['val_1x_8ep'])} | {f(v['val_chosen_level'])} | "
-                   + ("印" if v["mark_best_at_last_epoch"] else "") + " |")
-    out += ["", "※ 4 epoch の run が無い（seed 456 は最初から 8 epoch）。1 倍の 8 epoch の run の学習前〜epoch 3 から選んだ値", ""]
+        out.append(f"| {v['arm']} | {v['seed']} | {v['chosen_epoch']} | {f(v['val_chosen'])} | {f(v['last_epoch_mAP'])} | {f(v['val_4ep'])}"
+                   + ("※" if v["val_4ep_source"] != "4 epoch の run" else "") + f" | {'印' if v['mark_best_at_last_epoch'] else ''} |")
+    out += ["", "※ 4 epoch の run が無い（seed 456 は最初から 8 epoch）。8 epoch の run の学習前〜epoch 3 から選んだ値", ""]
     if ck:
         out.append("- 検査（全ての採った run）: 学習率が計画の値と一致 {lr_all}、凍結部の要約値が前後で一致 {frozen_all}、"
-                   "学ぶ重みが界面（phase_iface.）だけ {iface_only_all}、学ぶ重みの名前が全 run で同じ {iface_keys_same_all}".format(**ck["ok"]))
+                   "学ぶ重みが界面（phase_iface.）だけ {iface_only_all}、学ぶ重みの名前が全 run で同じ {iface_keys_same_all}、"
+                   "全 run が 8 epoch {epochs_all_8}".format(**ck["ok"]))
     if pd:
-        out.append(f"- 計画と完了の差（4 epoch・1 倍の 8 epoch・水準の探索の全 run）: 計画 {pd['planned']} 本、終わった {pd['ended']} 本、"
-                   f"計画に無い run {len(pd['present_not_planned'])} 本、発散 {len(pd['diverged'])} 本 → 空: {pd['empty']}")
-    spec = sm.get("speculative", [])
-    if spec:
-        out.append("- 先回りの run（採られなかった水準のものは使わない）: " + "、".join(
-            f"×{LV_NAME[x['level']]} {x['run'].removeprefix('dia_P1_')}（{'使った' if x['used'] else '使わない'}）" for x in spec))
-    for run, v in sm.get("fills_vs_1x", {}).items():
-        out.append(f"- 埋めの run（1 倍の回し直し）{run.removeprefix('dia_P1_')}: 元の run と epoch ごとの val が完全に一致 {v['all_equal']}、"
-                   f"4 桁の丸めで一致 {v['all_equal_rounded4']}、差の絶対値の最大 {v['max_abs_diff']:.5f}")
+        out.append(f"- 計画と完了の差（4 epoch と 8 epoch の run）: 計画 {pd['planned']} 本、完了 {pd['completed']} 本、"
+                   f"計画にあって完了していない {n(pd['planned_not_completed'])} 本、完了したが計画に無い {n(pd['completed_not_planned'])} 本 → 空: {pd['empty']}")
     out.append("")
-    vals["p1_lr"] = {"levels": lv, "runs": sm["runs"], "checks_ok": (ck or {}).get("ok"), "plan_diff_empty": (pd or {}).get("empty")}
+    vals["p1_lr"] = {"aborted_reference_seed42": ref, "runs": sm["runs"], "checks_ok": (ck or {}).get("ok"), "plan_diff_empty": (pd or {}).get("empty")}
 
 
 def sec_p1(d, out, vals):
@@ -399,6 +405,153 @@ def sec_p1(d, out, vals):
                   "andrew_plain_test": None if pt is None else pt["metrics"]["AP"]}
 
 
+P1W2 = A / "p1_w2"
+W2_TAGS = ("1", "0.333", "0.1", "0.0333")
+W2_NAME = {"1": "x1", "0.333": "d3", "0.1": "d10", "0.0333": "d30"}
+W2_ARMS = ("empty", "pred_noCF", "shuffle", "gt")
+W2_SEEDS = (42, 123, 456)
+
+
+def w2_test(arm, seed, sel):
+    """W2 の test の採点の記録。seed 123 は andrew の分岐の記録（本契約の置き場に在ればそれ）。"""
+    if seed == 123:
+        a = (sel or {}).get("seed123_andrew", {})
+        name = f"dia_P1_{arm}_seed123_ep8_w2_dlr{a.get('levels_andrew_names', {}).get(arm, '')}"
+        return rj(P1W2 / f"scores/test/{name}.json") or pair_json(f"{PAIR_DEST}/scores/test/{name}.json"), name
+    name = f"dia_P1W2_{arm}_seed{seed}"
+    return rj(P1W2 / f"scores/test/{name}.json"), name
+
+
+def w2_val(arm, seed, sel):
+    if sel is None:
+        return None
+    if seed == 123:
+        r = sel["seed123_andrew"]["runs"].get(arm)
+        return None if r is None else r["mAP"]
+    r = sel["runs"].get(f"dia_P1W2_{arm}_seed{seed}")
+    return None if r is None else r["mAP"]
+
+
+def sec_p1_w2(out, vals):
+    out += ["## 7. P1 の W2（検出塔の末端の block まで学ぶ。契約の修正 4〜10）", ""]
+    plan, ck, sel = rj(P1W2 / "plan.json"), rj(P1W2 / "checks.json"), rj(P1W2 / "selection_final.json")
+    if plan is None or "selection_final_seed42" not in plan:
+        out += [f"{MISSING}（W2 の最後の選定の記録が無い）", ""]
+        vals["p1_w2"] = None
+        return
+    fin = plan["selection_final_seed42"]
+    out += ["### 水準の選定（seed 42、val の overall mAP。学習前と 8 つの epoch の終わりの最良。括弧は選んだ epoch）", "",
+            "水準は検出塔の側の学習率 1e-4 に掛ける倍率（x1 = 1 倍、d3 = 1/3、d10 = 1/10、d30 = 1/30。対の契約の名前）。"
+            "界面の学習率は 5e-4 で変えない。d30 は端の d10 が採られた腕に一度だけ足した外側。", "",
+            "| 腕 | " + " | ".join(W2_NAME[t] for t in W2_TAGS) + " | 最初に採った水準 | 採った水準 |", "|---|" + "---|" * (len(W2_TAGS) + 2)]
+    for arm in W2_ARMS:
+        v = fin[arm]
+        cells = []
+        for t in W2_TAGS:
+            x = v["values"].get(t)
+            cells.append(MISSING if x is None else f"{f(x['mAP'])}（{'学習前' if x['chosen_epoch'] == -1 else x['chosen_epoch']}）")
+        out.append(f"| {arm} | " + " | ".join(cells) + f" | {W2_NAME[v['first']]} | {W2_NAME[v['chosen']]} |")
+    trig = (ck or {}).get("level_trigger")
+    out += ["", "- 水準の引き金（修正 9、p1_w2.level_trigger。p1_w2/checks.json を書いた時点）: "
+            + ("、".join(f"{W2_NAME.get(k, k)} {v}" for k, v in trig.items()) if trig else MISSING),
+            "- 腕と水準ごと・epoch ごとの val の表は p1_w2/w2_table.md（対の契約の w2_table.md と同じ様式）", ""]
+    if sel is None:
+        out += [f"{MISSING}（三つの seed の選定の記録 p1_w2/selection_final.json が無い）", ""]
+        vals["p1_w2"] = {"levels": {a: fin[a]["chosen"] for a in W2_ARMS}}
+        return
+    out += ["### 三つの seed の選定（val。seed 42・456 は本契約、seed 123 は対の契約の selection_w2_ep8.json）", "",
+            "| 腕 | 水準 | seed 42 | seed 123 | seed 456 |", "|---|---|---|---|---|"]
+    for arm in W2_ARMS:
+        cells = []
+        for sd in W2_SEEDS:
+            if sd == 123:
+                r = sel["seed123_andrew"]["runs"].get(arm)
+            else:
+                r = sel["runs"].get(f"dia_P1W2_{arm}_seed{sd}")
+            cells.append(MISSING if r is None else f"{f(r['mAP'])}（epoch {r['epoch']}）")
+        out.append(f"| {arm} | {W2_NAME[sel['levels'][arm]]} | " + " | ".join(cells) + " |")
+    out.append("")
+    if ck:
+        rs = ck.get("runs", {})
+        out += ["### 確かめ（修正 4 の E）", "",
+                f"- run ごとの確かめ（{len(rs)} 本）: 学ぶ重みの集合が W2 の定義と一致 {all(v.get('trainable_equals_W2') for v in rs.values())}、"
+                f"一つ外の重みを足した集合とは一致しない {all(v.get('with_one_outside_weight_equals') is False for v in rs.values())}、"
+                f"凍結部の要約値が前後で一致 {all(v.get('frozen_digest_unchanged') for v in rs.values())}、"
+                f"検出塔の側の学習率が計画どおり {all(v.get('det_lr_ok') for v in rs.values())}、界面の学習率が計画どおり {all(v.get('film_lr_ok') for v in rs.values())}"
+                f" → 全 run {ck.get('all_runs_ok')}",
+                "- 正解の工程の信号が工程の正解と一致し、一フレームを書き換えた写しでは一致しない: "
+                + "、".join(f"{k} {v.get('matches_phase_gt')} / {v.get('one_frame_changed_copy_matches')}" for k, v in (ck.get("gt_signal") or {}).items()),
+                f"- 計画と完了の差: 計画にあって終わっていない {len(ck.get('plan_minus_done', []))} 本、計画に無い {len(ck.get('done_minus_plan', []))} 本 → 空 {ck.get('plan_diff_empty')}。"
+                f"W1 の学習率の探索で止めた run {len(ck.get('lr_search_stopped_listed', []))} 本と起動しなかった run {len(ck.get('lr_search_not_started_listed', []))} 本は一覧に在る", ""]
+    sp = [rj(P1W2 / f"scorepath_check_gpu{g}.json") for g in (0, 1)]
+    if all(sp):
+        out += ["- 採点の経路の陽性対照（score.score_test を val で走らせ、学習中の val の予測と比べる。test は読まない）: "
+                + "、".join(f"{k.removeprefix('dia_P1W2_')} 一致 {v['match']}・一つ前の epoch と一致 {v.get('control_other_epoch', {}).get('match')}"
+                           for x in sp for k, v in x["runs"].items()) + f" → pass {all(x['pass'] for x in sp)}", ""]
+    gtt = rj(P1W2 / "signals_gt_test.json")
+    if gtt:
+        out += [f"- 正解の腕の test の信号: 工程の正解と一致 {gtt['matches_phase_gt']}、一フレームを書き換えた写しは一致しない "
+                f"{not gtt['one_frame_changed_copy_matches']}（{gtt['frames']} フレーム）", ""]
+    keys = [("AP", "overall mAP"), ("target_AP", "signature class AP"), ("control_AP", "陰性対照群 AP")]
+    plain = rj(P1 / "scores/test/plain.json")
+    wr = rj(P1W2 / "w.json")
+    out += ["### test（三つの seed の選定の記録を push した後に採点）", "",
+            "| 腕 | seed | " + " | ".join(k[1] for k in keys) + " | 採点した記録 |", "|---|---|" + "---|" * (len(keys) + 1)]
+    if plain:
+        out.append("| 検出塔単独 | — | " + " | ".join(f(plain["metrics"][k]) for k, _ in keys) + " | p1_final/scores/test/plain.json |")
+    res = {}
+    for arm in W2_ARMS:
+        per = []
+        for sd in W2_SEEDS:
+            rec, name = w2_test(arm, sd, sel)
+            if rec is None:
+                out.append(f"| {arm} | {sd} | " + " | ".join(MISSING for _ in keys) + f" | {name}（無い） |")
+                per.append(None)
+                continue
+            per.append({k: rec["metrics"][k] for k, _ in keys})
+            out.append(f"| {arm} | {sd} | " + " | ".join(f(rec["metrics"][k]) for k, _ in keys) + f" | {name}"
+                       + ("（対の契約の記録）" if sd == 123 else "") + " |")
+        # 三つの seed が揃わなければ平均を出さない（欠けた seed を黙って落とした平均で差を読まない）
+        means = {k: ms([x[k] for x in per]) if None not in per else (None, None) for k, _ in keys}
+        out.append(f"| {arm} 平均 ± SD | | " + " | ".join(f"{f(means[k][0])} ± {f(means[k][1])}" for k, _ in keys) + " | |")
+        res[arm] = {"by_seed": per, "mean_sd": means}
+    w_t = (wr or {}).get("test", {}).get("w")
+    out += ["", f"w（空の腕の三つの seed の test の SD、p1_w2/w.json）: {f(w_t)}。差の絶対値が w 以下なら「中」、超えたら「外」。", "",
+            "| 差（overall mAP、seed の平均） | test | 読み | val |", "|---|---|---|---|"]
+
+    def mt(arm):
+        if arm == "plain":
+            return (plain or {}).get("metrics", {}).get("AP")
+        return res[arm]["mean_sd"]["AP"][0]
+
+    def mv(arm):
+        if arm == "plain":
+            return (rj(P1 / "scores/val/plain.json") or {}).get("metrics", {}).get("AP")
+        x = [w2_val(arm, sd, sel) for sd in W2_SEEDS]
+        return None if None in x else float(np.mean(x))
+    diffs = {}
+    for a, b in (("pred_noCF", "empty"), ("pred_noCF", "shuffle"), ("gt", "empty"), ("gt", "pred_noCF"), ("pred_noCF", "plain"), ("empty", "plain")):
+        dt_ = None if mt(a) is None or mt(b) is None else mt(a) - mt(b)
+        dv = None if mv(a) is None or mv(b) is None else mv(a) - mv(b)
+        diffs[f"{a}_minus_{b}"] = {"test": dt_, "val": dv}
+        out.append(f"| {a} − {'検出塔単独' if b == 'plain' else b} | {sgn(dt_)} | {inout(dt_, w_t)} | {sgn(dv)} |")
+    out.append("")
+    oc = rj(P1W2 / "order_check.json")
+    if oc:
+        out += [f"- 順序の確かめ（p1_w2/order_check.json）: 選定の記録の push の後に採点 {oc.get('i_ok')}、w の記録の push の後に予測・入れ替え・正解の腕 {oc.get('j_ok')}、"
+                f"run ごとに一度 {oc.get('each_once')}", ""]
+    vals["p1_w2"] = {"levels": {a: fin[a]["chosen"] for a in W2_ARMS}, "test": res, "w": wr, "diffs": diffs}
+
+
+def sec_probes(out):
+    out += ["## 8. 学習なしの見積もりと確かめ（契約の修正 3・11・12・13）", "",
+            "表と規則の結果は次に置いた（それぞれ出た時点で利用者に示した）。この文書には写さない。", ""]
+    for rel, what in (("probe/REPORT.md", "修正 3（P→T の学習なしの見積もり。S0〜S2 と上限の参照）"),
+                      ("probe2/REPORT.md", "修正 11（上乗せの情報・足し方・窓）、修正 12（枠ごとの付け直しの val）、修正 13（学習なしの形の test）")):
+        out.append(f"- {what}: {rel}" + ("" if (A / rel).exists() else f"（{MISSING}: 無い）"))
+    out.append("")
+
+
 def sec_predictions(d, out, vals):
     w_t = (d.w or {}).get("test", {}).get("w")
     w_v = (d.w or {}).get("val", {}).get("w")
@@ -421,7 +574,7 @@ def sec_predictions(d, out, vals):
              f"外の構成 {sum(abs(x) > w_t for x in tow) if p4 is not None else MISSING} / {len(tow)}"),
             ("5", "学習前が選ばれる構成が半分を超える（run の数で読む。12-08 は 51 本中 48 本）", p5,
              f"{mk['runs_init_chosen']} / {mk['runs']} 本（構成で三 seed とも: {mk['configs_all_seeds_init']} / {mk['configs']}）")]
-    out += ["## 7. 予測（5 節）の当たり外れ", "", "| # | 予測 | 当たり | 根拠 |", "|---|---|---|---|"]
+    out += ["## 9. 予測（5 節）の当たり外れ", "", "| # | 予測 | 当たり | 根拠 |", "|---|---|---|---|"]
     for n, txt, ok, why in rows:
         out.append(f"| {n} | {txt} | {MISSING if ok is None else ('当たり' if ok else '外れ')} | {why} |")
     out.append("")
@@ -430,12 +583,12 @@ def sec_predictions(d, out, vals):
 
 def sec_omitted(d, out):
     p1plan = rj(P1_4 / "plan.json")
-    out += ["## 8. 省いた組と未測定", "",
+    out += ["## 10. 省いた組と未測定", "",
             f"- 腕の計画の省いた組: {d.plan['omitted'] or 'なし'}（W1 の勾配が届かない空の腕 3 構成は SPEC 2.5 節の規則で 1 倍の一本だけ。残りの水準は省いた）",
             f"- P1: {', '.join(o['arm'] + '（' + o['reason'] + '）' for o in (p1plan or {}).get('omitted', [])) or 'なし'}"]
     miss = [d.name(c) for c in d.configs() if None in d.vals(c, "test")]
     out += [f"- test の採点が欠けた構成: {', '.join(miss) or 'なし'}", "",
-            "## 9. 注記", "",
+            "## 11. 注記", "",
             "- Fold A の test の三本（04、05、07）は、ほかの Fold の val に現れる（規約 folds の「val と test の重なり」）。"
             "val に一度も入らない動画は Fold A の test に無いので、その副次の集計は作れない",
             "- 副指標と工程の群の値は並べるだけで、判定に使わない。結果を見てから規則を足していない", ""]
@@ -457,6 +610,8 @@ def main():
     sec_w(d, out, vals)
     sec_marks(d, out, vals)
     sec_p1(d, out, vals)
+    sec_p1_w2(out, vals)
+    sec_probes(out)
     sec_predictions(d, out, vals)
     sec_omitted(d, out)
     (od / "REPORT.md").write_text("\n".join(out) + "\n")
