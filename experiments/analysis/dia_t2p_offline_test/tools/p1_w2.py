@@ -436,6 +436,7 @@ VAL_MIN = 7.0          # epoch の終わりの val の評価の分（見込み�
 RATE_REF = 1.1         # 三本同時の step の速さ（it/s。最初の波の GPU0 の実測）
 RATE_SOLO = 2.9        # 一枚に一本だけのときの速さ（12-11 18:44 の実測、GPU1 の gt@1/30）。一本の速さは min(合計 / 本数, RATE_SOLO)
                        # （実測: 一本 2.9、二本で 1.6 ずつ、三本で 1.1 ずつ。合計は二本から 3.2〜3.3 で頭打ち）
+RATE_PAIR = 1.6        # 一枚に二本のときの一本の速さ（12-11 19:19〜19:49 の実測 1.59〜1.7 it/s）
 TEST_MIN = 150         # W2 の test の採点（三つの seed、四つの腕と塔単独。GPU 二枚で）の目安の分
 REPORT_MIN = 60        # 報告と完了の手順の目安の分
 
@@ -642,7 +643,7 @@ def status_lines(plan):
     out.append("  見込み: 走行中の束の終わり " + "、".join(f"GPU{g} {hm(t)}" for g, t in first_free.items())
                + "。次の束 " + ("、".join(f"{b}→GPU{g} {hm(t)}" for b, (g, t) in ends.items()) or "なし"))
     out.append(f"  見込み: seed 42 の束の終わり {hm(end_all)}（引き金が当たって回し直しが全部要る場合 {hm(end_worst)}）")
-    b8 = dt.timedelta(minutes=8 * (STEPS / RATE_REF / 60 + VAL_MIN))
+    b8 = dt.timedelta(minutes=8 * (STEPS / RATE_PAIR / 60 + VAL_MIN))   # seed 456 の四本は二枚に二本ずつ
     b4 = dt.timedelta(minutes=4 * (STEPS / RATE_REF / 60 + VAL_MIN))
     tail = dt.timedelta(minutes=TEST_MIN + REPORT_MIN)
     # seed 456 は 8 epoch（三水準とも引き金が当たり、未起動の run は 8 epoch）。外側の水準は、計画に足した分は end_all・end_worst に入る。
@@ -1147,6 +1148,62 @@ def cmd_outer(a):
         print(arm, json.dumps(sel.get(arm, "未確定"), ensure_ascii=False)[:600])
 
 
+SEED_LAST = 456                           # 水準の選定の後に四つの腕をまとめて回す seed（plan の seed_split）
+
+
+def cmd_final(a):
+    """修正 4 の C の最後の選定（seed 42）。端を採って外側の run を足した腕は、外側の候補が確定したら、三水準と外側の値から同じ規則
+    （choose_level）で選ぶ（外側は一度だけ。外側が採られても、さらに外へは足さない）。端でない腕は最初の選定のまま。
+    四つの腕が全部確定したら、seed 456 の四つの腕を、腕ごとに採った水準・8 epoch で計画に足して rev を上げる（--dry-run なら書かない）。
+    push は人が行い、待ち行列（pack）は push の後に載せる。"""
+    plan = D.read_json(DEST / "plan.json")
+    sel = plan.get("selection_seed42", {})
+    fin = plan.setdefault("selection_final_seed42", {})
+    added = []
+    for arm in ARMS:
+        e = sel.get(arm)
+        if arm in fin or e is None:
+            continue
+        vals = dict(e["values"])
+        if e["edge"]:
+            otag = e["outer"]
+            rs = [r for r in plan["runs"] if r["arm"] == arm and r["seed"] == SEED and r["level"] == otag]
+            c = candidates(plan, rs[0]) if len(rs) == 1 else None
+            if c is None:
+                continue
+            j = L.E.judge(c)
+            vals[otag] = {"run": key(rs[0]), "chosen_epoch": j["chosen_epoch"], "mAP": j["chosen_mAP"], "n_candidates": len(c),
+                          "level_trigger": level_trigger(plan, otag)["status"]}
+        chosen = choose_level({t: v["mAP"] for t, v in vals.items()})
+        fin[arm] = {"values": vals, "first": e["first"], "chosen": chosen, "outer_chosen": bool(e["edge"]) and chosen == e["outer"],
+                    "decided_at": now(), "git_head": D.git_head(),
+                    "rule": "端の腕は三水準と外側の値の最高を採る（choose_level。小数第四位までの丸め、同点は 1 倍に近い方）。外側は一度だけ"}
+        added.append(arm)
+    done = all(x in fin for x in ARMS)
+    have456 = any(r["seed"] == SEED_LAST for r in plan["runs"])
+    if done and not have456:
+        for arm in ARMS:
+            tag = fin[arm]["chosen"]
+            mult = ALL_MULT[tag]
+            bid = f"s{SEED_LAST}_{arm}"
+            plan["runs"].append({"run": run_name(arm, SEED_LAST), "arm": arm, "seed": SEED_LAST, "level": tag, "mult": mult,
+                                 "det_lr": DET_LR * mult, "film_lr": FILM_LR, "epochs": 8, "store": str(store_of(tag, 8)),
+                                 "batch": bid, "wave": 6})
+            plan["batches"].append({"id": bid, "wave": 6, "members": [key(plan["runs"][-1])]})
+    if added or (done and not have456):
+        revs = plan["revisions"]
+        revs.append({"rev": max(x["rev"] for x in revs) + 1, "at": now(),
+                     "note": "修正 4 の C の最後の選定（seed 42）: " + "、".join(f"{x} は {fin[x]['chosen']}" for x in added)
+                             + ("。四つの腕が確定したので seed 456 の四つの腕を採った水準・8 epoch で足した" if done and not have456 else "")})
+        if a.dry_run:
+            print("[dry-run] 書かない")
+        else:
+            D.write_json(DEST / "plan.json", plan)
+    for arm in ARMS:
+        print(arm, json.dumps(fin.get(arm, "未確定"), ensure_ascii=False)[:700])
+    print("seed 456 を計画に足した" if done and not have456 else ("seed 456 は計画に在る" if have456 else "seed 456 は未定（確定していない腕がある）"))
+
+
 def find_pid(r):
     """run r の学習のプロセス（train_t1b.py）の pid。引数の --run-name・--lr・--epochs・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で
     一つに定まるときだけ返す（名前の部分一致では止めない）。"""
@@ -1313,6 +1370,8 @@ def main():
     sub.add_parser("pack")
     ou = sub.add_parser("outer")
     ou.add_argument("--epochs", type=int, choices=(4, 8), default=8)   # 修正 10: 外側の水準の run は最初から 8 epoch
+    fi = sub.add_parser("final")
+    fi.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("smoke")
     s.add_argument("--gpu", type=int, default=0)
     t = sub.add_parser("table")
@@ -1321,7 +1380,7 @@ def main():
     c.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     {"stopped": cmd_stopped, "signals": cmd_signals, "plan": cmd_plan, "run": cmd_run, "queue": cmd_queue, "monitor": cmd_monitor,
-     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "plan8": cmd_plan8, "plan9": cmd_plan9, "pack": cmd_pack, "outer": cmd_outer, "stopper": cmd_stopper,
+     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "plan8": cmd_plan8, "plan9": cmd_plan9, "pack": cmd_pack, "outer": cmd_outer, "final": cmd_final, "stopper": cmd_stopper,
      "proxy": cmd_proxy}[a.cmd](a)
 
 
