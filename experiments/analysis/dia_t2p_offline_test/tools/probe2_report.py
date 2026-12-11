@@ -150,9 +150,78 @@ def sec_box(x):
     return L + [""]
 
 
+def sec_p12(x):
+    r, b = x["rows"], x["before"]
+    mt = {"replace": "(i) 置き換え", "logit0.25": "(ii) logit w 0.25", "logit0.5": "(ii) logit w 0.5", "logit1.0": "(ii) logit w 1"}
+    an = {"det": "なし（特徴だけ）", "1a": "工程の確率（予測 seed 42）", "1b": "時間ヘッドの中間 seed 42", "1e": "入れ替えの対照", "gtph": "正解の工程"}
+    m = x["checks"]["mapping"]
+    cb = x["confusions_before"]["total"]
+    L = ["## 5. 修正 12: 枠ごとの当てはめで検出の点数を付け直す", "",
+         "tools/probe2_rescore.py が書いた p12.json から書いた。決めたこと（測る前）:", ""]
+    L += ["> " + ln for ln in x["decisions"].splitlines()]
+    L += ["", f"付け直す対象: 予測 {m['preds']} 件のうち {m['targets']} 件（{m['target_frac']:.3f}、一枚あたり {m['targets_per_image_mean']:.1f} 件）。"
+          f"枠 {m['queries_total']} 個のすべてに予測が在った（{m['queries_with_preds']} 個）。点数とその枠のクラスの確率の差の最大 {m['max_abs_score_diff']:.1e}、"
+          f"二番目に近い枠との距離の最小 {m['second_nearest_min']:.1e}（閾値 1e-4）",
+          "", "### 5.1 先に通す基準", "",
+          "| 確かめ | 値 | 通った |", "|---|---|---|",
+          f"| 付け直しの道で点数を変えずに通す（確率の尺度） | {x['checks']['pass_none_reproduces']['AP']:.7f} | {x['checks']['pass_none_reproduces']['ok']} |",
+          f"| 同じく logit の尺度（(ii) の道、補正 0） | {x['checks']['pass_logit_reproduces']['AP']:.7f} | {x['checks']['pass_logit_reproduces']['ok']} |",
+          "| 当てはめ直した枠の平均適合率が修正 11 の box.json と一致（8 本） | " + "、".join(f"{k} {v}" for k, v in x["checks"]["refit_reproduces_box_json"]["by_model"].items())
+          + f" | {x['checks']['refit_reproduces_box_json']['ok']} |", "",
+          "対象の枠に正解のクラスを与えた場合（この枠の集合での上限）と、記録の上限", "",
+          "| | overall | 差 | signature の差 | 陰性対照の差 | 取り違え（直す前 " + str(cb) + "） |", "|---|---|---|---|---|---|"]
+    for k, nm in (("oracle_A", "上限 A（背景の枠も下げる）"), ("oracle_B", "上限 B（正解の枠に重なる枠だけ直す）")):
+        v = r[k]
+        L.append(f"| {nm} | {v['AP']:.4f} | {v['delta']['AP']:+.4f} | {v['delta']['target_AP']:+.4f} | {v['delta']['control_AP']:+.4f} | {v['confusions']['total']} |")
+    ru = x["record_upper"]
+    L += [f"| 記録: 取り違えを直す上限 | — | +{ru['value']:.4f} | — | — | — |", "",
+          f"記録の出所: {ru['source']}。記録の定義: {ru['definition']}。", "",
+          "### 5.2 付け直した val の値", "",
+          f"直す前: overall {b['AP']:.4f}、signature {b['target_AP']:.4f}、陰性対照群 {b['control_AP']:.4f}、取り違え {cb} 件。差は直した後 − 直す前。", "",
+          "| 検出塔の特徴 | 足したもの | 付け直し方 | overall | 差 | signature の差 | 陰性対照の差 | 取り違え |", "|---|---|---|---|---|---|---|---|"]
+    for dv in (19, 275):
+        for a in ("det", "1a", "1b", "1e", "gtph"):
+            for mm in ("replace", "logit0.25", "logit0.5", "logit1.0"):
+                v = r[f"{dv}|{a}|{mm}"]
+                L.append(f"| {dv} | {an[a]} | {mt[mm]} | {v['AP']:.4f} | {v['delta']['AP']:+.4f} | {v['delta']['target_AP']:+.4f} | "
+                         f"{v['delta']['control_AP']:+.4f} | {v['confusions']['total']} |")
+    L += ["", "当てはめ（16 クラス、修正 11 と同じ）", "", "| 検出塔の特徴 | 足したもの | C | 枠の平均適合率 |", "|---|---|---|---|"]
+    for k, v in x["fits"].items():
+        dv, a = k.split("|")
+        L.append(f"| {dv} | {an[a]} | {v['C']}{'（端）' if v['C_at_grid_edge'] else ''} | {v['box_mean_AP']:.4f} |")
+    ru = x["rule"]
+    L += ["", "### 5.3 規則の結果", "", f"- 規則（枠ごとの付け直しで mAP が上がる）: {ru['rule']}",
+          f"- 結果: **{'上がる' if ru['met'] else '上がらない'}**"]
+    best = max(ru["pairs"], key=lambda t: t["AP"])
+    L.append(f"- 工程の確率・時間ヘッドの腕の最高（val で選んだ値）: {best['det_dims']}・{best['arm']}・{mt[best['method']]} の {best['AP']:.4f}"
+             f"（直す前との差 {best['minus_before']:+.4f}、特徴だけ {best['AP_det_only']:.4f}、入れ替え {best['AP_shuffle']:.4f}）")
+    met = [p for p in ru["pairs"] if p["meets"]]
+    if met:
+        L.append("- 当たった組: " + "、".join(f"{p['det_dims']}・{p['arm']}・{mt[p['method']]}（{p['minus_before']:+.4f}）" for p in met))
+    c11 = x["compare_amendment11_p23_best"]
+    vb = x["val_selected_best"]
+    L += [f"- 修正 11 の確かめ 2・3 の最高: 予測の工程 {c11['pred']['key']} {c11['pred']['delta']:+.4f}（利用者の挙げた +0.0050）、"
+          f"正解の工程 {c11['gt']['key']} {c11['gt']['delta']:+.4f}。"
+          f"修正 12 の予測の腕の最高 {vb['pred_arms']['delta']:+.4f} は予測の工程の最高を{'上回る' if vb['pred_arms']['delta'] > c11['pred']['delta'] else '上回らない'}",
+          f"- val で選んだ最良（選んだ値）: 全体 {vb['all']['key']} {vb['all']['AP']:.4f}（{vb['all']['delta']:+.4f}）、"
+          f"予測の腕 {vb['pred_arms']['key']} {vb['pred_arms']['AP']:.4f}（{vb['pred_arms']['delta']:+.4f}）",
+          f"- フレームの集合 → {x['checks']['frames']['ok']}。test のファイルを開いていない → {x['checks']['no_test_files_opened']['ok']}。"
+          f"GPU を使っていない → {x['checks']['no_gpu']['ok']}", ""]
+    L += ["クラス別の AP の差（工程の確率・時間ヘッド・正解の工程、(i) 置き換え と (ii) logit w 0.5）", "",
+          "| クラス | 直す前 | " + " | ".join(f"{dv}・{a}・{mt[mm]}" for dv in (19, 275) for a in ("1a", "1b", "gtph") for mm in ("replace", "logit0.5")) + " |",
+          "|---|---|" + "---|" * 12]
+    for cl, v0 in x["before_per_class"].items():
+        if v0 != v0:
+            continue
+        L.append(f"| {cl} | {v0:.4f} | " + " | ".join(f"{r[f'{dv}|{a}|{mm}']['delta']['per_class_ap'].get(cl, float('nan')):+.4f}"
+                                                     for dv in (19, 275) for a in ("1a", "1b", "gtph") for mm in ("replace", "logit0.5")) + " |")
+    L += ["", "取り違えの組（直す前の上位）: " + "、".join(f"{k} {v}" for k, v in list(x["confusions_before"]["pairs"].items())[:8]), ""]
+    return L
+
+
 def cmd_report(_):
-    b, p23, p1, box = (_load(n) for n in ("base", "p23", "p1", "box"))
-    L = ["# 修正 11 の学習なしの確かめ（probe2）", "",
+    b, p23, p1, box, p12 = (_load(n) for n in ("base", "p23", "p1", "box", "p12"))
+    L = ["# 修正 11・12 の学習なしの確かめ（probe2）", "",
          "契約 T-2026-12-09-dia-t2p-offline-test-bengio、spec.yaml meta.amendments 2026-12-11 の修正 11。"
          "tools/probe2.py が書いた json から tools/probe2_report.py が書いた（手で写していない）。"
          "塔も interface も学習していない。GPU を使っていない。Fold A の train と val だけを使い、test は開いていない。"
@@ -164,5 +233,7 @@ def cmd_report(_):
             L += fn(x)
         elif fn is not sec_box:
             L += [f"（{fn.__name__[4:]} はまだ出ていない）", ""]
+    if p12:
+        L += sec_p12(p12)
     (OUT / "REPORT.md").write_text("\n".join(L) + "\n")
     print("書いた", OUT / "REPORT.md")

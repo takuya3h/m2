@@ -131,6 +131,8 @@ def _job(mode, arr):
             new = s * arr[row, cat]
         elif mode == "rev":
             new = s[::-1]
+        elif mode == "vec":
+            new = arr
         else:
             raise ValueError(mode)
         out = [{**r, "score": float(v)} for r, v in zip(res, new)]
