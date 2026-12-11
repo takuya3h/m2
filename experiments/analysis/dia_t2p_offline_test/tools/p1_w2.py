@@ -25,6 +25,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -322,6 +323,7 @@ def pending_batches(plan, launched) -> list[str]:
 
 
 MAX_PER_GPU = 5          # 修正 9: 一枚の GPU に同時に載せる学習の run の上限（1 本約 8 GB、A6000 48 GB）
+WAIT_MARGIN_MIN = 10     # 待つ方がこの分より早く終わるときだけ待つ（見込みの揺れで載せたり待ったりを繰り返さないため）
 MIN_FREE_MB = 10000      # 修正 9: 載せる前に要る空きメモリ
 
 
@@ -354,7 +356,7 @@ def cmd_pack(_):
     """修正 9 の待ち行列。計画を毎回読み直し、push 済みのときだけ、未着手の run（計画の束と、引き金が当たった条件つきの束）を一本ずつ、
     本契約の学習の run が MAX_PER_GPU 本未満で、ほかのプロセスが居らず、空きメモリが MIN_FREE_MB 以上の GPU に載せる。止まらずに待つ。"""
     LOGS.mkdir(parents=True, exist_ok=True)
-    launched, said = {}, None
+    launched, said, waited = {}, None, None
     while True:
         plan = D.read_json(DEST / "plan.json")
         if not plan_pushed():
@@ -378,6 +380,16 @@ def cmd_pack(_):
                     g = min(ok, key=lambda x: (forecast_packed(plan, first=x)[1], cnt[x]))
                 else:
                     g = ok[0]
+                    o = 1 - g
+                    if cnt[o] is not None:   # 一枚だけ載せられるときは、もう一枚が空くのを待って載せる方が早く終わるなら待つ
+                        e_now, e_wait = forecast_packed(plan, first=g)[1], forecast_packed(plan, first=o)[1]
+                        if e_wait + dt.timedelta(minutes=WAIT_MARGIN_MIN) < e_now:
+                            if waited != (key(pend[0]), o):
+                                print(f"[p1_w2 pack] {now()} {key(pend[0])} は GPU{o} が空くのを待つ（いま GPU{g} に載せると終わりの見込み "
+                                      f"{hm(e_now)}、待つと {hm(e_wait)}）", flush=True)
+                                waited = (key(pend[0]), o)
+                            time.sleep(60)
+                            continue
                 r = pend[0]
                 log = open(LOGS / f"pack_{r['batch']}_{r['arm']}.log", "a")
                 pr = subprocess.Popen([sys.executable, str(D.Path(__file__).resolve()), "run", "--batch", r["batch"], "--gpu", str(g), "--only", r["arm"]],
@@ -525,7 +537,9 @@ def _simulate(jobs, pend, agg, t, end, look, first=None):
             free = [g for g in (0, 1) if cnt[g] < MAX_PER_GPU]
             if not free:
                 break
-            if first is not None and first in free:
+            if first is not None:
+                if first not in free:
+                    break   # first の GPU が空くまで待つ（pack が、いま載せるか待つかを比べるため）
                 g, first = first, None
             elif len(free) > 1 and look:
                 def try_g(x):
@@ -559,11 +573,19 @@ def forecast_packed(plan, worst=False, first=None):
     合計の速さは、その GPU で走行中の run の速さの実測の和（実測が無い run は RATE_REF）。一本の速さは 合計/本数 で、
     3 本未満になっても 合計/3 を超えないとみる（少ない本数の速さは測っていないので控えめにする）。val は 1 epoch あたり
     VAL_MIN 分を、その時の一本の速さの step に直して足す。未着手の run（計画の束と、引き金が当たった条件つきの束。
-    worst なら未定の条件つきの束も）は、本数が MAX_PER_GPU 未満になった GPU に START_MIN 分後から載せる。二枚とも空いていれば、
+    worst なら未定の条件つきの束も。引き金は同じ腕の条件つきでない run が終わるまで決まらないので、その run に続けて同じ枠で回すとみる）は、
+    本数が MAX_PER_GPU 未満になった GPU に START_MIN 分後から載せる。二枚とも空いていれば、
     それぞれへ載せた先を計算して早く終わる方へ載せる。4 epoch で止める予定の run は、止める見張りと同じく、
     同じ水準の run が全部 4 epoch を終えるまで走り続ける（GPU を分け合う）とみる。first は最初の一本の GPU を決める（pack が使う）。"""
     t0 = dt.datetime.now(JST)
     val_steps = VAL_MIN * 60 * RATE_REF
+    chain = {}
+    if worst:
+        for b in plan.get("conditional_batches", []):
+            if level_trigger(plan, b["level"])["status"] == "未定":
+                for r in plan["runs"]:
+                    if r["batch"] == b["id"] and run_state(r) == "未着手":
+                        chain[(r["arm"], r["level"])] = r["epochs"] * (STEPS + val_steps) + START_MIN * 60 * RATE_REF
     jobs, agg = [], {0: 0.0, 1: 0.0}
     for r in plan["runs"]:
         if run_state(r) != "走行中":
@@ -574,13 +596,14 @@ def forecast_packed(plan, worst=False, first=None):
         e, st, rt, done = progress(r)
         n = planned_epochs(plan, r, worst)
         left = max(0, (n - 1 - e) * STEPS + (STEPS - st)) + max(0, n - done) * val_steps
+        left += chain.pop((r["arm"], r["level"]), 0) if "condition" not in r else 0
         jobs.append({"g": g, "left": left, "start": 0.0, "grp": r["level"] if n < r["epochs"] else None})
         agg[g] += rt if rt and rt > 0.2 else RATE_REF
     agg = {g: (agg[g] if agg[g] > 0 else 3 * RATE_REF) for g in (0, 1)}
     ids = [b["id"] for b in plan["batches"]] + active_conditionals(plan)
-    if worst:
-        ids += [b["id"] for b in plan.get("conditional_batches", []) if level_trigger(plan, b["level"])["status"] == "未定"]
-    pend = [r["epochs"] * (STEPS + val_steps) for r in plan["runs"] if r["batch"] in ids and run_state(r) == "未着手"]
+    pend = [r["epochs"] * (STEPS + val_steps) + (chain.pop((r["arm"], r["level"]), 0) if "condition" not in r else 0)
+            for r in plan["runs"] if r["batch"] in ids and run_state(r) == "未着手"]
+    pend += list(chain.values())   # 続ける先の run が見つからなかった分は、ほかの未着手と同じく空いた枠に載せる
     end = _simulate(jobs, pend, agg, 0.0, {0: 0.0, 1: 0.0}, True, first)
     ends = {g: t0 + dt.timedelta(minutes=end[g]) for g in (0, 1)}
     return ends, max(ends.values())
@@ -597,10 +620,12 @@ def status_lines(plan):
         if st == "走行中":
             e, s_, rate, _ = progress(r)
             out.append(f"  GPU{gpu_of(r)} {key(r)} ep{e + 1}/{r['epochs']} {s_}/{STEPS} {rate}it/s")
-    trig = {t: level_trigger(plan, t)["status"] + ("・修正 7 で 8 epoch" if forced8(plan, t) else "") for t in LEVELS}
+    tags = list(LEVELS) + sorted({r["level"] for r in plan["runs"]} - set(LEVELS))   # 外側の水準を足した後はそれも
+    trig = {t: level_trigger(plan, t)["status"] + ("・修正 7 で 8 epoch" if forced8(plan, t) else "") for t in tags}
     if "arrangement" in plan.get("packing", {}):
-        ends_g, end_all = forecast_packed(plan)
-        _, end_worst = forecast_packed(plan, worst=True)
+        # 待ち行列（pack）は、次の一本を載せる GPU を、いま載せるか待つかも含めて見込みの早い方にする。表示も同じに選ぶ
+        ends_g, end_all = min((forecast_packed(plan, first=f) for f in (0, 1)), key=lambda x: x[1])
+        _, end_worst = min((forecast_packed(plan, worst=True, first=f) for f in (0, 1)), key=lambda x: x[1])
         first_free, ends = ends_g, {}
     else:
         first_free, ends, end_all = forecast(plan)
@@ -616,8 +641,13 @@ def status_lines(plan):
     b8 = dt.timedelta(minutes=8 * (STEPS / RATE_REF / 60 + VAL_MIN))
     b4 = dt.timedelta(minutes=4 * (STEPS / RATE_REF / 60 + VAL_MIN))
     tail = dt.timedelta(minutes=TEST_MIN + REPORT_MIN)
-    out.append(f"  見込み: 全体（外側の水準・seed 456・W2 の test・報告まで。andrew の seed 123 が間に合う前提）{hm(end_all + b4 + tail)}"
-               f" 〜 {hm(end_worst + b8 + b8 + tail)}")
+    # seed 456 は 8 epoch（三水準とも引き金が当たり、未起動の run は 8 epoch）。外側の水準は、計画に足した分は end_all・end_worst に入る。
+    # まだ選定していない腕が端を採れば、seed 42 の束の後に外側を足す（4 epoch で回して当たれば 8 epoch で回し直す、が最悪）
+    und = [x for x in ARMS if x not in plan.get("selection_seed42", {})]
+    oe = max([v.get("outer_epochs", 4) for v in plan.get("selection_seed42", {}).values()] or [4])
+    late = (b8 if oe == 8 else b4 + b8) if und else dt.timedelta(0)
+    out.append(f"  見込み: 全体（外側の水準・seed 456・W2 の test・報告まで。andrew の seed 123 が間に合う前提）{hm(end_all + b8 + tail)}"
+               f" 〜 {hm(max(end_worst, end_all + late) + b8 + tail)}")
     sc = D.ANALYSIS / "p1_final/scores/test"
     left = 6 - len([x for x in sc.glob("dia_P1_*.json") if "_empty_" not in x.name]) if sc.exists() else 6
     if left > 0 and subprocess.run(["pgrep", "-f", "p1_score.py stage2"], capture_output=True).returncode == 0:
@@ -1038,6 +1068,81 @@ def cmd_plan9(_):
     print("wrote", DEST / "plan.json", "rev", max(x["rev"] for x in revs))
 
 
+ALL_MULT = {**LEVELS, **dict(OUTER.values())}   # 外側の水準も含めた倍率（同点規則に使う）
+
+
+def level_run(plan, arm, tag):
+    """腕 arm（seed 42）の水準 tag で選び方に使う run。引き金が当たった水準は 8 epoch の run、外れた水準は条件つきでない run
+    （候補は candidates が決める）。引き金が未定か、run が一つに定まらなければ None。"""
+    st = level_trigger(plan, tag)["status"]
+    rs = [r for r in plan["runs"] if r["arm"] == arm and r["seed"] == SEED and r["level"] == tag]
+    if st == "当たり" or forced8(plan, tag):
+        rs = [r for r in rs if r["epochs"] == 8]
+    elif st == "外れ":
+        rs = [r for r in rs if "condition" not in r]
+    else:
+        return None
+    return rs[0] if len(rs) == 1 else None
+
+
+def choose_level(vals: dict) -> str:
+    """{水準: val} → 採る水準。小数第四位までの丸めで最大、同点は 1 倍に近い方（|log 倍率| が小さい方、さらに同点は小さい倍率）。"""
+    top = max(round(v, 4) for v in vals.values())
+    return sorted((t for t, v in vals.items() if round(v, 4) == top), key=lambda t: (abs(math.log(ALL_MULT[t])), ALL_MULT[t]))[0]
+
+
+def cmd_outer(a):
+    """修正 4 の C: 三水準の候補が確定した腕ごとに seed 42 の水準を選び（plan の selection_seed42 に写しを置く）、端なら外側の水準の
+    run（seed 42、一度だけ）を計画に足して rev を上げる。外側の run の長さは --epochs（4 なら修正 4 の C の素の規則: 4 epoch で回し、
+    引き金が当たれば条件つきの束で最初から 8 epoch で回し直す）。push は人が行い、待ち行列（pack）は push の後に載せる。"""
+    plan = D.read_json(DEST / "plan.json")
+    sel = plan.setdefault("selection_seed42", {})
+    added = []
+    for arm in ARMS:
+        if arm in sel:
+            continue
+        vals = {}
+        for tag in LEVELS:
+            r = level_run(plan, arm, tag)
+            c = candidates(plan, r) if r else None
+            if c is None:
+                break
+            j = L.E.judge(c)
+            vals[tag] = {"run": key(r), "chosen_epoch": j["chosen_epoch"], "mAP": j["chosen_mAP"], "n_candidates": len(c)}
+        else:
+            first = choose_level({t: v["mAP"] for t, v in vals.items()})
+            ent = {"values": vals, "first": first, "edge": first in OUTER, "decided_at": now(), "git_head": D.git_head(),
+                   "rule": plan["level_rule"]}
+            if first in OUTER:
+                otag, mult = OUTER[first]
+                ent["outer"], ent["outer_epochs"] = otag, a.epochs
+                base = {"run": run_name(arm, SEED), "arm": arm, "seed": SEED, "level": otag, "mult": mult, "det_lr": DET_LR * mult,
+                        "film_lr": FILM_LR}
+                bid = f"o_l{otag}_{arm}"
+                plan["runs"].append({**base, "epochs": a.epochs, "store": str(store_of(otag, a.epochs)), "batch": bid, "wave": 4})
+                plan["batches"].append({"id": bid, "wave": 4, "members": [key(plan["runs"][-1])]})
+                if a.epochs == 4:
+                    cid = f"c_l{otag}_e8"
+                    plan["runs"].append({**base, "epochs": 8, "store": str(store_of(otag, 8)), "batch": cid, "wave": 5,
+                                         "condition": f"水準 {otag} の引き金が当たったとき"})
+                    cb = next((b for b in plan["conditional_batches"] if b["id"] == cid), None)
+                    if cb is None:
+                        cb = {"id": cid, "wave": 5, "level": otag, "members": []}
+                        plan["conditional_batches"].append(cb)
+                    cb["members"].append(key(plan["runs"][-1]))
+            sel[arm] = ent
+            added.append(arm)
+    if added:
+        revs = plan["revisions"]
+        revs.append({"rev": max(x["rev"] for x in revs) + 1, "at": now(),
+                     "note": "修正 4 の C の水準の選定（seed 42、腕ごと、三水準の候補が確定した腕）: " + "、".join(
+                         f"{x} は {sel[x]['first']}" + (f"（端なので外側の {sel[x]['outer']} を seed 42 で {a.epochs} epoch で足す）" if sel[x]["edge"] else "")
+                         for x in added)})
+        D.write_json(DEST / "plan.json", plan)
+    for arm in ARMS:
+        print(arm, json.dumps(sel.get(arm, "未確定"), ensure_ascii=False)[:600])
+
+
 def find_pid(r):
     """run r の学習のプロセス（train_t1b.py）の pid。引数の --run-name・--lr・--epochs・--ckpt-dir と環境の CUDA_VISIBLE_DEVICES で
     一つに定まるときだけ返す（名前の部分一致では止めない）。"""
@@ -1202,6 +1307,8 @@ def main():
     r.add_argument("--gpu", type=int, required=True)
     r.add_argument("--only", default=None)
     sub.add_parser("pack")
+    ou = sub.add_parser("outer")
+    ou.add_argument("--epochs", type=int, choices=(4, 8), default=4)
     s = sub.add_parser("smoke")
     s.add_argument("--gpu", type=int, default=0)
     t = sub.add_parser("table")
@@ -1210,7 +1317,7 @@ def main():
     c.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     {"stopped": cmd_stopped, "signals": cmd_signals, "plan": cmd_plan, "run": cmd_run, "queue": cmd_queue, "monitor": cmd_monitor,
-     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "plan8": cmd_plan8, "plan9": cmd_plan9, "pack": cmd_pack, "stopper": cmd_stopper,
+     "smoke": cmd_smoke, "w1final": cmd_w1final, "check": cmd_check, "table": cmd_table, "plan6": cmd_plan6, "plan7": cmd_plan7, "plan8": cmd_plan8, "plan9": cmd_plan9, "pack": cmd_pack, "outer": cmd_outer, "stopper": cmd_stopper,
      "proxy": cmd_proxy}[a.cmd](a)
 
 

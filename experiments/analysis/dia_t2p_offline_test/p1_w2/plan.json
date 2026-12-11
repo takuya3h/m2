@@ -86,6 +86,13 @@
         "dia_P1W2_pred_noCF_seed42@1_e8",
         "dia_P1W2_gt_seed42@1_e8"
       ]
+    },
+    {
+      "id": "o_l0.0333_shuffle",
+      "wave": 4,
+      "members": [
+        "dia_P1W2_shuffle_seed42@0.0333"
+      ]
     }
   ],
   "conditional_batches": [
@@ -107,6 +114,14 @@
         "dia_P1W2_empty_seed42@0.1_e8",
         "dia_P1W2_pred_noCF_seed42@0.1_e8",
         "dia_P1W2_gt_seed42@0.1_e8"
+      ]
+    },
+    {
+      "id": "c_l0.0333_e8",
+      "wave": 5,
+      "level": "0.0333",
+      "members": [
+        "dia_P1W2_shuffle_seed42@0.0333_e8"
       ]
     }
   ],
@@ -145,6 +160,11 @@
       "rev": 7,
       "at": "2026-12-10 21:56:55 JST",
       "note": "修正 9（andrew の知らせ、利用者が渡した 2026-12-10 21 時台 JST）。andrew の seed 123 の d10 が引き金に当たったので 1/10 倍も当たり（c_l0.1_e8 を回し、入れ替えの 1/10 倍は止めない）。残りの run を一枚 5 本まで詰めて一本ずつ載せる。run は変えない"
+    },
+    {
+      "rev": 8,
+      "at": "2026-12-11 09:22:29 JST",
+      "note": "修正 4 の C の水準の選定（seed 42、腕ごと、三水準の候補が確定した腕）: shuffle は 0.1（端なので外側の 0.0333 を seed 42 で 4 epoch で足す）"
     }
   ],
   "runs": [
@@ -387,6 +407,33 @@
       "batch": "c_l0.1_e8",
       "wave": 3,
       "condition": "水準 0.1 の引き金が当たったとき"
+    },
+    {
+      "run": "dia_P1W2_shuffle_seed42",
+      "arm": "shuffle",
+      "seed": 42,
+      "level": "0.0333",
+      "mult": 0.03333333333333333,
+      "det_lr": 3.3333333333333333e-06,
+      "film_lr": 0.0005,
+      "epochs": 4,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333",
+      "batch": "o_l0.0333_shuffle",
+      "wave": 4
+    },
+    {
+      "run": "dia_P1W2_shuffle_seed42",
+      "arm": "shuffle",
+      "seed": 42,
+      "level": "0.0333",
+      "mult": 0.03333333333333333,
+      "det_lr": 3.3333333333333333e-06,
+      "film_lr": 0.0005,
+      "epochs": 8,
+      "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8",
+      "batch": "c_l0.0333_e8",
+      "wave": 5,
+      "condition": "水準 0.0333 の引き金が当たったとき"
     }
   ],
   "unchanged": "検出塔、工程塔、予測と入れ替えの信号、増強、batch、数値精度（学習 bf16・評価 単精度）、指標、同点規則、読み方の規則",
@@ -482,5 +529,36 @@
     "max_per_gpu": 5,
     "min_free_mb": 10000,
     "why": "同じ GPU に載せる本数は学習の数値を変えない（batch、データの順、seed、精度は同じ）。速さだけが変わる"
+  },
+  "selection_seed42": {
+    "shuffle": {
+      "values": {
+        "1": {
+          "run": "dia_P1W2_shuffle_seed42@1_e8",
+          "chosen_epoch": -1,
+          "mAP": 0.7273450248398429,
+          "n_candidates": 9
+        },
+        "0.333": {
+          "run": "dia_P1W2_shuffle_seed42@0.333_e8",
+          "chosen_epoch": -1,
+          "mAP": 0.7273450248398429,
+          "n_candidates": 9
+        },
+        "0.1": {
+          "run": "dia_P1W2_shuffle_seed42@0.1_e8",
+          "chosen_epoch": 1,
+          "mAP": 0.7281230385144603,
+          "n_candidates": 9
+        }
+      },
+      "first": "0.1",
+      "edge": true,
+      "decided_at": "2026-12-11 09:22:29 JST",
+      "git_head": "fe6dbe012fec6d7c982138329a34b4df8eaa3677",
+      "rule": "腕ごとに seed 42 の三水準の最高を採る。同点は 1 倍に近い方。端（1 倍か 1/10 倍）が採られた腕は外側（3 倍か 1/30 倍）を seed 42 で一度だけ足す",
+      "outer": "0.0333",
+      "outer_epochs": 4
+    }
   }
 }
