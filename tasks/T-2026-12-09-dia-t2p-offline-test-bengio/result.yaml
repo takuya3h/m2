@@ -4,7 +4,7 @@ task_id: "T-2026-12-09-dia-t2p-offline-test-bengio"
 status: pass
 host: "bengio"
 branch: "feat/dia-t2p-offline-test-bengio"
-pr: null
+pr: 338
 merged: false
 
 gates:
@@ -169,7 +169,7 @@ positive_controls:
     observed: "status fail、違反 290 件（本契約の出力先が「禁止領域 experiments/ の内側」）、exit 2。TASK を付けると status pass・違反 0（変更 295 件、audit.md:791-792）"
   - judgement: "o PR が phase0 を base に存在する"
     breaking_input: "GitHub の応答の baseRefName と isDraft を読む"
-    observed: "PR_PLACEHOLDER"
+    observed: "PR 338 が在る。gh pr view の応答で baseRefName phase0、isDraft false、headRefOid 455b822a（audit.md の 10:5x JST の行）"
 
 followups:
   - "判定の主の規則（動画単位の差と折りをクラスタとするブロック・ブートストラップ）は本契約では当てていない。差は契約の定めた w（seed の揺れ）との比べだけ。主の規則で読むかは利用者が決める。"
@@ -266,3 +266,4 @@ commits:
   - "df06e56f"
   - "226ec97c"
   - "f139a882"
+  - "455b822a"

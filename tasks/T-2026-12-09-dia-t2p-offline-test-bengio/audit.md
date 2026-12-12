@@ -791,3 +791,5 @@ spec.yaml に足して make task-validate → OK。
 - 10:4x JST、make forbidden-check TASK=T-2026-12-09-dia-t2p-offline-test-bengio: status pass、変更 295 件を調べ違反 0（許した場所 experiments/analysis/dia_t2p_offline_test/）。
   陽性対照として TASK を付けずに回すと status fail、違反 290 件（本契約の出力先が「禁止領域 experiments/ の内側」として出る）、exit 2
 - 10:5x JST、README.md に本契約の節を、docs/experiment_log.md に「仮説→実験→結果→解釈→次」を足した
+- 10:5x JST、PR を作った: https://github.com/takuya3h/m2/pull/338（gh pr create、base phase0）。gh pr view の応答で baseRefName phase0、isDraft false、
+  headRefOid 455b822a。この session に結びついている（ccd_pr get_status）。result.yaml の pr と完了判定 o の陽性対照を埋めた

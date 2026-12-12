@@ -30,7 +30,7 @@
 | l | T→P: 計画 342 = 完了 342、差 0（l_plan_check.json）。P1 W1: 15 本、差は空（p1_e8/plan_diff_all.json、audit:299）。W2: 26 本、plan_minus_done・done_minus_plan とも空（p1_w2/checks.json、audit:752-753） | 記録を一件外すと完了 341・missing 1（audit:200） |
 | m | 出した印 34 項目（handoff.json。選定の記録・w の記録を含む、audit:742-744、774-775）。verify --tamper で 34 件すべて一致。受け取った道具 18 本が印 9623474f と一致（p1/tools_received.json、audit:173-174） | 一バイト変えた写しは一致しない（audit:775、tools_received.json の tamper_control_equal false） |
 | n | make forbidden-check TASK=…: status pass、変更 295 件で違反 0（audit:791-792） | TASK を付けないと status fail・違反 290 件（本契約の出力先が禁止領域として出る、audit:792） |
-| o | PR は 8 節。base phase0、Draft でない | GitHub の応答の baseRefName・isDraft（8 節） |
+| o | PR 338（https://github.com/takuya3h/m2/pull/338）、base phase0、Draft でない | gh pr view の応答で baseRefName phase0・isDraft false（audit:794-795） |
 
 ## 3. 実測
 
@@ -119,4 +119,4 @@
 
 ## 8. 送出
 
-PR・task-report・task-release の結果は inbox.d と最後の応答に書く（この文書は PR の前に commit する）。
+PR 338（https://github.com/takuya3h/m2/pull/338、base phase0、Draft でない）。task-report と task-release の結果は版管理の外（最後の応答）に書く。
