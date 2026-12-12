@@ -768,3 +768,6 @@ spec.yaml に足して make task-validate → OK。
 - p1_w2_test.py table（val の表）: 46 行、完了していない 0、選んだ epoch と学習前の AP が記録と一致
 - andrew の分岐（読むだけ）: 0b00c2a9〜c73824b9（10:00〜10:04 JST）で seed 123 の空の腕の test の採点を始めている。w の記録は andrew 側でも
   seed 42・456 を本契約の push 済みの採点から読む形（w_record.py --w2）
+- 10:12:47 JST、andrew の seed 123 の空の腕の test の採点（eb08c5df、10:04:25〜10:12:01 JST、選んだ epoch は学習前の ep-1）が届いた: 0.508521（検出塔単独の test と一致。
+  学習前は界面が零の文脈で恒等なので一致するのが正しい）。p1_w2_test.py w --seed123-from andrew で w の記録（p1_w2/w.json）を書いた。
+  予測・入れ替え・正解の腕の test はまだ採点していない（scores/test は空の腕の 2 本だけ）

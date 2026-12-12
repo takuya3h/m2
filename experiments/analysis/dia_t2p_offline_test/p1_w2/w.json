@@ -1,0 +1,34 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "written_at": "2026-12-12 10:13:05 JST",
+  "git_head": "86ccdbdf76a015c19b55cc6c00ba1c968e90e284",
+  "type": "P1",
+  "trainable": "W2",
+  "w_from_arm": "empty",
+  "rule": "w = sqrt(標本分散 ddof=1)。空の腕の三つの seed の test の overall mAP（修正 4 の D）。予測・入れ替え・正解の腕の test より前に固定する",
+  "test": {
+    "values_by_seed": {
+      "42": 0.5106517436131426,
+      "456": 0.5100419473566731,
+      "123": 0.5085214694781
+    },
+    "mean": 0.5097383868159718,
+    "w": 0.0010971001431095584
+  },
+  "sources": {
+    "42": {
+      "file": "experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_empty_seed42.json",
+      "sha256": "aa1234191370debf44059fc668b2e56c506272e4d8802a662fd8ee68b74406cd"
+    },
+    "456": {
+      "file": "experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_empty_seed456.json",
+      "sha256": "fc17effa630ac10fbdfeeb64937bfeb13823c5c5576d97a1465de8cfe7d66875"
+    },
+    "123": {
+      "branch": "origin/feat/dia-p2t-offline-test-andrew",
+      "commit": "eb08c5df67a09bd3be4682e07d3cfe11e25e4296",
+      "file": "experiments/analysis/dia_p2t_offline_test/scores/test/dia_P1_empty_seed123_ep8_w2_dlrd10.json"
+    }
+  },
+  "plain_test": 0.5085214694781
+}
