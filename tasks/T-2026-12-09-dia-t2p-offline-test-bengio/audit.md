@@ -776,3 +776,11 @@ spec.yaml に足して make task-validate → OK。
 - 10:13:19〜10:36:54 JST、予測・入れ替え・正解の腕の test を採点した（w の記録の push a350f51b、10:13:08 JST の後。GPU ごとに 3 本を並べた。直前の GPU の使用 39・37 MiB）:
   予測 seed42 0.506524・seed456 0.511512 / 入れ替え seed42 0.510089・seed456 0.509329 / 正解 seed42 0.516280・seed456 0.512526。6 本とも exit 0。
   これで本契約の GPU を使う実験は全て終わった（10:36:54 JST）
+- 10:37 JST、利用者の指示（GPU の実験が全て終わったら、VRAM 約 36% を使うプロセスを各 GPU に 2 本）どおり hold3.py を立て直した
+  （/home/ubuntu/slocal2/vram_hold、本体の .venv の python、累積の目標 0.36 と 0.72）: GPU0 pid 2089937・2090119、GPU1 pid 2090294・2090469。
+  READY の後の使用 GPU0・GPU1 とも 35368 / 49140 MiB。道具の常駐（make gpu-hold-start）は終わりに呼ぶが、ほかのプロセスが居る GPU には起動しない（二重に確保しない）
+- 10:4x JST、p1_w2_test.py order（p1_w2/order_check.json）: 8 本、run ごとに一度 True、選定の記録の push の後に採点 True（i）、
+  w の記録の push の後に予測・入れ替え・正解の腕 True（j）、test の予測の要約値が採点の記録と一致 True。作り物の陽性対照 6 件
+  （選定が test の後・w が正解の腕の後・w なしの正解の腕・二度の採点・祖先でない commit で落ち、正しい順序だけが通る）が期待どおり。
+  andrew の w の記録（6cc4dfc5、10:13 JST）は本契約の w と同じ値（andrew の commit の文言による）。andrew の seed 123 の予測・入れ替え・正解の腕の
+  test はまだ届いていない（届いたら REPORT.md の W2 の表を作り直す）
