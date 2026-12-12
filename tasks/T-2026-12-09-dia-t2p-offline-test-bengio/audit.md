@@ -793,3 +793,5 @@ spec.yaml に足して make task-validate → OK。
 - 10:5x JST、README.md に本契約の節を、docs/experiment_log.md に「仮説→実験→結果→解釈→次」を足した
 - 10:5x JST、PR を作った: https://github.com/takuya3h/m2/pull/338（gh pr create、base phase0）。gh pr view の応答で baseRefName phase0、isDraft false、
   headRefOid 455b822a。この session に結びついている（ccd_pr get_status）。result.yaml の pr と完了判定 o の陽性対照を埋めた
+- 11:0x JST、make task-report（HEAD 0865649a、push 済み）: exit 0、verdict pass、n_issuer_defects 5、report_sha256 9f4fe307…、20,245 バイト、replaced_blocks 0。
+  出力の冒頭を読もうとして同じ命令をもう一度呼び、二回送った（二回目は同じ要約値で replaced_blocks 1、台帳の前の版を置き換えた）。私の不注意で、中身は同じ
