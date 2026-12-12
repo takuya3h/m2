@@ -771,3 +771,5 @@ spec.yaml に足して make task-validate → OK。
 - 10:12:47 JST、andrew の seed 123 の空の腕の test の採点（eb08c5df、10:04:25〜10:12:01 JST、選んだ epoch は学習前の ep-1）が届いた: 0.508521（検出塔単独の test と一致。
   学習前は界面が零の文脈で恒等なので一致するのが正しい）。p1_w2_test.py w --seed123-from andrew で w の記録（p1_w2/w.json）を書いた。
   予測・入れ替え・正解の腕の test はまだ採点していない（scores/test は空の腕の 2 本だけ）
+- 10:1x JST、受け渡しの印に W2 の選定の記録（p1_w2_selection、076b2b92）と w の記録（p1_w2_w、a350f51b）を足した（handoff.py add）。
+  handoff.py verify --tamper: 34 件すべて印と実体が一致、一バイト変えた写し（phase_groups）は一致しない
