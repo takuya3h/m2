@@ -1,0 +1,114 @@
+result_version: 3
+task_id: "T-2026-12-09-dia-p2t-offline-test-andrew"
+status: pass
+host: "andrew"
+branch: "feat/dia-p2t-offline-test-andrew"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "a_materials.json: Fold A の train 9,657・val 1,515・test 4,265 枚で欠け 0、動画の集合が Fold A と一致。検出塔の checkpoint の sha256 30d199b1… が記録と一致。全ての材料が andrew に在り、bengio から写したものは無い"
+  - id: G2
+    verdict: pass
+    note: "b〜h の対照を両方向で実測: 塔単独の val 0.7273450248（記録との差 +2.5e-08）、1e-6 ずらした写しは不一致。学習前の val の予測が塔単独と差 0、最後の層を乱数にすると P2L 0.7270508・P1 0.7289983。学ぶ名前に検出塔の名前を一つ混ぜると不一致。作り物の副指標が (1,1,1) と (0,0,0)"
+  - id: G3
+    verdict: pass
+    note: "受け取った工程塔の信号 21 本のバイト数と sha256、record.json 3 本、repo の項目 4 件が対の契約の印と一致。フレームの集合が Fold A の各 split と一致、次元 8、seed 42・123・456。交差適合の違反なし"
+
+tests:
+  before_failed: 13
+  after_failed: 13
+  after_passed: 1028
+
+deviations:
+  - type: judgement
+    note: "利用者の指示（12-09 10:1x『選定の記録を commit する前に読まない規則、無視して』）で途中の test を読んだ。選定の記録は先に push し、4 epoch の予測の腕を w の記録より前に採点した（主の run ではない。score.py の --order-override で記録）"
+  - type: environment
+    note: "初回の test 9 本は .venv-relation-detr を有効化せずに回し、MS-Deform-Attn の CUDA 拡張が読み込めず代わりの実装で計算されていた。利用者の決定で塔単独・空 42・123 を拡張ありで採点し直した（構成と seed ごとに一度の規則から外れる。元の記録は scores/test_fallback/）。順序の記録は入れ替えの後に塔単独と空になる"
+  - type: environment
+    note: "延長の波 4 が前のセッションの終わりと一緒に止まり（12-09 15:34、Bash の裏の実行）、最適化の状態が無いので最初から回し直した。以後の学習は setsid nohup で起動した"
+  - type: judgement
+    note: "並べ方: 利用者の決定で一枚に最大五本。W2 は『同じ seed の四つの腕は同じ並べ方』を利用者の決定で緩め、seed 123 の W2 は波ごとに一枚 1〜5 本。12-10 20:38 以降に起こした run は PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"
+  - type: judgement
+    note: "W2 の run は利用者の決定で最初から 8 epoch で回した（4 epoch の読みは epoch 3 までの候補）。W2 の学習は非決定的で、波 7（4 epoch）と波 10・11（8 epoch）は同じ設定でも一致しない。主は 8 epoch の run"
+  - type: judgement
+    note: "利用者の決定『先に回す』『今すぐ回す』で seed 123 の d30（波 12〜14）を seed 42 の水準の確定の前に回した。波 13（空の d30）は空の腕が d10 に決まったので使わない"
+  - type: judgement
+    note: "波 13 を計画の GPU0（律速の run が載っていた）で起こしてしまい、約 20 秒（学習の step の前）で自分の run だけを止め、出力を aborted/ へ移して GPU1 で起こし直した"
+  - type: judgement
+    note: "12-11 18:25 に利用者へ『入れ替えの腕は seed 42 で d30 に確定』と伝えたのは、bengio で止まった run の途中の値に拠っていた。回し直しを見つけて取り消し、以後は exit_code 0 の後だけ確定と伝えた"
+  - type: judgement
+    note: "seed 456 は修正 4 の C で『先に空いたホスト』が回す。先に空いたのは andrew だったが、どちらで回すかの問いに答えが無いまま bengio が回したので、二重の学習を避けて andrew では回さなかった"
+  - type: judgement
+    note: "W2 の test の分担（andrew は seed 123、bengio は 42・456）は利用者の答えを待たずに、bengio が push した道具（score の --seeds の既定 42,456）から読み取って進めた"
+  - type: judgement
+    note: "走っている run_arm.sh を書き換えかけ、/proc/<pid>/fd/255 の実体へ元の中身を書き戻した。記録の命令に混じった cat >> で空のファイルを作り、repo の外へ移した。空の腕の W2 の test の一回目は相対の経路で予測の前に落ちた（何も作られていない）"
+  - type: spec_defect
+    note: "W&B には記録しない。プロジェクトの規約は全ての実験を W&B で追跡するが、SPEC 1 節が外への送信を push・PR・task-report に限るため契約に従った"
+  - type: judgement
+    note: "試験の件数は始めに測っておらず、始点 8eb7a132 と報告の前の HEAD 6e7d6cd1 を git archive で取り出して同じ命令で回した（収集の失敗 1 件を含めて before・after とも 13 件、一覧も同じ）。二つ GPU の DDP の試験は二つを並べて回して止まり、自分のプロセスとして止めた"
+
+issuer_defects:
+  - type: asserted_without_measuring
+    note: "SPEC 2.4 節は w を学ぶ対照の腕（入れ替え）の seed の揺れから出すとし、入れ替えが揺れを代表すると測らずに置いた。実測で入れ替えの腕は塔単独からほとんど動かず test の SD 0.0000618、予測（交差適合なし）の SD 0.000885 の約 1/14。指示どおりに読むと w が小さく、差が全て揺れの外になる（全構成でまとめた w 0.000451 でも外）"
+  - type: check_does_not_check
+    note: "完了判定 j は『w の記録の commit が予測の腕の test の採点より前』だけを求める。修正 4 で W2 の w を空の腕から取ると、入れ替えと正解の腕の採点も w の後でなければならないが、j の字面のままの検査では見逃す。order_check.py を W2 の空以外の三つの腕へ広げ、入れ替えを先に採点した作り物で落ちることを示した"
+
+positive_controls:
+  - judgement: "a 材料の数が実在の動画で数えられている"
+    breaking_input: "存在しない動画番号 99"
+    observed: "動画 04 で 1,329 件、99 で 0 件"
+  - judgement: "b 既定の道が変わっていない"
+    breaking_input: "塔単独の val の予測を 1e-6 ずらした写し"
+    observed: "3 指標とも一致の検査が落ちる（本物は差 +2.5e-08 以内で一致）"
+  - judgement: "c 学習前の値が塔単独と一致する"
+    breaking_input: "interface の最後の層を乱数にする"
+    observed: "P2L 0.7270508（ラベル不一致 325,269）、P1 0.7289983（341,211）。本物の学習前は差 0"
+  - judgement: "d 学ぶ重みが定義どおり（W1 は interface、W2 は interface と decoder の最後の層）"
+    breaking_input: "学ぶ集合に定義の外の重みを一つ混ぜる"
+    observed: "W1・W2 とも一致の検査が落ちる。定義の外を一つずらすと凍結部の要約値が変わる"
+  - judgement: "e 候補の選び方が定義どおり"
+    breaking_input: "学習前が最良の作り物、最後が最良の作り物、丸めの同点の作り物"
+    observed: "7 件とも期待どおり（学習前・最後・早い方が選ばれ、学習前の無い記録は拒まれる）"
+  - judgement: "f 副指標の道具が作り物で期待どおり"
+    breaking_input: "取り違えも工程に合わない検出も含まない作り物"
+    observed: "(0,0,0)。一件ずつ含む作り物は (1,1,1)、足切りの下を足しても (1,1,1)"
+  - judgement: "g 入れ替えが対応だけを壊している"
+    breaking_input: "予測の信号そのもの"
+    observed: "対応が変わった割合 0.0（入れ替えは train 1.0・val 0.99868・test 0.99977）"
+  - judgement: "h 受け取った信号が印と合う"
+    breaking_input: "一バイト変えた写し、九次元の信号、train の信号を val として調べる"
+    observed: "hash・次元・フレームの集合でそれぞれ落ちる"
+  - judgement: "i 選定の記録の前に test を読まない"
+    breaking_input: "選定の記録が無い状態で score.py --split test"
+    observed: "『選定の記録が commit・push されていない』で拒まれ、scores/test と test_preds は作られない"
+  - judgement: "j w の記録が空以外の腕の test より前"
+    breaking_input: "W1 の予測、W2 の入れ替えを w の記録より前に採点した作り物"
+    observed: "どちらも j が落ちる（b_order_controls.json の pass True）。実物 17 本は j_ok True"
+  - judgement: "k 計画と完了の差が空"
+    breaking_input: "完了の記録を一件外した写し"
+    observed: "差 1（dia_P2L_empty_seed42）。実物は計画 70・完了 44・止めた 10・起動しない 16 で empty True"
+  - judgement: "W2 の test の採点の経路が学習中の予測と同じ"
+    breaking_input: "別の epoch の val の予測と比べる"
+    observed: "選んだ epoch とは score・枠・クラスの差が零、別の epoch とは一致しない（w2_scorepath_check.json）"
+  - judgement: "採点が MS-Deform-Attn の CUDA 拡張で行われている"
+    breaking_input: "仮想環境を有効化しない PATH で score_test を呼ぶ"
+    observed: "採点を拒む。本番の 17 本の記録は ms_deform_attn_ext true"
+  - judgement: "W2 の w が二つのホストで同じ値から出ている"
+    breaking_input: "片方のホストの空の腕の値を変えた作り物"
+    observed: "作り物は UNKNOWN（試していない）。本物は andrew の w2_w.json と bengio の p1_w2/w.json の三つの値・平均・w が浮動小数で完全に一致"
+  - judgement: "l 禁止領域の違反が無い"
+    breaking_input: "出力先の外の追跡下のファイルを変えた作り物"
+    observed: "作り物は UNKNOWN（試していない）。本物は make forbidden-check で status pass・violations 0、permitted 112 件に本契約の出力先が現れる"
+
+followups:
+  - "W1 の w は入れ替えの腕だけから出すと 0.0000618 で、予測の腕の SD の約 1/14。全構成でまとめた w は 0.000451。読みの規則の w の出し方を次の契約で見直すか"
+  - "W2 の予測の腕は三つの差とも w 0.0011 の中。正解の腕は塔単独を +0.0048 上回る。推論結果の腕を seed を増やして読むか、学習範囲を W1 に戻すか"
+
+unknowns:
+  - "動画単位の対の差とブロック・ブートストラップは、本契約の読み方の規則（w に対する読み）に無いので測っていない"
+  - "W2 の空の腕は seed 123 で学習前、seed 42・456 で学習後が選ばれ、w には選ばれた候補の違いも入る。その寄与は分けて測っていない"
+
+commits: []
