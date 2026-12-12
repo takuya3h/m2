@@ -1,0 +1,989 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "type": "P2L",
+ "trainable": "W1（界面だけ）",
+ "epochs": 4,
+ "arrangement": "RTX A6000、一枚に同時に二本（波ごとに GPU0 と GPU1 へ二本ずつ）",
+ "runs": [
+  {
+   "run": "dia_P2L_empty_seed42",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "wave": 1,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed123",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed123",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed123",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed123",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "wave": 2,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed456",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed456",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed456",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed456",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 456,
+   "wave": 3,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed123_ep8",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed123_ep8",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 123,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed123_ep8",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed456_ep8",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 456,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed456_ep8",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 456,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed456_ep8",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 456,
+   "epochs": 8,
+   "wave": 4,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed456_ep8_dup",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 456,
+   "epochs": 8,
+   "mode": "dup",
+   "role": "companion",
+   "wave": 4,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrd3",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "d3",
+   "wave": 5,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrx3",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x3",
+   "wave": 5,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrx10",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x10",
+   "wave": 5,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrx30",
+   "type": "P2L",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x30",
+   "wave": 5,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrd3",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "d3",
+   "wave": 5,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrx3",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x3",
+   "wave": 5,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrx10",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x10",
+   "wave": 5,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrx30",
+   "type": "P2L",
+   "arm": "pred_CF",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x30",
+   "wave": 5,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrd3",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "d3",
+   "wave": 5,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx3",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x3",
+   "wave": 5,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx10",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x10",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx30",
+   "type": "P2L",
+   "arm": "shuffle",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x30",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrd3",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "d3",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx3",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x3",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx10",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x10",
+   "wave": 6,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx30",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x30",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 42,
+   "epochs": 8,
+   "lr": "x1",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed123_ep8",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "lr": "x1",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed456_ep8",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 456,
+   "epochs": 8,
+   "lr": "x1",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P2L_empty_seed456_ep8_dup",
+   "type": "P2L",
+   "arm": "empty",
+   "seed": 456,
+   "epochs": 8,
+   "lr": "x1",
+   "mode": "dup",
+   "role": "companion",
+   "wave": 6,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 7,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 7,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 7,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_empty_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 7,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 7,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_gt_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 7,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrx1",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 8,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrd3",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 8,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrd10",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 4,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 8,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrx1",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "x1",
+   "det_lr_value": "0.0001",
+   "wave": 9,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 9,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 9,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 10,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 10,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd3",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d3",
+   "det_lr_value": "3.3333333333333335e-05",
+   "wave": 10,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 11,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 11,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd10",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d10",
+   "det_lr_value": "1e-05",
+   "wave": 11,
+   "gpu": 1
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "shuffle",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 12,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "empty",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 13,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "pred_noCF",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 14,
+   "gpu": 0
+  },
+  {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd30",
+   "type": "P1",
+   "arm": "gt",
+   "seed": 123,
+   "epochs": 8,
+   "trainable": "w2",
+   "det_lr": "d30",
+   "det_lr_value": "3.3333333333333333e-06",
+   "wave": 14,
+   "gpu": 1
+  }
+ ],
+ "waves": [
+  {
+   "wave": 1,
+   "seed": 42,
+   "runs": [
+    "dia_P2L_empty_seed42",
+    "dia_P2L_pred_noCF_seed42",
+    "dia_P2L_pred_CF_seed42",
+    "dia_P2L_shuffle_seed42"
+   ]
+  },
+  {
+   "wave": 2,
+   "seed": 123,
+   "runs": [
+    "dia_P2L_pred_CF_seed123",
+    "dia_P2L_shuffle_seed123",
+    "dia_P2L_empty_seed123",
+    "dia_P2L_pred_noCF_seed123"
+   ]
+  },
+  {
+   "wave": 3,
+   "seed": 456,
+   "runs": [
+    "dia_P2L_empty_seed456",
+    "dia_P2L_pred_noCF_seed456",
+    "dia_P2L_pred_CF_seed456",
+    "dia_P2L_shuffle_seed456"
+   ]
+  },
+  {
+   "wave": 4,
+   "seed": [
+    42,
+    123,
+    456
+   ],
+   "runs": [
+    "dia_P2L_pred_noCF_seed42_ep8",
+    "dia_P2L_pred_CF_seed42_ep8",
+    "dia_P2L_shuffle_seed42_ep8",
+    "dia_P2L_pred_noCF_seed123_ep8",
+    "dia_P2L_pred_CF_seed123_ep8",
+    "dia_P2L_shuffle_seed123_ep8",
+    "dia_P2L_pred_noCF_seed456_ep8",
+    "dia_P2L_pred_CF_seed456_ep8",
+    "dia_P2L_shuffle_seed456_ep8",
+    "dia_P2L_shuffle_seed456_ep8_dup"
+   ]
+  },
+  {
+   "wave": 5,
+   "seed": [
+    42
+   ],
+   "runs": [
+    "dia_P2L_pred_noCF_seed42_ep8_lrd3",
+    "dia_P2L_pred_noCF_seed42_ep8_lrx3",
+    "dia_P2L_pred_noCF_seed42_ep8_lrx10",
+    "dia_P2L_pred_noCF_seed42_ep8_lrx30",
+    "dia_P2L_pred_CF_seed42_ep8_lrd3",
+    "dia_P2L_pred_CF_seed42_ep8_lrx3",
+    "dia_P2L_pred_CF_seed42_ep8_lrx10",
+    "dia_P2L_pred_CF_seed42_ep8_lrx30",
+    "dia_P2L_shuffle_seed42_ep8_lrd3",
+    "dia_P2L_shuffle_seed42_ep8_lrx3"
+   ]
+  },
+  {
+   "wave": 6,
+   "seed": [
+    42,
+    123,
+    456
+   ],
+   "runs": [
+    "dia_P2L_shuffle_seed42_ep8_lrx10",
+    "dia_P2L_shuffle_seed42_ep8_lrx30",
+    "dia_P2L_empty_seed42_ep8_lrd3",
+    "dia_P2L_empty_seed42_ep8_lrx3",
+    "dia_P2L_empty_seed42_ep8_lrx10",
+    "dia_P2L_empty_seed42_ep8_lrx30",
+    "dia_P2L_empty_seed42_ep8",
+    "dia_P2L_empty_seed123_ep8",
+    "dia_P2L_empty_seed456_ep8",
+    "dia_P2L_empty_seed456_ep8_dup"
+   ]
+  },
+  {
+   "wave": 7,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_w2_dlrd3",
+    "dia_P1_pred_noCF_seed123_w2_dlrd3",
+    "dia_P1_gt_seed123_w2_dlrd3",
+    "dia_P1_empty_seed123_w2_dlrd10",
+    "dia_P1_pred_noCF_seed123_w2_dlrd10",
+    "dia_P1_gt_seed123_w2_dlrd10"
+   ]
+  },
+  {
+   "wave": 8,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_w2_dlrx1",
+    "dia_P1_pred_noCF_seed123_w2_dlrx1",
+    "dia_P1_gt_seed123_w2_dlrx1",
+    "dia_P1_shuffle_seed123_w2_dlrx1",
+    "dia_P1_shuffle_seed123_w2_dlrd3",
+    "dia_P1_shuffle_seed123_w2_dlrd10"
+   ]
+  },
+  {
+   "wave": 9,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrx1",
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrx1",
+    "dia_P1_gt_seed123_ep8_w2_dlrx1",
+    "dia_P1_shuffle_seed123_ep8_w2_dlrx1",
+    "dia_P1_shuffle_seed123_ep8_w2_dlrd3",
+    "dia_P1_shuffle_seed123_ep8_w2_dlrd10"
+   ]
+  },
+  {
+   "wave": 10,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrd3",
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrd3",
+    "dia_P1_gt_seed123_ep8_w2_dlrd3"
+   ]
+  },
+  {
+   "wave": 11,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrd10",
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10",
+    "dia_P1_gt_seed123_ep8_w2_dlrd10"
+   ]
+  },
+  {
+   "wave": 12,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_shuffle_seed123_ep8_w2_dlrd30"
+   ]
+  },
+  {
+   "wave": 13,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_empty_seed123_ep8_w2_dlrd30"
+   ]
+  },
+  {
+   "wave": 14,
+   "seed": [
+    123
+   ],
+   "runs": [
+    "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30",
+    "dia_P1_gt_seed123_ep8_w2_dlrd30"
+   ]
+  }
+ ],
+ "omitted": [],
+ "empty_arm_seeds_note": "空の腕は SPEC 2.3 節で seed 42 の一本だが、P2L の空の腕は bias が学ぶ（Task B で確かめた）ので三つの seed を回す",
+ "amendment_2026_12_09": {
+  "extend": true,
+  "epochs": 8,
+  "arms_extended": [
+   "pred_noCF",
+   "pred_CF",
+   "shuffle"
+  ],
+  "triggered_runs": [
+   "dia_P2L_pred_CF_seed123",
+   "dia_P2L_pred_CF_seed42",
+   "dia_P2L_pred_CF_seed456",
+   "dia_P2L_pred_noCF_seed123",
+   "dia_P2L_pred_noCF_seed42",
+   "dia_P2L_pred_noCF_seed456"
+  ],
+  "per_gpu": 5,
+  "note": "延長の run は最初から 8 epoch で回す（4 epoch の重みには最適化の状態と乱数の状態が無い）。_dup は並べ方（一枚に 5 本）を揃えるための相方で、結果に使わない",
+  "arrangement_note": "利用者の決定（2026-12-09 15:3x JST）: 一枚に二本の延長の第 1 回（波 4〜6）は、前のセッションが終わった 15:34 JST に波 4 の 4 本が 6 epoch 目で止まった（最適化の状態が無いので続けられない）。やり直しは VRAM の余裕を使って一枚に五本、9 本と相方 1 本を一度に回す。空の腕（4 epoch、一枚に二本）とは並べ方が違う。並べ方が値を動かしたかは、最初の 4 epoch の val が元の run（一枚に二本）と全桁で一致するかで確かめる"
+ },
+ "amendment2_2026_12_09": {
+  "rule": "契約の修正 2（2026-12-09）。水準 d3 x1 x3 x10 x30（1/3 1 3 10 30 倍。基準は --film-lr の既定値 5e-4。値は common.LR_VALUE）、8 epoch、一枚に五本（1 倍の 8 epoch の run＝波 4 と同じ並べ方）。1 倍は波 4 の _ep8 の run をそのまま使う。固定の run: seed 42 の d3 x3 x10 x30 を 4 つの腕（pred_noCF pred_CF shuffle empty）で 16 本と、空の腕の 1 倍の 8 epoch を seed 42 123 456 で 3 本（_ep8）。条件つきの run: 端（d3 か x30）が採られた腕の外側（d10 か x100、seed 42、一度だけ）と、採った水準が 1 倍でない腕の seed 123 と 456（lr_select.py next が出す）。波は一枚に五本で、seed 42 の run（選定の前提）を先に詰め、空いた枠は相方（結果に使わない）で埋める。各波は起動の前に plan.json に足して commit・push する",
+  "waves": {
+   "5": {
+    "per_gpu": 5,
+    "note": "seed 42 の探索の 1 回目。1 倍の 8 epoch（波 4）が終わってから起動する"
+   },
+   "6": {
+    "per_gpu": 5,
+    "note": "修正 2 の固定の run の残り 9 本（seed 42 の入れ替えの x10 x30、空の d3 x3 x10 x30、空の 1 倍の 8 epoch を三つの seed）と相方 1 本。波 5 の後に自動で起動する。条件つきの run は波 6 の後に足す"
+   }
+  }
+ },
+ "amendment4_2026_12_10": {
+  "rule": "契約の修正 4（2026-12-10）の C。型 P1（film）、学習範囲 W2（train_t1b.py --trainable w2: interface と decoder の最後の層とそのクラスと枠のヘッド）。腕: 空（--zero-ctx）、予測（交差適合なし）、入れ替え、正解（gt_signals.py。正解の工程の one-hot、八工程、disinfection は零）。andrew は seed 123（bengio が seed 42）。検出塔の側の学習率（train_t1b.py の --lr、既定 1e-4）を 1 倍・1/3 倍・1/10 倍（x1 d3 d10）、interface の学習率は 1 倍（--film-lr 既定 5e-4）。ほかの学習設定は W1 と同じ（4 epoch を止めずに学ぶ、学習率は一定、学習の順伝播は bf16、評価は単精度、増強と batch は既定）。候補は学習前と各 epoch の終わりで、val の overall mAP が最良（同点は早い方）。修正 1 の引き金に当たれば、その水準の全部の腕を 8 epoch にする。並べ方: RTX A6000 に一枚 3 本。seed 123 の 12 本を二つの波で回す（同じ seed の四つの腕を同じ並べ方で）。seed 456 と外側の水準と延長は、水準の選定（bengio の seed 42）の後に足す",
+  "waves": {
+   "7": {
+    "per_gpu": 3,
+    "note": "契約の修正 4 の C の最初の波（空・予測・正解の 1/3 倍と 1/10 倍）。同じ水準の三つの腕を同じ GPU に載せる"
+   },
+   "8": {
+    "per_gpu": 3,
+    "note": "契約の修正 4 の C の二つ目の波（1 倍の空・予測・正解と、入れ替えの三水準）"
+   },
+   "9": {
+    "per_gpu": 3,
+    "note": "利用者の決定（2026-12-10 14:2x JST）: 波 8（4 epoch、波 7 の後に一枚 3 本）を起こさず、同じ 6 本を最初から 8 epoch で回す（4 epoch の値は epoch 3 までの候補から読む）。波を待たずに、計画の GPU で学習が 5 本未満かつ空きが 13000 MiB 以上のときに一本ずつ起こす（run_fill.py。波 7 と相乗り）"
+   },
+   "10": {
+    "per_gpu": 2,
+    "note": "契約の修正 4 の C の引き金（2026-12-10 19:2x JST）: bengio の dia_P1W2_gt_seed42（d3）が epoch 3 で最良（0.7348。w2_trigger_bengio.json）。d3 の全部の腕を 8 epoch にする。入れ替えの d3 は波 9 で 8 epoch。相方なし、GPU の空きに随時起こす（run_fill.py --any-gpu）"
+   },
+   "11": {
+    "per_gpu": 2,
+    "note": "契約の修正 4 の C の引き金（2026-12-10 20:3x JST）: andrew の dia_P1_pred_noCF_seed123_w2_dlrd10 が epoch 3 で最良（train.log の val 0.7273・0.7276・0.7304・0.7296・0.7321）。d10 の全部の腕を 8 epoch にする。入れ替えの d10 は波 9 で 8 epoch。相方なし、GPU の空きに随時起こす（run_fill.py --any-gpu）"
+   },
+   "12": {
+    "per_gpu": 1,
+    "note": "利用者の決定（2026-12-11 10:4x JST、終わりを早める）: 入れ替えの腕は seed 42 で d10（端）が採られ、外側の d30 の seed 42（bengio）待ち（w2_level.json）。その結果を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ、この run は主にせず使わない（記録は残す）。seed 456 は先回りしない（修正 4 の C の「四つの腕をまとめて」）"
+   },
+   "13": {
+    "per_gpu": 1,
+    "note": "利用者の決定（2026-12-11 10:4x JST の先回りの提案の続き。提案で『空の腕も d10 と決まれば同じく回す』とした）: 空の腕は seed 42 の三つの水準が終わり d10（端）が採られた（14:02 JST、w2_level.json）。seed 42 の d30（bengio）を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ使わない（記録は残す）"
+   },
+   "14": {
+    "per_gpu": 1,
+    "note": "利用者の決定（2026-12-11 17:4x JST、『今すぐ回す』）: 予測と正解の腕も seed 42 の d10 が終わった x1・d3 の最良を超え（予測 0.7320 対 0.7308、正解 0.7355 対 0.7344。最良は下がらない）、端の d10 に確定した。seed 42 の d30（bengio）を待たずに seed 123 の d30 を先回りで回す。seed 42 で d30 が採られなければ使わない（記録は残す）"
+   }
+  }
+ }
+}

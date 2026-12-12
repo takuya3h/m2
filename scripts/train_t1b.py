@@ -484,6 +484,16 @@ def main():
     # epoch 別 per_class を全保存（frozen 検出器で best-overall が動かない/空になる不具合の回避。
     # inj/ctrl を同一 final epoch で公平比較するため。init(epoch=-1) も含める）。
     per_epoch = [{"epoch": -1, "mAP": init_map, "per_class_coco_map": init_per_class, **gate_record(model)}]
+
+    def save_each_epoch(ep: int) -> None:
+        """--save-trainable-each-epoch のときだけ、その時点の学習対象の重みを保存する。"""
+        if not args.save_trainable_each_epoch:
+            return
+        each_dir = Path(args.ckpt_dir) if args.ckpt_dir else ra.checkpoints_dir(work)
+        each_dir.mkdir(parents=True, exist_ok=True)
+        torch.save({"model": trainable_state(model), "epoch": ep, "seed": args.seed}, each_dir / f"epoch{ep}.pth")
+
+    save_each_epoch(-1)
     for epoch in range(args.epochs):
         model.train()
         from util.collate_fn import DataPrefetcher
@@ -536,6 +546,7 @@ def main():
             limit=20 if args.smoke else None, collect_predictions=True, dim=ctx_dim)
         print(f"[t1b][ep{epoch}] val mAP={mAP:.4f}", flush=True)
         per_epoch.append({"epoch": epoch, "mAP": mAP, "per_class_coco_map": per_class, **gate_record(model)})
+        save_each_epoch(epoch)
         if save_preds and args.save_predictions_all:
             ra.save_predictions(work, preds["results"], split="val", tag=variant, epoch=epoch,
                                 compress=compress_preds)
@@ -742,6 +753,10 @@ def parse_args():
                    help="契約 T-2026-10-31-grasp-pilot-probe の案 B。把持の地図（zero は全 0、gt は正解）を画像と同じ変換で読み、"
                         "検出器の set_grasp_maps に渡す。渡さなければ従来の経路のまま。"
                         "pred（G の予測の地図）と gt_pred（正解と予測の連結、10 チャネル）は契約 T-2026-11-01-grasp-pilot-g で足した")
+    # 契約 T-2026-12-09-dia-p2t-offline-test-andrew で足した。渡さなければ従来の経路のまま（何も保存しない）
+    p.add_argument("--save-trainable-each-epoch", action="store_true",
+                   help="学習前（epoch -1）と各 epoch の終わりの学習対象の重みと注入層の buffer を "
+                        "<ckpt-dir>/epoch<e>.pth に保存する（epoch を後から val で選び直すため）。best_t1b.pth は従来どおり")
     p.add_argument("--grasp-pred-train", default=None,
                    help="--grasp-map pred・gt_pred の train の予測の地図の見取り（json。g_signals.py assemble が書く）")
     p.add_argument("--grasp-pred-val", default=None, help="同じく val の見取り")

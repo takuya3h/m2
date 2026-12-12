@@ -1,0 +1,61 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "rule": "w = sqrt(標本分散 ddof=1)。差の絶対値が w 以下なら「中」、超えたら「外」",
+ "w_from_arm": "shuffle",
+ "type": "P2L",
+ "written_at": "2026-12-10T14:18:16+09:00",
+ "test": {
+  "values_by_seed": {
+   "42": 0.5085781667201726,
+   "123": 0.5087010655632254,
+   "456": 0.5086276779026041
+  },
+  "mean": 0.5086356367286674,
+  "w": 6.183476845718226e-05
+ },
+ "val": {
+  "values_by_seed": {
+   "42": 0.7275397740588413,
+   "123": 0.7274285799544004,
+   "456": 0.7275514586496549
+  },
+  "mean": 0.7275066042209656,
+  "w": 6.78230937468381e-05
+ },
+ "val_pooled_all_configs": {
+  "w": 0.00013740316239874725,
+  "n_configs": 3,
+  "var_by_config": {
+   "pred_noCF": 3.6199098263396426e-08,
+   "pred_CF": 1.583981680274071e-08,
+   "shuffle": 4.59997204539239e-09
+  }
+ },
+ "runs_used": {
+  "test": [
+   "dia_P2L_shuffle_seed42_ep8",
+   "dia_P2L_shuffle_seed123_ep8",
+   "dia_P2L_shuffle_seed456_ep8"
+  ],
+  "val": [
+   "dia_P2L_shuffle_seed42_ep8",
+   "dia_P2L_shuffle_seed123_ep8",
+   "dia_P2L_shuffle_seed456_ep8"
+  ]
+ },
+ "test_scores_present_at_write": [
+  "dia_P2L_empty_seed123.json",
+  "dia_P2L_empty_seed42.json",
+  "dia_P2L_empty_seed456.json",
+  "dia_P2L_pred_CF_seed123.json",
+  "dia_P2L_pred_CF_seed42.json",
+  "dia_P2L_pred_noCF_seed123.json",
+  "dia_P2L_pred_noCF_seed42.json",
+  "dia_P2L_shuffle_seed123.json",
+  "dia_P2L_shuffle_seed123_ep8.json",
+  "dia_P2L_shuffle_seed42.json",
+  "dia_P2L_shuffle_seed42_ep8.json",
+  "dia_P2L_shuffle_seed456_ep8.json",
+  "plain.json"
+ ]
+}

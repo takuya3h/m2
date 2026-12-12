@@ -1,0 +1,173 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "type": "P1",
+ "trainable": "W2",
+ "w_from_arm": "empty",
+ "empty_level": "d10",
+ "rule": "w = sqrt(標本分散 ddof=1)。空の腕の三つの seed の test の overall mAP（修正 4 の D）。予測・入れ替え・正解の腕の test より前に固定する",
+ "written_at": "2026-12-12T10:13:44+09:00",
+ "test": {
+  "values_by_seed": {
+   "42": 0.5106517436131426,
+   "123": 0.5085214694781,
+   "456": 0.5100419473566731
+  },
+  "mean": 0.5097383868159718,
+  "w": 0.0010971001431095584
+ },
+ "sources": {
+  "42": {
+   "branch": "refs/remotes/origin/feat/dia-t2p-offline-test-bengio",
+   "commit": "a1cbd2b4bbfb8ad25b104e0d91c1eca4c479aab6",
+   "file": "experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_empty_seed42.json",
+   "selection": {
+    "run": "dia_P1W2_empty_seed42",
+    "key": "dia_P1W2_empty_seed42@0.1_e8",
+    "arm": "empty",
+    "seed": 42,
+    "level": "0.1",
+    "det_lr": 1e-05,
+    "film_lr": 0.0005,
+    "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+    "zero_ctx": true,
+    "epochs": 8,
+    "exit_code": "0",
+    "epoch": 1,
+    "mAP": 0.7289146941466931,
+    "mAP_rounded": 0.7289,
+    "candidates": [
+     {
+      "epoch": -1,
+      "mAP": 0.7273450248398429
+     },
+     {
+      "epoch": 0,
+      "mAP": 0.7269086950641288
+     },
+     {
+      "epoch": 1,
+      "mAP": 0.7289146941466931
+     },
+     {
+      "epoch": 2,
+      "mAP": 0.7241097156106326
+     },
+     {
+      "epoch": 3,
+      "mAP": 0.7258532540678138
+     },
+     {
+      "epoch": 4,
+      "mAP": 0.7233255441243545
+     },
+     {
+      "epoch": 5,
+      "mAP": 0.7246662394716836
+     },
+     {
+      "epoch": 6,
+      "mAP": 0.7259356620815635
+     },
+     {
+      "epoch": 7,
+      "mAP": 0.7245824634632444
+     }
+    ],
+    "chosen_is_init": false,
+    "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_empty_seed42/ckpt/epoch1.pth",
+    "iface_ckpt_sha256": "8bcedb9fe91ec7745859bcb0cd914ee4477708c847d7d87c7e059131f9720089",
+    "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_empty_seed42/work/predictions/val_ctrl_ep1.json.gz",
+    "val_preds_sha256": "c04222157bcc80a671c5258e58fb6a4cd0dcd92489f18902b3c3c77ec9df2678"
+   }
+  },
+  "123": {
+   "file": "experiments/analysis/dia_p2t_offline_test/scores/test/dia_P1_empty_seed123_ep8_w2_dlrd10.json"
+  },
+  "456": {
+   "branch": "refs/remotes/origin/feat/dia-t2p-offline-test-bengio",
+   "commit": "a1cbd2b4bbfb8ad25b104e0d91c1eca4c479aab6",
+   "file": "experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_empty_seed456.json",
+   "selection": {
+    "run": "dia_P1W2_empty_seed456",
+    "key": "dia_P1W2_empty_seed456@0.1_e8",
+    "arm": "empty",
+    "seed": 456,
+    "level": "0.1",
+    "det_lr": 1e-05,
+    "film_lr": 0.0005,
+    "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8",
+    "zero_ctx": true,
+    "epochs": 8,
+    "exit_code": "0",
+    "epoch": 0,
+    "mAP": 0.7307137504598934,
+    "mAP_rounded": 0.7307,
+    "candidates": [
+     {
+      "epoch": -1,
+      "mAP": 0.7273450248398429
+     },
+     {
+      "epoch": 0,
+      "mAP": 0.7307137504598934
+     },
+     {
+      "epoch": 1,
+      "mAP": 0.7279180426063561
+     },
+     {
+      "epoch": 2,
+      "mAP": 0.7259198298898205
+     },
+     {
+      "epoch": 3,
+      "mAP": 0.7236491459927183
+     },
+     {
+      "epoch": 4,
+      "mAP": 0.7259329456965995
+     },
+     {
+      "epoch": 5,
+      "mAP": 0.725906910837382
+     },
+     {
+      "epoch": 6,
+      "mAP": 0.7233902578413615
+     },
+     {
+      "epoch": 7,
+      "mAP": 0.7218848207642454
+     }
+    ],
+    "chosen_is_init": false,
+    "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_empty_seed456/ckpt/epoch0.pth",
+    "iface_ckpt_sha256": "1074a8bd407dfccdd0fae59cd1f30f26633904e844f062c8f2bb1c4cff493b80",
+    "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_empty_seed456/work/predictions/val_ctrl_ep0.json.gz",
+    "val_preds_sha256": "6d6c96892cf8ae888f8238d7b28670cc02a10b31b61a51485899cc8d45d2729d"
+   }
+  }
+ },
+ "test_scores_present_at_write": [
+  "dia_P1_empty_seed123_ep8_w2_dlrd10.json",
+  "dia_P2L_empty_seed123.json",
+  "dia_P2L_empty_seed42.json",
+  "dia_P2L_empty_seed456.json",
+  "dia_P2L_pred_CF_seed123.json",
+  "dia_P2L_pred_CF_seed123_ep8.json",
+  "dia_P2L_pred_CF_seed42.json",
+  "dia_P2L_pred_CF_seed42_ep8.json",
+  "dia_P2L_pred_CF_seed456_ep8.json",
+  "dia_P2L_pred_noCF_seed123.json",
+  "dia_P2L_pred_noCF_seed123_ep8.json",
+  "dia_P2L_pred_noCF_seed42.json",
+  "dia_P2L_pred_noCF_seed42_ep8.json",
+  "dia_P2L_pred_noCF_seed456_ep8.json",
+  "dia_P2L_shuffle_seed123.json",
+  "dia_P2L_shuffle_seed123_ep8.json",
+  "dia_P2L_shuffle_seed42.json",
+  "dia_P2L_shuffle_seed42_ep8.json",
+  "dia_P2L_shuffle_seed456_ep8.json",
+  "plain.json"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "g_shuffle_vs_pred": {
+  "same_frames": true,
+  "multiset_hash_shuffle": "6ccf8d3ed58b84a4fa32182e37f4f76e556c9b951862cba55a014d1f1ecb7f0e",
+  "multiset_hash_pred": "6ccf8d3ed58b84a4fa32182e37f4f76e556c9b951862cba55a014d1f1ecb7f0e",
+  "multiset_equal": true,
+  "changed_fraction": 0.9986798679867986,
+  "same_video_src": null,
+  "n": 1515
+ },
+ "g_pred_vs_pred": {
+  "same_frames": true,
+  "multiset_hash_shuffle": "6ccf8d3ed58b84a4fa32182e37f4f76e556c9b951862cba55a014d1f1ecb7f0e",
+  "multiset_hash_pred": "6ccf8d3ed58b84a4fa32182e37f4f76e556c9b951862cba55a014d1f1ecb7f0e",
+  "multiset_equal": true,
+  "changed_fraction": 0.0,
+  "same_video_src": null,
+  "n": 1515
+ },
+ "h_hash_same": {
+  "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/P0_val.npz",
+  "sha256": "082387a092fe456d349c8cc46d6344042396bc39911461d88d2c51841b03dae8",
+  "expected": "082387a092fe456d349c8cc46d6344042396bc39911461d88d2c51841b03dae8",
+  "ok": true,
+  "bytes": 109586
+ },
+ "h_hash_1byte": {
+  "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/b_controls/P0_val_1byte.npz",
+  "sha256": "27ae42dbafe2e461eca30464472351f3e87704105c2acec79192355481bb4c58",
+  "expected": "082387a092fe456d349c8cc46d6344042396bc39911461d88d2c51841b03dae8",
+  "ok": false,
+  "bytes": 109586
+ },
+ "h_shape_val_dim9": {
+  "n_rows": 1515,
+  "n_unique": 1515,
+  "dim": 9,
+  "dim_ok": true,
+  "finite": true,
+  "frames_equal_fold": true,
+  "missing": 0,
+  "extra": 0,
+  "videos": [
+   "09",
+   "10"
+  ]
+ },
+ "h_shape_val_dim8_expected_fail": {
+  "n_rows": 1515,
+  "n_unique": 1515,
+  "dim": 9,
+  "dim_ok": false,
+  "finite": true,
+  "frames_equal_fold": true,
+  "missing": 0,
+  "extra": 0,
+  "videos": [
+   "09",
+   "10"
+  ]
+ },
+ "h_shape_train_as_val_expected_fail": {
+  "n_rows": 9657,
+  "n_unique": 9657,
+  "dim": 9,
+  "dim_ok": true,
+  "finite": true,
+  "frames_equal_fold": false,
+  "missing": 1515,
+  "extra": 9657,
+  "videos": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ]
+ },
+ "h_crossfit_good": {
+  "violations": [],
+  "videos_without_producer": [],
+  "ok": true
+ },
+ "h_crossfit_final_tower_as_cf": {
+  "violations": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "videos_without_producer": [],
+  "ok": false
+ },
+ "h_crossfit_bad": {
+  "violations": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "videos_without_producer": [],
+  "ok": false
+ },
+ "pass": true
+}

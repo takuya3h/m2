@@ -1,0 +1,199 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "rule": "契約の修正 4 の C: 正解の工程の one-hot。八工程。disinfection のフレームは零",
+ "class_order": [
+  "anesthesia",
+  "closure",
+  "design",
+  "dissection",
+  "dressing",
+  "hemostasis",
+  "incision",
+  "irrigation"
+ ],
+ "dropped": "disinfection",
+ "source": {
+  "frame_phase": "metrics.frame_phase（data/processed/phase_manifest/<split>.json の clips[].frames[].label）",
+  "phase_vocab_sha256": "ad3c1e4a4b0913bc849c66acbecacd31a747a9c6a77191879acc1c92fb11dacf",
+  "manifest_train_sha256": "f8bee9f9b4651add6f692e4deb70c29bdfb6493cd85eca634446054acfe2b19d",
+  "manifest_val_sha256": "9f935375a093024a5124b873e243954d048d091c518534b7ee50079767309bd2",
+  "manifest_test_sha256": "f2077541feb0b3c98cdef34e7c1707b667c50316cf6f768f2a36f7da3dc6db4d"
+ },
+ "files": {
+  "train": {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/signals/gt/gt_train.npz",
+   "sha256": "59b7107c5109536450b6a8ffc06970d22fe2327a10f612a128c1da5e0dfaed61",
+   "n": 9657,
+   "dim": 8,
+   "disinfection_frames": 11,
+   "frames_by_phase": {
+    "anesthesia": 281,
+    "closure": 3595,
+    "design": 245,
+    "disinfection": 11,
+    "dissection": 3832,
+    "dressing": 12,
+    "hemostasis": 825,
+    "incision": 763,
+    "irrigation": 93
+   }
+  },
+  "val": {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/signals/gt/gt_val.npz",
+   "sha256": "204751812e4421980abc5ffd00cbc54e84ebe7c9e38eb49f8402d47d39641f66",
+   "n": 1515,
+   "dim": 8,
+   "disinfection_frames": 0,
+   "frames_by_phase": {
+    "anesthesia": 98,
+    "closure": 557,
+    "design": 103,
+    "disinfection": 0,
+    "dissection": 506,
+    "dressing": 24,
+    "hemostasis": 57,
+    "incision": 170,
+    "irrigation": 0
+   }
+  },
+  "test": {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/signals/gt/gt_test.npz",
+   "sha256": "2c070d4ee702495dd11dcd7fd5a0e06572536decce897d2648d81f57f307f5f0",
+   "n": 4265,
+   "dim": 8,
+   "disinfection_frames": 0,
+   "frames_by_phase": {
+    "anesthesia": 120,
+    "closure": 2444,
+    "design": 30,
+    "disinfection": 0,
+    "dissection": 1102,
+    "dressing": 83,
+    "hemostasis": 239,
+    "incision": 163,
+    "irrigation": 84
+   }
+  }
+ },
+ "check": {
+  "checks": {
+   "train": {
+    "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/signals/gt/gt_train.npz",
+    "sha256": "59b7107c5109536450b6a8ffc06970d22fe2327a10f612a128c1da5e0dfaed61",
+    "n": 9657,
+    "dim": 8,
+    "frame_ids_equal": true,
+    "equal_to_manifest": true,
+    "rows_onehot": 9646,
+    "rows_zero": 11,
+    "rows_other": 0,
+    "sha256_equal_record": true,
+    "shape": {
+     "n_rows": 9657,
+     "n_unique": 9657,
+     "dim": 8,
+     "dim_ok": true,
+     "finite": true,
+     "frames_equal_fold": true,
+     "missing": 0,
+     "extra": 0,
+     "videos": [
+      "01",
+      "02",
+      "03",
+      "06",
+      "08",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+     ]
+    }
+   },
+   "val": {
+    "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/signals/gt/gt_val.npz",
+    "sha256": "204751812e4421980abc5ffd00cbc54e84ebe7c9e38eb49f8402d47d39641f66",
+    "n": 1515,
+    "dim": 8,
+    "frame_ids_equal": true,
+    "equal_to_manifest": true,
+    "rows_onehot": 1515,
+    "rows_zero": 0,
+    "rows_other": 0,
+    "sha256_equal_record": true,
+    "shape": {
+     "n_rows": 1515,
+     "n_unique": 1515,
+     "dim": 8,
+     "dim_ok": true,
+     "finite": true,
+     "frames_equal_fold": true,
+     "missing": 0,
+     "extra": 0,
+     "videos": [
+      "09",
+      "10"
+     ]
+    }
+   },
+   "test": {
+    "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/signals/gt/gt_test.npz",
+    "sha256": "2c070d4ee702495dd11dcd7fd5a0e06572536decce897d2648d81f57f307f5f0",
+    "n": 4265,
+    "dim": 8,
+    "frame_ids_equal": true,
+    "equal_to_manifest": true,
+    "rows_onehot": 4265,
+    "rows_zero": 0,
+    "rows_other": 0,
+    "sha256_equal_record": true,
+    "shape": {
+     "n_rows": 4265,
+     "n_unique": 4265,
+     "dim": 8,
+     "dim_ok": true,
+     "finite": true,
+     "frames_equal_fold": true,
+     "missing": 0,
+     "extra": 0,
+     "videos": [
+      "04",
+      "05",
+      "07"
+     ]
+    }
+   }
+  },
+  "control_one_frame_altered": {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/b_signals/gt_val_one_frame_altered.npz",
+   "sha256": "34da5d14b9ed3884b48adf13a38a50542320723b15c032ca9ffb2ccfa678bf4e",
+   "n": 1515,
+   "dim": 8,
+   "frame_ids_equal": true,
+   "equal_to_manifest": false,
+   "rows_onehot": 1515,
+   "rows_zero": 0,
+   "rows_other": 0,
+   "altered_frame": "09_1_0213"
+  },
+  "order_agreement_val": {
+   "42": {
+    "n": 1515,
+    "agree_phase8": 0.9346534653465347,
+    "agree_first8_of_9": 0.48250825082508253
+   },
+   "123": {
+    "n": 1515,
+    "agree_phase8": 0.9003300330033003,
+    "agree_first8_of_9": 0.43498349834983496
+   },
+   "456": {
+    "n": 1515,
+    "agree_phase8": 0.902970297029703,
+    "agree_first8_of_9": 0.431023102310231
+   }
+  },
+  "pass": true
+ }
+}

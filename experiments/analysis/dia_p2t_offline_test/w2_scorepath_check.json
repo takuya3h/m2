@@ -1,0 +1,57 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "what": "score.score_test を val で走らせ、学習中の val の予測と比べる（test は読まない）",
+ "runs": {
+  "dia_P1_gt_seed123_w2_dlrd3": {
+   "epoch": 3,
+   "arm": "gt",
+   "signal": {
+    "path": "/tmp/claude-1000/-home-ubuntu-slocal2-m2/8e96b207-f16f-4c21-9277-f90ca6c3d32e/scratchpad/w2_scorepath/gt/gt_test.npz",
+    "sha256": "204751812e4421980abc5ffd00cbc54e84ebe7c9e38eb49f8402d47d39641f66"
+   },
+   "vs_training_val_preds": {
+    "comparable": true,
+    "max_abs_score_diff": 0.0,
+    "max_abs_bbox_diff_px": 0.0,
+    "label_mismatch": 0
+   },
+   "match": true,
+   "control_other_epoch": {
+    "epoch": 2,
+    "diff": {
+     "comparable": true,
+     "max_abs_score_diff": 0.5158150345087051,
+     "max_abs_bbox_diff_px": 1941.6634407043457,
+     "label_mismatch": 354011
+    },
+    "match": false
+   }
+  },
+  "dia_P1_pred_noCF_seed123_ep8_w2_dlrx1": {
+   "epoch": 3,
+   "arm": "pred_noCF",
+   "signal": {
+    "path": "/tmp/claude-1000/-home-ubuntu-slocal2-m2/8e96b207-f16f-4c21-9277-f90ca6c3d32e/scratchpad/w2_scorepath/sig/seed123/pred_test.npz",
+    "sha256": "5040c7e854478478124b87c728efb1d3b8838905374e7dcdc99ba4685321de2b"
+   },
+   "vs_training_val_preds": {
+    "comparable": true,
+    "max_abs_score_diff": 0.0,
+    "max_abs_bbox_diff_px": 0.0,
+    "label_mismatch": 0
+   },
+   "match": true,
+   "control_other_epoch": {
+    "epoch": 2,
+    "diff": {
+     "comparable": true,
+     "max_abs_score_diff": 0.5108671486377716,
+     "max_abs_bbox_diff_px": 1925.629825592041,
+     "label_mismatch": 372901
+    },
+    "match": false
+   }
+  }
+ },
+ "pass": true
+}

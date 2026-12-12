@@ -1,0 +1,135 @@
+{
+ "split": "test",
+ "name": "dia_P1_gt_seed123_ep8_w2_dlrd30",
+ "epoch": 3,
+ "cfg": "/home/ubuntu/slocal2/m2/experiments/analysis/dia_p2t_offline_test/tools/configs/pd_film_d8.py",
+ "zero_ctx": false,
+ "dim": 8,
+ "eval_detection_mAP": 0.5112499917629173,
+ "n_images_evaluated": 4265,
+ "preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/test_preds/dia_P1_gt_seed123_ep8_w2_dlrd30.json.gz",
+ "preds_sha256": "171da20983b8eb6fd7ec4710c8807bafdf3ae593b591592720abc5787782c9f1",
+ "det_ckpt": "/home/ubuntu/slocal2/m2/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth",
+ "metrics": {
+  "AP": 0.5112499917629173,
+  "AP50": 0.6849533900301924,
+  "per_class_ap": {
+   "Bipolar Forceps": 0.6909966395275365,
+   "Electric Cautery": 0.6835572518823128,
+   "Forceps": 0.17799155033806893,
+   "Gauze": 0.24160548163265194,
+   "Hook": 0.4508028316954676,
+   "Mouth Gag": 0.7657076482695271,
+   "Needle Holders": 0.41070199465773266,
+   "Raspatory": 0.6572138907327414,
+   "Retractor": 0.09576796302709902,
+   "Scalpel": 0.7351434369236421,
+   "Scissors": 0.36955282549737806,
+   "Skewer": 0.8192446523264979,
+   "Suction Cannula": 0.502642333697162,
+   "Syringe": 0.4147207342354813,
+   "Tweezers": 0.6531006420004604
+  },
+  "n_images": 4265,
+  "target_AP": 0.6634638707491798,
+  "target_missing": [],
+  "control_AP": 0.5407640263999505,
+  "control_missing": [],
+  "per_video_AP": {
+   "04": 0.3558687801487065,
+   "05": 0.6096909096944572,
+   "07": 0.5029009079997969
+  },
+  "n_frames": 4265,
+  "confusion_gt_side": {
+   "r1": {
+    "count": 1719,
+    "per_frame": 0.40304806565064477
+   },
+   "r2": {
+    "count": 407,
+    "per_frame": 0.09542790152403283
+   }
+  },
+  "confusion_pred_side": {
+   "count": 25977,
+   "per_frame": 6.09073856975381
+  },
+  "decomp_totals": {
+   "r1": {
+    "correct": 8756,
+    "confusion": 1719,
+    "localization": 584,
+    "missed": 1614
+   },
+   "r2": {
+    "correct": 10068,
+    "confusion": 407,
+    "localization": 584,
+    "missed": 1614
+   },
+   "pred": {
+    "hit": 10014,
+    "duplicate": 4447,
+    "confusion": 25977,
+    "localization": 8736,
+    "background": 39522,
+    "other": 16993
+   }
+  },
+  "decomp_all_sums_ok": true,
+  "n_pred_ge_0.05": 105689,
+  "phase_mismatch": {
+   "count": 3880,
+   "count_in_phases_not_in_train": 0,
+   "preds_without_phase": 0,
+   "count_readB": 3880,
+   "images_without_phase": 0,
+   "by_class": {
+    "Scalpel": 108,
+    "Skewer": 703,
+    "Needle Holders": 490,
+    "Syringe": 900,
+    "Bipolar Forceps": 272,
+    "Raspatory": 202,
+    "Tweezers": 251,
+    "Scissors": 288,
+    "Hook": 116,
+    "Electric Cautery": 296,
+    "Mouth Gag": 208,
+    "Suction Cannula": 21,
+    "Forceps": 24,
+    "Retractor": 1
+   },
+   "per_frame": 0.9097303634232122,
+   "per_frame_readB": 0.9097303634232122
+  }
+ },
+ "selection": {
+  "path": "experiments/analysis/dia_p2t_offline_test/selection_w2_ep8.json",
+  "in_head": true,
+  "same_content": true,
+  "commit": "33f115a88329baccde0773c2f6f3216e6c26cf3e",
+  "pushed": true,
+  "remote_ref": "origin/feat/dia-p2t-offline-test-andrew",
+  "commit_time": "2026-12-11T17:27:51+00:00"
+ },
+ "w_record": {
+  "path": "experiments/analysis/dia_p2t_offline_test/w2_w.json",
+  "in_head": true,
+  "same_content": true,
+  "commit": "6cc4dfc551c6a3c2899d1aac29bbd68cd79fa932",
+  "pushed": true,
+  "remote_ref": "origin/feat/dia-p2t-offline-test-andrew",
+  "commit_time": "2026-12-12T01:13:55+00:00"
+ },
+ "ms_deform_attn_ext": true,
+ "signal_test": {
+  "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/signals/gt/gt_test.npz",
+  "sha256": "2c070d4ee702495dd11dcd7fd5a0e06572536decce897d2648d81f57f307f5f0"
+ },
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "started_at": "2026-12-12T10:14:04+09:00",
+ "scored_at": "2026-12-12T10:21:53+09:00",
+ "head": "6cc4dfc551c6a3c2899d1aac29bbd68cd79fa932"
+}

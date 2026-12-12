@@ -1962,6 +1962,19 @@ run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/remeasur
   再判定 1 は 20 本中 16 本で利用者の指示により終了し、選択は未定。並べても値が変わらないことの確かめは未測定
 - 前の契約の置き場・記録・重みと VLM の原文は書き換えていない
 
+### offline の工程塔の推論結果を検出塔へ渡す腕を Fold A の test で読む（2026-12-09〜12、andrew。DIA2027 に向けた測定 2）
+
+契約 `T-2026-12-09-dia-p2t-offline-test-andrew`（analysis。test を読む）。対の契約 `T-2026-12-09-dia-t2p-offline-test-bengio` から工程塔の信号（八工程の softmax）を受け取り、
+P2L（W1、界面だけを学ぶ）の腕を andrew で、契約の修正 4 の P1（W2、界面と decoder の最後の層を学ぶ）の腕を両ホストで回した（seed 123 は andrew、42・456 は bengio）。
+表は `experiments/analysis/dia_p2t_offline_test/REPORT.md`（W1、`tools/aggregate.py`）と `W2_REPORT.md`（W2、`tools/w2_aggregate.py`）、記録は
+`tasks/T-2026-12-09-dia-p2t-offline-test-andrew/`、run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/`。
+
+- 変更: `scripts/train_t1b.py` に `--save-trainable-each-epoch`（指定しなければ従来どおり。直す前と試走の値が一致）。道具は出力先の `tools/` に置いた
+  （`score.py` は MS-Deform-Attn の CUDA 拡張が読み込めなければ採点しない）
+- 結果（test の overall mAP、三つの seed の平均）: W1 は予測（交差適合なし）0.5112 − 塔単独 0.5085 = +0.0027（w 0.0000618 の外）。W2 は予測 − 塔単独 +0.0002 で
+  w 0.0011 の中、正解（工程の正解の one-hot）− 塔単独 +0.0048 で外
+- W2 の学習は非決定的（同じ設定どうしでも重みが一致しない）。W1 は決定的
+
 ### クラスの再判定 1 と offline の工程塔を Fold A でつなぐ（2026-12-07、andrew）
 
 契約 `T-2026-12-07-reclass1-offline-ptower-folda`（analysis。val の値だけ。test は読まない）。検出塔の上位 10 個の枠のクラスを付け直す小さな分類器（再判定 1）と、

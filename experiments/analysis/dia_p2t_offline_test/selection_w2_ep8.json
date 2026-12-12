@@ -1,0 +1,1663 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "rule": "val の overall mAP が最良（学習前を含む）。同点（小数第四位までの丸め）は早い方",
+ "plan": "experiments/analysis/dia_p2t_offline_test/plan.json",
+ "waves": [
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "runs": {
+  "dia_P1_empty_seed123_ep8_w2_dlrx1": {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrx1",
+   "seed": 123,
+   "zero_ctx": true,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7214806644489828
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.722839740727666
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7218222918511358
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7207751757495481
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.719003566235179
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7176165483408744
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7166626001361129
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7190751532632644
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrx1/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrx1/work/predictions/val_ctrl_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_pred_noCF_seed123_ep8_w2_dlrx1": {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrx1",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 3,
+   "mAP": 0.7286430187169863,
+   "mAP_rounded": 0.7286,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7270314491225013
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7277638169624407
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7261397525014166
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7286430187169863
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.728363014198695
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.723865152113723
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7237079653921334
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7259972742810563
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrx1/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "96923202c0a384dbc2fcfef8369dbd1f0a162f738c23afef1154cfed3db9004e",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrx1/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "08d76185f08b05421b42740fb0d7ef3decd48d850ac9a61f5d0a6a43a9d981a9",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_gt_seed123_ep8_w2_dlrx1": {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrx1",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 3,
+   "mAP": 0.7326904191702882,
+   "mAP_rounded": 0.7327,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7299037549758116
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7299277659096652
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.730945226365304
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7326904191702882
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7325204089508343
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7309202193694632
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7285100081825479
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7314088976145486
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrx1/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "168043195794bf7541c4748fbdacbd5778002641ecb078c4a05a7fc67ee9b64b",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrx1/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "6c574264a79cc725187c9fb84a3042e2df3ade029d6fdba92280901611830445",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_shuffle_seed123_ep8_w2_dlrx1": {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrx1",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7225602714722972
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.723140637391357
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7210486127741842
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7200151815355095
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7174027721429785
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7179982158778715
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7157368071341983
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7158411326107504
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrx1/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrx1/work/predictions/val_inj_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_shuffle_seed123_ep8_w2_dlrd3": {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd3",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7252796904323074
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7249947962637668
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7234630833934189
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7226686819371224
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.72088046626982
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7172777207915326
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7163158116242666
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7183571585864873
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrd3/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrd3/work/predictions/val_inj_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_shuffle_seed123_ep8_w2_dlrd10": {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd10",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7246034381402116
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7261323341825165
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7251576288100181
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7261197156464378
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7235002527271761
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7223812681514253
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7221720139905233
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7234357384167407
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrd10/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrd10/work/predictions/val_inj_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_empty_seed123_ep8_w2_dlrd3": {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd3",
+   "seed": 123,
+   "zero_ctx": true,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7255632969435346
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.725416231946324
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7242155673062636
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7235236039446528
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7210983267191092
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.718356131939441
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.71785138404108
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7179069960757204
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrd3/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrd3/work/predictions/val_ctrl_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_pred_noCF_seed123_ep8_w2_dlrd3": {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd3",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 1,
+   "mAP": 0.7308103948323325,
+   "mAP_rounded": 0.7308,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7276818652946829
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7308103948323325
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7288208057218796
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7293815063399319
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7290320585217596
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7245693903247462
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7247360640888781
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.726596416192985
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrd3/ckpt/epoch1.pth",
+   "iface_ckpt_sha256": "9623de48338dfe90f50ce6ad5b21775988877c289be692f32d04ffd731fbe6c0",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrd3/work/predictions/val_inj_ep1.json.gz",
+   "val_preds_sha256": "0c0cd72f42e7fa2227232ab361804ebba8198cd4fcb2ecc5f8f6d867e2e81107",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_gt_seed123_ep8_w2_dlrd3": {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd3",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 3,
+   "mAP": 0.7350440904688001,
+   "mAP_rounded": 0.735,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7291665225763734
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7337895733951783
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.733100054910009
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7350440904688001
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.734820444157423
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7309174179782162
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7310860991219389
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7325446527958966
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrd3/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "0337b602520be609235f50694f5338126fc7c5a343e37ca0c9826d920c7e2169",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrd3/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "b113e7bf720a4b0bfe4c5c15dea61746772e140c6b87641c033a1009408f4b4d",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_empty_seed123_ep8_w2_dlrd10": {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd10",
+   "seed": 123,
+   "zero_ctx": true,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7254522623483675
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7256603666060805
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7257075545222231
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7260228797744918
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7233491698079905
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.72216140934217
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7219357037327954
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7236019555398565
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrd10/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrd10/work/predictions/val_ctrl_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10": {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 3,
+   "mAP": 0.7316184334163784,
+   "mAP_rounded": 0.7316,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7272927208465463
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.729446155538203
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7295698497136084
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7316184334163784
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7312268171252653
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7279561996568691
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7282148058185869
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7295232045530452
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrd10/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "c90643e28f816c9a6a1697dc9d61b30759e74c7baa6cfdc5c25d5872efffdf7a",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrd10/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "53b41c81ad696bd42e99682ccbeb10034861da02c395eefcba7e71475bc81142",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_gt_seed123_ep8_w2_dlrd10": {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd10",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 3,
+   "mAP": 0.7364729523546203,
+   "mAP_rounded": 0.7365,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7295234170559537
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7326490754315802
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7340063147637959
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7364729523546203
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7350574023108188
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7323643699479043
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7332502935213915
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.735343563710992
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrd10/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "7d942971c164630d0a4b1ae43fe587014e04cd03aa517bd7451f0d9cd1f5b3be",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrd10/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "84e3625c00f2c0c75ecf0f35fd23f90fdb62ab0e6dd2ebcc244cf7a338c5a24d",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_shuffle_seed123_ep8_w2_dlrd30": {
+   "run": "dia_P1_shuffle_seed123_ep8_w2_dlrd30",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7241021554421934
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7254129399558686
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7253838213716552
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.72677000884039
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7240416007609798
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7243499831042434
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7250731560067524
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7255456518519848
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrd30/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_shuffle_seed123_ep8_w2_dlrd30/work/predictions/val_inj_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_empty_seed123_ep8_w2_dlrd30": {
+   "run": "dia_P1_empty_seed123_ep8_w2_dlrd30",
+   "seed": 123,
+   "zero_ctx": true,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": -1,
+   "mAP": 0.7273450248398429,
+   "mAP_rounded": 0.7273,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7263340284632814
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7263099822249288
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7249240646266001
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7258861167647825
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7245389111624176
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7245101492528814
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7255113033471868
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.725521827924611
+    }
+   ],
+   "chosen_is_init": true,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrd30/ckpt/epoch-1.pth",
+   "iface_ckpt_sha256": "b612e8b4f6adfe7fd53e168345f84cfc523858ed427ec8dbb4ed871402aaa905",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_empty_seed123_ep8_w2_dlrd30/work/predictions/val_ctrl_ep-1.json.gz",
+   "val_preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30": {
+   "run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 3,
+   "mAP": 0.7324421044772358,
+   "mAP_rounded": 0.7324,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7276113275220696
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.729855014589876
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7295614987927215
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7324421044772358
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7315320107191932
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.728853355900411
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7298714449828996
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7310643821333783
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrd30/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "226efe6eea3572b6c19ea213de67c1c1a9837d28bdfa84ab14b45610b06429a8",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_pred_noCF_seed123_ep8_w2_dlrd30/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "23406dc2701eadb62861ddad442a38d23762812b2445e7a5afaeddcd5522a4f2",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  },
+  "dia_P1_gt_seed123_ep8_w2_dlrd30": {
+   "run": "dia_P1_gt_seed123_ep8_w2_dlrd30",
+   "seed": 123,
+   "zero_ctx": false,
+   "epochs": 8,
+   "exit_code": "0",
+   "epoch": 3,
+   "mAP": 0.7370643046396571,
+   "mAP_rounded": 0.7371,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7307457277546175
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7327479477755952
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7350396421094536
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7370643046396571
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7355734984522457
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7349427244670449
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7346831323826278
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7355108591678196
+    }
+   ],
+   "chosen_is_init": false,
+   "trigger": false,
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrd30/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "223ef0992e3db076f440a5228d5143ef5bf3a571a4240f94e6e0777f92d181fb",
+   "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight",
+    "transformer.decoder.bbox_head.5.layers.0.bias",
+    "transformer.decoder.bbox_head.5.layers.0.weight",
+    "transformer.decoder.bbox_head.5.layers.1.bias",
+    "transformer.decoder.bbox_head.5.layers.1.weight",
+    "transformer.decoder.bbox_head.5.layers.2.bias",
+    "transformer.decoder.bbox_head.5.layers.2.weight",
+    "transformer.decoder.class_head.5.bias",
+    "transformer.decoder.class_head.5.weight",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+    "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+    "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+    "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+    "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+    "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+    "transformer.decoder.layers.5.linear1.bias",
+    "transformer.decoder.layers.5.linear1.weight",
+    "transformer.decoder.layers.5.linear2.bias",
+    "transformer.decoder.layers.5.linear2.weight",
+    "transformer.decoder.layers.5.norm1.bias",
+    "transformer.decoder.layers.5.norm1.weight",
+    "transformer.decoder.layers.5.norm2.bias",
+    "transformer.decoder.layers.5.norm2.weight",
+    "transformer.decoder.layers.5.norm3.bias",
+    "transformer.decoder.layers.5.norm3.weight",
+    "transformer.decoder.layers.5.self_attn.in_proj_bias",
+    "transformer.decoder.layers.5.self_attn.in_proj_weight",
+    "transformer.decoder.layers.5.self_attn.out_proj.bias",
+    "transformer.decoder.layers.5.self_attn.out_proj.weight"
+   ],
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P1_gt_seed123_ep8_w2_dlrd30/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "a3c1ad4ad710f5f8840b57f26a8984de042303c3b12c0541aac986a1729fad56",
+   "each_epoch_ckpts": [
+    "epoch-1.pth",
+    "epoch0.pth",
+    "epoch1.pth",
+    "epoch2.pth",
+    "epoch3.pth",
+    "epoch4.pth",
+    "epoch5.pth",
+    "epoch6.pth",
+    "epoch7.pth"
+   ],
+   "frozen_unchanged": true,
+   "frozen_digest": "972cb1bd83f7e975b2846f51eb068cc747ef8e864241b93628426bb57457134c"
+  }
+ }
+}
