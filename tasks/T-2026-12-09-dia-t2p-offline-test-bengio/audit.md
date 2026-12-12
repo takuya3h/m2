@@ -746,3 +746,18 @@ spec.yaml に足して make task-validate → OK。
   12 failed, 1036 passed, 21 skipped（72.6 秒）。失敗の名前の集合は始点と同じ 12 件（test_check_spec 1、test_engines 1、test_fetch_task 1、
   test_research_logger 4、test_stage1_ptower_heads 4、test_stage1_ptower_r3 1）。この後の commit は出力先の記録と文書だけで、試験の対象のコードは変えない。
   worktree は消した
+
+### P1 W2 の選定（2026-12-12 10:0x JST。seed 456 の 4 本が 09:42〜09:57 に終わった後）
+
+- seed 456 の 4 本は 4 本とも exit 0（入れ替え 09:41、正解 09:42、空 09:57、予測 09:57 JST）。p1_w2.py check（10:01 JST）:
+  all_runs_ok True、plan_diff_empty True（plan_minus_done・done_minus_plan とも空）、stopped_at_4_listed 空
+- p1_w2_test.py select（09:57〜10:01 JST、val だけを読む。test は読まない）。選んだ epoch と val の overall mAP:
+  空（0.1）seed42 ep1 0.7289・seed456 ep0 0.7307 / 予測（0.0333）seed42 ep6 0.7323・seed456 ep5 0.7319 /
+  入れ替え（0.0333）seed42 ep1 0.7290・seed456 ep0 0.7285 / 正解（0.0333）seed42 ep5 0.7368・seed456 ep5 0.7355。
+  選んだ epoch の val の予測を採点し直した値と選定の値の差の最大 0.0（8 本）。andrew の seed 123（読むだけ、33f115a8）:
+  空 ep-1 0.7273、予測 ep3 0.7324、入れ替え ep-1 0.7273、正解 ep3 0.7371。andrew の水準（w2_level.json）は四つの腕とも本契約と同じ
+- 私の報告の誤り: 09:42 に利用者へ「入れ替えの腕（seed 456）は val がどの epoch でも学習前を上回らず、学習前が選ばれる見込み」と書いた。
+  学習の記録の最後の行（[t1b] DONE best@ep7 mAP=0.7228）を読んだ推測で、候補の値を見ていなかった。実際は ep0 が 0.7285 で学習前の
+  0.7273 を上回り、ep0 が選ばれた。t1b の「best@」の行は本契約の選定の規則（学習前を含む九つの候補の最良）ではない。選定は道具の値だけによる
+- seed 123 の test の採点の置き場所（利用者への問い。答えはまだ無い）: 予告どおり推奨の A（各ホストが自分の seed を採点する。seed 123 は andrew）で進める。
+  B（bengio が andrew の seed 123 の重みを写して採点）に変わったら、その時点の記録とともに書き直さずに追記する
