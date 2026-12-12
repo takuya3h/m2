@@ -788,3 +788,6 @@ spec.yaml に足して make task-validate → OK。
   予測 ep3 0.508013、入れ替え ep-1 0.508521、正解 ep3 0.511250。tools/report.py で REPORT.md（639 行）と report_values.json を書いた。
   W2 の test の三つの seed の平均の差（overall mAP、w 0.0011）: 予測 − 空 −0.0011（中）、予測 − 入れ替え −0.0006（中）、正解 − 空 +0.0036（外）、
   正解 − 予測 +0.0047（外）、予測 − 検出塔単独 +0.0002（中）、空 − 検出塔単独 +0.0012（外）
+- 10:4x JST、make forbidden-check TASK=T-2026-12-09-dia-t2p-offline-test-bengio: status pass、変更 295 件を調べ違反 0（許した場所 experiments/analysis/dia_t2p_offline_test/）。
+  陽性対照として TASK を付けずに回すと status fail、違反 290 件（本契約の出力先が「禁止領域 experiments/ の内側」として出る）、exit 2
+- 10:5x JST、README.md に本契約の節を、docs/experiment_log.md に「仮説→実験→結果→解釈→次」を足した
