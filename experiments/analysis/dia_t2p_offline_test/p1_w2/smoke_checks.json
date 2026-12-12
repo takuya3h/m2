@@ -1,0 +1,24 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "written_at": "2026-12-10 12:33:13 JST",
+  "trainable_equals_W2": true,
+  "n_trainable_det_side": 30,
+  "n_W2": 30,
+  "iface_keys": [
+    "phase_iface.mlp.0.bias",
+    "phase_iface.mlp.0.weight",
+    "phase_iface.mlp.2.bias",
+    "phase_iface.mlp.2.weight"
+  ],
+  "iface_only_phase_iface": true,
+  "with_one_outside_weight_equals": false,
+  "outside_weight_used": "transformer.decoder.layers.0.cross_attn.attention_weights.bias",
+  "frozen_digest_unchanged": true,
+  "det_lr_recorded": 1e-05,
+  "det_lr_planned": 1e-05,
+  "det_lr_ok": true,
+  "film_lr_recorded": 0.0005,
+  "film_lr_ok": true,
+  "trainable_flag": "w2",
+  "ok": true
+}

@@ -1993,6 +1993,23 @@ run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1
   群 4 の 予測-noCF − 入れ替え は正のまま縮み、12 組のうち 10 組で元より小さい
 - 道具は `experiments/analysis/offline_redo_aux_arms/tools/`（本体の `.venv`）。材料と ckpt の写しは版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/`
 
+### DIA 測定 1: offline の工程塔の学び直しと、検出と工程の間の渡し方（2026-12-09〜12、bengio）
+
+契約 `T-2026-12-09-dia-t2p-offline-test-bengio`（analysis。対は andrew の `T-2026-12-09-dia-p2t-offline-test-andrew`）。Fold A、seed 42・123・456。
+test は選定の記録を push した後に run ごとに一度だけ採点した。全値は `experiments/analysis/dia_t2p_offline_test/REPORT.md`（`tools/report.py` が記録から書く）、
+記録は `tasks/T-2026-12-09-dia-t2p-offline-test-bengio/`（RESULT.md・result.yaml・audit.md）、run と大きい材料は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/`。
+
+- 変更: `scripts/stage2pilot/extract_det_signals.py` に `--allow-test`・`--task-id` を足した（付けなければ従来どおり test を拒む。test では正解の枠を読まない）。
+  道具は `experiments/analysis/dia_t2p_offline_test/tools/`。対の契約の採点の道具の写しは `p1_tools/`・`p1_tools_w2/`（中身を変えない。要約値は SOURCE.json）
+- 工程塔単独（八工程、offline、L = 50、学習率 ×3）: macro Jaccard の val 0.8480 ± 0.0145、test 0.4474 ± 0.0192
+- T→P（検出から工程、4 型 × W1〜W3 × 予測の腕 2、342 run）: 予測の腕が塔単独・空・入れ替えの三つとも test の w（0.0127）を超えて上回った構成は 24 のうち 11
+  （交差適合なし 9、あり 2）。D1-L2 W3 の交差適合ありは三つとも −0.0150。10 構成は判定できない（REPORT 2.1 節）
+- P1（工程から検出、test の overall mAP、三つの seed の平均）: W1 は 予測 − 塔単独 +0.0013（中）、予測 − 空 +0.0026・予測 − 入れ替え +0.0027（外、w 0.0018）。
+  W2（検出塔の末端の block まで。検出側の学習率は空 1/10 倍、ほかは 1/30 倍を val で選んだ）は 予測 − 空 −0.0011・予測 − 入れ替え −0.0006・予測 − 塔単独 +0.0002（中）、
+  正解 − 空 +0.0036・正解 − 予測 +0.0047（外、w 0.0011）（REPORT 6・7 節）
+- 学習なしの見積もり（契約の修正 3・11・12・13）は `probe/REPORT.md`・`probe2/REPORT.md`
+- 読む範囲: 判定の主の規則（動画単位の差と折りのブートストラップ）ではなく、契約の定めた w（seed の揺れ）との比べ。Fold A の test の 3 本（04・05・07）について言える範囲
+
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 
 契約 `T-2026-11-22-dtower-class-error-breakdown`（analysis。**非公式の記述。関門の判定と設計の判断に使わない**）。凍結した検出塔（T-2026-11-07-dtower-rerun の

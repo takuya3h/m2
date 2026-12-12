@@ -1,0 +1,128 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "amendment": "spec.yaml meta.amendments 2026-12-11 の修正 11",
+  "part": "共通の基準と対照",
+  "written_at": "2026-12-11T12:22:53+09:00",
+  "git_head": "1c3ee9c47632cfe71341fb45658e4f5de48f30e4",
+  "inputs": {
+    "plain_val_preds": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/plain/plain_val_preds.json.gz",
+      "sha256": "63d658883af4401ed19026ea89555686f520e72b47e829939cc500a095adf056"
+    }
+  },
+  "before": {
+    "AP": 0.7273450248398429,
+    "AP50": 0.851807431425236,
+    "target_AP": 0.7950748008550897,
+    "control_AP": 0.6726631817581498,
+    "per_class_ap": {
+      "Bipolar Forceps": 0.7898794444235409,
+      "Electric Cautery": 0.9687812331789367,
+      "Forceps": 0.3561239611642256,
+      "Gauze": 0.26918130139973323,
+      "Hook": 0.6365377594169036,
+      "Mouth Gag": 0.799206245873842,
+      "Needle Holders": 0.845680655120691,
+      "Raspatory": 0.803773438439878,
+      "Retractor": NaN,
+      "Scalpel": 0.9005223036860694,
+      "Scissors": 0.7096800075689964,
+      "Skewer": 0.9443283539032797,
+      "Suction Cannula": 0.8348758163714836,
+      "Syringe": 0.5368704638226811,
+      "Tweezers": 0.7873893633875403
+    },
+    "target_missing": [],
+    "control_missing": []
+  },
+  "checks": {
+    "frames": {
+      "train": 9657,
+      "val": 1515,
+      "ann_images": {
+        "train": 9657,
+        "val": 1515
+      },
+      "ok": true
+    },
+    "before_reproduces_record": {
+      "before_AP": 0.7273450248398429,
+      "record": 0.7273450248398429,
+      "equal": true,
+      "reversed_scores_AP": 0.016584406668158948,
+      "reversed_differs": true,
+      "ok": true
+    },
+    "fast_eval_equals_summary": {
+      "fast_AP": 0.7273450248398429,
+      "summary_AP": 0.7273450248398429,
+      "max_abs_per_class_diff": 0.0,
+      "ok": true
+    },
+    "logit_path_zero_reproduces": {
+      "AP": 0.7273450248398429,
+      "ok": true,
+      "note": "logit の領域で零を足した点数（logit そのもの）で採点して記録を再現するか（陽性対照）"
+    },
+    "past_d_reproduced": {
+      "removal_AP": 0.7549215701145651,
+      "delta": 0.027576545274722197,
+      "delta_rounded4": 0.0276,
+      "past_delta": 0.0276,
+      "removed_preds": 313612,
+      "ok": true,
+      "source": "experiments/analysis/dtower_class_error_breakdown/REPORT.md の 6 節"
+    },
+    "detector_presence_reproduced": {
+      "mean_AP": 0.9349833074117214,
+      "ref_12_10": 0.9349833074117214,
+      "abs_diff": 0.0,
+      "ok": true,
+      "source": "probe/stack.json part1_presence.detector_max_score.mean_AP（probe/REPORT.md 8.1 節）"
+    },
+    "B_vs_signal_D0_val": {
+      "same_frames": true,
+      "max_abs_diff": 0.0,
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+      "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+      "note": "B（保存済みの予測のクラスごとの最大）と、10-18 の契約が同じ検出塔で作った D0 の照合（参考）"
+    },
+    "no_gpu": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "cuda_available": false,
+      "ok": true
+    },
+    "no_test_files_opened": {
+      "data_files_opened": [
+        "/dev/shm/joblib_memmapping_folder_1805376_a4f1cd9436264adf876416838bdfd2af_4524aea85e2a45da9b94d74c8e84b34b",
+        "/home/ubuntu/slocal2/m2/context/conventions.md",
+        "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+        "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_val.json",
+        "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/train.json",
+        "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/val.json",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_test.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_train.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_val.txt",
+        "/home/ubuntu/slocal2/m2/docs/stage0/A1_fold_table.md",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/plain/plain_val_preds.json.gz",
+        "/proc/stat",
+        "/sys/fs/cgroup/cpu.max",
+        "/usr/share/zoneinfo/UTC"
+      ],
+      "test_like": [],
+      "ok": true,
+      "workers_included": true,
+      "n_jobs": 6,
+      "split_lists_opened": [
+        "/home/ubuntu/slocal2/m2/data/splits/ego_test.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_train.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_val.txt"
+      ],
+      "split_lists_note": "data/splits/ego_*.txt は動画の番号の一覧。既存の fold の関数が test の動画を除くために読む。test の注釈・予測・特徴ではない"
+    }
+  },
+  "common_ok": true,
+  "rules_held": false,
+  "elapsed_s": 52.07697534561157
+}
