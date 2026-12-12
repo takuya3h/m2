@@ -233,7 +233,8 @@ def main():
         plan = C.read_json(C.DEST / "plan.json")
         sp = C.DEST / "stopped_runs.json"
         stopped = {r["run"]: r["status"] for r in C.read_json(sp)["runs"]} if sp.exists() else {}
-        done = completed_runs(C.STORE, C.DEST / "selection.json") | completed_runs(C.STORE, C.DEST / "selection_w2.json")
+        done = completed_runs(C.STORE, C.DEST / "selection.json") | completed_runs(C.STORE, C.DEST / "selection_w2.json") \
+            | completed_runs(C.STORE, C.DEST / "selection_w2_ep8.json")
         out = diff(plan, done, stopped)
         out["omitted"] = plan["omitted"]
         C.write_json(C.DEST / "plan_diff.json", out)

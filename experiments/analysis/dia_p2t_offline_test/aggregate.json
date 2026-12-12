@@ -1,0 +1,3253 @@
+{
+ "type": "P2L",
+ "w_from": "shuffle",
+ "arms": [
+  "empty",
+  "pred_noCF",
+  "pred_CF",
+  "shuffle"
+ ],
+ "splits": {
+  "val": {
+   "plain": {
+    "AP": 0.7273450248398429,
+    "AP50": 0.851807431425236,
+    "target_AP": 0.7950748008550897,
+    "control_AP": 0.6726631817581498
+   },
+   "arms": {
+    "empty": {
+     "AP": {
+      "by_seed": {
+       "456": 0.7273450248398429
+      },
+      "n": 1,
+      "mean": 0.7273450248398429,
+      "sd": null
+     },
+     "AP50": {
+      "by_seed": {
+       "456": 0.851807431425236
+      },
+      "n": 1,
+      "mean": 0.851807431425236,
+      "sd": null
+     },
+     "target_AP": {
+      "by_seed": {
+       "456": 0.7950748008550897
+      },
+      "n": 1,
+      "mean": 0.7950748008550897,
+      "sd": null
+     },
+     "control_AP": {
+      "by_seed": {
+       "456": 0.6726631817581498
+      },
+      "n": 1,
+      "mean": 0.6726631817581498,
+      "sd": null
+     }
+    },
+    "pred_noCF": {
+     "AP": {
+      "by_seed": {
+       "42": 0.7311021997878713,
+       "123": 0.7312875595384924,
+       "456": 0.73090708005073
+      },
+      "n": 3,
+      "mean": 0.7310989464590313,
+      "sd": 0.0001902606061784636
+     },
+     "AP50": {
+      "by_seed": {
+       "42": 0.8568871147381747,
+       "123": 0.8573082315007567,
+       "456": 0.856844608976979
+      },
+      "n": 3,
+      "mean": 0.8570133184053036,
+      "sd": 0.00025628496900145315
+     },
+     "target_AP": {
+      "by_seed": {
+       "42": 0.8049232381151498,
+       "123": 0.8059646281829409,
+       "456": 0.8055282097078325
+      },
+      "n": 3,
+      "mean": 0.8054720253353077,
+      "sd": 0.0005229635083928007
+     },
+     "control_AP": {
+      "by_seed": {
+       "42": 0.6726814945309996,
+       "123": 0.6725745064204036,
+       "456": 0.6726737992605718
+      },
+      "n": 3,
+      "mean": 0.672643266737325,
+      "sd": 5.9672356950982566e-05
+     }
+    },
+    "pred_CF": {
+     "AP": {
+      "by_seed": {
+       "42": 0.7289345924981175,
+       "123": 0.7286869601779965,
+       "456": 0.7287716850867106
+      },
+      "n": 3,
+      "mean": 0.7287977459209416,
+      "sd": 0.00012585633397942556
+     },
+     "AP50": {
+      "by_seed": {
+       "42": 0.853689542976397,
+       "123": 0.8536175313377301,
+       "456": 0.853737160218117
+      },
+      "n": 3,
+      "mean": 0.8536814115107481,
+      "sd": 6.0227550222912986e-05
+     },
+     "target_AP": {
+      "by_seed": {
+       "42": 0.7995344905970321,
+       "123": 0.7997853637839472,
+       "456": 0.7998849395156482
+      },
+      "n": 3,
+      "mean": 0.7997349312988759,
+      "sd": 0.00018058567994904044
+     },
+     "control_AP": {
+      "by_seed": {
+       "42": 0.6721960691005456,
+       "123": 0.6722877328695875,
+       "456": 0.672266345240861
+      },
+      "n": 3,
+      "mean": 0.6722500490703315,
+      "sd": 4.7955557750798445e-05
+     }
+    },
+    "shuffle": {
+     "AP": {
+      "by_seed": {
+       "42": 0.7275397740588413,
+       "123": 0.7274285799544004,
+       "456": 0.7275514586496549
+      },
+      "n": 3,
+      "mean": 0.7275066042209656,
+      "sd": 6.78230937468381e-05
+     },
+     "AP50": {
+      "by_seed": {
+       "42": 0.8519219947793375,
+       "123": 0.85181317167257,
+       "456": 0.8518906997127181
+      },
+      "n": 3,
+      "mean": 0.8518752887215418,
+      "sd": 5.6024469014975055e-05
+     },
+     "target_AP": {
+      "by_seed": {
+       "42": 0.7954230836478154,
+       "123": 0.7951987918543395,
+       "456": 0.7954116947119003
+      },
+      "n": 3,
+      "mean": 0.795344523404685,
+      "sd": 0.00012633562656636277
+     },
+     "control_AP": {
+      "by_seed": {
+       "42": 0.6726869044325428,
+       "123": 0.6727102911726637,
+       "456": 0.6727916586101809
+      },
+      "n": 3,
+      "mean": 0.6727296180717958,
+      "sd": 5.4986418374955745e-05
+     }
+    }
+   },
+   "diffs": {
+    "pred_noCF": {
+     "vs_plain": 0.003753921619188416,
+     "vs_empty": 0.003753921619188416,
+     "vs_shuffle": 0.0035923422380657044,
+     "target_vs_plain": 0.01039722448021796
+    },
+    "pred_CF": {
+     "vs_plain": 0.001452721081098729,
+     "vs_empty": 0.001452721081098729,
+     "vs_shuffle": 0.0012911416999760172,
+     "target_vs_plain": 0.0046601304437861035
+    }
+   },
+   "w_pooled_all_configs": {
+    "w": 0.00013740316239874725,
+    "n_configs": 3,
+    "var_by_config": {
+     "pred_noCF": 3.6199098263396426e-08,
+     "pred_CF": 1.583981680274071e-08,
+     "shuffle": 4.59997204539239e-09
+    }
+   }
+  },
+  "test": {
+   "plain": {
+    "AP": 0.5085214694781,
+    "AP50": 0.6809180175181313,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548
+   },
+   "arms": {
+    "empty": {
+     "AP": {
+      "by_seed": {
+       "42": 0.5085214694781,
+       "123": 0.5085214694781,
+       "456": 0.5085214694781
+      },
+      "n": 3,
+      "mean": 0.5085214694781,
+      "sd": 0.0
+     },
+     "AP50": {
+      "by_seed": {
+       "42": 0.6809180175181313,
+       "123": 0.6809180175181313,
+       "456": 0.6809180175181313
+      },
+      "n": 3,
+      "mean": 0.6809180175181314,
+      "sd": 1.3597399555105182e-16
+     },
+     "target_AP": {
+      "by_seed": {
+       "42": 0.6513439635291238,
+       "123": 0.6513439635291238,
+       "456": 0.6513439635291238
+      },
+      "n": 3,
+      "mean": 0.6513439635291238,
+      "sd": 0.0
+     },
+     "control_AP": {
+      "by_seed": {
+       "42": 0.5388012605727548,
+       "123": 0.5388012605727548,
+       "456": 0.5388012605727548
+      },
+      "n": 3,
+      "mean": 0.5388012605727548,
+      "sd": 0.0
+     }
+    },
+    "pred_noCF": {
+     "AP": {
+      "by_seed": {
+       "42": 0.5120510740661675,
+       "123": 0.5113366833413833,
+       "456": 0.5102905288099585
+      },
+      "n": 3,
+      "mean": 0.5112260954058364,
+      "sd": 0.000885467203461733
+     },
+     "AP50": {
+      "by_seed": {
+       "42": 0.6860282424470592,
+       "123": 0.6856899866217447,
+       "456": 0.6848289495205664
+      },
+      "n": 3,
+      "mean": 0.6855157261964567,
+      "sd": 0.0006183452941116869
+     },
+     "target_AP": {
+      "by_seed": {
+       "42": 0.656066448685995,
+       "123": 0.6536855285909056,
+       "456": 0.65223065830549
+      },
+      "n": 3,
+      "mean": 0.6539942118607969,
+      "sd": 0.0019364364130088764
+     },
+     "control_AP": {
+      "by_seed": {
+       "42": 0.5392628540633063,
+       "123": 0.5391965366661412,
+       "456": 0.5391441037738512
+      },
+      "n": 3,
+      "mean": 0.5392011648344329,
+      "sd": 5.951027447187754e-05
+     }
+    },
+    "pred_CF": {
+     "AP": {
+      "by_seed": {
+       "42": 0.5100988684955128,
+       "123": 0.5100371647457789,
+       "456": 0.5103496149719734
+      },
+      "n": 3,
+      "mean": 0.510161882737755,
+      "sd": 0.00016548227097267905
+     },
+     "AP50": {
+      "by_seed": {
+       "42": 0.6829347109044253,
+       "123": 0.6829638008063277,
+       "456": 0.683593690718384
+      },
+      "n": 3,
+      "mean": 0.6831640674763789,
+      "sd": 0.00037234883261717523
+     },
+     "target_AP": {
+      "by_seed": {
+       "42": 0.654764329440569,
+       "123": 0.6549099757395715,
+       "456": 0.6552658258136013
+      },
+      "n": 3,
+      "mean": 0.6549800436645806,
+      "sd": 0.00025798602409325705
+     },
+     "control_AP": {
+      "by_seed": {
+       "42": 0.5390622930364157,
+       "123": 0.5393311298100633,
+       "456": 0.5392613854389723
+      },
+      "n": 3,
+      "mean": 0.5392182694284837,
+      "sd": 0.0001395082273080636
+     }
+    },
+    "shuffle": {
+     "AP": {
+      "by_seed": {
+       "42": 0.5085781667201726,
+       "123": 0.5087010655632254,
+       "456": 0.5086276779026041
+      },
+      "n": 3,
+      "mean": 0.5086356367286674,
+      "sd": 6.183476845718226e-05
+     },
+     "AP50": {
+      "by_seed": {
+       "42": 0.6810222652966946,
+       "123": 0.6810055275905401,
+       "456": 0.6810223658146064
+      },
+      "n": 3,
+      "mean": 0.6810167195672804,
+      "sd": 9.692666479283891e-06
+     },
+     "target_AP": {
+      "by_seed": {
+       "42": 0.6512908479361956,
+       "123": 0.6516196317044931,
+       "456": 0.6515157084174279
+      },
+      "n": 3,
+      "mean": 0.6514753960193722,
+      "sd": 0.00016805805143379143
+     },
+     "control_AP": {
+      "by_seed": {
+       "42": 0.5387441174258554,
+       "123": 0.5387915067421565,
+       "456": 0.5387853801054437
+      },
+      "n": 3,
+      "mean": 0.5387736680911518,
+      "sd": 2.577431442253008e-05
+     }
+    }
+   },
+   "diffs": {
+    "pred_noCF": {
+     "vs_plain": 0.0027046259277364593,
+     "vs_empty": 0.0027046259277364593,
+     "vs_shuffle": 0.0025904586771690052,
+     "target_vs_plain": 0.002650248331673044
+    },
+    "pred_CF": {
+     "vs_plain": 0.001640413259655027,
+     "vs_empty": 0.001640413259655027,
+     "vs_shuffle": 0.001526246009087573,
+     "target_vs_plain": 0.0036360801354567984
+    }
+   },
+   "w_pooled_all_configs": {
+    "w": 0.0004514587713741894,
+    "n_configs": 4,
+    "var_by_config": {
+     "empty": 0.0,
+     "pred_noCF": 7.84052168406342e-07,
+     "pred_CF": 2.7384382006275176e-08,
+     "shuffle": 3.823538590153343e-09
+    }
+   }
+  }
+ },
+ "w_record": {
+  "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+  "rule": "w = sqrt(標本分散 ddof=1)。差の絶対値が w 以下なら「中」、超えたら「外」",
+  "w_from_arm": "shuffle",
+  "type": "P2L",
+  "written_at": "2026-12-10T14:18:16+09:00",
+  "test": {
+   "values_by_seed": {
+    "42": 0.5085781667201726,
+    "123": 0.5087010655632254,
+    "456": 0.5086276779026041
+   },
+   "mean": 0.5086356367286674,
+   "w": 6.183476845718226e-05
+  },
+  "val": {
+   "values_by_seed": {
+    "42": 0.7275397740588413,
+    "123": 0.7274285799544004,
+    "456": 0.7275514586496549
+   },
+   "mean": 0.7275066042209656,
+   "w": 6.78230937468381e-05
+  },
+  "val_pooled_all_configs": {
+   "w": 0.00013740316239874725,
+   "n_configs": 3,
+   "var_by_config": {
+    "pred_noCF": 3.6199098263396426e-08,
+    "pred_CF": 1.583981680274071e-08,
+    "shuffle": 4.59997204539239e-09
+   }
+  },
+  "runs_used": {
+   "test": [
+    "dia_P2L_shuffle_seed42_ep8",
+    "dia_P2L_shuffle_seed123_ep8",
+    "dia_P2L_shuffle_seed456_ep8"
+   ],
+   "val": [
+    "dia_P2L_shuffle_seed42_ep8",
+    "dia_P2L_shuffle_seed123_ep8",
+    "dia_P2L_shuffle_seed456_ep8"
+   ]
+  },
+  "test_scores_present_at_write": [
+   "dia_P2L_empty_seed123.json",
+   "dia_P2L_empty_seed42.json",
+   "dia_P2L_empty_seed456.json",
+   "dia_P2L_pred_CF_seed123.json",
+   "dia_P2L_pred_CF_seed42.json",
+   "dia_P2L_pred_noCF_seed123.json",
+   "dia_P2L_pred_noCF_seed42.json",
+   "dia_P2L_shuffle_seed123.json",
+   "dia_P2L_shuffle_seed123_ep8.json",
+   "dia_P2L_shuffle_seed42.json",
+   "dia_P2L_shuffle_seed42_ep8.json",
+   "dia_P2L_shuffle_seed456_ep8.json",
+   "plain.json"
+  ]
+ },
+ "readings": {
+  "pred_noCF": {
+   "vs_plain": "外（正）",
+   "vs_empty": "外（正）",
+   "vs_shuffle": "外（正）",
+   "improved": true,
+   "frame_specific": true
+  },
+  "pred_CF": {
+   "vs_plain": "外（正）",
+   "vs_empty": "外（正）",
+   "vs_shuffle": "外（正）",
+   "improved": true,
+   "frame_specific": true
+  }
+ },
+ "selection": {
+  "dia_P2L_empty_seed42": {
+   "epoch": -1,
+   "chosen_is_init": true,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7273444835429964
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7273490705364035
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.72734958937591
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7273459214877156
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_noCF_seed42": {
+   "epoch": 3,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7291646083562798
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7298067760682859
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7306373097407979
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7307647073867028
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_CF_seed42": {
+   "epoch": 2,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7280109921575221
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7283648646867781
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7286872486545913
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7287486667020284
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_shuffle_seed42": {
+   "epoch": 1,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7270753111461299
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7275397740588413
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7273277430765042
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7274310990493872
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_CF_seed123": {
+   "epoch": 2,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7281146605245784
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7283133069689327
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7285858010168169
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7286363172154928
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_shuffle_seed123": {
+   "epoch": 2,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7268987345960034
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7268400781738045
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7274285799544004
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7272996022791237
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_empty_seed123": {
+   "epoch": -1,
+   "chosen_is_init": true,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7273497707102112
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7273443552442597
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7273486818826973
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7273487640146133
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_noCF_seed123": {
+   "epoch": 3,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7292043850476558
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7300537317649992
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7305203524874003
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7308215212092869
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_empty_seed456": {
+   "epoch": -1,
+   "chosen_is_init": true,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7273473804480245
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7273489330164556
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7273491194229239
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7273482358971524
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_noCF_seed456": {
+   "epoch": 3,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7290854419037356
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7299030661641042
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7303050605279635
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.730560704079768
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_CF_seed456": {
+   "epoch": 3,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7276311011736892
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7281648101741983
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.728549657565444
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7285615493907257
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_shuffle_seed456": {
+   "epoch": 0,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7275040994585725
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7269670138385728
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7269729153168603
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7272263507578335
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_noCF_seed42_ep8": {
+   "epoch": 6,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7291646083562798
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7298067760682859
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7306373097407979
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7307647073867028
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7309113096073104
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7309645357550769
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7311021997878713
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7311387064756851
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_CF_seed42_ep8": {
+   "epoch": 5,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7280109921575221
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7283648646867781
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7286872486545913
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7287486667020284
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7287659764049883
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7289345924981175
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7289459491017077
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.728918482164143
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_shuffle_seed42_ep8": {
+   "epoch": 1,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7270753111461299
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7275397740588413
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7273277430765042
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7274310990493872
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7269242720693281
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7271529308967821
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7269073592923742
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7269127790092899
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_noCF_seed123_ep8": {
+   "epoch": 7,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7292043850476558
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7300537317649992
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7305203524874003
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7308215212092869
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7309144271208836
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7311293578233011
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7311883241536482
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7312875595384924
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_CF_seed123_ep8": {
+   "epoch": 4,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7281146605245784
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7283133069689327
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7285858010168169
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7286363172154928
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7286869601779965
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7286784514612151
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7286369387337313
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7286213005587068
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_shuffle_seed123_ep8": {
+   "epoch": 2,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7268987345960034
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7268400781738045
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7274285799544004
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7272996022791237
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7273644544269307
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7274412728349748
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7269294315665101
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7270171369442578
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_noCF_seed456_ep8": {
+   "epoch": 7,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7290854419037356
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7299030661641042
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7303050605279635
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.730560704079768
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7307566187799543
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7308018614734442
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7308271622282875
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.73090708005073
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_pred_CF_seed456_ep8": {
+   "epoch": 7,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7276311011736892
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7281648101741983
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.728549657565444
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7285615493907257
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7286412199280592
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7285105560796626
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7285092026691122
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7287716850867106
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_shuffle_seed456_ep8": {
+   "epoch": 7,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7275040994585725
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7269670138385728
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7269729153168603
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7272263507578335
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7271522417399857
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7273846208259627
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7273488222472492
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7275514586496549
+    }
+   ],
+   "frozen_unchanged": true
+  },
+  "dia_P2L_shuffle_seed456_ep8_dup": {
+   "epoch": 7,
+   "chosen_is_init": false,
+   "candidates": [
+    {
+     "epoch": -1,
+     "mAP": 0.7273450248398429
+    },
+    {
+     "epoch": 0,
+     "mAP": 0.7275040994585725
+    },
+    {
+     "epoch": 1,
+     "mAP": 0.7269670138385728
+    },
+    {
+     "epoch": 2,
+     "mAP": 0.7269729153168603
+    },
+    {
+     "epoch": 3,
+     "mAP": 0.7272263507578335
+    },
+    {
+     "epoch": 4,
+     "mAP": 0.7271522417399857
+    },
+    {
+     "epoch": 5,
+     "mAP": 0.7273846208259627
+    },
+    {
+     "epoch": 6,
+     "mAP": 0.7273488222472492
+    },
+    {
+     "epoch": 7,
+     "mAP": 0.7275514586496549
+    }
+   ],
+   "frozen_unchanged": true
+  }
+ },
+ "n_primary": 12,
+ "n_init_chosen": 3,
+ "omitted": [],
+ "extension": {
+  "decision": {
+   "extend": true,
+   "epochs": 8,
+   "arms_extended": [
+    "pred_noCF",
+    "pred_CF",
+    "shuffle"
+   ],
+   "arms_not_extended": {
+    "empty": "学ぶ重みが動かない腕（修正の (3)）"
+   },
+   "triggered_runs": [
+    "dia_P2L_pred_CF_seed123",
+    "dia_P2L_pred_CF_seed42",
+    "dia_P2L_pred_CF_seed456",
+    "dia_P2L_pred_noCF_seed123",
+    "dia_P2L_pred_noCF_seed42",
+    "dia_P2L_pred_noCF_seed456"
+   ],
+   "n_runs_judged": 12,
+   "selection": {
+    "path": "experiments/analysis/dia_p2t_offline_test/selection.json",
+    "in_head": true,
+    "same_content": true,
+    "commit": "dafba9111704e45b93c575c4a7c45b0acdf9bb11",
+    "pushed": true,
+    "remote_ref": "origin/feat/dia-p2t-offline-test-andrew",
+    "commit_time": "2026-12-09T03:16:43+00:00"
+   }
+  },
+  "rows": [
+   {
+    "arm": "empty",
+    "seed": 42,
+    "run_4ep": "dia_P2L_empty_seed42",
+    "run_primary": "dia_P2L_empty_seed42",
+    "extended": false,
+    "epoch_4ep": -1,
+    "val_4ep": 0.7273450248398429,
+    "trigger_4ep": false,
+    "epoch_primary": -1,
+    "val_primary": 0.7273450248398429,
+    "mark_primary": null,
+    "test_4ep": 0.5085214694781,
+    "test_4ep_started_at": "2026-12-10T13:54:05+09:00",
+    "test_4ep_order_override": false,
+    "prefix_equal": null
+   },
+   {
+    "arm": "empty",
+    "seed": 123,
+    "run_4ep": "dia_P2L_empty_seed123",
+    "run_primary": "dia_P2L_empty_seed123",
+    "extended": false,
+    "epoch_4ep": -1,
+    "val_4ep": 0.7273450248398429,
+    "trigger_4ep": false,
+    "epoch_primary": -1,
+    "val_primary": 0.7273450248398429,
+    "mark_primary": null,
+    "test_4ep": 0.5085214694781,
+    "test_4ep_started_at": "2026-12-10T13:54:05+09:00",
+    "test_4ep_order_override": false,
+    "prefix_equal": null
+   },
+   {
+    "arm": "empty",
+    "seed": 456,
+    "run_4ep": "dia_P2L_empty_seed456",
+    "run_primary": "dia_P2L_empty_seed456",
+    "extended": false,
+    "epoch_4ep": -1,
+    "val_4ep": 0.7273450248398429,
+    "trigger_4ep": false,
+    "epoch_primary": -1,
+    "val_primary": 0.7273450248398429,
+    "mark_primary": null,
+    "test_4ep": 0.5085214694781,
+    "test_4ep_started_at": "2026-12-10T12:41:44+09:00",
+    "test_4ep_order_override": false,
+    "prefix_equal": null
+   },
+   {
+    "arm": "pred_noCF",
+    "seed": 42,
+    "run_4ep": "dia_P2L_pred_noCF_seed42",
+    "run_primary": "dia_P2L_pred_noCF_seed42_ep8",
+    "extended": true,
+    "epoch_4ep": 3,
+    "val_4ep": 0.7307647073867028,
+    "trigger_4ep": true,
+    "epoch_primary": 6,
+    "val_primary": 0.7311021997878713,
+    "mark_primary": true,
+    "test_4ep": 0.5117946289787679,
+    "test_4ep_started_at": "2026-12-09T11:10:52+09:00",
+    "test_4ep_order_override": true,
+    "prefix_equal": true
+   },
+   {
+    "arm": "pred_noCF",
+    "seed": 123,
+    "run_4ep": "dia_P2L_pred_noCF_seed123",
+    "run_primary": "dia_P2L_pred_noCF_seed123_ep8",
+    "extended": true,
+    "epoch_4ep": 3,
+    "val_4ep": 0.7308215212092869,
+    "trigger_4ep": true,
+    "epoch_primary": 7,
+    "val_primary": 0.7312875595384924,
+    "mark_primary": true,
+    "test_4ep": 0.5112286780428786,
+    "test_4ep_started_at": "2026-12-09T10:53:17+09:00",
+    "test_4ep_order_override": true,
+    "prefix_equal": true
+   },
+   {
+    "arm": "pred_noCF",
+    "seed": 456,
+    "run_4ep": "dia_P2L_pred_noCF_seed456",
+    "run_primary": "dia_P2L_pred_noCF_seed456_ep8",
+    "extended": true,
+    "epoch_4ep": 3,
+    "val_4ep": 0.730560704079768,
+    "trigger_4ep": true,
+    "epoch_primary": 7,
+    "val_primary": 0.73090708005073,
+    "mark_primary": true,
+    "test_4ep": null,
+    "test_4ep_started_at": null,
+    "test_4ep_order_override": false,
+    "prefix_equal": true
+   },
+   {
+    "arm": "pred_CF",
+    "seed": 42,
+    "run_4ep": "dia_P2L_pred_CF_seed42",
+    "run_primary": "dia_P2L_pred_CF_seed42_ep8",
+    "extended": true,
+    "epoch_4ep": 2,
+    "val_4ep": 0.7286872486545913,
+    "trigger_4ep": true,
+    "epoch_primary": 5,
+    "val_primary": 0.7289345924981175,
+    "mark_primary": true,
+    "test_4ep": 0.5100699057715387,
+    "test_4ep_started_at": "2026-12-09T11:29:15+09:00",
+    "test_4ep_order_override": true,
+    "prefix_equal": true
+   },
+   {
+    "arm": "pred_CF",
+    "seed": 123,
+    "run_4ep": "dia_P2L_pred_CF_seed123",
+    "run_primary": "dia_P2L_pred_CF_seed123_ep8",
+    "extended": true,
+    "epoch_4ep": 2,
+    "val_4ep": 0.7285858010168169,
+    "trigger_4ep": true,
+    "epoch_primary": 4,
+    "val_primary": 0.7286869601779965,
+    "mark_primary": false,
+    "test_4ep": 0.5096652918263944,
+    "test_4ep_started_at": "2026-12-09T11:12:04+09:00",
+    "test_4ep_order_override": true,
+    "prefix_equal": true
+   },
+   {
+    "arm": "pred_CF",
+    "seed": 456,
+    "run_4ep": "dia_P2L_pred_CF_seed456",
+    "run_primary": "dia_P2L_pred_CF_seed456_ep8",
+    "extended": true,
+    "epoch_4ep": 3,
+    "val_4ep": 0.7285615493907257,
+    "trigger_4ep": true,
+    "epoch_primary": 7,
+    "val_primary": 0.7287716850867106,
+    "mark_primary": true,
+    "test_4ep": null,
+    "test_4ep_started_at": null,
+    "test_4ep_order_override": false,
+    "prefix_equal": true
+   },
+   {
+    "arm": "shuffle",
+    "seed": 42,
+    "run_4ep": "dia_P2L_shuffle_seed42",
+    "run_primary": "dia_P2L_shuffle_seed42_ep8",
+    "extended": true,
+    "epoch_4ep": 1,
+    "val_4ep": 0.7275397740588413,
+    "trigger_4ep": false,
+    "epoch_primary": 1,
+    "val_primary": 0.7275397740588413,
+    "mark_primary": false,
+    "test_4ep": 0.5085714314458483,
+    "test_4ep_started_at": "2026-12-09T10:52:28+09:00",
+    "test_4ep_order_override": true,
+    "prefix_equal": true
+   },
+   {
+    "arm": "shuffle",
+    "seed": 123,
+    "run_4ep": "dia_P2L_shuffle_seed123",
+    "run_primary": "dia_P2L_shuffle_seed123_ep8",
+    "extended": true,
+    "epoch_4ep": 2,
+    "val_4ep": 0.7274285799544004,
+    "trigger_4ep": false,
+    "epoch_primary": 2,
+    "val_primary": 0.7274285799544004,
+    "mark_primary": false,
+    "test_4ep": 0.5086981393809616,
+    "test_4ep_started_at": "2026-12-09T10:31:54+09:00",
+    "test_4ep_order_override": true,
+    "prefix_equal": true
+   },
+   {
+    "arm": "shuffle",
+    "seed": 456,
+    "run_4ep": "dia_P2L_shuffle_seed456",
+    "run_primary": "dia_P2L_shuffle_seed456_ep8",
+    "extended": true,
+    "epoch_4ep": 0,
+    "val_4ep": 0.7275040994585725,
+    "trigger_4ep": false,
+    "epoch_primary": 7,
+    "val_primary": 0.7275514586496549,
+    "mark_primary": true,
+    "test_4ep": null,
+    "test_4ep_started_at": null,
+    "test_4ep_order_override": false,
+    "prefix_equal": true
+   }
+  ],
+  "prefix_check": {
+   "all_equal": true,
+   "n": 10
+  },
+  "companions": {
+   "dia_P2L_shuffle_seed456_ep8_dup": {
+    "reference": "dia_P2L_shuffle_seed456_ep8",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   }
+  },
+  "prefix_rows": {
+   "dia_P2L_pred_noCF_seed42_ep8": {
+    "reference": "dia_P2L_pred_noCF_seed42",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_pred_CF_seed42_ep8": {
+    "reference": "dia_P2L_pred_CF_seed42",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_shuffle_seed42_ep8": {
+    "reference": "dia_P2L_shuffle_seed42",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_pred_noCF_seed123_ep8": {
+    "reference": "dia_P2L_pred_noCF_seed123",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_pred_CF_seed123_ep8": {
+    "reference": "dia_P2L_pred_CF_seed123",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_shuffle_seed123_ep8": {
+    "reference": "dia_P2L_shuffle_seed123",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_pred_noCF_seed456_ep8": {
+    "reference": "dia_P2L_pred_noCF_seed456",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_pred_CF_seed456_ep8": {
+    "reference": "dia_P2L_pred_CF_seed456",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_shuffle_seed456_ep8": {
+    "reference": "dia_P2L_shuffle_seed456",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   },
+   "dia_P2L_shuffle_seed456_ep8_dup": {
+    "reference": "dia_P2L_shuffle_seed456_ep8",
+    "epochs_compared": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "equal_rounded": true,
+    "ok": true
+   }
+  },
+  "test_4ep_mean": {
+   "empty": {
+    "by_seed": {
+     "42": 0.5085214694781,
+     "123": 0.5085214694781,
+     "456": 0.5085214694781
+    },
+    "n": 3,
+    "mean": 0.5085214694781,
+    "sd": 0.0
+   },
+   "pred_noCF": {
+    "by_seed": {
+     "42": 0.5117946289787679,
+     "123": 0.5112286780428786
+    },
+    "n": 2,
+    "mean": 0.5115116535108233,
+    "sd": 0.00040018774458619157
+   },
+   "pred_CF": {
+    "by_seed": {
+     "42": 0.5100699057715387,
+     "123": 0.5096652918263944
+    },
+    "n": 2,
+    "mean": 0.5098675987989665,
+    "sd": 0.000286105264374133
+   },
+   "shuffle": {
+    "by_seed": {
+     "42": 0.5085714314458483,
+     "123": 0.5086981393809616
+    },
+    "n": 2,
+    "mean": 0.508634785413405,
+    "sd": 8.959604014881556e-05
+   }
+  }
+ },
+ "order_check": {
+  "rows": [
+   {
+    "name": "dia_P1_empty_seed123_ep8_w2_dlrd10",
+    "scored_at": "2026-12-12T10:12:01+09:00",
+    "selection_commit": "33f115a88329baccde0773c2f6f3216e6c26cf3e",
+    "selection_commit_time": "2026-12-11T17:27:51+00:00",
+    "i_ok": true
+   },
+   {
+    "name": "dia_P1_gt_seed123_ep8_w2_dlrd30",
+    "scored_at": "2026-12-12T10:21:53+09:00",
+    "selection_commit": "33f115a88329baccde0773c2f6f3216e6c26cf3e",
+    "selection_commit_time": "2026-12-11T17:27:51+00:00",
+    "i_ok": true,
+    "w_commit": "6cc4dfc551c6a3c2899d1aac29bbd68cd79fa932",
+    "w_commit_time": "2026-12-12T01:13:55+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w2_w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30",
+    "scored_at": "2026-12-12T10:28:14+09:00",
+    "selection_commit": "33f115a88329baccde0773c2f6f3216e6c26cf3e",
+    "selection_commit_time": "2026-12-11T17:27:51+00:00",
+    "i_ok": true,
+    "w_commit": "6cc4dfc551c6a3c2899d1aac29bbd68cd79fa932",
+    "w_commit_time": "2026-12-12T01:13:55+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w2_w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P1_shuffle_seed123_ep8_w2_dlrd30",
+    "scored_at": "2026-12-12T10:28:16+09:00",
+    "selection_commit": "33f115a88329baccde0773c2f6f3216e6c26cf3e",
+    "selection_commit_time": "2026-12-11T17:27:51+00:00",
+    "i_ok": true,
+    "w_commit": "6cc4dfc551c6a3c2899d1aac29bbd68cd79fa932",
+    "w_commit_time": "2026-12-12T01:13:55+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w2_w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P2L_empty_seed123",
+    "scored_at": "2026-12-10T14:17:10+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true
+   },
+   {
+    "name": "dia_P2L_empty_seed42",
+    "scored_at": "2026-12-10T14:11:44+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true
+   },
+   {
+    "name": "dia_P2L_empty_seed456",
+    "scored_at": "2026-12-10T13:01:58+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true
+   },
+   {
+    "name": "dia_P2L_pred_CF_seed123_ep8",
+    "scored_at": "2026-12-10T14:57:43+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true,
+    "w_commit": "bd3fe41bf385db47efb876a457f1f421a6eeab64",
+    "w_commit_time": "2026-12-10T05:18:26+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P2L_pred_CF_seed42_ep8",
+    "scored_at": "2026-12-10T14:56:09+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true,
+    "w_commit": "bd3fe41bf385db47efb876a457f1f421a6eeab64",
+    "w_commit_time": "2026-12-10T05:18:26+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P2L_pred_CF_seed456_ep8",
+    "scored_at": "2026-12-10T14:56:10+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true,
+    "w_commit": "bd3fe41bf385db47efb876a457f1f421a6eeab64",
+    "w_commit_time": "2026-12-10T05:18:26+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P2L_pred_noCF_seed123_ep8",
+    "scored_at": "2026-12-10T14:56:06+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true,
+    "w_commit": "bd3fe41bf385db47efb876a457f1f421a6eeab64",
+    "w_commit_time": "2026-12-10T05:18:26+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P2L_pred_noCF_seed42_ep8",
+    "scored_at": "2026-12-10T14:57:42+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true,
+    "w_commit": "bd3fe41bf385db47efb876a457f1f421a6eeab64",
+    "w_commit_time": "2026-12-10T05:18:26+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P2L_pred_noCF_seed456_ep8",
+    "scored_at": "2026-12-10T14:57:39+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true,
+    "w_commit": "bd3fe41bf385db47efb876a457f1f421a6eeab64",
+    "w_commit_time": "2026-12-10T05:18:26+00:00",
+    "w_path": "experiments/analysis/dia_p2t_offline_test/w.json",
+    "j_ok": true
+   },
+   {
+    "name": "dia_P2L_shuffle_seed123_ep8",
+    "scored_at": "2026-12-10T13:19:52+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true
+   },
+   {
+    "name": "dia_P2L_shuffle_seed42_ep8",
+    "scored_at": "2026-12-10T13:25:14+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true
+   },
+   {
+    "name": "dia_P2L_shuffle_seed456_ep8",
+    "scored_at": "2026-12-10T13:25:16+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true
+   },
+   {
+    "name": "plain",
+    "scored_at": "2026-12-10T14:17:09+09:00",
+    "selection_commit": "749f632d450cd310993d7a23507111ec3957d1c2",
+    "selection_commit_time": "2026-12-09T17:39:45+00:00",
+    "i_ok": true
+   }
+  ],
+  "each_once": true,
+  "i_ok": true,
+  "j_ok": true,
+  "n_scores": 17,
+  "first_test_scored_at": "2026-12-10T13:01:58+09:00",
+  "not_primary": [
+   {
+    "name": "dia_P2L_pred_CF_seed123",
+    "started_at": "2026-12-09T11:12:04+09:00",
+    "scored_at": "2026-12-09T11:30:47+09:00",
+    "order_override": {
+     "reason": "利用者の指示（2026-12-09）: ここまでの結果を出す。選定の後の順序の規則は外す",
+     "at": "2026-12-09T11:12:06+09:00"
+    },
+    "selection_commit": "43c0d623cf8918850462c88aee83c4c7eec03ca3",
+    "note": "主ではない採点（契約の修正 2026-12-09 の前に採点した 4 epoch の値）"
+   },
+   {
+    "name": "dia_P2L_pred_CF_seed42",
+    "started_at": "2026-12-09T11:29:15+09:00",
+    "scored_at": "2026-12-09T11:50:09+09:00",
+    "order_override": {
+     "reason": "利用者の指示（2026-12-09）: ここまでの結果を出す。選定の後の順序の規則は外す",
+     "at": "2026-12-09T11:29:17+09:00"
+    },
+    "selection_commit": "43c0d623cf8918850462c88aee83c4c7eec03ca3",
+    "note": "主ではない採点（契約の修正 2026-12-09 の前に採点した 4 epoch の値）"
+   },
+   {
+    "name": "dia_P2L_pred_noCF_seed123",
+    "started_at": "2026-12-09T10:53:17+09:00",
+    "scored_at": "2026-12-09T11:12:01+09:00",
+    "order_override": {
+     "reason": "利用者の指示（2026-12-09）: ここまでの結果を出す。選定の後の順序の規則は外す",
+     "at": "2026-12-09T10:53:19+09:00"
+    },
+    "selection_commit": "43c0d623cf8918850462c88aee83c4c7eec03ca3",
+    "note": "主ではない採点（契約の修正 2026-12-09 の前に採点した 4 epoch の値）"
+   },
+   {
+    "name": "dia_P2L_pred_noCF_seed42",
+    "started_at": "2026-12-09T11:10:52+09:00",
+    "scored_at": "2026-12-09T11:29:12+09:00",
+    "order_override": {
+     "reason": "利用者の指示（2026-12-09）: ここまでの結果を出す。選定の後の順序の規則は外す",
+     "at": "2026-12-09T11:10:54+09:00"
+    },
+    "selection_commit": "43c0d623cf8918850462c88aee83c4c7eec03ca3",
+    "note": "主ではない採点（契約の修正 2026-12-09 の前に採点した 4 epoch の値）"
+   },
+   {
+    "name": "dia_P2L_shuffle_seed123",
+    "started_at": "2026-12-09T10:31:54+09:00",
+    "scored_at": "2026-12-09T10:53:14+09:00",
+    "order_override": {
+     "reason": "利用者の指示（2026-12-09）: ここまでの結果を出す。選定の後の順序の規則は外す",
+     "at": "2026-12-09T10:31:56+09:00"
+    },
+    "selection_commit": "43c0d623cf8918850462c88aee83c4c7eec03ca3",
+    "note": "主ではない採点（契約の修正 2026-12-09 の前に採点した 4 epoch の値）"
+   },
+   {
+    "name": "dia_P2L_shuffle_seed42",
+    "started_at": "2026-12-09T10:52:28+09:00",
+    "scored_at": "2026-12-09T11:10:49+09:00",
+    "order_override": {
+     "reason": "利用者の指示（2026-12-09）: ここまでの結果を出す。選定の後の順序の規則は外す",
+     "at": "2026-12-09T10:52:30+09:00"
+    },
+    "selection_commit": "43c0d623cf8918850462c88aee83c4c7eec03ca3",
+    "note": "主ではない採点（契約の修正 2026-12-09 の前に採点した 4 epoch の値）"
+   }
+  ],
+  "test_preds_files": 23,
+  "test_preds_match_scores": true
+ },
+ "plan_diff": {
+  "planned": 70,
+  "completed": 44,
+  "stopped": [
+   "dia_P2L_pred_CF_seed42_ep8_lrd3",
+   "dia_P2L_pred_CF_seed42_ep8_lrx10",
+   "dia_P2L_pred_CF_seed42_ep8_lrx3",
+   "dia_P2L_pred_CF_seed42_ep8_lrx30",
+   "dia_P2L_pred_noCF_seed42_ep8_lrd3",
+   "dia_P2L_pred_noCF_seed42_ep8_lrx10",
+   "dia_P2L_pred_noCF_seed42_ep8_lrx3",
+   "dia_P2L_pred_noCF_seed42_ep8_lrx30",
+   "dia_P2L_shuffle_seed42_ep8_lrd3",
+   "dia_P2L_shuffle_seed42_ep8_lrx3"
+  ],
+  "not_started": [
+   "dia_P1_empty_seed123_w2_dlrx1",
+   "dia_P1_gt_seed123_w2_dlrx1",
+   "dia_P1_pred_noCF_seed123_w2_dlrx1",
+   "dia_P1_shuffle_seed123_w2_dlrd10",
+   "dia_P1_shuffle_seed123_w2_dlrd3",
+   "dia_P1_shuffle_seed123_w2_dlrx1",
+   "dia_P2L_empty_seed123_ep8",
+   "dia_P2L_empty_seed42_ep8",
+   "dia_P2L_empty_seed42_ep8_lrd3",
+   "dia_P2L_empty_seed42_ep8_lrx10",
+   "dia_P2L_empty_seed42_ep8_lrx3",
+   "dia_P2L_empty_seed42_ep8_lrx30",
+   "dia_P2L_empty_seed456_ep8",
+   "dia_P2L_empty_seed456_ep8_dup",
+   "dia_P2L_shuffle_seed42_ep8_lrx10",
+   "dia_P2L_shuffle_seed42_ep8_lrx30"
+  ],
+  "stopped_not_planned": [],
+  "planned_not_completed": [],
+  "completed_not_planned": [],
+  "empty": true,
+  "omitted": []
+ },
+ "secondary": {
+  "val": {
+   "dia_P2L_empty_seed456": {
+    "AP": 0.7273450248398429,
+    "AP50": 0.851807431425236,
+    "target_AP": 0.7950748008550897,
+    "control_AP": 0.6726631817581498,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 261,
+    "confusion_r1_per_frame": 0.17227722772277226,
+    "confusion_r2": 41,
+    "confusion_r2_per_frame": 0.02706270627062706,
+    "phase_mismatch": 972,
+    "phase_mismatch_per_frame": 0.6415841584158416,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.704273483949694,
+     "10": 0.6420973291237674
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7898794444235409,
+     "Electric Cautery": 0.9687812331789367,
+     "Forceps": 0.3561239611642256,
+     "Gauze": 0.26918130139973323,
+     "Hook": 0.6365377594169036,
+     "Mouth Gag": 0.799206245873842,
+     "Needle Holders": 0.845680655120691,
+     "Raspatory": 0.803773438439878,
+     "Retractor": NaN,
+     "Scalpel": 0.9005223036860694,
+     "Scissors": 0.7096800075689964,
+     "Skewer": 0.9443283539032797,
+     "Suction Cannula": 0.8348758163714836,
+     "Syringe": 0.5368704638226811,
+     "Tweezers": 0.7873893633875403
+    }
+   },
+   "dia_P2L_pred_CF_seed123_ep8": {
+    "AP": 0.7286869601779965,
+    "AP50": 0.8536175313377301,
+    "target_AP": 0.7997853637839472,
+    "control_AP": 0.6722877328695875,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 255,
+    "confusion_r1_per_frame": 0.16831683168316833,
+    "confusion_r2": 42,
+    "confusion_r2_per_frame": 0.027722772277227723,
+    "phase_mismatch": 753,
+    "phase_mismatch_per_frame": 0.497029702970297,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7045248305000155,
+     "10": 0.646931728416391
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7921724704442592,
+     "Electric Cautery": 0.9688621993078854,
+     "Forceps": 0.35747289257115,
+     "Gauze": 0.2683080101738236,
+     "Hook": 0.6367687397913013,
+     "Mouth Gag": 0.7987687794564357,
+     "Needle Holders": 0.8419053337539872,
+     "Raspatory": 0.8090912231913454,
+     "Retractor": NaN,
+     "Scalpel": 0.9095098035926624,
+     "Scissors": 0.7085305266695405,
+     "Skewer": 0.9446548937618318,
+     "Suction Cannula": 0.8345810625285075,
+     "Syringe": 0.5434984279296372,
+     "Tweezers": 0.7874930793195831
+    }
+   },
+   "dia_P2L_pred_CF_seed42_ep8": {
+    "AP": 0.7289345924981175,
+    "AP50": 0.853689542976397,
+    "target_AP": 0.7995344905970321,
+    "control_AP": 0.6721960691005456,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 256,
+    "confusion_r1_per_frame": 0.16897689768976898,
+    "confusion_r2": 44,
+    "confusion_r2_per_frame": 0.029042904290429043,
+    "phase_mismatch": 809,
+    "phase_mismatch_per_frame": 0.533993399339934,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7046741528821691,
+     "10": 0.6473125270954327
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7932054515325094,
+     "Electric Cautery": 0.9690164777157209,
+     "Forceps": 0.35869932942909855,
+     "Gauze": 0.2685594171786931,
+     "Hook": 0.6373473369988036,
+     "Mouth Gag": 0.7989116325293917,
+     "Needle Holders": 0.8446905083667476,
+     "Raspatory": 0.8051957885348893,
+     "Retractor": NaN,
+     "Scalpel": 0.9100602287754964,
+     "Scissors": 0.7088739130759301,
+     "Skewer": 0.9453777281689423,
+     "Suction Cannula": 0.8340988247245265,
+     "Syringe": 0.5438332559733227,
+     "Tweezers": 0.7872144019695714
+    }
+   },
+   "dia_P2L_pred_CF_seed456_ep8": {
+    "AP": 0.7287716850867106,
+    "AP50": 0.853737160218117,
+    "target_AP": 0.7998849395156482,
+    "control_AP": 0.672266345240861,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 260,
+    "confusion_r1_per_frame": 0.1716171617161716,
+    "confusion_r2": 44,
+    "confusion_r2_per_frame": 0.029042904290429043,
+    "phase_mismatch": 821,
+    "phase_mismatch_per_frame": 0.5419141914191419,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7045734183475072,
+     "10": 0.647074497459605
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.792526835571314,
+     "Electric Cautery": 0.9689091824818036,
+     "Forceps": 0.3574637420894556,
+     "Gauze": 0.2684238106604375,
+     "Hook": 0.6371992117300734,
+     "Mouth Gag": 0.7986218382262704,
+     "Needle Holders": 0.8423333561545577,
+     "Raspatory": 0.8093049635631526,
+     "Retractor": NaN,
+     "Scalpel": 0.9111345834178461,
+     "Scissors": 0.7084080202163743,
+     "Skewer": 0.9447098906616511,
+     "Suction Cannula": 0.8345109628605292,
+     "Syringe": 0.5417484243642768,
+     "Tweezers": 0.7875087692162069
+    }
+   },
+   "dia_P2L_pred_noCF_seed123_ep8": {
+    "AP": 0.7312875595384924,
+    "AP50": 0.8573082315007567,
+    "target_AP": 0.8059646281829409,
+    "control_AP": 0.6725745064204036,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 252,
+    "confusion_r1_per_frame": 0.16633663366336635,
+    "confusion_r2": 47,
+    "confusion_r2_per_frame": 0.031023102310231022,
+    "phase_mismatch": 438,
+    "phase_mismatch_per_frame": 0.2891089108910891,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7057316827140175,
+     "10": 0.6523708327835106
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7973933796288287,
+     "Electric Cautery": 0.9677305268358054,
+     "Forceps": 0.3580718202979044,
+     "Gauze": 0.26920496808288613,
+     "Hook": 0.6395999541362021,
+     "Mouth Gag": 0.799376537963896,
+     "Needle Holders": 0.8417621336558084,
+     "Raspatory": 0.8139660235860935,
+     "Retractor": NaN,
+     "Scalpel": 0.9223241046893025,
+     "Scissors": 0.7107402320168547,
+     "Skewer": 0.9465099503103577,
+     "Suction Cannula": 0.8342121466352532,
+     "Syringe": 0.5496296827001216,
+     "Tweezers": 0.7875043729995794
+    }
+   },
+   "dia_P2L_pred_noCF_seed42_ep8": {
+    "AP": 0.7311021997878713,
+    "AP50": 0.8568871147381747,
+    "target_AP": 0.8049232381151498,
+    "control_AP": 0.6726814945309996,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 253,
+    "confusion_r1_per_frame": 0.166996699669967,
+    "confusion_r2": 46,
+    "confusion_r2_per_frame": 0.030363036303630363,
+    "phase_mismatch": 459,
+    "phase_mismatch_per_frame": 0.30297029702970296,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7057828644503473,
+     "10": 0.6515506599569413
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7993421876406572,
+     "Electric Cautery": 0.9681361555337286,
+     "Forceps": 0.3579739186914548,
+     "Gauze": 0.2699011305886909,
+     "Hook": 0.640590571767897,
+     "Mouth Gag": 0.7994140375071555,
+     "Needle Holders": 0.8422692574185153,
+     "Raspatory": 0.8061666892902527,
+     "Retractor": NaN,
+     "Scalpel": 0.9220084781296254,
+     "Scissors": 0.7111187249188553,
+     "Skewer": 0.9466358135370152,
+     "Suction Cannula": 0.8339157845485157,
+     "Syringe": 0.5504630219781981,
+     "Tweezers": 0.7874950254796361
+    }
+   },
+   "dia_P2L_pred_noCF_seed456_ep8": {
+    "AP": 0.73090708005073,
+    "AP50": 0.856844608976979,
+    "target_AP": 0.8055282097078325,
+    "control_AP": 0.6726737992605718,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 259,
+    "confusion_r1_per_frame": 0.17095709570957096,
+    "confusion_r2": 47,
+    "confusion_r2_per_frame": 0.031023102310231022,
+    "phase_mismatch": 415,
+    "phase_mismatch_per_frame": 0.2739273927392739,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7054486691489448,
+     "10": 0.6520321346955861
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7965627353602879,
+     "Electric Cautery": 0.9679769669679812,
+     "Forceps": 0.3583795664670044,
+     "Gauze": 0.2694176494547829,
+     "Hook": 0.6385289042976781,
+     "Mouth Gag": 0.7993791614522662,
+     "Needle Holders": 0.8395879047324405,
+     "Raspatory": 0.8156291891810794,
+     "Retractor": NaN,
+     "Scalpel": 0.9222338016168277,
+     "Scissors": 0.7098895326636683,
+     "Skewer": 0.9475699688477395,
+     "Suction Cannula": 0.8344231903864309,
+     "Syringe": 0.5456453535332274,
+     "Tweezers": 0.7874751957488072
+    }
+   },
+   "dia_P2L_shuffle_seed123_ep8": {
+    "AP": 0.7274285799544004,
+    "AP50": 0.85181317167257,
+    "target_AP": 0.7951987918543395,
+    "control_AP": 0.6727102911726637,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 262,
+    "confusion_r1_per_frame": 0.17293729372937294,
+    "confusion_r2": 44,
+    "confusion_r2_per_frame": 0.029042904290429043,
+    "phase_mismatch": 955,
+    "phase_mismatch_per_frame": 0.6303630363036303,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7041042836161973,
+     "10": 0.6418381447860361
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7909153767853546,
+     "Electric Cautery": 0.9688216461069667,
+     "Forceps": 0.3557481383930709,
+     "Gauze": 0.2692826432572032,
+     "Hook": 0.6366296556808648,
+     "Mouth Gag": 0.7992478628094243,
+     "Needle Holders": 0.8459141063716089,
+     "Raspatory": 0.8033555930028312,
+     "Retractor": NaN,
+     "Scalpel": 0.9006828958468203,
+     "Scissors": 0.7100514488467433,
+     "Skewer": 0.9439570125494152,
+     "Suction Cannula": 0.835020408252806,
+     "Syringe": 0.5370830810872759,
+     "Tweezers": 0.7872902503712211
+    }
+   },
+   "dia_P2L_shuffle_seed42_ep8": {
+    "AP": 0.7275397740588413,
+    "AP50": 0.8519219947793375,
+    "target_AP": 0.7954230836478154,
+    "control_AP": 0.6726869044325428,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 260,
+    "confusion_r1_per_frame": 0.1716171617161716,
+    "confusion_r2": 43,
+    "confusion_r2_per_frame": 0.02838283828382838,
+    "phase_mismatch": 931,
+    "phase_mismatch_per_frame": 0.6145214521452145,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7041976451138846,
+     "10": 0.6421725089677888
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7911238533850955,
+     "Electric Cautery": 0.9691629391801229,
+     "Forceps": 0.35574226088618627,
+     "Gauze": 0.26916016073665,
+     "Hook": 0.6369500910033499,
+     "Mouth Gag": 0.7992314719673207,
+     "Needle Holders": 0.8461746643843031,
+     "Raspatory": 0.8040044285479319,
+     "Retractor": NaN,
+     "Scalpel": 0.9008066463452344,
+     "Scissors": 0.7096638454005697,
+     "Skewer": 0.9441642712199815,
+     "Suction Cannula": 0.8349835341247298,
+     "Syringe": 0.5370162187408339,
+     "Tweezers": 0.7873724509014705
+    }
+   },
+   "dia_P2L_shuffle_seed456_ep8": {
+    "AP": 0.7275514586496549,
+    "AP50": 0.8518906997127181,
+    "target_AP": 0.7954116947119003,
+    "control_AP": 0.6727916586101809,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 264,
+    "confusion_r1_per_frame": 0.17425742574257425,
+    "confusion_r2": 43,
+    "confusion_r2_per_frame": 0.02838283828382838,
+    "phase_mismatch": 933,
+    "phase_mismatch_per_frame": 0.6158415841584158,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.7042830006283721,
+     "10": 0.6417865620962103
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7900266914298921,
+     "Electric Cautery": 0.9686031111534958,
+     "Forceps": 0.35641929314769893,
+     "Gauze": 0.2694271798757229,
+     "Hook": 0.6374569950921766,
+     "Mouth Gag": 0.7992761062180824,
+     "Needle Holders": 0.8451278190849724,
+     "Raspatory": 0.8037804616855472,
+     "Retractor": NaN,
+     "Scalpel": 0.901093550928784,
+     "Scissors": 0.7098880946165985,
+     "Skewer": 0.9443159226217285,
+     "Suction Cannula": 0.834974530620259,
+     "Syringe": 0.5378418468935496,
+     "Tweezers": 0.7874888177266594
+    }
+   },
+   "plain": {
+    "AP": 0.7273450248398429,
+    "AP50": 0.851807431425236,
+    "target_AP": 0.7950748008550897,
+    "control_AP": 0.6726631817581498,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 261,
+    "confusion_r1_per_frame": 0.17227722772277226,
+    "confusion_r2": 41,
+    "confusion_r2_per_frame": 0.02706270627062706,
+    "phase_mismatch": 972,
+    "phase_mismatch_per_frame": 0.6415841584158416,
+    "n_frames": 1515,
+    "per_video_AP": {
+     "09": 0.704273483949694,
+     "10": 0.6420973291237674
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.7898794444235409,
+     "Electric Cautery": 0.9687812331789367,
+     "Forceps": 0.3561239611642256,
+     "Gauze": 0.26918130139973323,
+     "Hook": 0.6365377594169036,
+     "Mouth Gag": 0.799206245873842,
+     "Needle Holders": 0.845680655120691,
+     "Raspatory": 0.803773438439878,
+     "Retractor": NaN,
+     "Scalpel": 0.9005223036860694,
+     "Scissors": 0.7096800075689964,
+     "Skewer": 0.9443283539032797,
+     "Suction Cannula": 0.8348758163714836,
+     "Syringe": 0.5368704638226811,
+     "Tweezers": 0.7873893633875403
+    }
+   }
+  },
+  "test": {
+   "dia_P1_empty_seed123_ep8_w2_dlrd10": {
+    "AP": 0.5085214694781,
+    "AP50": 0.6809180175181313,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1861,
+    "confusion_r1_per_frame": 0.4363423212192263,
+    "confusion_r2": 384,
+    "confusion_r2_per_frame": 0.09003516998827667,
+    "phase_mismatch": 6198,
+    "phase_mismatch_per_frame": 1.4532239155920281,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34375072067408075,
+     "05": 0.6040413830324344,
+     "07": 0.5035770496290315
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700691414173812,
+     "Electric Cautery": 0.672797937916567,
+     "Forceps": 0.1940420698126689,
+     "Gauze": 0.229880497925106,
+     "Hook": 0.4915615137607482,
+     "Mouth Gag": 0.7706564131897863,
+     "Needle Holders": 0.4014804789865045,
+     "Raspatory": 0.6607504242547477,
+     "Retractor": 0.10457151984658863,
+     "Scalpel": 0.7228817278446045,
+     "Scissors": 0.3514436619117834,
+     "Skewer": 0.7938895825998191,
+     "Suction Cannula": 0.5031450499962248,
+     "Syringe": 0.4091289415290665,
+     "Tweezers": 0.6515230811799022
+    }
+   },
+   "dia_P1_gt_seed123_ep8_w2_dlrd30": {
+    "AP": 0.5112499917629173,
+    "AP50": 0.6849533900301924,
+    "target_AP": 0.6634638707491798,
+    "control_AP": 0.5407640263999505,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1719,
+    "confusion_r1_per_frame": 0.40304806565064477,
+    "confusion_r2": 407,
+    "confusion_r2_per_frame": 0.09542790152403283,
+    "phase_mismatch": 3880,
+    "phase_mismatch_per_frame": 0.9097303634232122,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3558687801487065,
+     "05": 0.6096909096944572,
+     "07": 0.5029009079997969
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6909966395275365,
+     "Electric Cautery": 0.6835572518823128,
+     "Forceps": 0.17799155033806893,
+     "Gauze": 0.24160548163265194,
+     "Hook": 0.4508028316954676,
+     "Mouth Gag": 0.7657076482695271,
+     "Needle Holders": 0.41070199465773266,
+     "Raspatory": 0.6572138907327414,
+     "Retractor": 0.09576796302709902,
+     "Scalpel": 0.7351434369236421,
+     "Scissors": 0.36955282549737806,
+     "Skewer": 0.8192446523264979,
+     "Suction Cannula": 0.502642333697162,
+     "Syringe": 0.4147207342354813,
+     "Tweezers": 0.6531006420004604
+    }
+   },
+   "dia_P1_pred_noCF_seed123_ep8_w2_dlrd30": {
+    "AP": 0.5080133148881704,
+    "AP50": 0.6804280864955778,
+    "target_AP": 0.654208229964296,
+    "control_AP": 0.5414212482547973,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1761,
+    "confusion_r1_per_frame": 0.41289566236811254,
+    "confusion_r2": 405,
+    "confusion_r2_per_frame": 0.09495896834701055,
+    "phase_mismatch": 4927,
+    "phase_mismatch_per_frame": 1.1552168815943729,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3479264812789585,
+     "05": 0.6107927174662728,
+     "07": 0.49868437457008974
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6799572429224331,
+     "Electric Cautery": 0.6802070717287209,
+     "Forceps": 0.17411221509149272,
+     "Gauze": 0.24139032661100435,
+     "Hook": 0.4699668226480276,
+     "Mouth Gag": 0.768099839908521,
+     "Needle Holders": 0.403987024446853,
+     "Raspatory": 0.6509595848043309,
+     "Retractor": 0.10185114571519073,
+     "Scalpel": 0.7258435475139104,
+     "Scissors": 0.35334930085160193,
+     "Skewer": 0.8100074185036963,
+     "Suction Cannula": 0.5023104296012725,
+     "Syringe": 0.40427335607710874,
+     "Tweezers": 0.6538843968983914
+    }
+   },
+   "dia_P1_shuffle_seed123_ep8_w2_dlrd30": {
+    "AP": 0.5085214694781,
+    "AP50": 0.6809180175181313,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1861,
+    "confusion_r1_per_frame": 0.4363423212192263,
+    "confusion_r2": 384,
+    "confusion_r2_per_frame": 0.09003516998827667,
+    "phase_mismatch": 6198,
+    "phase_mismatch_per_frame": 1.4532239155920281,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34375072067408075,
+     "05": 0.6040413830324344,
+     "07": 0.5035770496290315
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700691414173812,
+     "Electric Cautery": 0.672797937916567,
+     "Forceps": 0.1940420698126689,
+     "Gauze": 0.229880497925106,
+     "Hook": 0.4915615137607482,
+     "Mouth Gag": 0.7706564131897863,
+     "Needle Holders": 0.4014804789865045,
+     "Raspatory": 0.6607504242547477,
+     "Retractor": 0.10457151984658863,
+     "Scalpel": 0.7228817278446045,
+     "Scissors": 0.3514436619117834,
+     "Skewer": 0.7938895825998191,
+     "Suction Cannula": 0.5031450499962248,
+     "Syringe": 0.4091289415290665,
+     "Tweezers": 0.6515230811799022
+    }
+   },
+   "dia_P2L_empty_seed123": {
+    "AP": 0.5085214694781,
+    "AP50": 0.6809180175181313,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1861,
+    "confusion_r1_per_frame": 0.4363423212192263,
+    "confusion_r2": 384,
+    "confusion_r2_per_frame": 0.09003516998827667,
+    "phase_mismatch": 6198,
+    "phase_mismatch_per_frame": 1.4532239155920281,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34375072067408075,
+     "05": 0.6040413830324344,
+     "07": 0.5035770496290315
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700691414173812,
+     "Electric Cautery": 0.672797937916567,
+     "Forceps": 0.1940420698126689,
+     "Gauze": 0.229880497925106,
+     "Hook": 0.4915615137607482,
+     "Mouth Gag": 0.7706564131897863,
+     "Needle Holders": 0.4014804789865045,
+     "Raspatory": 0.6607504242547477,
+     "Retractor": 0.10457151984658863,
+     "Scalpel": 0.7228817278446045,
+     "Scissors": 0.3514436619117834,
+     "Skewer": 0.7938895825998191,
+     "Suction Cannula": 0.5031450499962248,
+     "Syringe": 0.4091289415290665,
+     "Tweezers": 0.6515230811799022
+    }
+   },
+   "dia_P2L_empty_seed42": {
+    "AP": 0.5085214694781,
+    "AP50": 0.6809180175181313,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1861,
+    "confusion_r1_per_frame": 0.4363423212192263,
+    "confusion_r2": 384,
+    "confusion_r2_per_frame": 0.09003516998827667,
+    "phase_mismatch": 6198,
+    "phase_mismatch_per_frame": 1.4532239155920281,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34375072067408075,
+     "05": 0.6040413830324344,
+     "07": 0.5035770496290315
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700691414173812,
+     "Electric Cautery": 0.672797937916567,
+     "Forceps": 0.1940420698126689,
+     "Gauze": 0.229880497925106,
+     "Hook": 0.4915615137607482,
+     "Mouth Gag": 0.7706564131897863,
+     "Needle Holders": 0.4014804789865045,
+     "Raspatory": 0.6607504242547477,
+     "Retractor": 0.10457151984658863,
+     "Scalpel": 0.7228817278446045,
+     "Scissors": 0.3514436619117834,
+     "Skewer": 0.7938895825998191,
+     "Suction Cannula": 0.5031450499962248,
+     "Syringe": 0.4091289415290665,
+     "Tweezers": 0.6515230811799022
+    }
+   },
+   "dia_P2L_empty_seed456": {
+    "AP": 0.5085214694781,
+    "AP50": 0.6809180175181313,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1861,
+    "confusion_r1_per_frame": 0.4363423212192263,
+    "confusion_r2": 384,
+    "confusion_r2_per_frame": 0.09003516998827667,
+    "phase_mismatch": 6198,
+    "phase_mismatch_per_frame": 1.4532239155920281,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34375072067408075,
+     "05": 0.6040413830324344,
+     "07": 0.5035770496290315
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700691414173812,
+     "Electric Cautery": 0.672797937916567,
+     "Forceps": 0.1940420698126689,
+     "Gauze": 0.229880497925106,
+     "Hook": 0.4915615137607482,
+     "Mouth Gag": 0.7706564131897863,
+     "Needle Holders": 0.4014804789865045,
+     "Raspatory": 0.6607504242547477,
+     "Retractor": 0.10457151984658863,
+     "Scalpel": 0.7228817278446045,
+     "Scissors": 0.3514436619117834,
+     "Skewer": 0.7938895825998191,
+     "Suction Cannula": 0.5031450499962248,
+     "Syringe": 0.4091289415290665,
+     "Tweezers": 0.6515230811799022
+    }
+   },
+   "dia_P2L_pred_CF_seed123": {
+    "AP": 0.5096652918263944,
+    "AP50": 0.682819548713469,
+    "target_AP": 0.6538828526652123,
+    "control_AP": 0.5390036530736063,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1859,
+    "confusion_r1_per_frame": 0.435873388042204,
+    "confusion_r2": 396,
+    "confusion_r2_per_frame": 0.09284876905041031,
+    "phase_mismatch": 5344,
+    "phase_mismatch_per_frame": 1.252989449003517,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3457912640558935,
+     "05": 0.6060274969281005,
+     "07": 0.5051747760546268
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6734322277538186,
+     "Electric Cautery": 0.6725027533372535,
+     "Forceps": 0.19324648623158305,
+     "Gauze": 0.23126675651655534,
+     "Hook": 0.49300123311257643,
+     "Mouth Gag": 0.7712456713512186,
+     "Needle Holders": 0.4004984322570777,
+     "Raspatory": 0.6597092450788575,
+     "Retractor": 0.10704479981055404,
+     "Scalpel": 0.7276174562493452,
+     "Scissors": 0.3532567970263858,
+     "Skewer": 0.7961142249109985,
+     "Suction Cannula": 0.5031053700041166,
+     "Syringe": 0.4125411093330413,
+     "Tweezers": 0.6503968144225346
+    }
+   },
+   "dia_P2L_pred_CF_seed123_ep8": {
+    "AP": 0.5100371647457789,
+    "AP50": 0.6829638008063277,
+    "target_AP": 0.6549099757395715,
+    "control_AP": 0.5393311298100633,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1843,
+    "confusion_r1_per_frame": 0.4321219226260258,
+    "confusion_r2": 399,
+    "confusion_r2_per_frame": 0.09355216881594373,
+    "phase_mismatch": 5054,
+    "phase_mismatch_per_frame": 1.1849941383352873,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34585880708239747,
+     "05": 0.6067471977814473,
+     "07": 0.5054314303724199
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6733915782588288,
+     "Electric Cautery": 0.6721627312518587,
+     "Forceps": 0.19335302266845802,
+     "Gauze": 0.23147015831843498,
+     "Hook": 0.4933101987499849,
+     "Mouth Gag": 0.7712407315812563,
+     "Needle Holders": 0.40024271715391524,
+     "Raspatory": 0.6595567615525152,
+     "Retractor": 0.10659864531042079,
+     "Scalpel": 0.7289743545332472,
+     "Scissors": 0.35301575811393526,
+     "Skewer": 0.798506043828903,
+     "Suction Cannula": 0.5030882678649665,
+     "Syringe": 0.4141211405243636,
+     "Tweezers": 0.651525361475595
+    }
+   },
+   "dia_P2L_pred_CF_seed42": {
+    "AP": 0.5100699057715387,
+    "AP50": 0.6828483254721718,
+    "target_AP": 0.6548511395812742,
+    "control_AP": 0.539244451671655,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1876,
+    "confusion_r1_per_frame": 0.4398593200468933,
+    "confusion_r2": 399,
+    "confusion_r2_per_frame": 0.09355216881594373,
+    "phase_mismatch": 5316,
+    "phase_mismatch_per_frame": 1.2464243845252052,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3457959349761415,
+     "05": 0.6061062784582282,
+     "07": 0.5050789991762685
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6743068895396026,
+     "Electric Cautery": 0.6726422598199003,
+     "Forceps": 0.19409934463002118,
+     "Gauze": 0.23078006655085176,
+     "Hook": 0.4920803024726119,
+     "Mouth Gag": 0.7711131701269999,
+     "Needle Holders": 0.4018743444597926,
+     "Raspatory": 0.6595492272200878,
+     "Retractor": 0.10548621075654523,
+     "Scalpel": 0.7281031406768446,
+     "Scissors": 0.353632619841218,
+     "Skewer": 0.800161659940944,
+     "Suction Cannula": 0.5036000245217436,
+     "Syringe": 0.4121347805288911,
+     "Tweezers": 0.651484545487025
+    }
+   },
+   "dia_P2L_pred_CF_seed42_ep8": {
+    "AP": 0.5100988684955128,
+    "AP50": 0.6829347109044253,
+    "target_AP": 0.654764329440569,
+    "control_AP": 0.5390622930364157,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1874,
+    "confusion_r1_per_frame": 0.43939038686987103,
+    "confusion_r2": 399,
+    "confusion_r2_per_frame": 0.09355216881594373,
+    "phase_mismatch": 5272,
+    "phase_mismatch_per_frame": 1.2361078546307152,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3460911026090846,
+     "05": 0.605669173409699,
+     "07": 0.5049498990361728
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.674248680885484,
+     "Electric Cautery": 0.6728633827381377,
+     "Forceps": 0.19363395940225572,
+     "Gauze": 0.2310105631478315,
+     "Hook": 0.4925515534757501,
+     "Mouth Gag": 0.7711051068217026,
+     "Needle Holders": 0.4020947768346241,
+     "Raspatory": 0.6578516058606954,
+     "Retractor": 0.10578640911394296,
+     "Scalpel": 0.7282952328188631,
+     "Scissors": 0.3544821265194731,
+     "Skewer": 0.801003248780548,
+     "Suction Cannula": 0.5033352894105624,
+     "Syringe": 0.4124228788572545,
+     "Tweezers": 0.6507982127655666
+    }
+   },
+   "dia_P2L_pred_CF_seed456_ep8": {
+    "AP": 0.5103496149719734,
+    "AP50": 0.683593690718384,
+    "target_AP": 0.6552658258136013,
+    "control_AP": 0.5392613854389723,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1880,
+    "confusion_r1_per_frame": 0.44079718640093785,
+    "confusion_r2": 404,
+    "confusion_r2_per_frame": 0.09472450175849942,
+    "phase_mismatch": 5177,
+    "phase_mismatch_per_frame": 1.213833528722157,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.345444808373746,
+     "05": 0.6070363386796268,
+     "07": 0.5064487941616983
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6764190830571277,
+     "Electric Cautery": 0.672493022715971,
+     "Forceps": 0.1933368248926948,
+     "Gauze": 0.2312930940363292,
+     "Hook": 0.49516936672199136,
+     "Mouth Gag": 0.7712787443714257,
+     "Needle Holders": 0.40094725189017183,
+     "Raspatory": 0.6617020527623817,
+     "Retractor": 0.10548668994143148,
+     "Scalpel": 0.7259453727310999,
+     "Scissors": 0.35443639759344453,
+     "Skewer": 0.7960931057557787,
+     "Suction Cannula": 0.5028435194774615,
+     "Syringe": 0.4161695147616184,
+     "Tweezers": 0.6516301838706727
+    }
+   },
+   "dia_P2L_pred_noCF_seed123": {
+    "AP": 0.5112286780428786,
+    "AP50": 0.6854726180568679,
+    "target_AP": 0.6545178402301102,
+    "control_AP": 0.5392493504938949,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1854,
+    "confusion_r1_per_frame": 0.4347010550996483,
+    "confusion_r2": 415,
+    "confusion_r2_per_frame": 0.09730363423212192,
+    "phase_mismatch": 3038,
+    "phase_mismatch_per_frame": 0.7123094958968347,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3449211321114093,
+     "05": 0.6085297842905105,
+     "07": 0.5077321890621973
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6773124492523676,
+     "Electric Cautery": 0.6790004680947829,
+     "Forceps": 0.1932794756284339,
+     "Gauze": 0.23102186758751364,
+     "Hook": 0.5046248385559412,
+     "Mouth Gag": 0.771065481662042,
+     "Needle Holders": 0.40071607017175137,
+     "Raspatory": 0.6574845139295357,
+     "Retractor": 0.10778798582472221,
+     "Scalpel": 0.7318420000129421,
+     "Scissors": 0.35343472924141656,
+     "Skewer": 0.810542036045594,
+     "Suction Cannula": 0.5034651081787146,
+     "Syringe": 0.3954082019101114,
+     "Tweezers": 0.6514449445473096
+    }
+   },
+   "dia_P2L_pred_noCF_seed123_ep8": {
+    "AP": 0.5113366833413833,
+    "AP50": 0.6856899866217447,
+    "target_AP": 0.6536855285909056,
+    "control_AP": 0.5391965366661412,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1843,
+    "confusion_r1_per_frame": 0.4321219226260258,
+    "confusion_r2": 425,
+    "confusion_r2_per_frame": 0.09964830011723329,
+    "phase_mismatch": 2825,
+    "phase_mismatch_per_frame": 0.6623681125439624,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3447470054368426,
+     "05": 0.6088269989212004,
+     "07": 0.5083446406029872
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6769989928090592,
+     "Electric Cautery": 0.6809265238658383,
+     "Forceps": 0.19356401264115722,
+     "Gauze": 0.23051633313803985,
+     "Hook": 0.5085888738753311,
+     "Mouth Gag": 0.7710373077452163,
+     "Needle Holders": 0.40065620320815437,
+     "Raspatory": 0.6557385283643696,
+     "Retractor": 0.10726110388722451,
+     "Scalpel": 0.7317045424757491,
+     "Scissors": 0.3538397430239506,
+     "Skewer": 0.8115589094795597,
+     "Suction Cannula": 0.5037055007374499,
+     "Syringe": 0.39242666982579044,
+     "Tweezers": 0.6515270050438589
+    }
+   },
+   "dia_P2L_pred_noCF_seed42": {
+    "AP": 0.5117946289787679,
+    "AP50": 0.6854601541804074,
+    "target_AP": 0.65654470745614,
+    "control_AP": 0.5390470096045146,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1851,
+    "confusion_r1_per_frame": 0.4339976553341149,
+    "confusion_r2": 435,
+    "confusion_r2_per_frame": 0.10199296600234467,
+    "phase_mismatch": 3183,
+    "phase_mismatch_per_frame": 0.7463071512309496,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3446317520362062,
+     "05": 0.6089641488026751,
+     "07": 0.5071853499276535
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6774332260259136,
+     "Electric Cautery": 0.676610546074085,
+     "Forceps": 0.19346815297220724,
+     "Gauze": 0.23010314663583167,
+     "Hook": 0.5053139549528943,
+     "Mouth Gag": 0.7709919359966263,
+     "Needle Holders": 0.40209365946938114,
+     "Raspatory": 0.6566797374160475,
+     "Retractor": 0.10707821040354386,
+     "Scalpel": 0.7333537010938042,
+     "Scissors": 0.3534433351106493,
+     "Skewer": 0.8118366600880013,
+     "Suction Cannula": 0.5035042048988124,
+     "Syringe": 0.40342021265693373,
+     "Tweezers": 0.6515887508867876
+    }
+   },
+   "dia_P2L_pred_noCF_seed42_ep8": {
+    "AP": 0.5120510740661675,
+    "AP50": 0.6860282424470592,
+    "target_AP": 0.656066448685995,
+    "control_AP": 0.5392628540633063,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1829,
+    "confusion_r1_per_frame": 0.42883939038686986,
+    "confusion_r2": 414,
+    "confusion_r2_per_frame": 0.09706916764361079,
+    "phase_mismatch": 2956,
+    "phase_mismatch_per_frame": 0.6930832356389215,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34425137698236535,
+     "05": 0.608402701710346,
+     "07": 0.5077163915677699
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6774686268527416,
+     "Electric Cautery": 0.6776370748399156,
+     "Forceps": 0.1941479531534763,
+     "Gauze": 0.23091035147391648,
+     "Hook": 0.5087681770727396,
+     "Mouth Gag": 0.7709196575213713,
+     "Needle Holders": 0.4021829023014314,
+     "Raspatory": 0.6560035853774289,
+     "Retractor": 0.10708943265067246,
+     "Scalpel": 0.7336919684373386,
+     "Scissors": 0.3535569112910761,
+     "Skewer": 0.8139904371707104,
+     "Suction Cannula": 0.503553806098229,
+     "Syringe": 0.3991776255917551,
+     "Tweezers": 0.6516676011597086
+    }
+   },
+   "dia_P2L_pred_noCF_seed456_ep8": {
+    "AP": 0.5102905288099585,
+    "AP50": 0.6848289495205664,
+    "target_AP": 0.65223065830549,
+    "control_AP": 0.5391441037738512,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1851,
+    "confusion_r1_per_frame": 0.4339976553341149,
+    "confusion_r2": 430,
+    "confusion_r2_per_frame": 0.10082063305978899,
+    "phase_mismatch": 2787,
+    "phase_mismatch_per_frame": 0.6534583821805393,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3440305112055311,
+     "05": 0.6086014926311548,
+     "07": 0.506726544618747
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6757574016253579,
+     "Electric Cautery": 0.6791019234987419,
+     "Forceps": 0.1931364825288091,
+     "Gauze": 0.23068220856023744,
+     "Hook": 0.5041118565794862,
+     "Mouth Gag": 0.7710707648246627,
+     "Needle Holders": 0.39941870413742897,
+     "Raspatory": 0.6566194834282134,
+     "Retractor": 0.1078002071710545,
+     "Scalpel": 0.7298817400451276,
+     "Scissors": 0.353059051611001,
+     "Skewer": 0.8114072905266235,
+     "Suction Cannula": 0.5032163335792372,
+     "Syringe": 0.3874873759021275,
+     "Tweezers": 0.6516071081312675
+    }
+   },
+   "dia_P2L_shuffle_seed123": {
+    "AP": 0.5086981393809616,
+    "AP50": 0.6810040781024599,
+    "target_AP": 0.6516202385492,
+    "control_AP": 0.5387895894311834,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1876,
+    "confusion_r1_per_frame": 0.4398593200468933,
+    "confusion_r2": 401,
+    "confusion_r2_per_frame": 0.094021101992966,
+    "phase_mismatch": 6155,
+    "phase_mismatch_per_frame": 1.4431418522860493,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3439460250038513,
+     "05": 0.6056808856588555,
+     "07": 0.50358422221057
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6704230435041283,
+     "Electric Cautery": 0.6730880660285237,
+     "Forceps": 0.1939259476661859,
+     "Gauze": 0.22975544885257948,
+     "Hook": 0.4916565245484185,
+     "Mouth Gag": 0.7705702560267047,
+     "Needle Holders": 0.401296127510681,
+     "Raspatory": 0.6606478487980038,
+     "Retractor": 0.10462113302014475,
+     "Scalpel": 0.7233052315397658,
+     "Scissors": 0.3526247414697357,
+     "Skewer": 0.7946130751778226,
+     "Suction Cannula": 0.503273221778218,
+     "Syringe": 0.4091119937262799,
+     "Tweezers": 0.6515594310672317
+    }
+   },
+   "dia_P2L_shuffle_seed123_ep8": {
+    "AP": 0.5087010655632254,
+    "AP50": 0.6810055275905401,
+    "target_AP": 0.6516196317044931,
+    "control_AP": 0.5387915067421565,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1876,
+    "confusion_r1_per_frame": 0.4398593200468933,
+    "confusion_r2": 400,
+    "confusion_r2_per_frame": 0.09378663540445487,
+    "phase_mismatch": 6156,
+    "phase_mismatch_per_frame": 1.4433763188745603,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3439565509536716,
+     "05": 0.6056824684700869,
+     "07": 0.5035817525219064
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6704273451782398,
+     "Electric Cautery": 0.6731323719536214,
+     "Forceps": 0.19392576010587664,
+     "Gauze": 0.22975805372122635,
+     "Hook": 0.49165296420945775,
+     "Mouth Gag": 0.770570405108562,
+     "Needle Holders": 0.401277061296095,
+     "Raspatory": 0.6606505410084926,
+     "Retractor": 0.10462599734880694,
+     "Scalpel": 0.7233013625684849,
+     "Scissors": 0.3526376430434317,
+     "Skewer": 0.7946130782438828,
+     "Suction Cannula": 0.5032784918125143,
+     "Syringe": 0.4091058315233655,
+     "Tweezers": 0.6515590763263235
+    }
+   },
+   "dia_P2L_shuffle_seed42": {
+    "AP": 0.5085714314458483,
+    "AP50": 0.6810173429311897,
+    "target_AP": 0.6512936301900224,
+    "control_AP": 0.5387433316727288,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1864,
+    "confusion_r1_per_frame": 0.4370457209847597,
+    "confusion_r2": 401,
+    "confusion_r2_per_frame": 0.094021101992966,
+    "phase_mismatch": 5843,
+    "phase_mismatch_per_frame": 1.3699882766705744,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34375642217732055,
+     "05": 0.6046169596466068,
+     "07": 0.5037119785661548
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700747603578281,
+     "Electric Cautery": 0.6730174044610129,
+     "Forceps": 0.19395647955668496,
+     "Gauze": 0.22961797284267077,
+     "Hook": 0.49219351368142855,
+     "Mouth Gag": 0.7706226769825436,
+     "Needle Holders": 0.4011844865645183,
+     "Raspatory": 0.6604260394590796,
+     "Retractor": 0.10457501135406554,
+     "Scalpel": 0.7227316451012199,
+     "Scissors": 0.3522030984289878,
+     "Skewer": 0.7940936148371718,
+     "Suction Cannula": 0.503208045681181,
+     "Syringe": 0.40914209119481204,
+     "Tweezers": 0.65152463118452
+    }
+   },
+   "dia_P2L_shuffle_seed42_ep8": {
+    "AP": 0.5085781667201726,
+    "AP50": 0.6810222652966946,
+    "target_AP": 0.6512908479361956,
+    "control_AP": 0.5387441174258554,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1864,
+    "confusion_r1_per_frame": 0.4370457209847597,
+    "confusion_r2": 401,
+    "confusion_r2_per_frame": 0.094021101992966,
+    "phase_mismatch": 5842,
+    "phase_mismatch_per_frame": 1.3697538100820632,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34376433599671047,
+     "05": 0.6046069327624837,
+     "07": 0.5037179132088554
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700617040746087,
+     "Electric Cautery": 0.6730471001157033,
+     "Forceps": 0.19395989144239612,
+     "Gauze": 0.2296232756244359,
+     "Hook": 0.49222524984014915,
+     "Mouth Gag": 0.7706232355444806,
+     "Needle Holders": 0.4011859186272904,
+     "Raspatory": 0.660419684048517,
+     "Retractor": 0.1045840419123428,
+     "Scalpel": 0.7227285292076951,
+     "Scissors": 0.3522395894803063,
+     "Skewer": 0.7940936195822207,
+     "Suction Cannula": 0.5032064834050494,
+     "Syringe": 0.4091507027679367,
+     "Tweezers": 0.6515234751294555
+    }
+   },
+   "dia_P2L_shuffle_seed456_ep8": {
+    "AP": 0.5086276779026041,
+    "AP50": 0.6810223658146064,
+    "target_AP": 0.6515157084174279,
+    "control_AP": 0.5387853801054437,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1892,
+    "confusion_r1_per_frame": 0.44361078546307153,
+    "confusion_r2": 408,
+    "confusion_r2_per_frame": 0.09566236811254396,
+    "phase_mismatch": 5916,
+    "phase_mismatch_per_frame": 1.3871043376318875,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.3438810916358795,
+     "05": 0.6059748559213843,
+     "07": 0.5034456795440068
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6699462678932627,
+     "Electric Cautery": 0.672964044299968,
+     "Forceps": 0.19379039172829093,
+     "Gauze": 0.2297708938766525,
+     "Hook": 0.4920782768036769,
+     "Mouth Gag": 0.7705945170684734,
+     "Needle Holders": 0.40129530330404434,
+     "Raspatory": 0.6605935951315605,
+     "Retractor": 0.10465513165201984,
+     "Scalpel": 0.7237017586079887,
+     "Scissors": 0.35191195824214605,
+     "Skewer": 0.7940363590314662,
+     "Suction Cannula": 0.5032387586214662,
+     "Syringe": 0.40930056142286125,
+     "Tweezers": 0.6515373508551829
+    }
+   },
+   "plain": {
+    "AP": 0.5085214694781,
+    "AP50": 0.6809180175181313,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548,
+    "target_missing": [],
+    "control_missing": [],
+    "confusion_r1": 1861,
+    "confusion_r1_per_frame": 0.4363423212192263,
+    "confusion_r2": 384,
+    "confusion_r2_per_frame": 0.09003516998827667,
+    "phase_mismatch": 6198,
+    "phase_mismatch_per_frame": 1.4532239155920281,
+    "n_frames": 4265,
+    "per_video_AP": {
+     "04": 0.34375072067408075,
+     "05": 0.6040413830324344,
+     "07": 0.5035770496290315
+    },
+    "per_class_ap": {
+     "Bipolar Forceps": 0.6700691414173812,
+     "Electric Cautery": 0.672797937916567,
+     "Forceps": 0.1940420698126689,
+     "Gauze": 0.229880497925106,
+     "Hook": 0.4915615137607482,
+     "Mouth Gag": 0.7706564131897863,
+     "Needle Holders": 0.4014804789865045,
+     "Raspatory": 0.6607504242547477,
+     "Retractor": 0.10457151984658863,
+     "Scalpel": 0.7228817278446045,
+     "Scissors": 0.3514436619117834,
+     "Skewer": 0.7938895825998191,
+     "Suction Cannula": 0.5031450499962248,
+     "Syringe": 0.4091289415290665,
+     "Tweezers": 0.6515230811799022
+    }
+   }
+  }
+ },
+ "predictions": [
+  {
+   "n": 1,
+   "text": "P2L の空の腕は val でも test でも検出塔単独と同じ値",
+   "measured": "val の最大の差 0.0、test の最大の差 0.0（seed ごと）",
+   "rule": "全ての seed で小数第四位までの丸めが塔単独と同じ",
+   "hit": true
+  },
+  {
+   "n": 2,
+   "text": "予測（交差適合なし）と塔単独の差は test で正",
+   "measured": "+0.0027",
+   "rule": "seed の平均の差 > 0",
+   "hit": true
+  },
+  {
+   "n": 3,
+   "text": "予測（交差適合なし）と入れ替えの差は test で正",
+   "measured": "+0.0026",
+   "rule": "seed の平均の差 > 0",
+   "hit": true
+  },
+  {
+   "n": 4,
+   "text": "予測（交差適合あり）の test の値は予測（交差適合なし）より低い",
+   "measured": "あり 0.5102、なし 0.5112",
+   "rule": "seed の平均で あり < なし",
+   "hit": true
+  },
+  {
+   "n": 5,
+   "text": "予測の腕の signature class の AP の塔単独との差は、overall mAP の差より大きい",
+   "measured": "予測（交差適合なし） signature +0.0027、overall +0.0027; 予測（交差適合あり） signature +0.0036、overall +0.0016",
+   "rule": "予測の二つの腕のそれぞれで signature の差 > overall の差（両方で成り立てば当たり）",
+   "hit": false
+  }
+ ]
+}

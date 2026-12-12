@@ -37,10 +37,11 @@ def check(scores: list[dict], ancestor=is_ancestor) -> dict:
              "selection_commit": sel.get("commit"), "selection_commit_time": sel.get("commit_time")}
         r["i_ok"] = bool(sel.get("commit") and sel.get("pushed") and t(sel["commit_time"]) < t(s["started_at"])
                          and ancestor(sel["commit"], s["head"]))
-        is_pred = "_pred_" in s["name"]
+        # 契約の修正 4: W2 は w を空の腕から取るので、空以外の三つの腕（予測・入れ替え・正解）が w の記録の後
+        is_pred = "_pred_" in s["name"] or ("_w2_dlr" in s["name"] and "_empty_" not in s["name"])
         if is_pred:
             w = s.get("w_record") or {}
-            r.update(w_commit=w.get("commit"), w_commit_time=w.get("commit_time"))
+            r.update(w_commit=w.get("commit"), w_commit_time=w.get("commit_time"), w_path=w.get("path"))
             r["j_ok"] = bool(w.get("commit") and w.get("pushed") and t(w["commit_time"]) < t(s["started_at"])
                              and ancestor(w["commit"], s["head"]))
         rows.append(r)
@@ -65,10 +66,14 @@ def controls() -> dict:
                             "2026-12-10T12:30:00+09:00")]
     twice = [good[0], good[0]]
     no_sel = [{**good[0], "selection": {}}]
+    # 契約の修正 4: W2 の入れ替えの腕は w の記録の後（W1 の入れ替えは w の腕なので問わない）
+    w2_after = [good[0], rec("dia_P1_shuffle_seed123_ep8_w2_dlrd30", "2026-12-10T12:00:00+09:00", "2026-12-10T09:00:00+09:00",
+                             "2026-12-10T12:30:00+09:00")]
     out = {"good": check(good, anc), "selection_after_test": check(sel_after, anc), "w_after_pred": check(w_after, anc),
            "scored_twice": check(twice, anc), "no_selection": check(no_sel, anc),
-           "not_ancestor": check(good, lambda c, h: False)}
-    out["pass"] = (out["good"]["i_ok"] and out["good"]["j_ok"] and not out["selection_after_test"]["i_ok"]
+           "not_ancestor": check(good, lambda c, h: False), "w2_w_after_shuffle": check(w2_after, anc)}
+    out["pass"] = (out["good"]["i_ok"] and out["good"]["j_ok"] and not out["w2_w_after_shuffle"]["j_ok"]
+                   and not out["selection_after_test"]["i_ok"]
                    and not out["w_after_pred"]["j_ok"] and not out["scored_twice"]["i_ok"] and not out["no_selection"]["i_ok"]
                    and not out["not_ancestor"]["i_ok"] and not out["not_ancestor"]["j_ok"])
     return out
@@ -87,7 +92,8 @@ def main():
         return
     dest = Path(a.dest)
     scores = [C.read_json(p) for p in sorted((dest / "scores/test").glob("*.json"))]
-    primary = {"plain"} | {C.primary_name(typ, x, s, dest) for typ in C.TYPES for x in C.ARMS for s in C.SEEDS}
+    primary = {"plain"} | {C.primary_name(typ, x, s, dest) for typ in C.TYPES for x in C.ARMS for s in C.SEEDS} \
+        | ({C.w2_primary_name(x, s, dest) for x in C.W2_ARMS for s in C.SEEDS} - {None})
     main_scores = [s for s in scores if s["name"] in primary]
     out = check(main_scores)
     out["not_primary"] = [{"name": s["name"], "started_at": s["started_at"], "scored_at": s["scored_at"],
