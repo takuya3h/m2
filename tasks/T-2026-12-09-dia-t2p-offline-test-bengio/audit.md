@@ -784,3 +784,7 @@ spec.yaml に足して make task-validate → OK。
   （選定が test の後・w が正解の腕の後・w なしの正解の腕・二度の採点・祖先でない commit で落ち、正しい順序だけが通る）が期待どおり。
   andrew の w の記録（6cc4dfc5、10:13 JST）は本契約の w と同じ値（andrew の commit の文言による）。andrew の seed 123 の予測・入れ替え・正解の腕の
   test はまだ届いていない（届いたら REPORT.md の W2 の表を作り直す）
+- 10:38:01 JST、andrew の seed 123 の予測・入れ替え・正解の腕の W2 の test（36cfe78e、10:14:04〜10:28:16 JST、w の記録 6cc4dfc5 の後）が届いた:
+  予測 ep3 0.508013、入れ替え ep-1 0.508521、正解 ep3 0.511250。tools/report.py で REPORT.md（639 行）と report_values.json を書いた。
+  W2 の test の三つの seed の平均の差（overall mAP、w 0.0011）: 予測 − 空 −0.0011（中）、予測 − 入れ替え −0.0006（中）、正解 − 空 +0.0036（外）、
+  正解 − 予測 +0.0047（外）、予測 − 検出塔単独 +0.0002（中）、空 − 検出塔単独 +0.0012（外）
