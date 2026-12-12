@@ -1,7 +1,7 @@
 {
   "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
-  "written_at": "2026-12-12 03:14:02 JST",
-  "git_head": "35673f4a497e0abcb2f3d131ca952aa13da698b1",
+  "written_at": "2026-12-12 10:03:49 JST",
+  "git_head": "076b2b9228c62fb24ad4fbead84d5dc6b7f5638c",
   "rows": [
     {
       "key": "dia_P1W2_empty_seed42@1_e8",
@@ -832,6 +832,82 @@
       "init_AP_matches_recorded": true
     },
     {
+      "key": "dia_P1W2_empty_seed456@0.1_e8",
+      "run": "dia_P1W2_empty_seed456",
+      "level": "d10",
+      "level_mult": "0.1",
+      "arm": "empty",
+      "seed": 456,
+      "epochs_read": 4,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 0,
+      "val": 0.7307137504598934,
+      "trigger": false,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7307137504598934,
+        0.7279180426063561,
+        0.7259198298898205,
+        0.7236491459927183
+      ],
+      "chosen": {
+        "AP": 0.7307137504598934,
+        "AP50": 0.854749048709483,
+        "target_AP": 0.8027025820439226,
+        "control_AP": 0.6733791988224772
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
+      "init_AP_matches_recorded": true
+    },
+    {
+      "key": "dia_P1W2_empty_seed456@0.1_e8",
+      "run": "dia_P1W2_empty_seed456",
+      "level": "d10",
+      "level_mult": "0.1",
+      "arm": "empty",
+      "seed": 456,
+      "epochs_read": 8,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 0,
+      "val": 0.7307137504598934,
+      "trigger": false,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7307137504598934,
+        0.7279180426063561,
+        0.7259198298898205,
+        0.7236491459927183,
+        0.7259329456965995,
+        0.725906910837382,
+        0.7233902578413615,
+        0.7218848207642454
+      ],
+      "chosen": {
+        "AP": 0.7307137504598934,
+        "AP50": 0.854749048709483,
+        "target_AP": 0.8027025820439226,
+        "control_AP": 0.6733791988224772
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
+      "init_AP_matches_recorded": true
+    },
+    {
       "key": "dia_P1W2_pred_noCF_seed42@0.1",
       "run": "dia_P1W2_pred_noCF_seed42",
       "level": "d10",
@@ -1284,6 +1360,82 @@
       "init_AP_matches_recorded": true
     },
     {
+      "key": "dia_P1W2_pred_noCF_seed456@0.0333_e8",
+      "run": "dia_P1W2_pred_noCF_seed456",
+      "level": "d30",
+      "level_mult": "0.0333",
+      "arm": "pred_noCF",
+      "seed": 456,
+      "epochs_read": 4,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 3,
+      "val": 0.7317775142247626,
+      "trigger": true,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7314776444375576,
+        0.7314707785930175,
+        0.7300330807526331,
+        0.7317775142247626
+      ],
+      "chosen": {
+        "AP": 0.7317775142247626,
+        "AP50": 0.8556813200568981,
+        "target_AP": 0.8084567662992524,
+        "control_AP": 0.6748958412683602
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
+      "init_AP_matches_recorded": true
+    },
+    {
+      "key": "dia_P1W2_pred_noCF_seed456@0.0333_e8",
+      "run": "dia_P1W2_pred_noCF_seed456",
+      "level": "d30",
+      "level_mult": "0.0333",
+      "arm": "pred_noCF",
+      "seed": 456,
+      "epochs_read": 8,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 5,
+      "val": 0.7319482507217212,
+      "trigger": false,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7314776444375576,
+        0.7314707785930175,
+        0.7300330807526331,
+        0.7317775142247626,
+        0.730891825790998,
+        0.7319482507217212,
+        0.7297933855104817,
+        0.7306576585331579
+      ],
+      "chosen": {
+        "AP": 0.7319482507217212,
+        "AP50": 0.8558707199853842,
+        "target_AP": 0.8092206776517112,
+        "control_AP": 0.6742589217554477
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
+      "init_AP_matches_recorded": true
+    },
+    {
       "key": "dia_P1W2_shuffle_seed42@0.0333_e8",
       "run": "dia_P1W2_shuffle_seed42",
       "level": "d30",
@@ -1357,6 +1509,82 @@
       },
       "chosen_AP_matches_recorded": true,
       "empty_ref": "dia_P1W2_empty_seed42@0.0333_e8",
+      "init_AP_matches_recorded": true
+    },
+    {
+      "key": "dia_P1W2_shuffle_seed456@0.0333_e8",
+      "run": "dia_P1W2_shuffle_seed456",
+      "level": "d30",
+      "level_mult": "0.0333",
+      "arm": "shuffle",
+      "seed": 456,
+      "epochs_read": 4,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 0,
+      "val": 0.7284619834499991,
+      "trigger": false,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7284619834499991,
+        0.7268845557181038,
+        0.7259039269279633,
+        0.7251365533791845
+      ],
+      "chosen": {
+        "AP": 0.7284619834499991,
+        "AP50": 0.8527346204530638,
+        "target_AP": 0.7979202121463242,
+        "control_AP": 0.6734944095366833
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
+      "init_AP_matches_recorded": true
+    },
+    {
+      "key": "dia_P1W2_shuffle_seed456@0.0333_e8",
+      "run": "dia_P1W2_shuffle_seed456",
+      "level": "d30",
+      "level_mult": "0.0333",
+      "arm": "shuffle",
+      "seed": 456,
+      "epochs_read": 8,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 0,
+      "val": 0.7284619834499991,
+      "trigger": false,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7284619834499991,
+        0.7268845557181038,
+        0.7259039269279633,
+        0.7251365533791845,
+        0.7267087408870714,
+        0.7257446257138055,
+        0.7246694238516793,
+        0.7228267334229865
+      ],
+      "chosen": {
+        "AP": 0.7284619834499991,
+        "AP50": 0.8527346204530638,
+        "target_AP": 0.7979202121463242,
+        "control_AP": 0.6734944095366833
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
       "init_AP_matches_recorded": true
     },
     {
@@ -1434,14 +1662,85 @@
       "chosen_AP_matches_recorded": true,
       "empty_ref": "dia_P1W2_empty_seed42@0.0333_e8",
       "init_AP_matches_recorded": true
+    },
+    {
+      "key": "dia_P1W2_gt_seed456@0.0333_e8",
+      "run": "dia_P1W2_gt_seed456",
+      "level": "d30",
+      "level_mult": "0.0333",
+      "arm": "gt",
+      "seed": 456,
+      "epochs_read": 4,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 0,
+      "val": 0.7349442983676957,
+      "trigger": false,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7349442983676957,
+        0.7331349872290809,
+        0.7304948125177212,
+        0.7328396155480323
+      ],
+      "chosen": {
+        "AP": 0.7349442983676957,
+        "AP50": 0.8587648308338883,
+        "target_AP": 0.8156582010717269,
+        "control_AP": 0.6691680341785637
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
+      "init_AP_matches_recorded": true
+    },
+    {
+      "key": "dia_P1W2_gt_seed456@0.0333_e8",
+      "run": "dia_P1W2_gt_seed456",
+      "level": "d30",
+      "level_mult": "0.0333",
+      "arm": "gt",
+      "seed": 456,
+      "epochs_read": 8,
+      "epochs_run": 8,
+      "init_AP_recorded": 0.7273450248398429,
+      "chosen_epoch": 5,
+      "val": 0.7354920323406474,
+      "trigger": false,
+      "per_epoch": [
+        0.7273450248398429,
+        0.7349442983676957,
+        0.7331349872290809,
+        0.7304948125177212,
+        0.7328396155480323,
+        0.7337197613617547,
+        0.7354920323406474,
+        0.73428537825123,
+        0.7328674454405886
+      ],
+      "chosen": {
+        "AP": 0.7354920323406474,
+        "AP50": 0.8607422286813693,
+        "target_AP": 0.8172639665545258,
+        "control_AP": 0.6740857105000512
+      },
+      "init_metrics": {
+        "AP": 0.7273450248398429,
+        "AP50": 0.851807431425236,
+        "target_AP": 0.7950748008550897,
+        "control_AP": 0.6726631817581498
+      },
+      "chosen_AP_matches_recorded": true,
+      "empty_ref": null,
+      "init_AP_matches_recorded": true
     }
   ],
-  "not_complete": {
-    "dia_P1W2_empty_seed456@0.1_e8": "走行中",
-    "dia_P1W2_pred_noCF_seed456@0.0333_e8": "走行中",
-    "dia_P1W2_shuffle_seed456@0.0333_e8": "走行中",
-    "dia_P1W2_gt_seed456@0.0333_e8": "走行中"
-  },
+  "not_complete": {},
   "all_chosen_AP_match_recorded": true,
   "all_init_AP_match_recorded": true,
   "pair_format": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/w2_table.md"

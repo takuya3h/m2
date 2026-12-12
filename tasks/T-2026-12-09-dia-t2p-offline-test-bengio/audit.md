@@ -761,3 +761,10 @@ spec.yaml に足して make task-validate → OK。
   0.7273 を上回り、ep0 が選ばれた。t1b の「best@」の行は本契約の選定の規則（学習前を含む九つの候補の最良）ではない。選定は道具の値だけによる
 - seed 123 の test の採点の置き場所（利用者への問い。答えはまだ無い）: 予告どおり推奨の A（各ホストが自分の seed を採点する。seed 123 は andrew）で進める。
   B（bengio が andrew の seed 123 の重みを写して採点）に変わったら、その時点の記録とともに書き直さずに追記する
+- 10:02:39 JST、test を初めて読んだ（W2）。直前の GPU の使用 GPU0 39 MiB・GPU1 37 MiB（計算のプロセスなし）。選定の記録の push（076b2b92、10:02:27 JST）の後。
+  空の腕の test の採点（p1_w2_test.py score、対の score.score_test の写し）: seed42（ep1）0.510652、seed456（ep0）0.510042（4265 枚、10:02:42〜10:11:58 JST）。
+  検出塔単独の test 0.508521（p1_final/scores/test/plain.json、W1 で採点済み）。同時に正解の腕の test の信号（gt_test.npz、sha256 2c070d4e…）を作った:
+  matches_phase_gt True、一フレーム変えた写しは一致しない、選定の記録は push 済み
+- p1_w2_test.py table（val の表）: 46 行、完了していない 0、選んだ epoch と学習前の AP が記録と一致
+- andrew の分岐（読むだけ）: 0b00c2a9〜c73824b9（10:00〜10:04 JST）で seed 123 の空の腕の test の採点を始めている。w の記録は andrew 側でも
+  seed 42・456 を本契約の push 済みの採点から読む形（w_record.py --w2）
