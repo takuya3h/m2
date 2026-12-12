@@ -26,7 +26,7 @@
 | j | 同じく j_ok True。W1 は w（入れ替えの腕）の記録が予測の腕より前、W2 は w（空の腕）の記録 6cc4dfc5 が予測・入れ替え・正解の腕より前。順序を逆にした作り物で落ちる（W2 の入れ替えの作り物を足した。audit 245）。bengio の 6 本も w の記録 a350f51b（10:13:06）の後に開始（10:13:24。audit 246） |
 | k | plan_diff.json: 計画 70 本、完了 44、止めた 10・起動しない 16 は一覧に在る、計画にあって完了しない 0（empty True）。一件外すと差 1（audit 62, 245） |
 | l | make forbidden-check: status pass、violations 0、permitted 112 件（本契約の出力先）。出力先に frame_ids・image_id の値は無く、200 KB を超えるファイルも無い |
-| m | （§8 に記す） |
+| m | gh pr view の応答: number 339、baseRefName phase0、isDraft false、state OPEN |
 
 ## 3. 実測
 
@@ -109,4 +109,5 @@ test の overall mAP（三つの seed の平均。seed 123 は andrew、42・456
 ## 8. 送出
 
 - make forbidden-check: exit 0（status pass）
-- m: （PR の後に書く）
+- PR: https://github.com/takuya3h/m2/pull/339（base phase0、Draft でない）
+- make task-report: 送った後の終了コードは最後の応答に書く（送信は commit の後に行うため、この行には書けない）
