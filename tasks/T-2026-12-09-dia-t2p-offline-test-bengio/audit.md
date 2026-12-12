@@ -773,3 +773,6 @@ spec.yaml に足して make task-validate → OK。
   予測・入れ替え・正解の腕の test はまだ採点していない（scores/test は空の腕の 2 本だけ）
 - 10:1x JST、受け渡しの印に W2 の選定の記録（p1_w2_selection、076b2b92）と w の記録（p1_w2_w、a350f51b）を足した（handoff.py add）。
   handoff.py verify --tamper: 34 件すべて印と実体が一致、一バイト変えた写し（phase_groups）は一致しない
+- 10:13:19〜10:36:54 JST、予測・入れ替え・正解の腕の test を採点した（w の記録の push a350f51b、10:13:08 JST の後。GPU ごとに 3 本を並べた。直前の GPU の使用 39・37 MiB）:
+  予測 seed42 0.506524・seed456 0.511512 / 入れ替え seed42 0.510089・seed456 0.509329 / 正解 seed42 0.516280・seed456 0.512526。6 本とも exit 0。
+  これで本契約の GPU を使う実験は全て終わった（10:36:54 JST）
