@@ -1,0 +1,3459 @@
+{
+  "scores": "rescored",
+  "signals_dir": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored",
+  "head_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/runs/phase1/ghp_ph_003_full_TO_lr3_L50_seed42/checkpoints/best.pth",
+  "head_sha256": "4694ddb7ce6771c957c912c738451ad0c0ad690227747d6f7ba255d60b9c0fac",
+  "cases": {
+    "W2/T1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/T1/pred_D0": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1423654556274414,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/T1/pred_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.14226436614990234,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/T1/shuffle_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.12939715385437012,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "shuffle_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "sha256": "a20c06b32608f54e14d3fd3ab87fa0576ed85dd8363ed503e59b6cdf0e73f4a9",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/T2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        }
+      }
+    },
+    "W2/T2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 1.645860195159912,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        }
+      }
+    },
+    "W2/T2/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 1.257158875465393,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/shuffle/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/shuffle/D0-RT_val.npz",
+          "sha256": "7712b191a7d2ca924b6945220b73cae9eba80274644374cd7ed3a736271994bf",
+          "dim": 3840,
+          "empty": false
+        }
+      }
+    },
+    "W2/T3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11684364080429077,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/T3/pred_D0": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1715477705001831,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/T3/pred_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.17087900638580322,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/T3/shuffle_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1657109260559082,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "shuffle_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "sha256": "a20c06b32608f54e14d3fd3ab87fa0576ed85dd8363ed503e59b6cdf0e73f4a9",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/T4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        }
+      }
+    },
+    "W2/T4/pred_orig": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.2729654312133789,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_orig",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": false
+        }
+      }
+    },
+    "W2/T4/pred_resc": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.27300310134887695,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        }
+      }
+    },
+    "W2/T4/shuffle_resc": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.25891220569610596,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "shuffle_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/d3_val.npz",
+          "sha256": "9a69add942e6dfb17113978258dde36e25e828bb6b5342cf8524dea1cee648db",
+          "dim": 276,
+          "empty": false
+        }
+      }
+    },
+    "W2/M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1904827356338501,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/M1/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1449412703514099,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "sha256": "380876efb1acb64056406740c34752c490dfd81cec12ded5a12f76c1b20df73e",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/M1/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.21410810947418213,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "hs",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "sha256": "0dae9970cfcd7d4b314ddc68ba8b6a6e1e96dfae0433ed5703e8b772da00f3a6",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.13821063935756683,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.19066882133483887,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/M2/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.18025344610214233,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "sha256": "380876efb1acb64056406740c34752c490dfd81cec12ded5a12f76c1b20df73e",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/M2/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1911059021949768,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "hs",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "sha256": "0dae9970cfcd7d4b314ddc68ba8b6a6e1e96dfae0433ed5703e8b772da00f3a6",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.14259934425354004,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/M3/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.12824606895446777,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "sha256": "8caa1411546617462ad11dc73f3e4416ebb73fd0eae52f800401dfda960e137f",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/M3/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.14755558967590332,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "hs",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "sha256": "d8fc8edadec644a88bd8f418b260dc87f15ea5f2e5318d64e3787e9c88fed87c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.14385700225830078,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.20556890964508057,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/M4/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.19568002223968506,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "sha256": "8caa1411546617462ad11dc73f3e4416ebb73fd0eae52f800401dfda960e137f",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/M4/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.2108270525932312,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "hs",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "sha256": "d8fc8edadec644a88bd8f418b260dc87f15ea5f2e5318d64e3787e9c88fed87c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/S1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "S1": {
+          "group": "S1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "sha256": "d2a7f1e8bebf4846820f534727981ff1c3ce9bacc2f105a477aa9bb1aee2b668",
+          "dim": 30,
+          "empty": true
+        }
+      }
+    },
+    "W2/S1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11809873580932617,
+      "signals": {
+        "S1": {
+          "group": "S1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "sha256": "d2a7f1e8bebf4846820f534727981ff1c3ce9bacc2f105a477aa9bb1aee2b668",
+          "dim": 30,
+          "empty": false
+        }
+      }
+    },
+    "W2/S1/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11812257766723633,
+      "signals": {
+        "S1": {
+          "group": "S1",
+          "arm": "hs",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_SPLIT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_SPLIT_val.npz",
+          "sha256": "5fdab2c69c62ba82b52f79a57e12ceb597f5d241ead2f0ceb000492196458dea",
+          "dim": 30,
+          "empty": false
+        }
+      }
+    },
+    "W2/S2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "S2": {
+          "group": "S2",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "sha256": "2a55dd5f6c151b45bd93f40e26f3e99678466030a71a87ffe9449461081d1dfc",
+          "dim": 279,
+          "empty": true
+        }
+      }
+    },
+    "W2/S2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.2613484859466553,
+      "signals": {
+        "S2": {
+          "group": "S2",
+          "arm": "pred",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "sha256": "2a55dd5f6c151b45bd93f40e26f3e99678466030a71a87ffe9449461081d1dfc",
+          "dim": 279,
+          "empty": false
+        }
+      }
+    },
+    "W2/S2/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.258056640625,
+      "signals": {
+        "S2": {
+          "group": "S2",
+          "arm": "hs",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_s2_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_s2_val.npz",
+          "sha256": "5cf4cc014a594584d1ca2ef811c6c8e879c5c8491baf69c9cb3e9dc26dfe1cc3",
+          "dim": 279,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.060599565505981445,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "empty",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": true
+        }
+      }
+    },
+    "W2/G-L1/D": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.08854860067367554,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "D",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L1/DGH-U": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.2512660026550293,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-U",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "sha256": "fe895549fce6619d252815ba183a7327c85514a9d4bb6a9031df94aa5f541aae",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L1/DGH": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.13097381591796875,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "sha256": "d09905282b0cbd4395adad1fcaecbd835934c0b29c1c711ca124051a6d54e3f2",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L1/DGH-S": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.19692611694335938,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-S",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "sha256": "cdc864d00b4cd0bc70751bc7bb2457bfc4d2310af24223fc198e591def6f2a62",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.060599565505981445,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "empty",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": true
+        }
+      }
+    },
+    "W2/G-L2/D": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.08854860067367554,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "D",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L2/DGH-U": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.5383915901184082,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-U",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "sha256": "fe895549fce6619d252815ba183a7327c85514a9d4bb6a9031df94aa5f541aae",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L2/DGH": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.3014669418334961,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "sha256": "d09905282b0cbd4395adad1fcaecbd835934c0b29c1c711ca124051a6d54e3f2",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/G-L2/DGH-S": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.2583327293395996,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-S",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "sha256": "cdc864d00b4cd0bc70751bc7bb2457bfc4d2310af24223fc198e591def6f2a62",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T1M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T1M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.19650870561599731,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T1M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.07508218288421631,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T1M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.17403459548950195,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T1M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T1M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.15416789054870605,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T1M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11902874708175659,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T1M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.28844451904296875,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T2M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T2M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 1.6876897811889648,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T2M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1966177225112915,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T2M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 1.8242177963256836,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T2M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T2M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 1.6739740371704102,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T2M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.16753768920898438,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T2M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 1.6783866882324219,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T3M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11684328317642212,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T3M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1387343406677246,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T3M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.13759911060333252,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T3M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.19270026683807373,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T3M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11684328317642212,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T3M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.15881586074829102,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T3M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.12540030479431152,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T3M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1665218472480774,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T4M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T4M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.27281367778778076,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T4M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.13171109557151794,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T4M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.30901551246643066,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T4M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T4M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.255033016204834,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "W2/ALL-T4M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11139819025993347,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "W2/ALL-T4M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.259035587310791,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/T1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/T1/pred_D0": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.007946610450744629,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/T1/pred_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.007750749588012695,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/T1/shuffle_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009182006120681763,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "shuffle_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "sha256": "a20c06b32608f54e14d3fd3ab87fa0576ed85dd8363ed503e59b6cdf0e73f4a9",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/T2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        }
+      }
+    },
+    "full/T2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.18006689846515656,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        }
+      }
+    },
+    "full/T2/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.20991098880767822,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/shuffle/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/shuffle/D0-RT_val.npz",
+          "sha256": "7712b191a7d2ca924b6945220b73cae9eba80274644374cd7ed3a736271994bf",
+          "dim": 3840,
+          "empty": false
+        }
+      }
+    },
+    "full/T3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.003415968269109726,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/T3/pred_D0": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.004863902926445007,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/T3/pred_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.004752397537231445,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/T3/shuffle_D0r": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.004544958472251892,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "shuffle_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/D0r_val.npz",
+          "sha256": "a20c06b32608f54e14d3fd3ab87fa0576ed85dd8363ed503e59b6cdf0e73f4a9",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/T4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        }
+      }
+    },
+    "full/T4/pred_orig": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.00924626737833023,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_orig",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": false
+        }
+      }
+    },
+    "full/T4/pred_resc": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009243078529834747,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        }
+      }
+    },
+    "full/T4/shuffle_resc": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009799625724554062,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "shuffle_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/d3_val.npz",
+          "sha256": "9a69add942e6dfb17113978258dde36e25e828bb6b5342cf8524dea1cee648db",
+          "dim": 276,
+          "empty": false
+        }
+      }
+    },
+    "full/M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009113110601902008,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/M1/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.010710801929235458,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "sha256": "380876efb1acb64056406740c34752c490dfd81cec12ded5a12f76c1b20df73e",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/M1/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.01223759725689888,
+      "signals": {
+        "M1": {
+          "group": "M1",
+          "arm": "hs",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "sha256": "0dae9970cfcd7d4b314ddc68ba8b6a6e1e96dfae0433ed5703e8b772da00f3a6",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.10174322128295898,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.15126913785934448,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/M2/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.15169966220855713,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HS_val.npz",
+          "sha256": "380876efb1acb64056406740c34752c490dfd81cec12ded5a12f76c1b20df73e",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/M2/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.15862448513507843,
+      "signals": {
+        "M2": {
+          "group": "M2",
+          "arm": "hs",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HS_val.npz",
+          "sha256": "0dae9970cfcd7d4b314ddc68ba8b6a6e1e96dfae0433ed5703e8b772da00f3a6",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.007753908634185791,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/M3/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009134378284215927,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "sha256": "8caa1411546617462ad11dc73f3e4416ebb73fd0eae52f800401dfda960e137f",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/M3/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.007328122854232788,
+      "signals": {
+        "M3": {
+          "group": "M3",
+          "arm": "hs",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "sha256": "d8fc8edadec644a88bd8f418b260dc87f15ea5f2e5318d64e3787e9c88fed87c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.11346606910228729,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.16514751315116882,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/M4/shuffle": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.16537952423095703,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "shuffle",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/HELD_val.npz",
+          "sha256": "8caa1411546617462ad11dc73f3e4416ebb73fd0eae52f800401dfda960e137f",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/M4/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.16946303844451904,
+      "signals": {
+        "M4": {
+          "group": "M4",
+          "arm": "hs",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_HELD_val.npz",
+          "sha256": "d8fc8edadec644a88bd8f418b260dc87f15ea5f2e5318d64e3787e9c88fed87c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/S1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "S1": {
+          "group": "S1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "sha256": "d2a7f1e8bebf4846820f534727981ff1c3ce9bacc2f105a477aa9bb1aee2b668",
+          "dim": 30,
+          "empty": true
+        }
+      }
+    },
+    "full/S1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.008658677339553833,
+      "signals": {
+        "S1": {
+          "group": "S1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/SPLIT_val.npz",
+          "sha256": "d2a7f1e8bebf4846820f534727981ff1c3ce9bacc2f105a477aa9bb1aee2b668",
+          "dim": 30,
+          "empty": false
+        }
+      }
+    },
+    "full/S1/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.008917570114135742,
+      "signals": {
+        "S1": {
+          "group": "S1",
+          "arm": "hs",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_SPLIT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_SPLIT_val.npz",
+          "sha256": "5fdab2c69c62ba82b52f79a57e12ceb597f5d241ead2f0ceb000492196458dea",
+          "dim": 30,
+          "empty": false
+        }
+      }
+    },
+    "full/S2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "S2": {
+          "group": "S2",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "sha256": "2a55dd5f6c151b45bd93f40e26f3e99678466030a71a87ffe9449461081d1dfc",
+          "dim": 279,
+          "empty": true
+        }
+      }
+    },
+    "full/S2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009126942604780197,
+      "signals": {
+        "S2": {
+          "group": "S2",
+          "arm": "pred",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/s2_val.npz",
+          "sha256": "2a55dd5f6c151b45bd93f40e26f3e99678466030a71a87ffe9449461081d1dfc",
+          "dim": 279,
+          "empty": false
+        }
+      }
+    },
+    "full/S2/hs": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009071506559848785,
+      "signals": {
+        "S2": {
+          "group": "S2",
+          "arm": "hs",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_s2_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/hs_s2_val.npz",
+          "sha256": "5cf4cc014a594584d1ca2ef811c6c8e879c5c8491baf69c9cb3e9dc26dfe1cc3",
+          "dim": 279,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0031948089599609375,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "empty",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": true
+        }
+      }
+    },
+    "full/G-L1/D": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0034522786736488342,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "D",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L1/DGH-U": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.02175581455230713,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-U",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "sha256": "fe895549fce6619d252815ba183a7327c85514a9d4bb6a9031df94aa5f541aae",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L1/DGH": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.017668161541223526,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "sha256": "d09905282b0cbd4395adad1fcaecbd835934c0b29c1c711ca124051a6d54e3f2",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L1/DGH-S": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.013882793486118317,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-S",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "sha256": "cdc864d00b4cd0bc70751bc7bb2457bfc4d2310af24223fc198e591def6f2a62",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0031948089599609375,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "empty",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": true
+        }
+      }
+    },
+    "full/G-L2/D": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0034522786736488342,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "D",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/D_val.npz",
+          "sha256": "5b1fe6b40e2195aae572c410905442c5277f5c4d743df07862a6937cf17fef55",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L2/DGH-U": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.018968157470226288,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-U",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH-U_val.npz",
+          "sha256": "fe895549fce6619d252815ba183a7327c85514a9d4bb6a9031df94aa5f541aae",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L2/DGH": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.024458475410938263,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/graph_sideonly/DGH_val.npz",
+          "sha256": "d09905282b0cbd4395adad1fcaecbd835934c0b29c1c711ca124051a6d54e3f2",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/G-L2/DGH-S": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.016623500734567642,
+      "signals": {
+        "G": {
+          "group": "G",
+          "arm": "DGH-S",
+          "part": "val",
+          "type": "graph",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/shuffle/graph_sideonly/DGH_val.npz",
+          "sha256": "cdc864d00b4cd0bc70751bc7bb2457bfc4d2310af24223fc198e591def6f2a62",
+          "dim": 27,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T1M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T1M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.014819972217082977,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T1M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.042513083666563034,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T1M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.10757417976856232,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T1M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T1M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009944874793291092,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T1M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.07065123319625854,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T1M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.18226271867752075,
+      "signals": {
+        "T1": {
+          "group": "T1",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T2M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T2M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1793302744626999,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T2M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.13755089044570923,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T2M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.26568636298179626,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T2M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T2M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.17410388588905334,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T2M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.10474395006895065,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T2M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.2834464907646179,
+      "signals": {
+        "T2": {
+          "group": "T2",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+          "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+          "dim": 3840,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T3M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.003415953367948532,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T3M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.009448140859603882,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T3M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0855124294757843,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T3M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.13400501012802124,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T3M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.003415953367948532,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T3M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.010354384779930115,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T3M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0739331915974617,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "empty",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+          "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+          "dim": 15,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T3M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.13334429264068604,
+      "signals": {
+        "T3": {
+          "group": "T3",
+          "arm": "pred_D0r",
+          "part": "val",
+          "type": "film",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/D0r_val.npz",
+          "sha256": "c542b21f7ebeb699165b8229472b2130b752c198274262f68aa789a74c7a931d",
+          "dim": 15,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T4M1/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T4M1/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.012287244200706482,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M1": {
+          "group": "M1",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T4M2/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.10030338168144226,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T4M2/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.1649000495672226,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M2": {
+          "group": "M2",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HS_val.npz",
+          "sha256": "6546dd35046ee713d9db1668387f78443fea4d8bd4b98dafdc2b1dec50351003",
+          "dim": 45,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T4M3/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.0,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "empty",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T4M3/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.01175970584154129,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M3": {
+          "group": "M3",
+          "arm": "pred",
+          "part": "val",
+          "type": "concat",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    },
+    "full/ALL-T4M4/empty": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.08137795329093933,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "empty",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+          "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+          "dim": 276,
+          "empty": true
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "empty",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": true
+        }
+      }
+    },
+    "full/ALL-T4M4/pred": {
+      "identity_max_abs_logit_diff": 0.0,
+      "perturbed_max_abs_logit_diff": 0.2416873425245285,
+      "signals": {
+        "T4": {
+          "group": "T4",
+          "arm": "pred_resc",
+          "part": "val",
+          "type": "attn",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/d3_val.npz",
+          "sha256": "dc5bc2d0fc79b1f52012938811e971c45674ecf1dd151b63c0d77616cfb10c3c",
+          "dim": 276,
+          "empty": false
+        },
+        "M4": {
+          "group": "M4",
+          "arm": "pred",
+          "part": "val",
+          "type": "logit_corr",
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "resolved": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescored/HELD_val.npz",
+          "sha256": "45e4be01e93c4ff5a76f2b4b6f13f7e1b6a3fa2feabd7220cebd69155a6b8f7c",
+          "dim": 15,
+          "empty": false
+        }
+      }
+    }
+  },
+  "n_cases": 158,
+  "c_pass": true,
+  "c_control_pass": true,
+  "empty_perturbed_changed": {
+    "W2/T1/empty": false,
+    "W2/T2/empty": false,
+    "W2/T3/empty": true,
+    "W2/T4/empty": false,
+    "W2/M1/empty": false,
+    "W2/M2/empty": true,
+    "W2/M3/empty": false,
+    "W2/M4/empty": true,
+    "W2/S1/empty": false,
+    "W2/S2/empty": false,
+    "W2/G-L1/empty": true,
+    "W2/G-L2/empty": true,
+    "W2/ALL-T1M1/empty": false,
+    "W2/ALL-T1M2/empty": true,
+    "W2/ALL-T1M3/empty": false,
+    "W2/ALL-T1M4/empty": true,
+    "W2/ALL-T2M1/empty": false,
+    "W2/ALL-T2M2/empty": true,
+    "W2/ALL-T2M3/empty": false,
+    "W2/ALL-T2M4/empty": true,
+    "W2/ALL-T3M1/empty": true,
+    "W2/ALL-T3M2/empty": true,
+    "W2/ALL-T3M3/empty": true,
+    "W2/ALL-T3M4/empty": true,
+    "W2/ALL-T4M1/empty": false,
+    "W2/ALL-T4M2/empty": true,
+    "W2/ALL-T4M3/empty": false,
+    "W2/ALL-T4M4/empty": true,
+    "full/T1/empty": false,
+    "full/T2/empty": false,
+    "full/T3/empty": true,
+    "full/T4/empty": false,
+    "full/M1/empty": false,
+    "full/M2/empty": true,
+    "full/M3/empty": false,
+    "full/M4/empty": true,
+    "full/S1/empty": false,
+    "full/S2/empty": false,
+    "full/G-L1/empty": true,
+    "full/G-L2/empty": true,
+    "full/ALL-T1M1/empty": false,
+    "full/ALL-T1M2/empty": true,
+    "full/ALL-T1M3/empty": false,
+    "full/ALL-T1M4/empty": true,
+    "full/ALL-T2M1/empty": false,
+    "full/ALL-T2M2/empty": true,
+    "full/ALL-T2M3/empty": false,
+    "full/ALL-T2M4/empty": true,
+    "full/ALL-T3M1/empty": true,
+    "full/ALL-T3M2/empty": true,
+    "full/ALL-T3M3/empty": true,
+    "full/ALL-T3M4/empty": true,
+    "full/ALL-T4M1/empty": false,
+    "full/ALL-T4M2/empty": true,
+    "full/ALL-T4M3/empty": false,
+    "full/ALL-T4M4/empty": true
+  }
+}

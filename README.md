@@ -1993,6 +1993,24 @@ run の証拠は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/reclass1
   群 4 の 予測-noCF − 入れ替え は正のまま縮み、12 組のうち 10 組で元より小さい
 - 道具は `experiments/analysis/offline_redo_aux_arms/tools/`（本体の `.venv`）。材料と ckpt の写しは版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/offline_redo_aux_arms/`
 
+### 提案側のパイプラインの下流を今の把持塔 G3 と手の塔 H4 の信号で通す（2026-12-15、bengio）
+
+契約 `T-2026-12-15-grasp-hand-pipeline-a-bengio`（analysis。**非公式。val の値だけで、test は読まない。採否は決めない**）。手と術具の対応づけ（持つ手の 3 値）、
+再判定 1（持つ手を入力に足す R-Ha・持つ手ごとの事前の偏りを logit に足す R-Hb・両方の R-Hab と、それぞれの持つ手の入れ替え）、
+工程塔（offline の時間ヘッド TO）への界面（T1〜T4・M1〜M4・S1・S2・G・ALL × W2・全体）を Fold A の val で一度通した。
+結果は `experiments/analysis/grasp_hand_pipeline_a/REPORT.md`（`tools/report.py` が集計 `aggregate.json` から書く）、記録は `tasks/T-2026-12-15-grasp-hand-pipeline-a-bengio/`、
+run と信号と写した材料は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/`（run 569 本、失敗 0）。
+
+- 変更: `scripts/stage2pilot/dp_model.py` の `MultiReceiver` に `extra_types`（既定 False。True で concat と logit_corr も束ねる。ALL の群に使う）。
+  **足す形で、既定の経路（時間ヘッド TC・TO、D1-L1・D2・D3-L2・LC・GR、W2、MultiReceiver）の val の確率とロジットは変更の前後で差 0.0**
+- 再判定 1（2 seed の平均 val overall mAP、群を未収束の印で 100 epoch に回し直した）: R-E 0.7295・R-Ha 0.7289・R-Hb 0.7289・R-Hab 0.7286・R-Has 0.7275・R-Hbs 0.7277、R0 0.7273。
+  持つ手を足した条件はどれも R-E より低く（−0.0006〜−0.0009、検出の物差し w 0.00027 の外）、入れ替えよりは高い（R-Ha − R-Has +0.0014、R-Hb − R-Hbs +0.0012）。
+  6 章の規則で工程塔へ渡す点数は **R-E**。選んだ a は全 run で格子の下限 0.125
+- 工程塔（3 seed の平均 val macro Jaccard、物差し w 0.0237）: TO 単独 0.8705（12-07 の andrew と 3 seed とも全桁一致）。W2 の構成は全て TO 単独より低い（最高 T1 予測(D0) 0.8537）。
+  全体の学習範囲でも TO 単独を w より大きく上回る構成は無い（最高 M4 持つ手だけ入れ替え 0.8739、+0.0034）。ALL の組は W2 T3M2・全体 T1M2、予測 − 空は W2 +0.0278・全体 −0.0005
+- 予測（SPEC §8）は 5 件中 3 件当たり（1 と 4 が外れ）。W2 の多くの腕は ×1/3・最良 epoch 1 で、確率は違っても argmax が同じで値が全桁で同じになる
+- 道具は `experiments/analysis/grasp_hand_pipeline_a/tools/`（本体の `.venv`。12-07 の道具を import して使い、変えない）。信号の置き場は環境変数 `GHP_SIGNALS` で替えられる
+
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 
 契約 `T-2026-11-22-dtower-class-error-breakdown`（analysis。**非公式の記述。関門の判定と設計の判断に使わない**）。凍結した検出塔（T-2026-11-07-dtower-rerun の

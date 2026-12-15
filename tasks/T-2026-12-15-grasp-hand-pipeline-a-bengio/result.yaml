@@ -1,0 +1,105 @@
+result_version: 3
+task_id: "T-2026-12-15-grasp-hand-pipeline-a-bengio"
+status: pass
+host: "bengio"
+branch: "feat/grasp-hand-pipeline-a-bengio"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "a_materials.py check で材料 47 件（検出塔の上位 10・上位 300 の確定と交差適合、G3・H4 の確定と交差適合、グラフの材料、入れ替えの対応表、工程塔の特徴、時間ヘッド、12-07 の再判定 1 の入力）が全て在り、写した 27 件を含め andrew の元と sha256 が一致、Fold A の train 9,657・val 1,515 と集合差が両方向 0。compute は開始時に hold4.py の 6 本があり、利用者の指示で GPU の直前（12:52:48）に PID を名指しで止めた後は本契約以外の計算のプロセス 0 件（nvidia-smi と /proc/PID/exe）。"
+  - id: G2
+    verdict: pass
+    note: "完了判定 b〜g を両方向で測った。b 既定の経路 18 鍵の差 0.0（extra_types=True の MultiReceiver は 0.186・0.178）。c 158 件で学習前の出力の差 0.0（零初期化の層を乱数にすると入力のある腕は全て変わる）。d 入れ替えの hash 一致・変わった割合 train 1.0/val 0.9987（恒等で 0.0）。e a = 0 で 0.7273450248398429（a = 1 で 0.0204）。f SPLIT と HS の関係が成り立ち、状態 1 件の書き換えで外れる。g 表の枠の動画 ⊆ train（val を混ぜると落ちる）、s = 0 の R-Hb = R-E（差 0.0、s = 0.5 で 4.06）。3.4 節の点数で c・d・f を取り直した。"
+
+tests:
+  before_failed: 11
+  after_failed: 11
+  after_passed: 1058
+
+deviations:
+  - type: judgement
+    note: "preflight の P11 が hold4.py の 6 本で FAIL のまま、GPU を使わない Task A と Task B の一部を先に進めた（利用者の決定「直前に止め、後で立て直す」）。G1 の compute の項は Task A の直後ではなく GPU を使う直前に評価し、止めた後の preflight は 7 PASS / 0 FAIL。"
+  - type: judgement
+    note: "全体の学習範囲の手続きは 12-07 の head_train と同じ（TO 単独と同じ seed の初期化・同じスケジュール）にした。R-Hbs の表は持つ手を入れ替えた後の状態から作った。事前の偏りの重み s は分類器と同じ AdamW の群（wd 0.01）に入れた。"
+  - type: judgement
+    note: "G の手の node は score・box・area を 0 にし、左右の区別と有無だけにした（SPEC §5.3）。S2 の token の並びは［D3-L2 の 275 次元｜印 0｜持つ手 3］。4.1 節の信号は D0 と同じ上位 300 件を使い、上位 10 の外の枠の持つ手を『なし』にした。"
+  - type: judgement
+    note: "未収束の印の『同じ群』を群 × 学習範囲と読み、再判定 1 の群は 3.3 節の学習する 6 条件と読んだ。群の回し直しは 3 水準 × seed 42 ＋ 採った水準で残りの seed（12-07 と同じ）。二倍は一度だけと読み、100 epoch でも最後の epoch が最良の 3 本は延ばしていない。"
+  - type: judgement
+    note: "W2 の ALL の組は、W2 の T1・T4 の群を二倍で回し直した後の値で 6 章の規則を当てて決めた（結果は回し直しの前と同じ T3M2）。印の確かめの 2 本は採った水準と seed が同じなので群の回し直しの seed に使った。ALL の同点は全桁の一致で判定した（同点は起きなかった）。"
+  - type: judgement
+    note: "先回りの run: R-Ha の 50 epoch の交差適合 2 本と 3.4 節の点数・信号（再判定 1 の群を二倍で回し直したため使わず）、R-E の 100 epoch の交差適合 2 本（選定の前に開始し、R-E が選ばれたので使った）。最後の 2 本だけ --batch-eval 8 にした（評価の子の処理の数だけが違い、値は同じ計算）。"
+  - type: judgement
+    note: "plan.py の rc1_seeds は 6 腕が揃わないと止まるので、seed 42 の 3 水準が揃った腕から、plan の choose で採った水準の命令を同じ書式で作って回した。"
+  - type: judgement
+    note: "本契約の道具の誤りを 2 件直した。gp_common が 12-07 の道具の置き場を sys.path の先頭に置き、aggregate と report が 12-07 の同名の plan を読んでいた。aggregate の工程の一倍の参考を構成名で持ち、参考の表が空になっていた。学習の道具は影響を受けず、選定と集計の値は変わらない。"
+  - type: judgement
+    note: "完了判定 f の前者（SPLIT の前後の最大 = D0r）は持つ手の状態に依らず成り立つ形なので、陽性対照は点数を 1 件 0 にした写しで示した。物差しは群ごとに数えた値（0.0237）を使い、同じ値の組を一つに数えた値（0.0231）を記述として併記した。"
+  - type: environment
+    note: "完了判定 k の hash で既存の置き場の 1 件（T-2026-11-06-grasp-pilot-d-rerun/logs/gpu_watch.csv）だけが開始時と違う。本契約より前から動く gpu_watch.sh（PID 1505649、38 日前から）が 1 分ごとに追記しており、開始時の中身は今のファイルの先頭 110,377 行と sha256 が一致する。止めていない。"
+  - type: environment
+    note: "既存の common.fold_a() は Fold A の表との照合で data/splits/ego_test.txt（動画番号 04・05・07 の 3 行）を読む。SPEC §12 の『test のファイルは参照しない』に反する読み取りになる。test の画像・注釈・塔の出力は読んでいない（完了判定 h）。"
+
+issuer_defects:
+  - type: asserted_without_measuring
+    note: "SPEC §5.3・§8 は群ごとの空を別々の baseline として置くが、concat と attn の空は学習範囲ごとに同じ計算になる（全体の T1・T2・T4・M1・M3・S1・S2 の空は TO 単独と 3 seed とも全桁一致、W2 の T1・T2・T4 の空も同値）。指示どおり物差しを群ごとに数えると同じ値の組が重複して入り、工程の w は 0.0237（一つに数えると 0.0231）になった。"
+  - type: asserted_without_measuring
+    note: "SPEC §5.1 が引く 12-07 の §2.2 の未収束の規則は、二倍の長さで回した後も最良が最後の epoch になる場合の扱いを書いていない。指示どおり回すと、再判定 1 の R-E ×3 seed 42・R-Hbs ×1 seed 42・R-Hab ×3 seed 42 の 100 epoch の run で最良が 100 epoch 目になり、規則からは次の手が決まらなかった（二倍は一度と読んだ）。"
+  - type: asserted_without_measuring
+    note: "SPEC §3 は a の格子に 0.125 を足して 12-07 の下限 0.25 の問題に備えたが、格子が最適を囲むかを測っていない。指示どおり回すと再判定 1 の run 52 本全て（50・100 epoch の 48 本と交差適合 4 本）が再び下限 0.125 を選び、格子の下端に張り付いたままだった。"
+  - type: asserted_without_measuring
+    note: "SPEC §12 は split_files を train と val だけと書き、『test のファイルは参照しない』と報告に記録させるが、Fold A を読む共通の common.fold_a()（12-07 の道具と共有）は表との照合で data/splits/ego_test.txt を読む。字面どおりに報告すると事実と違う記録になるので、読んだことを書いた。"
+
+positive_controls:
+  - judgement: "a 材料の件数と hash"
+    breaking_input: "存在しない動画番号 99 で同じ数え方をする。写しを 1 バイト変える"
+    observed: "31 件とも件数 0（実在する動画では 31/31 で ≥ 1）。変えた写しの sha256 58ac08b0… が andrew の 13aece17… と一致しない"
+  - judgement: "b 既存の経路が変更の前後で一致する"
+    breaking_input: "MultiReceiver に新しい引数 extra_types=True で concat・logit_corr を足す"
+    observed: "val のロジットの差 0.186・0.178（既定の 18 鍵は 0.0。変更の直後と最後の 2 回）"
+  - judgement: "c 零で初期化した interface の学習前の出力が時間ヘッド単独と一致する"
+    breaking_input: "零で初期化した最後の層を乱数にする"
+    observed: "入力のある腕は全て変わる。空の腕も film・logit_corr・graph では bias で変わる（W2 0.083〜0.140、全体 0.0032〜0.113）"
+  - judgement: "d 入れ替えが対応だけを壊す"
+    breaking_input: "恒等の並べ替えで作り直す"
+    observed: "値が変わった割合 0.0（入れ替えは train 1.0・val 0.9987、持つ手だけ入れ替えの HS は 0.998・0.991）"
+  - judgement: "e 混ぜる重みが零なら元の値"
+    breaking_input: "a = 1 にする"
+    observed: "overall mAP 0.0204（a = 0 は 0.7273450248398429 で元と一致）"
+  - judgement: "f 持つ手で分けた信号を合わせると元に戻る"
+    breaking_input: "持つ手の状態を 1 件（なし → 左手）書き換える。点数を 1 件 0 にする"
+    observed: "HS のその他用 = SPLIT の後半が外れる。SPLIT の前後の最大 = D0r が外れる"
+  - judgement: "g 事前の偏りの表が学習の枠だけから作られる"
+    breaking_input: "val の枠を 1 つ混ぜる。s を 0.5 にする"
+    observed: "『表を作る枠に学習の外の動画がある: [09]』で落ちる。s = 0.5 で R-E との差 4.06（s = 0 は 0.0）"
+  - judgement: "h 読んだ動画が train と val だけ"
+    breaking_input: "集めた動画の一覧に 04 を混ぜる"
+    observed: "ok false で落ちる（実際の和は 12 本、test 0）"
+  - judgement: "i 計画と完了が合う"
+    breaking_input: "完了の記録を一件（R-E ×1/3 seed 42 L100）外す"
+    observed: "計画にあって完了していないものが 0 から 1 になる"
+  - judgement: "j 選び方のやり直しで同じ構成"
+    breaking_input: "選んだ構成の主指標を 1 下げた写しで選び直す"
+    observed: "R-E → R-Ha、W2 T3M2 → T4M2、全体 T1M2 → T3M2 に変わる"
+  - judgement: "k 既存の置き場を変えていない、禁止領域の違反が無い"
+    breaking_input: "UNKNOWN（違反を含む写しで forbidden-check を回していない）"
+    observed: "hash の照合は既存の gpu_watch.sh が追記する 1 件の違いを拾った（追記だけと確かめた）。forbidden-check は本契約の新しいファイル 37 件を permitted として名指した。違反を含む写しの結果は UNKNOWN"
+  - judgement: "同じ値になった別の腕が、信号を受け取っていないのではない"
+    breaking_input: "信号が界面に届いていなければ保存した確率まで一致するはず"
+    observed: "12 対で確率の差の最大 0.00021〜0.0059（0 でない）、argmax の不一致 0/1,515"
+
+followups:
+  - "再判定 1 に持つ手を足す条件（R-Ha・R-Hb・R-Hab）は、持つ手を使わない学び直しの R-E より val の overall mAP が低く（−0.0006〜−0.0009、検出の物差し 0.00027 の外）、持つ手を入れ替えた条件よりは高い（+0.0012〜+0.0014）。作り直した塔の信号で同じ比較をするときは、検出の物差しが 2 seed・6 構成で小さい（12-07 の 0.0014 の約 1/5）ことに注意する。"
+  - "工程塔の W2 の 47 構成は全て TO 単独より低く、多くが ×1/3・最良 epoch 1 で、確率は違っても argmax が同じで値が全桁で同じになる。全体の学習範囲でも TO 単独を物差しより大きく上回る構成は無い。W2 で信号の効果を測るには学習率の格子か出発点の扱いを見直す必要がある。"
+  - "a の格子の下限 0.125 が再び全 run で選ばれた。0.125 より小さい a は未測定。"
+  - "二倍の後も最良が最後の epoch の run の扱い（三度目の延長を置くか）は未決。次の契約の起票で決めるとよい。"
+  - "既存の置き場に追記を続ける gpu_watch.sh（PID 1505649、experiments/analysis/grasp_pilot_d_rerun/taskD/gpu_watch.sh）を止めるかは利用者が決める。次の契約の完了判定 k の hash にも同じ 1 件の違いが出る。"
+
+unknowns:
+  - "a < 0.125 の再判定 1 の値、二倍の後も最後が最良の 3 本を三度目に延ばした値は測っていない。"
+  - "完了判定 k の検査に違反を含む写しを通した結果は測っていない。"
+
+commits: []
