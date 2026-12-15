@@ -30,7 +30,7 @@ Fold A は `docs/stage0/A1_fold_table.md` から読んだ。既存の `common.fo
 | i | 計画 499 = 完了 499、未完了 0（audit.md:353、REPORT の最後の節） | 記録を一件外した写しで未完了 1 |
 | j | 保存した値から 6 章をやり直すと同じ（R-E、W2 T3M2、全体 T1M2）（audit.md:351） | 選んだ値を 1 下げると R-Ha・T4M2・T3M2 に変わる |
 | k | 既存の置き場の sha256 15,490 行のうち違うのは `T-2026-11-06-grasp-pilot-d-rerun/logs/gpu_watch.csv` の 1 件だけ（本契約より前から動く gpu_watch.sh の追記。開始時の中身は先頭に一致）。andrew では sha256sum と rsync の送り出しだけ。forbidden-check pass・違反 0（audit.md:299-304・361-363・369-371） | permitted 37 件が全て本契約の出力先 `experiments/analysis/grasp_hand_pipeline_a/` として名指された |
-| l | 【未記入】 | 【未記入】 |
+| l | phase0 向けの PR #340（OPEN、Draft でない）。push の後の HEAD = 遠隔の先頭（audit.md:375-382） | UNKNOWN（PR の無い分岐で task-release の前提の照会を回していない） |
 
 ## 3. 実測
 
@@ -94,4 +94,5 @@ Fold A は `docs/stage0/A1_fold_table.md` から読んだ。既存の `common.fo
 
 ## 8. 送出
 
-【未記入】
+- push（終了コード 0）、PR #340（`gh pr create` の終了コード 0）
+- make task-report の終了コード: この報告そのものを送るので、ここには書けない（最後の応答で伝える）

@@ -3,7 +3,7 @@ task_id: "T-2026-12-15-grasp-hand-pipeline-a-bengio"
 status: pass
 host: "bengio"
 branch: "feat/grasp-hand-pipeline-a-bengio"
-pr: null
+pr: 340
 merged: false
 
 gates:
@@ -87,6 +87,9 @@ positive_controls:
   - judgement: "k 既存の置き場を変えていない、禁止領域の違反が無い"
     breaking_input: "UNKNOWN（違反を含む写しで forbidden-check を回していない）"
     observed: "hash の照合は既存の gpu_watch.sh が追記する 1 件の違いを拾った（追記だけと確かめた）。forbidden-check は本契約の新しいファイル 37 件を permitted として名指した。違反を含む写しの結果は UNKNOWN"
+  - judgement: "l 送出（phase0 向けの PR が在る）"
+    breaking_input: "PR の無い分岐で task-release の前提を照会する"
+    observed: "UNKNOWN（回していない。PR #340 は OPEN・Draft でない・base phase0 と gh pr view で確かめた）"
   - judgement: "同じ値になった別の腕が、信号を受け取っていないのではない"
     breaking_input: "信号が界面に届いていなければ保存した確率まで一致するはず"
     observed: "12 対で確率の差の最大 0.00021〜0.0059（0 でない）、argmax の不一致 0/1,515"
@@ -102,4 +105,5 @@ unknowns:
   - "a < 0.125 の再判定 1 の値、二倍の後も最後が最良の 3 本を三度目に延ばした値は測っていない。"
   - "完了判定 k の検査に違反を含む写しを通した結果は測っていない。"
 
-commits: []
+commits:
+  - "565aa81de8c6110f0dfc174652ceb46dfa7f519a"

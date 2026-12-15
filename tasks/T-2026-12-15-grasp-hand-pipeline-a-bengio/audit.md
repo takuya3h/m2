@@ -371,3 +371,12 @@ b〜g の対照が両方向で働く: b（B-2）、c（B-8）、d（B-5 の入�
                   ほかの 8 件（README.md・docs/experiment_log.md・scripts/stage2pilot/dp_model.py・tasks/<id>/ の 4 件・tasks/inbox.d/<id>.md）は禁止領域の外
     22:59:12〜23:00:39 JST  最後の試験（全ての道具の変更の後）`python -m pytest tests/ -q -p no:cacheprovider` → 11 failed, 1058 passed（83 秒）。失敗の名前は開始時の 11 件と全て同じ
     23:1x JST  report.py に同じ値の構成の集まりを足し、REPORT.md を書き直した（397 行。数値は 22:53 の aggregate.json のまま）
+
+## 送出（完了判定 l）
+
+    23:0x JST  $ git commit（565aa81d）→ $ git push -u origin feat/grasp-hand-pipeline-a-bengio（終了コード 0。HEAD = origin の先頭 565aa81de8c6…）
+    23:0x JST  $ gh pr create --base phase0 --head feat/grasp-hand-pipeline-a-bengio …（終了コード 0）→ https://github.com/takuya3h/m2/pull/340
+    $ gh pr view 340 --json number,state,isDraft,baseRefName,headRefName,url
+      number=340 state=OPEN isDraft=false base=phase0 head=feat/grasp-hand-pipeline-a-bengio url=https://github.com/takuya3h/m2/pull/340
+    アプリの PR 監視に #340 が結び付いていることを確かめた（mergeable MERGEABLE、CI の検査 0 件）
+    PR 番号を RESULT.md・result.yaml に入れて 2 度目の commit と push を行う
