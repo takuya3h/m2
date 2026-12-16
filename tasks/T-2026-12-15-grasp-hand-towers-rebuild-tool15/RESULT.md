@@ -97,4 +97,4 @@
 ## 7. 送出
 
 - PR: #341（https://github.com/takuya3h/m2/pull/341、base phase0、Draft でない）
-- make task-report: （送信後に記入）
+- make task-report: 終了コード 0（PR #341 の記入の後に送信。verdict pass、report_sha256 f64956cd…）

@@ -389,3 +389,5 @@ G3b はこの道具の `--aug none --arch r50` の経路（ghg_tower の FlipSwa
     gh pr create --base phase0 → https://github.com/takuya3h/m2/pull/341
     gh pr view 341 --json number,baseRefName,headRefName,isDraft,state,url:
     {"baseRefName":"phase0","headRefName":"feat/grasp-hand-towers-rebuild-tool15","isDraft":false,"number":341,"state":"OPEN","url":"https://github.com/takuya3h/m2/pull/341"}
+    make task-report（2026-12-16 JST、commit 94cdf4d2 の後）: 終了コード 0
+    {"task_id": "T-2026-12-15-grasp-hand-towers-rebuild-tool15", "verdict": "pass", "n_issuer_defects": 2, "report_sha256": "f64956cd60989f61744c80568dc145d4b6c504f8a1f89ec38d78fb4ee99dda6e", "report_bytes": 12629, "replaced_blocks": 0}
