@@ -1,0 +1,251 @@
+{
+  "task_id": "T-2026-11-20-grasp-hand-graph-pilot",
+  "unofficial": true,
+  "tower": "H4",
+  "source": "hand_seg",
+  "src_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "builder_sha256": "1ba1326cc5a15f271c35639df56f24f8a0da0dc86ed637c89236f44ccde29542",
+  "parts": {
+    "train": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann/H4_train.json",
+      "sha256": "0ac4e36b8eed851886c1b36ae19d113dd0f6fae2b8410d2b90b3750c246691d4",
+      "phase_frames": 9657,
+      "frames": 9627,
+      "frames_with_any_instance": 9627,
+      "frames_without_instance": 0,
+      "videos": {
+        "01": 913,
+        "02": 461,
+        "03": 1072,
+        "06": 1375,
+        "08": 1397,
+        "11": 752,
+        "12": 608,
+        "13": 819,
+        "14": 1810,
+        "15": 420
+      },
+      "n_annotations": 27726,
+      "per_class": {
+        "First Person's Left Hand": {
+          "id": 1,
+          "instances": 8704,
+          "frames": 8659
+        },
+        "First Person's Right Hand": {
+          "id": 2,
+          "instances": 8447,
+          "frames": 8386
+        },
+        "Other Person's Left Hand": {
+          "id": 3,
+          "instances": 6542,
+          "frames": 5883
+        },
+        "Other Person's Right Hand": {
+          "id": 4,
+          "instances": 4033,
+          "frames": 3671
+        }
+      },
+      "class_check": {
+        "n": 27726,
+        "violations": 0
+      },
+      "class_check_control_spiked": {
+        "n": 27727,
+        "violations": 1
+      },
+      "hand_tool_seg_loss_mask_listed": 301,
+      "loss_mask_frames_in_images": 271,
+      "loss_mask_examples": [
+        "01_1_0698",
+        "02_1_0440",
+        "03_2_0170",
+        "03_2_0172",
+        "03_2_0191"
+      ],
+      "loss_mask_check_control_one_added": 271,
+      "restore_check": [
+        {
+          "stem": "01_1_1184",
+          "n_restored": 3,
+          "n_source": 3,
+          "equal": true
+        },
+        {
+          "stem": "01_1_1216",
+          "n_restored": 3,
+          "n_source": 3,
+          "equal": true
+        },
+        {
+          "stem": "08_1_0657",
+          "n_restored": 1,
+          "n_source": 1,
+          "equal": true
+        },
+        {
+          "stem": "08_1_0722",
+          "n_restored": 2,
+          "n_source": 2,
+          "equal": true
+        },
+        {
+          "stem": "12_1_0547",
+          "n_restored": 5,
+          "n_source": 5,
+          "equal": true
+        },
+        {
+          "stem": "13_1_0278",
+          "n_restored": 2,
+          "n_source": 2,
+          "equal": true
+        },
+        {
+          "stem": "14_1_0276",
+          "n_restored": 4,
+          "n_source": 4,
+          "equal": true
+        },
+        {
+          "stem": "14_1_1151",
+          "n_restored": 3,
+          "n_source": 3,
+          "equal": true
+        }
+      ]
+    },
+    "val": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann/H4_val.json",
+      "sha256": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e",
+      "phase_frames": 1515,
+      "frames": 1515,
+      "frames_with_any_instance": 1515,
+      "frames_without_instance": 0,
+      "videos": {
+        "09": 518,
+        "10": 997
+      },
+      "n_annotations": 4918,
+      "per_class": {
+        "First Person's Left Hand": {
+          "id": 1,
+          "instances": 1505,
+          "frames": 1491
+        },
+        "First Person's Right Hand": {
+          "id": 2,
+          "instances": 1467,
+          "frames": 1463
+        },
+        "Other Person's Left Hand": {
+          "id": 3,
+          "instances": 1079,
+          "frames": 990
+        },
+        "Other Person's Right Hand": {
+          "id": 4,
+          "instances": 867,
+          "frames": 779
+        }
+      },
+      "class_check": {
+        "n": 4918,
+        "violations": 0
+      },
+      "class_check_control_spiked": {
+        "n": 4919,
+        "violations": 1
+      },
+      "hand_tool_seg_loss_mask_listed": 1,
+      "loss_mask_frames_in_images": 1,
+      "loss_mask_examples": [
+        "10_1_0595"
+      ],
+      "loss_mask_check_control_one_added": 1,
+      "restore_check": [
+        {
+          "stem": "09_1_0440",
+          "n_restored": 2,
+          "n_source": 2,
+          "equal": true
+        },
+        {
+          "stem": "09_1_0445",
+          "n_restored": 2,
+          "n_source": 2,
+          "equal": true
+        },
+        {
+          "stem": "10_1_0433",
+          "n_restored": 4,
+          "n_source": 4,
+          "equal": true
+        },
+        {
+          "stem": "10_1_0443",
+          "n_restored": 3,
+          "n_source": 3,
+          "equal": true
+        },
+        {
+          "stem": "10_1_0889",
+          "n_restored": 4,
+          "n_source": 4,
+          "equal": true
+        },
+        {
+          "stem": "10_1_0964",
+          "n_restored": 3,
+          "n_source": 3,
+          "equal": true
+        },
+        {
+          "stem": "10_1_1155",
+          "n_restored": 2,
+          "n_source": 2,
+          "equal": true
+        },
+        {
+          "stem": "10_1_1512",
+          "n_restored": 3,
+          "n_source": 3,
+          "equal": true
+        }
+      ]
+    }
+  },
+  "classes": [
+    {
+      "id": 1,
+      "name": "First Person's Left Hand",
+      "source_id": 1,
+      "flip_swap_to": 2
+    },
+    {
+      "id": 2,
+      "name": "First Person's Right Hand",
+      "source_id": 2,
+      "flip_swap_to": 1
+    },
+    {
+      "id": 3,
+      "name": "Other Person's Left Hand",
+      "source_id": 3,
+      "flip_swap_to": 4
+    },
+    {
+      "id": 4,
+      "name": "Other Person's Right Hand",
+      "source_id": 4,
+      "flip_swap_to": 3
+    }
+  ]
+}

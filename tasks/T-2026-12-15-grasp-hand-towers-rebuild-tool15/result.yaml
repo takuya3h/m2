@@ -1,0 +1,97 @@
+result_version: 3
+task_id: "T-2026-12-15-grasp-hand-towers-rebuild-tool15"
+status: pass
+host: "andrew"
+branch: "feat/grasp-hand-towers-rebuild-tool15"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "SPEC §1.3 の道具と材料 41 件が在り sha256 を記録。Swin-L の panoptic の重みを metafile が名指す配布元から取り sha256 82f8d28d… がファイル名と一致（1 バイト変えた写しで外れる）。試走 swinl_m2_r2 で 2.905 s/update・確保 24.15 GB。開始時の compute 0 件（常駐 6 本は gpu-acquire が止めた）、空き 1.23 TB。"
+  - id: G2
+    verdict: pass
+    note: "絞り込み train 15,257 → 14,708、val 2,681 → 2,628 で統計の道具と種類・段の不一致 0（17,938 個。1 個を残すに書き換えると 1）。境界の r は空でない割合 0.9613 ≥ 0.95 の最小の 4。r = 0 で 0.2909、手の左右の入れ替えで 13,376 個の術具の境界が変わる。"
+  - id: G3
+    verdict: pass
+    note: "H4x の 3 本が patience 4 で止まり（止まった回 9・7・8、上限 36 に届かない）、選んだ回の val 0.6778・0.6870・0.6070 が学習前 0.000166 を上回る。反転の一致 0.7083 対入れ替えない写し 0.1105。信号 3 本の被覆 1.0、交差適合の違反 0（対照で 5）。"
+  - id: G4
+    verdict: pass
+    note: "G3b・G3x 3 本が patience 4 で止まり（7・14・17・12）、val 0.5819・0.6372・0.6036・0.5573 が学習前 0.005023・0.000213 を上回る。零初期化の差 0（乱数で 6/6 変わる）、手の channel を 0 にすると 0.6372 → 0.6228、反転 0.7273 対 0.0251、境界 AP 0.0000039 → 0.1296。信号 4 本の被覆 1.0、違反 0（対照で 5）。"
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1058
+
+deviations:
+  - type: judgement
+    note: "データ側の反転の検査の mask の判定を IoU 0.95 以上から「互いに 1 画素の近さに収まる」に変えた。最近傍の縮小で 1 画素ずれ、小さな mask で IoU が 0.88 まで下がるため。H4x は 23/24（外れた 1 フレームは 1 画素）、反転しない対照は 0/24。G3x も同じ判定で 24/24。"
+  - type: judgement
+    note: "塔の道具 ght15_tower.py の zeroinit は対照の乱数を CPU で作り GPU の重みに掛ける誤りで落ちた。学習中に塔の道具を変えないため、同じ手順で乱数を重みの装置へ置く対照を ght15_checks.py zeroinit に置いて回した。"
+  - type: judgement
+    note: "塔の道具は H4x_all・H4x_H1 の起動の後に学習の経路の外の 3 か所（evaluate の keep_results、evalckpt の --save-preds、flipdata の判定）を直した。H4x_all・H4x_H1 は版 7c73bbfd…、他の 5 本と推論は 1ea8b536…。差分 63 行を $O/logs/ に保存。"
+  - type: judgement
+    note: "1 更新 8 枚を micro 2 × gradient accumulation 4 にした（micro 4 は 44.4 GB で余裕 5 GB）。panoptic の設定を instance へ直すとき、今の R50 の設定が当てる上書き 3 項目（num_stuff_classes 0、loss_cls の class_weight、panoptic_on False）を当て、init_detector の palette を random にした。"
+  - type: judgement
+    note: "SPEC が実行者に任せた箇所: r の候補（0・1・2・3・4・6・8・10・12・16・20・24・32・40・48・64）、境界を augmentation の前に作り同じ変換を当てる順序、手の channel の保存の形（自分の左右の 2 channel、540×960、uint8）。"
+  - type: judgement
+    note: "信号の検査の道具の最初の版は NpzFile を添字のたびに読み直し 25 分で終わらず、自分のプロセス（pid 1400963・1400971）を止め、配列を一度だけ読む形に直して回した（26 秒）。判定の中身は変えていない。"
+  - type: judgement
+    note: "持つ手の一致は G4 の前に試しに回し（trial_3towers.json）、G4 の後に同じ入力で正式に回した（holder.json、塔ごとの結果は同じ）。完了判定 i のため今の H4 の重みも本契約の道具で評価し直し、記録と同じ 0.6044968167327793 を得て予測から測り直した。"
+
+issuer_defects:
+  - type: check_does_not_check
+    note: "完了判定 i の対照「1e-6 ずらした写しを検出する」は記録の値に 1e-6 を足して等号で比べるだけで、測り直しが保存した予測を読んでいるかを確かめない。指示どおり回すと 8 値すべてで検出になるが、予測が壊れていても同じ結果になりうる。本契約は測り直しの値が評価の値と全桁一致することを併せて示した。"
+  - type: self_contradiction
+    note: "escalate_if の「andrew に本契約以外の compute プロセスがある場合（止めずに利用者に伝える）」は、手順書の make gpu-acquire が聞かずに止める排他確保の常駐（計算つきの busy_hold、使用率 100%）を除いていない。字面どおりなら開始時の常駐 6 本で止まって諮ることになり手順書と食い違う。本契約は利用者の指示もあり道具が照合して止めた。"
+
+positive_controls:
+  - judgement: "a compute プロセスの列挙"
+    breaking_input: "存在しない実行ファイル /nonexistent/bin/python9 で数える／自分の試走の最中に数える"
+    observed: "0 件／18 件（/usr/bin/zsh では 5 件）"
+  - judgement: "b 重みの hash の照合"
+    breaking_input: "Swin-L の重みの 1 バイト（offset 433,134,556）を変えた写し"
+    observed: "sha256 ee2a1765… になり照合が外れる"
+  - judgement: "c 絞り込みと統計の道具の突き合わせ"
+    breaking_input: "train 03_2_0593 の Suture, Suture Needle の注釈 5977 を残すに書き換える"
+    observed: "不一致 1（本物は 0）。tool_seg と同一の mask が残る側に 15,797"
+  - judgement: "d 境界の教師"
+    breaking_input: "r = 0 にする／手の mask の左右を入れ替える"
+    observed: "空でない割合 0.2909（r = 4 は 0.9613）／左右の術具 13,883 のうち 13,376 で境界の画素が変わる（計 100,290,176 画素）"
+  - judgement: "e 塔が学んだ"
+    breaking_input: "学習前の重みで val を測る"
+    observed: "H4x 0.000166、G3b 0.005023、G3x 0.000213 で、選んだ回の値（0.5573〜0.6870）と違う"
+  - judgement: "f 反転で label と手の channel が入れ替わる"
+    breaking_input: "label を入れ替えない写し／手の channel だけ入れ替えない写し"
+    observed: "一致が H4x 0.7083 → 0.1105、G3x 0.7273 → 0.0251／反転した手の channel の左右が入れ替わらないフレーム 24/24"
+  - judgement: "g 手の入力の零初期化"
+    breaking_input: "広げた 2 channel の重みを乱数にする／学習後の G3x_all で手の channel を全て 0 にする"
+    observed: "6/6 フレームで出力が変わる（分類 2.96〜3.85、mask 166〜333）／val 0.6372107065351752 → 0.6228188933989277、境界 AP 0.1296 → 0.0767"
+  - judgement: "h 信号の交差適合と箱"
+    breaking_input: "train 全体の塔が当てたものに 5 フレームを書き換える／箱を 1 画素ずらす"
+    observed: "違反 5（H4x・G3x とも。本物は 0）／違い 1（本物は 5,000 個で 0）"
+  - judgement: "i 表の値が保存した予測から出ている"
+    breaking_input: "記録の値を 1e-6 ずらして測り直しと比べる"
+    observed: "8 値（今の H4、H4x 3 本、G3b、G3x 3 本）すべてで不一致を検出（本物は差 0.0）"
+  - judgement: "j 持つ手の一致"
+    breaking_input: "参照どうしを比べる／左右を入れ替えた参照と比べる"
+    observed: "1.0／0.3333553500660502"
+  - judgement: "k test を通さない"
+    breaking_input: "最初の段の動画の集合に 04 を足す"
+    observed: "共通 1（本物は 25 段すべて 0）"
+  - judgement: "l 禁止領域に触れていない"
+    breaking_input: "--task を付けずに forbidden-check を回す"
+    observed: "status fail、本契約の新しいファイル 105 件が「禁止領域 experiments/ の内側」として出る（--task 付きは pass、違反 0）"
+
+followups:
+  - "次の契約は H4x と G3x の信号（mask を含む）を使う。信号は $O/signals/（H4x_all_val・H4x_H2_onH1_train・H4x_H1_onH2_train・G3x_all_val・G3x_H2_onH1_train・G3x_H1_onH2_train、G3b_all_val）、目録は experiments/analysis/grasp_hand_towers_tool15/records/signals_H4x.json・signals_G3.json"
+  - "握り方の情報は H4x の自分の手の mask から取り出す（SPEC §12）。H4x の手の channel（540×960 uint8）は $O/signals/*_hand.u8 と _hand_index.json に在る"
+
+unknowns:
+  - "SPEC §4.7 の残る依存: H1 の動画に出す G3x の信号は、H1 で学んだ H4x の出力を学習の入力にした G3x_H2 から作るので、H1 の動画の手の注釈に H4x を通して間接に依存する。二分割では除けず、除かずに進めた"
+  - "seed は 42 の一つで、seed 間の揺れの幅は測っていない。G3x − G3b（+0.0554）、H4x − 今の H4（+0.0733）は変更を全部足した差で、どの変更の効果かは分けていない"
+  - "G3x の H1 と H2 の val の差（0.5573 対 0.6036）は H4x の H1・H2（0.6870 対 0.6070）と向きが逆。理由は測っていない"
+
+commits: []

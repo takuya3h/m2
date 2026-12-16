@@ -1,0 +1,158 @@
+{
+  "task_id": "T-2026-12-15-grasp-hand-towers-rebuild-tool15",
+  "rule": {
+    "instances_per_frame": 100,
+    "selection": "主クラスの列から選ぶ上位 100（MaskFormerFusionHead.instance_postprocess と同じ）",
+    "binarize": "元の解像度（1080×1920）の mask の logit > 0（確率 > 0.5）",
+    "box": "二値 mask の外接矩形を画像の大きさで割った xyxy（空の mask は 0）",
+    "current_signal_rule": "今の信号（ghg_tower.py infer）も上位 100、箱は mask から作る"
+  },
+  "signals": {
+    "H4x_all_val": {
+      "prefix": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/signals/H4x_all_val",
+      "tower": "H4",
+      "applied_tower_half": "all",
+      "part": "val",
+      "videos": [
+        "09",
+        "10"
+      ],
+      "frames": 1515,
+      "frames_phase_path": 1515,
+      "coverage": 1.0,
+      "npz_sha256": "f7caa9a4449cb17b22d1131f944c3505f50dbf6a3d0572d755f6be64c599262d",
+      "report_sha256": "04838b75187eff0c9893dfb6c4c977365fa48c85d329536db4201bdd289c9858",
+      "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ckpt/H4x_all/best.pth",
+      "ckpt_sha256": "f4a10080ba0c032c2e23a138e43876be0389408c5f4010e86f54606aa343bbed",
+      "hand_src": "",
+      "current_signal": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph/signals/raw/H4_all_val",
+      "frames_only_new": 0,
+      "frames_only_current": 0,
+      "bbox_check": {
+        "frames": 50,
+        "instances": 5000,
+        "boxes_differ": 0,
+        "max_abs_diff": 0,
+        "mask_shape_1080x1920": true
+      },
+      "hand_u8_sha256": "29d178f193ad15d1dd847aec098549e76e303767e95dd5f90f9114f7a1ecdaf9",
+      "hand_frames": 1515,
+      "hand_frames_equal_signal_frames": true
+    },
+    "H4x_H2_onH1_train": {
+      "prefix": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/signals/H4x_H2_onH1_train",
+      "tower": "H4",
+      "applied_tower_half": "H2",
+      "part": "train",
+      "videos": [
+        "01",
+        "06",
+        "11",
+        "12",
+        "15"
+      ],
+      "frames": 4075,
+      "frames_phase_path": 4075,
+      "coverage": 1.0,
+      "npz_sha256": "d860b215cf17f825c15af34cae9c77394fd3133af7ac53a14eab30f6516f634e",
+      "report_sha256": "e0f833b4f11ee91993ceb995b4be0e52a3d849df498790cd730b092fb1c17bbd",
+      "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ckpt/H4x_H2/best.pth",
+      "ckpt_sha256": "c97fe3af9117e28989437f8838dcc05d6fb6c51f5d4a62d743ff3ae908d9dce1",
+      "hand_src": "",
+      "current_signal": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph/signals/raw/H4_H2_train",
+      "frames_only_new": 0,
+      "frames_only_current": 0,
+      "bbox_check": {
+        "frames": 50,
+        "instances": 5000,
+        "boxes_differ": 0,
+        "max_abs_diff": 0,
+        "mask_shape_1080x1920": true
+      },
+      "hand_u8_sha256": "e740b33a6d236a1dc437b9974a279d47c560940e4bd9de2a84f999717e58412a",
+      "hand_frames": 4075,
+      "hand_frames_equal_signal_frames": true
+    },
+    "H4x_H1_onH2_train": {
+      "prefix": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/signals/H4x_H1_onH2_train",
+      "tower": "H4",
+      "applied_tower_half": "H1",
+      "part": "train",
+      "videos": [
+        "02",
+        "03",
+        "08",
+        "13",
+        "14"
+      ],
+      "frames": 5582,
+      "frames_phase_path": 5582,
+      "coverage": 1.0,
+      "npz_sha256": "f9a33e9310b240954445df0cbed011db8ceab12c62fd13410a76379263a1389e",
+      "report_sha256": "2227b63d0fe4e2120a3a715fdd33b1b142e8de07f426cc71b92bdee30c7fc584",
+      "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ckpt/H4x_H1/best.pth",
+      "ckpt_sha256": "09baab71588de01501ca826b0e1b26d6f41a1e3f8d17eb7bf4050237fc333e83",
+      "hand_src": "",
+      "current_signal": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph/signals/raw/H4_H1_train",
+      "frames_only_new": 0,
+      "frames_only_current": 0,
+      "bbox_check": {
+        "frames": 50,
+        "instances": 5000,
+        "boxes_differ": 0,
+        "max_abs_diff": 0,
+        "mask_shape_1080x1920": true
+      },
+      "hand_u8_sha256": "569cad8e413dfeff4ebd4d6b78fb8d0afe197a30b7fd6ac857ae8350dbff68c8",
+      "hand_frames": 5582,
+      "hand_frames_equal_signal_frames": true
+    }
+  },
+  "crossfit": {
+    "H4_val": {
+      "frames": 1515,
+      "violations": null,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "applied_halves": [
+        "all"
+      ],
+      "val_from_all": true
+    },
+    "H4": {
+      "frames": 9657,
+      "violations": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "covers_all_train_videos": true,
+      "each_frame_once": true
+    }
+  },
+  "bbox_control": {
+    "signal": "H4x_all_val",
+    "frame": "09_1_0391",
+    "instance": 0,
+    "instances": 100,
+    "boxes_differ": 1,
+    "max_abs_diff": 1,
+    "mask_shape_1080x1920": true
+  },
+  "crossfit_control": {
+    "tower": "H4",
+    "frames_replaced_by_all_tower_signal": 5,
+    "source": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph/signals/raw/H4_all_train",
+    "violations": 5
+  }
+}

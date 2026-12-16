@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+/home/ubuntu/slocal2/m2/.venv/bin/python experiments/analysis/grasp_hand_towers_tool15/tools/ght15_tower.py train --tower H4 --arch swinl --aug lsj --run-dir experiments/phase1/ght15_H4x_all_seed42 --ckpt-dir /home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ckpt/H4x_all --ann-dir /home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann --videos all --micro 2

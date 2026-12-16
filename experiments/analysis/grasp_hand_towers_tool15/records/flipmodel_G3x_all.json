@@ -1,0 +1,86 @@
+{
+  "task_id": "T-2026-12-15-grasp-hand-towers-rebuild-tool15",
+  "tower": "G3B",
+  "label": "G3x_all",
+  "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ckpt/G3x_all/best.pth",
+  "ckpt_sha256": "740353cc3a7c19855212d33310bc809658751d9946bc7ea281afb0764ac06724",
+  "epoch": 10,
+  "videos": "all",
+  "frames": 40,
+  "stems": [
+    "09_1_0392",
+    "09_1_0437",
+    "09_1_0442",
+    "09_1_0449",
+    "09_1_0450",
+    "09_1_0520",
+    "09_1_0624",
+    "09_1_0657",
+    "09_1_0706",
+    "09_1_0818",
+    "10_1_0280",
+    "10_1_0374",
+    "10_1_0417",
+    "10_1_0427",
+    "10_1_0446",
+    "10_1_0454",
+    "10_1_0459",
+    "10_1_0544",
+    "10_1_0561",
+    "10_1_0579",
+    "10_1_0621",
+    "10_1_0696",
+    "10_1_0839",
+    "10_1_0849",
+    "10_1_0850",
+    "10_1_0941",
+    "10_1_0987",
+    "10_1_1015",
+    "10_1_1095",
+    "10_1_1106",
+    "10_1_1172",
+    "10_1_1431",
+    "10_1_1450",
+    "10_1_1452",
+    "10_1_1474",
+    "10_1_1510",
+    "10_1_1565",
+    "10_1_1630",
+    "10_2_0026",
+    "10_2_0260"
+  ],
+  "hand_val": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/signals/H4x_all_val",
+  "rule": "P_c を 270×480 で作り、反転した入力（手の channel も反転し左右を入れ替える）の P をラベルで入れ替え（swap）または入れ替えず（noswap）に反転し直して元の P と比べる。soft IoU = Σmin/Σmax。両方の最大が 0.05 未満のクラスは数えない",
+  "per_class": {
+    "swap": {
+      "Left Hand Tool": {
+        "frames_counted": 35,
+        "soft_iou_mean": 0.7430036110537392
+      },
+      "Right Hand Tool": {
+        "frames_counted": 40,
+        "soft_iou_mean": 0.7116956181824208
+      },
+      "Two Hands Tool": {
+        "frames_counted": 24,
+        "soft_iou_mean": 0.4594304170459509
+      }
+    },
+    "noswap": {
+      "Left Hand Tool": {
+        "frames_counted": 40,
+        "soft_iou_mean": 0.02599118015205022
+      },
+      "Right Hand Tool": {
+        "frames_counted": 40,
+        "soft_iou_mean": 0.024202316213632002
+      },
+      "Two Hands Tool": {
+        "frames_counted": 24,
+        "soft_iou_mean": 0.4594304170459509
+      }
+    }
+  },
+  "swap_soft_iou_mean_over_lr_classes": 0.72734961461808,
+  "noswap_soft_iou_mean_over_lr_classes": 0.025096748182841112
+}

@@ -1,0 +1,292 @@
+{
+  "task_id": "T-2026-12-15-grasp-hand-towers-rebuild-tool15",
+  "run": "ght15_H4x_H2_seed42",
+  "tower": "H4",
+  "videos": "H2",
+  "train_videos": [
+    "02",
+    "03",
+    "08",
+    "13",
+    "14"
+  ],
+  "val_videos": [
+    "09",
+    "10"
+  ],
+  "train_frames": 5559,
+  "train_instances": 15185,
+  "train_frames_without_instance": 0,
+  "train_instances_per_class": {
+    "2": 4803,
+    "1": 5053,
+    "4": 2021,
+    "3": 3308
+  },
+  "val_frames": 1515,
+  "classes": 4,
+  "class_names": [
+    "First Person's Left Hand",
+    "First Person's Right Hand",
+    "Other Person's Left Hand",
+    "Other Person's Right Hand"
+  ],
+  "main_classes": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "aux_classes": [],
+  "ann_sha256": {
+    "train": "0ac4e36b8eed851886c1b36ae19d113dd0f6fae2b8410d2b90b3750c246691d4",
+    "val": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e"
+  },
+  "arch": "swinl",
+  "model_config": "mask2former_swin-l-p4-w12-384-in21k_16xb1-lsj-100e_coco-panoptic.py",
+  "init": {
+    "arch": "swinl",
+    "config": "mask2former_swin-l-p4-w12-384-in21k_16xb1-lsj-100e_coco-panoptic.py",
+    "weight_kind": "panoptic",
+    "checkpoint": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/inputs/swinl/mask2former_swin-l-p4-w12-384-in21k_16xb1-lsj-100e_coco-panoptic_20220407_104949-82f8d28d.pth",
+    "sha256": "82f8d28d3d096dec27d0a476c30a849c95d2832b0092c72f83f34523ab5e1c0d",
+    "n_checkpoint": 649,
+    "loaded": 647,
+    "expanded_in_channels": [],
+    "skipped_shape": [
+      "panoptic_head.cls_embed.bias",
+      "panoptic_head.cls_embed.weight"
+    ],
+    "absent_in_model": [],
+    "n_absent_in_model": 0,
+    "model_params_not_loaded": [
+      "panoptic_head.cls_embed.bias",
+      "panoptic_head.cls_embed.weight"
+    ],
+    "in_channels": 3
+  },
+  "in_channels": 3,
+  "hand_train": "",
+  "hand_val": "",
+  "hand_hw": [
+    540,
+    960
+  ],
+  "aug": "lsj",
+  "lsj": {
+    "scale": [
+      1024,
+      1024
+    ],
+    "ratio_range": [
+      0.1,
+      2.0
+    ],
+    "crop_size": [
+      1024,
+      1024
+    ],
+    "crop_type": "absolute",
+    "allow_negative_crop": true,
+    "flip_prob": 0.5
+  },
+  "photometric": "mmdet PhotoMetricDistortion 既定（brightness_delta 32、contrast 0.5〜1.5、saturation 0.5〜1.5、hue_delta 18）",
+  "input_eval": "短辺 800・長辺 1333 まで（双線形）、32 の倍数へ詰める、batch_augments なし",
+  "flip_label_swap": {
+    "1": 2,
+    "2": 1,
+    "3": 4,
+    "4": 3
+  },
+  "batch": 8,
+  "micro_batch": 2,
+  "accumulative_counts": 4,
+  "steps_per_epoch_micro": 2776,
+  "val_batch": 2,
+  "optim_wrapper": {
+    "type": "AmpOptimWrapper",
+    "optimizer": {
+      "type": "AdamW",
+      "lr": 0.0001,
+      "weight_decay": 0.05,
+      "eps": 1e-08,
+      "betas": [
+        0.9,
+        0.999
+      ]
+    },
+    "paramwise_cfg": {
+      "custom_keys": {
+        "backbone": {
+          "lr_mult": 0.1,
+          "decay_mult": 1.0
+        },
+        "query_embed": {
+          "lr_mult": 1.0,
+          "decay_mult": 0.0
+        },
+        "query_feat": {
+          "lr_mult": 1.0,
+          "decay_mult": 0.0
+        },
+        "level_embed": {
+          "lr_mult": 1.0,
+          "decay_mult": 0.0
+        },
+        "backbone.patch_embed.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "absolute_pos_embed": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "relative_position_bias_table": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.0.blocks.0.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.0.blocks.1.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.1.blocks.0.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.1.blocks.1.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.0.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.1.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.2.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.3.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.4.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.5.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.3.blocks.0.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.3.blocks.1.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.0.downsample.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.1.downsample.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.downsample.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.6.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.7.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.8.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.9.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.10.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.11.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.12.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.13.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.14.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.15.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.16.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        },
+        "backbone.stages.2.blocks.17.norm": {
+          "lr_mult": 0.1,
+          "decay_mult": 0.0
+        }
+      },
+      "norm_decay_mult": 0.0
+    },
+    "clip_grad": {
+      "max_norm": 0.01,
+      "norm_type": 2
+    },
+    "accumulative_counts": 4,
+    "loss_scale": "dynamic",
+    "dtype": "bfloat16"
+  },
+  "amp": "bf16",
+  "msda_fp32_for_bf16": true,
+  "eval_precision": "fp32",
+  "max_epochs": 36,
+  "patience": 4,
+  "lr_decay": null,
+  "selection": "val の主クラスの mask mAP（pycocotools segm、元の解像度、主クラスの列から選ぶ上位 100）。改善 = 最良を厳密に上回る",
+  "stop_rule": "最良が 4 epoch 更新されなければ打ち切り、上限 36、学習率は下げない",
+  "seed": 42,
+  "smoke": false,
+  "wandb_mode": "offline",
+  "git_commit": "8eb7a1322e5a5d0de3c197eedb58ef9b905f6b0b",
+  "code_sha256": {
+    "experiments/analysis/grasp_hand_towers_tool15/tools/ght15_tower.py": "1ea8b536e42f007cbeec327c183814eaeefb5c2dc76dfcb4ca793148a4841807",
+    "scripts/grasppilot/ghg_tower.py": "1ba1326cc5a15f271c35639df56f24f8a0da0dc86ed637c89236f44ccde29542",
+    "scripts/grasppilot/g_train.py": "ed1897807c2bbb4d48ce52bc5eb22dd2bf0420e0f347f88f5473c993db9f452f",
+    "scripts/grasppilot/g_bench.py": "356550c85a7d88f54dd3bffaf033b5f4193867e3da73f719f0ca7353886732cb",
+    "scripts/grasppilot/g5_train.py": "6ef59077c0aca58e3d347df52dde151c6ef57ffe331f5eeb2668713bc6c1183c"
+  },
+  "host": "Andrew",
+  "cuda_visible_devices": "1"
+}
