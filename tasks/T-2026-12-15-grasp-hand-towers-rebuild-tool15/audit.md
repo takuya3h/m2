@@ -382,3 +382,10 @@ G3b はこの道具の `--aug none --arch r50` の経路（ghg_tower の FlipSwa
     追跡下のファイルの変更 0（git status --untracked-files=no が空）
     forbidden-check（--task 本契約）: status pass、changed 109、permitted 105、violations 0、rejected_allowances []
     対照: --task を付けない forbidden-check は status fail、violations 105（本契約の新しいファイルが「禁止領域 experiments/ の内側」として出る）
+
+### F-3 送出
+
+    commit 10c97ec4（113 ファイル）→ git push -u origin feat/grasp-hand-towers-rebuild-tool15
+    gh pr create --base phase0 → https://github.com/takuya3h/m2/pull/341
+    gh pr view 341 --json number,baseRefName,headRefName,isDraft,state,url:
+    {"baseRefName":"phase0","headRefName":"feat/grasp-hand-towers-rebuild-tool15","isDraft":false,"number":341,"state":"OPEN","url":"https://github.com/takuya3h/m2/pull/341"}

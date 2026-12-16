@@ -3,7 +3,7 @@ task_id: "T-2026-12-15-grasp-hand-towers-rebuild-tool15"
 status: pass
 host: "andrew"
 branch: "feat/grasp-hand-towers-rebuild-tool15"
-pr: null
+pr: 341
 merged: false
 
 gates:
@@ -84,6 +84,9 @@ positive_controls:
   - judgement: "l 禁止領域に触れていない"
     breaking_input: "--task を付けずに forbidden-check を回す"
     observed: "status fail、本契約の新しいファイル 105 件が「禁止領域 experiments/ の内側」として出る（--task 付きは pass、違反 0）"
+  - judgement: "m PR が base phase0 で Draft でない"
+    breaking_input: "gh pr view の応答の baseRefName・headRefName・isDraft を読む"
+    observed: "baseRefName phase0、headRefName feat/grasp-hand-towers-rebuild-tool15、isDraft false、state OPEN"
 
 followups:
   - "次の契約は H4x と G3x の信号（mask を含む）を使う。信号は $O/signals/（H4x_all_val・H4x_H2_onH1_train・H4x_H1_onH2_train・G3x_all_val・G3x_H2_onH1_train・G3x_H1_onH2_train、G3b_all_val）、目録は experiments/analysis/grasp_hand_towers_tool15/records/signals_H4x.json・signals_G3.json"
@@ -94,4 +97,5 @@ unknowns:
   - "seed は 42 の一つで、seed 間の揺れの幅は測っていない。G3x − G3b（+0.0554）、H4x − 今の H4（+0.0733）は変更を全部足した差で、どの変更の効果かは分けていない"
   - "G3x の H1 と H2 の val の差（0.5573 対 0.6036）は H4x の H1・H2（0.6870 対 0.6070）と向きが逆。理由は測っていない"
 
-commits: []
+commits:
+  - "10c97ec4"

@@ -30,7 +30,7 @@
 | j | 持つ手の一致 | 今の G3・G3b・G3x を同じ 15,140 個の bounding box の上で並べた（REPORT 表 5） | 参照どうし 1.0、左右を入れ替えた参照 0.3334 |
 | k | test を通さない | 25 段で通した動画の集合と test の共通 0（audit L359） | 04 を足すと共通 1 |
 | l | 変えていない | 道具と材料 41/41、仮想環境の hash が開始時と同じ。開始後に変わったファイルは守る場所で 0。試験は 6 failed・1058 passed で失敗の名前が同じ。forbidden-check pass、違反 0（audit L375） | `--task` を付けない forbidden-check で本契約の新しいファイル 105 件が違反として出る（fail） |
-| m | PR | 下の 7 節 | 下の 7 節 |
+| m | PR | PR #341、Draft でない、base phase0、分岐 feat/grasp-hand-towers-rebuild-tool15（`gh pr view` の応答。audit の「送出」） | 応答の baseRefName・headRefName・isDraft |
 
 ## 3. 実測（次の契約で使う値）
 
@@ -96,5 +96,5 @@
 
 ## 7. 送出
 
-- PR: （起票後に記入）
+- PR: #341（https://github.com/takuya3h/m2/pull/341、base phase0、Draft でない）
 - make task-report: （送信後に記入）
