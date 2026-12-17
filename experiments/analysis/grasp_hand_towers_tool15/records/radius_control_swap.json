@@ -1,0 +1,27 @@
+{
+  "task_id": "T-2026-12-15-grasp-hand-towers-rebuild-tool15",
+  "part": "train",
+  "candidates": [
+    0,
+    4
+  ],
+  "target": 0.95,
+  "tools": 14708,
+  "tools_hand_present": 14708,
+  "tools_hand_absent": 0,
+  "tools_hand_absent_by_cat": {},
+  "tools_with_multiple_same_side_hand": 89,
+  "fraction_nonempty": {
+    "0": 0.2909301060647267,
+    "4": 0.9613135708457982
+  },
+  "chosen_r": 4,
+  "dilation": "cv2.dilate、円盤（cv2.MORPH_ELLIPSE、(2r+1)×(2r+1)）、元の解像度の画素。r=0 は広げない（素の共通部分）",
+  "hand_rule": "左手の術具は hand_tool_seg の自分の左手（クラス 1）の mask、右手は自分の右手（2）、両手は両方の和。同じ側に複数の mask があれば和",
+  "control_swap_hands": {
+    "r": 4,
+    "lr_tools": 13883,
+    "tools_with_changed_boundary": 13376,
+    "changed_pixels_total": 100290176
+  }
+}

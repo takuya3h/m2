@@ -2041,6 +2041,23 @@ run と信号と写した材料は版管理の外 `/home/ubuntu/slocal2/stage2pi
 - 予測（SPEC §8）は 5 件中 3 件当たり（1 と 4 が外れ）。W2 の多くの腕は ×1/3・最良 epoch 1 で、確率は違っても argmax が同じで値が全桁で同じになる
 - 道具は `experiments/analysis/grasp_hand_pipeline_a/tools/`（本体の `.venv`。12-07 の道具を import して使い、変えない）。信号の置き場は環境変数 `GHP_SIGNALS` で替えられる
 
+### 手の塔と把持塔を検出塔の 15 クラスに合わせて作り直す（2026-12-15〜16、andrew）
+
+契約 `T-2026-12-15-grasp-hand-towers-rebuild-tool15`（analysis。Fold A の val の値だけ。test は通さない）。把持塔の教師を検出塔の 15 クラスの術具に絞り込み（BiClamp・Suture・15 クラス以外・種類なしを除く）、
+手と術具の境界を 1 クラスとして足した。手の塔 H4x（Swin-L、大きさの変更と切り取り・色の augmentation）、把持塔の baseline の構成 G3b（今の G3 の設定のまま、絞り込んだ教師）、
+すべて足した構成 G3x（Swin-L、augmentation、H4x の自分の手の 2 channel を入力に足す、境界の出力）を学び、信号（mask を含む）と持つ手の一致を測った。
+全値は `experiments/analysis/grasp_hand_towers_tool15/REPORT.md`（`tools/ght15_report.py` が記録から作る）、検査の記録は同じ場所の `records/`、
+記録は `tasks/T-2026-12-15-grasp-hand-towers-rebuild-tool15/`、run は `experiments/phase1/ght15_*`、教師・重み・信号は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/`。
+
+- 変更: 道具は `experiments/analysis/grasp_hand_towers_tool15/tools/` に足した（`ght15_tower.py` 塔の学習・評価・推論・反転と零初期化の検査、`ght15_teacher.py` 教師の絞り込みと境界、
+  `ght15_holder.py` 持つ手の一致、`ght15_checks.py` 測り直し・信号の目録・test の検査、`ght15_report.py` REPORT、`run_lane.sh`・`chain_lane.sh`・`jobs.sh` GPU ごとの順番）。
+  `scripts/grasppilot/` の既存の道具（ghg_tower・g_train など）は読むだけで変えていない（本契約の道具が今の G3 と今の H4 の val の記録を全桁で再現）
+- 塔（val の mask mAP、seed 42）: H4x 0.6778（今の H4 0.6045）、G3b 0.5819、G3x 0.6372（境界 AP 0.1296）。参考の今の G3 は 0.5737（教師が違う）。
+  交差適合の半分: H4x H1 0.6870・H2 0.6070、G3x H1 0.5573・H2 0.6036。7 本とも収束規則（patience 4）で止まった
+- 持つ手の一致の最大（val、検出塔の上位 10 の bounding box 15,140 個）: 今の G3 0.7970、G3b 0.7782、G3x 0.8061
+- 学習後の G3x で手の channel を 0 にすると val が 0.6372 → 0.6228 に下がる。境界の r は 4 画素
+- Swin-L の重み（panoptic、sha256 82f8d28d…）は metafile の配布元から版管理の外へ取得した。third_party・注釈・既存の run・今の塔の重みと信号・仮想環境は変えていない（要約値の前後一致）
+
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 
 契約 `T-2026-11-22-dtower-class-error-breakdown`（analysis。**非公式の記述。関門の判定と設計の判断に使わない**）。凍結した検出塔（T-2026-11-07-dtower-rerun の
