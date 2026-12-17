@@ -1,0 +1,1329 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "host": "Bengio",
+  "git_head": "8eb7a1322e5a5d0de3c197eedb58ef9b905f6b0b",
+  "fold": {
+    "test": [
+      "04",
+      "05",
+      "07"
+    ],
+    "val": [
+      "09",
+      "10"
+    ],
+    "train": [
+      "01",
+      "02",
+      "03",
+      "06",
+      "08",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ]
+  },
+  "fold_frames": {
+    "train": 9657,
+    "val": 1515,
+    "test": 4265
+  },
+  "fold_frames_expected_spec": {
+    "train": 9657,
+    "val": 1515,
+    "test": 4265
+  },
+  "labels": {
+    "train": {
+      "phase_counts": {
+        "anesthesia": 281,
+        "closure": 3595,
+        "design": 245,
+        "disinfection": 11,
+        "dissection": 3832,
+        "dressing": 12,
+        "hemostasis": 825,
+        "incision": 763,
+        "irrigation": 93
+      },
+      "phases_present": [
+        "anesthesia",
+        "closure",
+        "design",
+        "disinfection",
+        "dissection",
+        "dressing",
+        "hemostasis",
+        "incision",
+        "irrigation"
+      ],
+      "n_phases_present": 9,
+      "disinfection_by_video": {
+        "06": 11
+      }
+    },
+    "val": {
+      "phase_counts": {
+        "anesthesia": 98,
+        "closure": 557,
+        "design": 103,
+        "dissection": 506,
+        "dressing": 24,
+        "hemostasis": 57,
+        "incision": 170
+      },
+      "phases_present": [
+        "anesthesia",
+        "closure",
+        "design",
+        "dissection",
+        "dressing",
+        "hemostasis",
+        "incision"
+      ],
+      "n_phases_present": 7,
+      "disinfection_by_video": {}
+    },
+    "test": {
+      "phase_counts": {
+        "anesthesia": 120,
+        "closure": 2444,
+        "design": 30,
+        "dissection": 1102,
+        "dressing": 83,
+        "hemostasis": 239,
+        "incision": 163,
+        "irrigation": 84
+      },
+      "phases_present": [
+        "anesthesia",
+        "closure",
+        "design",
+        "dissection",
+        "dressing",
+        "hemostasis",
+        "incision",
+        "irrigation"
+      ],
+      "n_phases_present": 8,
+      "disinfection_by_video": {}
+    }
+  },
+  "phase8": [
+    "anesthesia",
+    "closure",
+    "design",
+    "dissection",
+    "dressing",
+    "hemostasis",
+    "incision",
+    "irrigation"
+  ],
+  "materials": [
+    {
+      "name": "ptower features (all_gap, 確定の backbone)",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "bytes": 127016156,
+      "sha256": "c402e214d28d32c68b396fe84bbefefffdf7577d9550c421364543af78f172da",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          15437
+        ],
+        "features": [
+          15437,
+          2048
+        ]
+      }
+    },
+    {
+      "name": "ptower features (all_gap, 確定の backbone)",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "bytes": 127016156,
+      "sha256": "c402e214d28d32c68b396fe84bbefefffdf7577d9550c421364543af78f172da",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          15437
+        ],
+        "features": [
+          15437,
+          2048
+        ]
+      }
+    },
+    {
+      "name": "ptower features (all_gap, 確定の backbone)",
+      "part": "test",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "bytes": 127016156,
+      "sha256": "c402e214d28d32c68b396fe84bbefefffdf7577d9550c421364543af78f172da",
+      "n_rows": 4265,
+      "n_unique": 4265,
+      "n_expected": 4265,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "04",
+        "05",
+        "07"
+      ],
+      "control_real_video": {
+        "video": "04",
+        "count": 1329
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          15437
+        ],
+        "features": [
+          15437,
+          2048
+        ]
+      }
+    },
+    {
+      "name": "half backbone features H1",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz",
+      "bytes": 91923736,
+      "sha256": "682538b499ebafe209d583930aa80178adeacee4f0d3a1fdf5773d3b16b9dafc",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          11172
+        ],
+        "features": [
+          11172,
+          2048
+        ]
+      },
+      "copied_from": "andrew:/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H1/all_gap.npz",
+      "record_cache_sha256": "682538b499ebafe209d583930aa80178adeacee4f0d3a1fdf5773d3b16b9dafc",
+      "sha_equal_record": true,
+      "test_videos_in_material": []
+    },
+    {
+      "name": "half backbone features H1",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz",
+      "bytes": 91923736,
+      "sha256": "682538b499ebafe209d583930aa80178adeacee4f0d3a1fdf5773d3b16b9dafc",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          11172
+        ],
+        "features": [
+          11172,
+          2048
+        ]
+      },
+      "copied_from": "andrew:/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H1/all_gap.npz",
+      "record_cache_sha256": "682538b499ebafe209d583930aa80178adeacee4f0d3a1fdf5773d3b16b9dafc",
+      "sha_equal_record": true,
+      "test_videos_in_material": []
+    },
+    {
+      "name": "half backbone features H2",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz",
+      "bytes": 91923736,
+      "sha256": "eb28aeaa6786a720a842ae9d6c6e6a11b0bfe167f995698a6578392c65361e52",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          11172
+        ],
+        "features": [
+          11172,
+          2048
+        ]
+      },
+      "copied_from": "andrew:/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H2/all_gap.npz",
+      "record_cache_sha256": "eb28aeaa6786a720a842ae9d6c6e6a11b0bfe167f995698a6578392c65361e52",
+      "sha_equal_record": true,
+      "test_videos_in_material": []
+    },
+    {
+      "name": "half backbone features H2",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz",
+      "bytes": 91923736,
+      "sha256": "eb28aeaa6786a720a842ae9d6c6e6a11b0bfe167f995698a6578392c65361e52",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          11172
+        ],
+        "features": [
+          11172,
+          2048
+        ]
+      },
+      "copied_from": "andrew:/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H2/all_gap.npz",
+      "record_cache_sha256": "eb28aeaa6786a720a842ae9d6c6e6a11b0bfe167f995698a6578392c65361e52",
+      "sha_equal_record": true,
+      "test_videos_in_material": []
+    },
+    {
+      "name": "D0 final",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_train.npz",
+      "bytes": 927578,
+      "sha256": "cdecdb958fd97d0ab5848f89e914fe049ecd776a89391096eced9185241288da",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          15
+        ]
+      }
+    },
+    {
+      "name": "D0 final",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0_val.npz",
+      "bytes": 145946,
+      "sha256": "4403d1fed34e3115f23d972fa98887fc653209a2e00b995b8ff2d821af3f6650",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          1515
+        ],
+        "x": [
+          1515,
+          15
+        ]
+      }
+    },
+    {
+      "name": "D0 cf",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0_train.npz",
+      "bytes": 927578,
+      "sha256": "fdbf285bc9278e8a333cc6c3496f8ec44b9f37e049d02ee61cfe63cbd76adace",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          15
+        ]
+      }
+    },
+    {
+      "name": "D0 shuffle(noCF)",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0_train.npz",
+      "bytes": 927578,
+      "sha256": "3db75c460cbffef563bf32fe1e96eba69fd3a0a22db0e7acb32499c8bd442a7d",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          15
+        ]
+      }
+    },
+    {
+      "name": "D0 shuffle(noCF)",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0_val.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0_val.npz",
+      "bytes": 145946,
+      "sha256": "ee6c21da462bf4ad7996cd3d5dd19ae671dc8418da69aad2de4f216e132991c3",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          1515
+        ],
+        "x": [
+          1515,
+          15
+        ]
+      }
+    },
+    {
+      "name": "D0-RT final",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_train.npz",
+      "bytes": 148679678,
+      "sha256": "9892e3e236abdbd5790a884d6f456cfcdb1fb79b02c2fe0653716769d17b76ad",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          3840
+        ]
+      }
+    },
+    {
+      "name": "D0-RT final",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-RT_val.npz",
+      "bytes": 23325446,
+      "sha256": "259ff024f6d7cf458d473cffd0785f2613b13bb406c676b85d99d9570e961aa1",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          1515
+        ],
+        "x": [
+          1515,
+          3840
+        ]
+      }
+    },
+    {
+      "name": "D0-RT cf",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-RT_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-RT_train.npz",
+      "bytes": 148679678,
+      "sha256": "d4cb0a79874032f9d7a8effe3e7d96891eccbb8ad72e9cd60eaf92b2d5d932a4",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          3840
+        ]
+      }
+    },
+    {
+      "name": "D0-RT shuffle(noCF)",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-RT_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-RT_train.npz",
+      "bytes": 148679678,
+      "sha256": "902e1ef1921a7811e197736df667ab02b1e35779c193a8cdfa76f56cc0b0a228",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          3840
+        ]
+      }
+    },
+    {
+      "name": "D0-RT shuffle(noCF)",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-RT_val.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-RT_val.npz",
+      "bytes": 23325446,
+      "sha256": "7712b191a7d2ca924b6945220b73cae9eba80274644374cd7ed3a736271994bf",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          1515
+        ],
+        "x": [
+          1515,
+          3840
+        ]
+      }
+    },
+    {
+      "name": "D0-INST-UQ final",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_train.npz",
+      "bytes": 117197858,
+      "sha256": "7624d3c86cf2a4a8f7997a3d26450d87a75666bbb1c01058e6cd653a3ab4ff98",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          11,
+          275
+        ]
+      }
+    },
+    {
+      "name": "D0-INST-UQ final",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+      "bytes": 18386546,
+      "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          1515
+        ],
+        "x": [
+          1515,
+          11,
+          275
+        ]
+      }
+    },
+    {
+      "name": "D0-INST-UQ cf",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+      "bytes": 117197858,
+      "sha256": "603a1ef90dbb8af219621557fe107bb6496dda0a6c88c909a43013a797d16c79",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          11,
+          275
+        ]
+      }
+    },
+    {
+      "name": "D0-INST-UQ shuffle(noCF)",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-INST-UQ_train.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-INST-UQ_train.npz",
+      "bytes": 117197858,
+      "sha256": "534360a1afeba62093c42b226a1a0b323b7c34f72bf74b705e35241f6582f1e4",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          9657
+        ],
+        "x": [
+          9657,
+          11,
+          275
+        ]
+      }
+    },
+    {
+      "name": "D0-INST-UQ shuffle(noCF)",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-INST-UQ_val.npz",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/D0-INST-UQ_val.npz",
+      "bytes": 18386546,
+      "sha256": "e010ba9bf3de861b4771f434116cea0ca396b4513f8d2c155e71835778fe9c6f",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "shapes": {
+        "frame_ids": [
+          1515
+        ],
+        "x": [
+          1515,
+          11,
+          275
+        ]
+      }
+    },
+    {
+      "name": "shuffle mapping (keys)",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_train.json",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_train.json",
+      "bytes": 289796,
+      "sha256": "a4b63bfb3268426f3d8949c842b052ea9763ccb9d42d2cfdcff609eb6d4b82f3",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "shuffle mapping (keys)",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_val.json",
+      "resolved": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_val.json",
+      "bytes": 45536,
+      "sha256": "28593848bbd29b2aeb2c1adf37ec9671f2a1df993d1aca3249f9b4c5ca50f615",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true
+    },
+    {
+      "name": "tool annotations instances_train",
+      "part": "train",
+      "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+      "resolved": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+      "bytes": 14801507,
+      "sha256": "fc63621ea496ccdc7f49099b1f0b58763d3302e13611f40d6812e258f829db2f",
+      "n_rows": 9657,
+      "n_unique": 9657,
+      "n_expected": 9657,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "control_real_video": {
+        "video": "01",
+        "count": 913
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "n_annotations": 32272,
+      "images_missing_on_disk": 0,
+      "categories": [
+        "Bipolar Forceps",
+        "Electric Cautery",
+        "Forceps",
+        "Gauze",
+        "Hook",
+        "Mouth Gag",
+        "Needle Holders",
+        "Raspatory",
+        "Retractor",
+        "Scalpel",
+        "Scissors",
+        "Skewer",
+        "Suction Cannula",
+        "Syringe",
+        "Tweezers"
+      ]
+    },
+    {
+      "name": "tool annotations instances_val",
+      "part": "val",
+      "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_val.json",
+      "resolved": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_val.json",
+      "bytes": 2184273,
+      "sha256": "db605c06626ff82407f88d9342af339914bda1c24c2ee291fc860cd46542c615",
+      "n_rows": 1515,
+      "n_unique": 1515,
+      "n_expected": 1515,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "control_real_video": {
+        "video": "09",
+        "count": 518
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "n_annotations": 4707,
+      "images_missing_on_disk": 0,
+      "categories": [
+        "Bipolar Forceps",
+        "Electric Cautery",
+        "Forceps",
+        "Gauze",
+        "Hook",
+        "Mouth Gag",
+        "Needle Holders",
+        "Raspatory",
+        "Retractor",
+        "Scalpel",
+        "Scissors",
+        "Skewer",
+        "Suction Cannula",
+        "Syringe",
+        "Tweezers"
+      ]
+    },
+    {
+      "name": "tool annotations instances_test",
+      "part": "test",
+      "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_test.json",
+      "resolved": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_test.json",
+      "bytes": 5943287,
+      "sha256": "f4ce5243fd01fc6e856a5747de6ef38f8e91eec7e7c17da1de25178b011cfa88",
+      "n_rows": 4265,
+      "n_unique": 4265,
+      "n_expected": 4265,
+      "missing_from_material": 0,
+      "extra_in_material": 0,
+      "videos": [
+        "04",
+        "05",
+        "07"
+      ],
+      "control_real_video": {
+        "video": "04",
+        "count": 1329
+      },
+      "control_no_video": {
+        "video": "99",
+        "count": 0
+      },
+      "ok": true,
+      "n_annotations": 12673,
+      "images_missing_on_disk": 0,
+      "categories": [
+        "Bipolar Forceps",
+        "Electric Cautery",
+        "Forceps",
+        "Gauze",
+        "Hook",
+        "Mouth Gag",
+        "Needle Holders",
+        "Raspatory",
+        "Retractor",
+        "Scalpel",
+        "Scissors",
+        "Skewer",
+        "Suction Cannula",
+        "Syringe",
+        "Tweezers"
+      ]
+    }
+  ],
+  "checkpoints": {
+    "det_tower": {
+      "path": "/home/ubuntu/slocal2/m2/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth",
+      "bytes": 195421066,
+      "sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+      "expected": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+      "ok": true
+    },
+    "half_backbone_H1": {
+      "path": "/home/ubuntu/slocal2/m2/experiments/phase1/stage2pilot_cf_ptower_002_ft_coco_lr0.0001_foldAH1_seed42/checkpoints/best.pth",
+      "bytes": 94405478,
+      "sha256": "4e02b7fae7d0678f6c1cb1eb2245db0c71fa49382144ca9ee0c117bfe7bfd7e6",
+      "record_checkpoint_sha256": "4e02b7fae7d0678f6c1cb1eb2245db0c71fa49382144ca9ee0c117bfe7bfd7e6",
+      "ok": true
+    },
+    "half_backbone_H2": {
+      "path": "/home/ubuntu/slocal2/m2/experiments/phase1/stage2pilot_cf_ptower_001_ft_coco_lr0.0001_foldAH2_seed42/checkpoints/best.pth",
+      "bytes": 94405478,
+      "sha256": "ed40ee35374fee0ab16a33f3ba980f32b2393062012b6ca05c57486d6f15c19e",
+      "record_checkpoint_sha256": "ed40ee35374fee0ab16a33f3ba980f32b2393062012b6ca05c57486d6f15c19e",
+      "ok": true
+    },
+    "final_backbone": {
+      "path": "/home/ubuntu/slocal2/m2/experiments/phase1/stage1_ptower_20_005_ft_coco_lr0.0001_foldA_seed42/checkpoints/best.pth",
+      "bytes": 94405478,
+      "sha256": "79c2c4782458c981b347e424a7b27dd81166e9721317d6dc569e8d92241acf6b"
+    }
+  },
+  "backbone_teacher": {
+    "run": "stage1_ptower_20_005_ft_coco_lr0.0001_foldA_seed42",
+    "manifest_dir": "data/processed/phase_manifest",
+    "data_setting": "P15",
+    "train_frames": null,
+    "classes": [
+      "anesthesia",
+      "closure",
+      "design",
+      "disinfection",
+      "dissection",
+      "dressing",
+      "hemostasis",
+      "incision",
+      "irrigation"
+    ],
+    "n_classes": 9,
+    "includes_disinfection": true,
+    "config_train_frames_line": [
+      "train_frames: 9657",
+      "val_frames: 1515"
+    ]
+  },
+  "crossfit_det_record": {
+    "H1": {
+      "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_dtower/stage2pilot_cf_dcoco_H1_seed42/work/best_ap.pth",
+      "ckpt_sha256": "d27d82d6edb5a8eba759fab621530e41797515064965c11dd5c5844118ff4921",
+      "videos_predicted": [
+        "02",
+        "03",
+        "08",
+        "13",
+        "14"
+      ],
+      "frames": 5582
+    },
+    "H2": {
+      "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_dtower/stage2pilot_cf_dcoco_H2_seed42/work/best_ap.pth",
+      "ckpt_sha256": "69b027bc2322b444aa71251a2edf799bd34e2ce670795b450748f9442d7d2cff",
+      "videos_predicted": [
+        "01",
+        "06",
+        "11",
+        "12",
+        "15"
+      ],
+      "frames": 4075
+    }
+  },
+  "halves": {
+    "H1": [
+      "01",
+      "06",
+      "11",
+      "12",
+      "15"
+    ],
+    "H2": [
+      "02",
+      "03",
+      "08",
+      "13",
+      "14"
+    ]
+  },
+  "gpu": [
+    "0, NVIDIA RTX A6000, 49140 MiB",
+    "1, NVIDIA RTX A6000, 49140 MiB"
+  ],
+  "store_parent": "/home/ubuntu/slocal2/stage2pilot_store",
+  "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test",
+  "disk_free_bytes": 890948632576,
+  "disk_total_bytes": 7937302376448,
+  "pr331_branch_tip_dfb491ec_in_phase0": true,
+  "to_create": [
+    "test の検出の信号 D0・D0-RT・D0-INST-UQ（確定の検出塔、GPU）と val の作り直しでの一致の確認",
+    "test の入れ替えの対応と信号（shuffle_signals の規則と seed 42）",
+    "工程塔の信号（Task D・E）"
+  ],
+  "all_ok": true,
+  "control_all_real_ge1": true,
+  "control_all_novideo_zero": true,
+  "fold_frames_match_spec": true
+}

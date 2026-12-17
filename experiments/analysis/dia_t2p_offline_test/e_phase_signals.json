@@ -1,0 +1,664 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "class_order": [
+    "anesthesia",
+    "closure",
+    "design",
+    "dissection",
+    "dressing",
+    "hemostasis",
+    "incision",
+    "irrigation"
+  ],
+  "format": "npz: frame_ids (N,), x (N, 8) softmax、offline",
+  "seeds": {
+    "42": {
+      "files": {
+        "P8_train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_train.npz",
+          "sha256": "73aa336e84fb054ccfb839f349179bb503e39349e96b4e9020b76a4307c244e6",
+          "rows": 9657,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_008_TO8_m3_L50_seed42/checkpoints/best.pth",
+          "tower_epoch": 5,
+          "videos": [
+            "01",
+            "02",
+            "03",
+            "06",
+            "08",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ]
+        },
+        "P8_val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_val.npz",
+          "sha256": "905d1305973ededfe2a0d83cf3de5095fdf3fa5403793e63dce6eb507f57d002",
+          "rows": 1515,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_008_TO8_m3_L50_seed42/checkpoints/best.pth",
+          "tower_epoch": 5,
+          "videos": [
+            "09",
+            "10"
+          ]
+        },
+        "P8_test": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_test.npz",
+          "sha256": "714e418e8d3b336cd0f9d923d73aae1462ce6a99e64980b34731344961a75c74",
+          "rows": 4265,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_008_TO8_m3_L50_seed42/checkpoints/best.pth",
+          "tower_epoch": 5,
+          "videos": [
+            "04",
+            "05",
+            "07"
+          ]
+        },
+        "P8cf_train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8cf_train.npz",
+          "sha256": "2081114b681262e8057d047ae961aa459fd4f09db6f51398038d0f58b12df91c",
+          "rows": 9657,
+          "provenance": {
+            "02": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_012_TO8_H1_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "03": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_012_TO8_H1_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "08": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_012_TO8_H1_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "13": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_012_TO8_H1_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "14": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_012_TO8_H1_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "01": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_011_TO8_H2_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "06": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_011_TO8_H2_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "11": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_011_TO8_H2_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "12": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_011_TO8_H2_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "15": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_011_TO8_H2_m3_L50_seed42/checkpoints/best.pth",
+              "epoch": 8,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            }
+          }
+        },
+        "P8shuf_train": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_train.npz",
+          "source_sha256": "73aa336e84fb054ccfb839f349179bb503e39349e96b4e9020b76a4307c244e6",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8shuf_train.npz",
+          "out_sha256": "79bb000102845c6f9623d5a02e61ba98fef2a81acad235ee1d4d838983386752",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_train.json",
+          "value_set_equal": true,
+          "sorted_digest": "d00bd27d94d6c33bc10340c66708f9783461dbef01308bddc3c9b01f2d339b15",
+          "same_value_fraction": 0.0,
+          "changed_fraction": 1.0
+        },
+        "P8shuf_val": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_val.npz",
+          "source_sha256": "905d1305973ededfe2a0d83cf3de5095fdf3fa5403793e63dce6eb507f57d002",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8shuf_val.npz",
+          "out_sha256": "7749824f50b57f9e5212539768ed3872f14c59860aa7acdcacd9fd37b0b461f7",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_val.json",
+          "value_set_equal": true,
+          "sorted_digest": "7e1096ecb958dbeaf832bc7a519d4a600a78601ebb14a191878803d870a98738",
+          "same_value_fraction": 0.0013201320132013201,
+          "changed_fraction": 0.9986798679867986
+        },
+        "P8shuf_test": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_test.npz",
+          "source_sha256": "714e418e8d3b336cd0f9d923d73aae1462ce6a99e64980b34731344961a75c74",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8shuf_test.npz",
+          "out_sha256": "516a2a0f925fdfb8785f92ca410bb01d417d4fd77fe58aaf8fb218ede1c10782",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/shuffle_map/mapping_test.json",
+          "value_set_equal": true,
+          "sorted_digest": "351f9d610df5914654ff605ed646bd697f9bf13e9faa53978b9502b6f4f122e5",
+          "same_value_fraction": 0.00023446658851113716,
+          "changed_fraction": 0.9997655334114889
+        }
+      }
+    },
+    "123": {
+      "files": {
+        "P8_train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_train.npz",
+          "sha256": "bc86d3931f30dbf1bd4167ad2d8011153b804af2836accd855b0720072724dda",
+          "rows": 9657,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_015_TO8_m3_L50_seed123/checkpoints/best.pth",
+          "tower_epoch": 7,
+          "videos": [
+            "01",
+            "02",
+            "03",
+            "06",
+            "08",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ]
+        },
+        "P8_val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_val.npz",
+          "sha256": "5040c7e854478478124b87c728efb1d3b8838905374e7dcdc99ba4685321de2b",
+          "rows": 1515,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_015_TO8_m3_L50_seed123/checkpoints/best.pth",
+          "tower_epoch": 7,
+          "videos": [
+            "09",
+            "10"
+          ]
+        },
+        "P8_test": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_test.npz",
+          "sha256": "930b78388f18899c0dc43849d71b5111060710b7dd997c7bc849f2dc1f645946",
+          "rows": 4265,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_015_TO8_m3_L50_seed123/checkpoints/best.pth",
+          "tower_epoch": 7,
+          "videos": [
+            "04",
+            "05",
+            "07"
+          ]
+        },
+        "P8cf_train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8cf_train.npz",
+          "sha256": "156a85baa81e541a4a63540d2c6a0d1f1195003d57bba21202610575b4da6894",
+          "rows": 9657,
+          "provenance": {
+            "02": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_014_TO8_H1_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "03": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_014_TO8_H1_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "08": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_014_TO8_H1_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "13": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_014_TO8_H1_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "14": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_014_TO8_H1_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "01": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_013_TO8_H2_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "06": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_013_TO8_H2_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "11": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_013_TO8_H2_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "12": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_013_TO8_H2_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "15": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_013_TO8_H2_m3_L50_seed123/checkpoints/best.pth",
+              "epoch": 7,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            }
+          }
+        },
+        "P8shuf_train": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_train.npz",
+          "source_sha256": "bc86d3931f30dbf1bd4167ad2d8011153b804af2836accd855b0720072724dda",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8shuf_train.npz",
+          "out_sha256": "967d7375adcd3ae364e61ac7d6c939bb311cba9aafc63d88b046782013384aa5",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_train.json",
+          "value_set_equal": true,
+          "sorted_digest": "14f362a8efc8a78fa1a5dd646f07d53117d27f6b0620bd0f65c4e47eac44af73",
+          "same_value_fraction": 0.0,
+          "changed_fraction": 1.0
+        },
+        "P8shuf_val": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_val.npz",
+          "source_sha256": "5040c7e854478478124b87c728efb1d3b8838905374e7dcdc99ba4685321de2b",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8shuf_val.npz",
+          "out_sha256": "34d2a524bc688f091df0f3e069a0f7a1b20e917460c95987be9b341c26ddfd8f",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_val.json",
+          "value_set_equal": true,
+          "sorted_digest": "988a9fabf5dba6a3b1afd6c59ab15f355b8b688c2d7d094bc1cf3ead1d472692",
+          "same_value_fraction": 0.0013201320132013201,
+          "changed_fraction": 0.9986798679867986
+        },
+        "P8shuf_test": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_test.npz",
+          "source_sha256": "930b78388f18899c0dc43849d71b5111060710b7dd997c7bc849f2dc1f645946",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8shuf_test.npz",
+          "out_sha256": "99f9b126d60f000f0254d13d518a59452cc9b4c15761571041da99364c287ffa",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/shuffle_map/mapping_test.json",
+          "value_set_equal": true,
+          "sorted_digest": "ac345ef2190e870acb859e700bddf1c179db6cd36c409639d641e6f58cf55510",
+          "same_value_fraction": 0.00023446658851113716,
+          "changed_fraction": 0.9997655334114889
+        }
+      }
+    },
+    "456": {
+      "files": {
+        "P8_train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_train.npz",
+          "sha256": "81bcfb59e1eadb6df56dafd889f5bd29de661abdabbaa088b8eafd58fb742c10",
+          "rows": 9657,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_016_TO8_m3_L50_seed456/checkpoints/best.pth",
+          "tower_epoch": 8,
+          "videos": [
+            "01",
+            "02",
+            "03",
+            "06",
+            "08",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ]
+        },
+        "P8_val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_val.npz",
+          "sha256": "3b3b07ef9bc934d57c09f5245669e6c2bbce105ffc0393745d0fc780a27bf762",
+          "rows": 1515,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_016_TO8_m3_L50_seed456/checkpoints/best.pth",
+          "tower_epoch": 8,
+          "videos": [
+            "09",
+            "10"
+          ]
+        },
+        "P8_test": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_test.npz",
+          "sha256": "8ceacc8e090b16dec9ffaee68d5d97ce7ccf6181c6bed21bcaa0f8eb0e273544",
+          "rows": 4265,
+          "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_016_TO8_m3_L50_seed456/checkpoints/best.pth",
+          "tower_epoch": 8,
+          "videos": [
+            "04",
+            "05",
+            "07"
+          ]
+        },
+        "P8cf_train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8cf_train.npz",
+          "sha256": "4997768d5676e1f071310ca1c5551a054f1a4d546db292414c129a1455ac14f7",
+          "rows": 9657,
+          "provenance": {
+            "02": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_009_TO8_H1_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 10,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "03": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_009_TO8_H1_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 10,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "08": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_009_TO8_H1_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 10,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "13": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_009_TO8_H1_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 10,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "14": {
+              "tower_half": "H1",
+              "tower_trained_videos": [
+                "01",
+                "06",
+                "11",
+                "12",
+                "15"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_009_TO8_H1_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 10,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H1/all_gap.npz"
+            },
+            "01": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_010_TO8_H2_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 11,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "06": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_010_TO8_H2_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 11,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "11": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_010_TO8_H2_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 11,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "12": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_010_TO8_H2_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 11,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            },
+            "15": {
+              "tower_half": "H2",
+              "tower_trained_videos": [
+                "02",
+                "03",
+                "08",
+                "13",
+                "14"
+              ],
+              "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_010_TO8_H2_m3_L50_seed456/checkpoints/best.pth",
+              "epoch": 11,
+              "features": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/inputs/cf_ptower/H2/all_gap.npz"
+            }
+          }
+        },
+        "P8shuf_train": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_train.npz",
+          "source_sha256": "81bcfb59e1eadb6df56dafd889f5bd29de661abdabbaa088b8eafd58fb742c10",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8shuf_train.npz",
+          "out_sha256": "224a4a226eb1a589f0568ccb1578b29f10cb76149f8488de493bb9bf31b8fd40",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_train.json",
+          "value_set_equal": true,
+          "sorted_digest": "75af8d1a47b1f98806be79909872df37a3368da3816343b03c10a52c3be2b71d",
+          "same_value_fraction": 0.0,
+          "changed_fraction": 1.0
+        },
+        "P8shuf_val": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_val.npz",
+          "source_sha256": "3b3b07ef9bc934d57c09f5245669e6c2bbce105ffc0393745d0fc780a27bf762",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8shuf_val.npz",
+          "out_sha256": "cd9eef900c4cac269070c610cac86d7266e4c9dd2f73368af67569743068a94d",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_val.json",
+          "value_set_equal": true,
+          "sorted_digest": "871e2a59920529baf6d984c0261d707bad2222b92f53aae81ef813429815d509",
+          "same_value_fraction": 0.0013201320132013201,
+          "changed_fraction": 0.9986798679867986
+        },
+        "P8shuf_test": {
+          "source": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_test.npz",
+          "source_sha256": "8ceacc8e090b16dec9ffaee68d5d97ce7ccf6181c6bed21bcaa0f8eb0e273544",
+          "out": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8shuf_test.npz",
+          "out_sha256": "665286cc3ce1fd4a42a676e46845c1fd3a8e57f1f522792435107bf95e8b4735",
+          "mapping": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/shuffle_map/mapping_test.json",
+          "value_set_equal": true,
+          "sorted_digest": "384ea58e7b6505c2d5d037219068ba0c2c95e2d4720e1f5ad91573ebdc1bc661",
+          "same_value_fraction": 0.00023446658851113716,
+          "changed_fraction": 0.9997655334114889
+        }
+      }
+    }
+  }
+}

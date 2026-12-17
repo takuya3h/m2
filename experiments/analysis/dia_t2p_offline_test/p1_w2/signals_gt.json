@@ -1,0 +1,40 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "written_at": "2026-12-10 12:29:16 JST",
+  "git_head": "7c5330c31c83da56b3be0b2c20ffa9f04bcce6d4",
+  "source": "工程の正解（data/processed/phase_manifest、dt_common.sequences。工程塔の学習と同じ出所）。九工程 → 八工程（dt_common.map98）、disinfection は零",
+  "phase8": [
+    "anesthesia",
+    "closure",
+    "design",
+    "dissection",
+    "dressing",
+    "hemostasis",
+    "incision",
+    "irrigation"
+  ],
+  "frame_order": "W1 の予測の信号（$O/p1/signals/seed42/pred_<part>.npz）の frame_ids の順",
+  "parts": {
+    "train": {
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/signals_gt/gt_train.npz",
+      "sha256": "59b7107c5109536450b6a8ffc06970d22fe2327a10f612a128c1da5e0dfaed61",
+      "frames": 9657,
+      "dim": 8,
+      "zero_rows_disinfection": 11,
+      "matches_phase_gt": true,
+      "one_frame_changed_copy_matches": false,
+      "changed_frame": "01_1_0124"
+    },
+    "val": {
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/signals_gt/gt_val.npz",
+      "sha256": "204751812e4421980abc5ffd00cbc54e84ebe7c9e38eb49f8402d47d39641f66",
+      "frames": 1515,
+      "dim": 8,
+      "zero_rows_disinfection": 0,
+      "matches_phase_gt": true,
+      "one_frame_changed_copy_matches": false,
+      "changed_frame": "09_1_0213"
+    }
+  },
+  "ok": true
+}
