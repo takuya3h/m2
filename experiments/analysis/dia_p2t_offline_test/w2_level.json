@@ -1,0 +1,1147 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "written_at": "2026-12-12T02:26:54+09:00",
+ "rule": "契約の修正 4 の C。腕ごとに seed 42 の三つの水準（x1・d3・d10）のうち値が最も高い水準を採る。値は run ごとの select_epoch.choose の最良（学習前を含む、小数第四位の丸めで同点は早い候補）を小数第四位で比べ、同点は 1 倍に近い方。端（x1 か d10）が採られた腕は、外側（x3 か d30）を seed 42 で一度だけ足し、四つの水準で選び直す。終わった run（exit_code 0）の t1b_result.json だけを使い、train.log の値は参考",
+ "source": {
+  "host": "bengio",
+  "base": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2",
+  "known_hosts_md5_before": "ce3bd548745c",
+  "known_hosts_md5_after": "ce3bd548745c",
+  "ssh_options": [
+   "-o",
+   "BatchMode=yes",
+   "-o",
+   "StrictHostKeyChecking=yes",
+   "-o",
+   "UpdateHostKeys=no",
+   "-o",
+   "ConnectTimeout=15"
+  ]
+ },
+ "controls": {
+  "outer_edge_wins": {
+   "values": {
+    "x1": 0.7273,
+    "d3": 0.7273,
+    "d10": 0.7281
+   },
+   "expected": "d10",
+   "expected_ambiguous": false,
+   "chosen": "d10",
+   "ambiguous": false,
+   "ok": true
+  },
+  "all_tie_goes_to_x1": {
+   "values": {
+    "x1": 0.7273,
+    "d3": 0.7273,
+    "d10": 0.7273
+   },
+   "expected": "x1",
+   "expected_ambiguous": false,
+   "chosen": "x1",
+   "ambiguous": false,
+   "ok": true
+  },
+  "middle_wins": {
+   "values": {
+    "x1": 0.729,
+    "d3": 0.7301,
+    "d10": 0.7288
+   },
+   "expected": "d3",
+   "expected_ambiguous": false,
+   "chosen": "d3",
+   "ambiguous": false,
+   "ok": true
+  },
+  "tie_d3_d10_goes_to_d3": {
+   "values": {
+    "x1": 0.72,
+    "d3": 0.7301,
+    "d10": 0.7301
+   },
+   "expected": "d3",
+   "expected_ambiguous": false,
+   "chosen": "d3",
+   "ambiguous": false,
+   "ok": true
+  },
+  "tie_x3_d3_is_ambiguous": {
+   "values": {
+    "x1": 0.72,
+    "d3": 0.7301,
+    "d10": 0.71,
+    "x3": 0.7301
+   },
+   "expected": "d3",
+   "expected_ambiguous": true,
+   "chosen": "d3",
+   "ambiguous": true,
+   "ok": true
+  },
+  "pass": true
+ },
+ "arms": {
+  "empty": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_empty_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7263,
+      0.7214,
+      0.7149,
+      0.7212,
+      0.7167,
+      0.7177,
+      0.7214,
+      0.7208
+     ],
+     "finished": true,
+     "lr": 0.0001,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7262752875574601
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7213589399665876
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7149094812145909
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7211955436912268
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7166889464401047
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7176558156481238
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7214354423591274
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7208385537964686
+      }
+     ],
+     "chosen_epoch": -1,
+     "best": 0.7273450248398429,
+     "best_4dp": 0.7273
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_empty_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.727,
+      0.727,
+      0.7219,
+      0.7246,
+      0.7218,
+      0.7226,
+      0.7233,
+      0.7233
+     ],
+     "finished": true,
+     "lr": 3.3333333333333335e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.727033420761233
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7270439314081485
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7218810899682004
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7245647166197787
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7217508094907268
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7225970667915497
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7233375933670716
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7233247709380721
+      }
+     ],
+     "chosen_epoch": -1,
+     "best": 0.7273450248398429,
+     "best_4dp": 0.7273
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_empty_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7269,
+      0.7289,
+      0.7241,
+      0.7259,
+      0.7233,
+      0.7247,
+      0.7259,
+      0.7246
+     ],
+     "finished": true,
+     "lr": 1e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7269086950641288
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7289146941466931
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7241097156106326
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7258532540678138
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7233255441243545
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7246662394716836
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7259356620815635
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7245824634632444
+      }
+     ],
+     "chosen_epoch": 1,
+     "best": 0.7289146941466931,
+     "best_4dp": 0.7289
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_empty_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_empty_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7272,
+      0.7277,
+      0.7249,
+      0.7261,
+      0.725,
+      0.7251,
+      0.7275,
+      0.7252
+     ],
+     "finished": true,
+     "lr": 3.3333333333333333e-06,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7271657492460671
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7276748800798768
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7248546817457535
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7261471977199948
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7249746715579745
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7250572731527671
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7275285414137842
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7252377538150375
+      }
+     ],
+     "chosen_epoch": 1,
+     "best": 0.7276748800798768,
+     "best_4dp": 0.7277
+    }
+   },
+   "epochs": 8,
+   "final": true,
+   "main_choice": "d10",
+   "main_choice_ambiguous": false,
+   "edge": true,
+   "outer": "d30",
+   "choice_with_outer": "d10",
+   "choice_with_outer_ambiguous": false,
+   "chosen_level": "d10",
+   "status": "確定（外側を足して選び直した。足すのは一度だけ）"
+  },
+  "pred_noCF": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7304,
+      0.725,
+      0.723,
+      0.7284,
+      0.7259,
+      0.7268,
+      0.7296,
+      0.7291
+     ],
+     "finished": true,
+     "lr": 0.0001,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7304317931167745
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.725004367660565
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7230446708745383
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7284231119776139
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7259215840649569
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7267770506298487
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7296141085877124
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7291490662262218
+      }
+     ],
+     "chosen_epoch": 0,
+     "best": 0.7304317931167745,
+     "best_4dp": 0.7304
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7297,
+      0.7296,
+      0.7271,
+      0.7308,
+      0.7272,
+      0.7291,
+      0.7307,
+      0.7292
+     ],
+     "finished": true,
+     "lr": 3.3333333333333335e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7296650271860449
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7296034223171127
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7270517506546469
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7308311949831976
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7271788370386486
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7290625480089354
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7307356551262603
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7292037496341611
+      }
+     ],
+     "chosen_epoch": 3,
+     "best": 0.7308311949831976,
+     "best_4dp": 0.7308
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.73,
+      0.7298,
+      0.7267,
+      0.732,
+      0.7293,
+      0.7291,
+      0.732,
+      0.7296
+     ],
+     "finished": true,
+     "lr": 1e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7299884214877019
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7298145807269727
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7266778967898032
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7319655484469928
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7293301503399284
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7291370740738958
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7319658700348513
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7296074121170206
+      }
+     ],
+     "chosen_epoch": 3,
+     "best": 0.7319655484469928,
+     "best_4dp": 0.732
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_pred_noCF_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7311,
+      0.7306,
+      0.7287,
+      0.731,
+      0.7306,
+      0.7303,
+      0.7323,
+      0.7299
+     ],
+     "finished": true,
+     "lr": 3.3333333333333333e-06,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7311438463441973
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.730619186085007
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.72865747540439
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7310063469152465
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7305834915649724
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7303236841809694
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.732285065972078
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7298735610875958
+      }
+     ],
+     "chosen_epoch": 6,
+     "best": 0.732285065972078,
+     "best_4dp": 0.7323
+    }
+   },
+   "epochs": 8,
+   "final": true,
+   "main_choice": "d10",
+   "main_choice_ambiguous": false,
+   "edge": true,
+   "outer": "d30",
+   "choice_with_outer": "d30",
+   "choice_with_outer_ambiguous": false,
+   "chosen_level": "d30",
+   "status": "確定（外側を足して選び直した。足すのは一度だけ）"
+  },
+  "shuffle": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7257,
+      0.7208,
+      0.7158,
+      0.7215,
+      0.7189,
+      0.7213,
+      0.7212,
+      0.7206
+     ],
+     "finished": true,
+     "lr": 0.0001,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7257307118778518
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7208122705953647
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7158064291829461
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7214588723020277
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7189181183308024
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7212783656725182
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7212046923606755
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7205852883839685
+      }
+     ],
+     "chosen_epoch": -1,
+     "best": 0.7273450248398429,
+     "best_4dp": 0.7273
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7257,
+      0.7261,
+      0.7217,
+      0.7227,
+      0.7194,
+      0.7207,
+      0.7224,
+      0.7221
+     ],
+     "finished": true,
+     "lr": 3.3333333333333335e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7257324645416801
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7261444442661129
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7216892767298627
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7227348384648357
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7193519663634922
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.720700724025357
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.722437026143532
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7221154779449818
+      }
+     ],
+     "chosen_epoch": -1,
+     "best": 0.7273450248398429,
+     "best_4dp": 0.7273
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7266,
+      0.7281,
+      0.7232,
+      0.7254,
+      0.7225,
+      0.7243,
+      0.7254,
+      0.723
+     ],
+     "finished": true,
+     "lr": 1e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.726559358672085
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7281230385144603
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.723206966157153
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7253620933230288
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.722548042074527
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7242684062749193
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.725446461983689
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7230272807373973
+      }
+     ],
+     "chosen_epoch": 1,
+     "best": 0.7281230385144603,
+     "best_4dp": 0.7281
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_shuffle_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7276,
+      0.729,
+      0.7241,
+      0.7257,
+      0.7228,
+      0.7262,
+      0.7261,
+      0.7248
+     ],
+     "finished": true,
+     "lr": 3.3333333333333333e-06,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.727551616535969
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7289588811682198
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7241278351413399
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.725745642670178
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7228079776055722
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7262151745181709
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.726082546664114
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7247752573460474
+      }
+     ],
+     "chosen_epoch": 1,
+     "best": 0.7289588811682198,
+     "best_4dp": 0.729
+    }
+   },
+   "epochs": 8,
+   "final": true,
+   "main_choice": "d10",
+   "main_choice_ambiguous": false,
+   "edge": true,
+   "outer": "d30",
+   "choice_with_outer": "d30",
+   "choice_with_outer_ambiguous": false,
+   "chosen_level": "d30",
+   "status": "確定（外側を足して選び直した。足すのは一度だけ）"
+  },
+  "gt": {
+   "levels": {
+    "x1": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l1_e8/runs/dia_P1W2_gt_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7323,
+      0.7283,
+      0.7269,
+      0.7334,
+      0.7313,
+      0.7335,
+      0.7332,
+      0.7332
+     ],
+     "finished": true,
+     "lr": 0.0001,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7322663508029321
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7283322047546305
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7269174155647425
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7334269166496864
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7312983502396817
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7334531351391184
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7332176089952653
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7331642390140379
+      }
+     ],
+     "chosen_epoch": 5,
+     "best": 0.7334531351391184,
+     "best_4dp": 0.7335
+    },
+    "d3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.333_e8/runs/dia_P1W2_gt_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7328,
+      0.7324,
+      0.7305,
+      0.7338,
+      0.7319,
+      0.7344,
+      0.7332,
+      0.7319
+     ],
+     "finished": true,
+     "lr": 3.3333333333333335e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7327696168874633
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7324416041357251
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7305127185364165
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7338319701960543
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7318819013792446
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7344384172803771
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7331901589115603
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7318792281711993
+      }
+     ],
+     "chosen_epoch": 5,
+     "best": 0.7344384172803771,
+     "best_4dp": 0.7344
+    },
+    "d10": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.1_e8/runs/dia_P1W2_gt_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7333,
+      0.7343,
+      0.731,
+      0.7351,
+      0.7347,
+      0.7355,
+      0.7348,
+      0.7332
+     ],
+     "finished": true,
+     "lr": 1e-05,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7333003919903729
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7342748791561338
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7309815967472697
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7351329579338789
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7347198634766585
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7354571410638009
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7347886147716172
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.733240743727089
+      }
+     ],
+     "chosen_epoch": 5,
+     "best": 0.7354571410638009,
+     "best_4dp": 0.7355
+    },
+    "x3": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l3_e8/runs/dia_P1W2_gt_seed42",
+     "exists": false,
+     "exit_code": null,
+     "log_4dp": null,
+     "finished": false
+    },
+    "d30": {
+     "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/l0.0333_e8/runs/dia_P1W2_gt_seed42",
+     "exists": true,
+     "exit_code": "0",
+     "log_4dp": [
+      0.7273,
+      0.7325,
+      0.7339,
+      0.7318,
+      0.7358,
+      0.7341,
+      0.7368,
+      0.7351,
+      0.7338
+     ],
+     "finished": true,
+     "lr": 3.3333333333333333e-06,
+     "film_lr": 0.0005,
+     "epochs": 8,
+     "candidates": [
+      {
+       "epoch": -1,
+       "mAP": 0.7273450248398429
+      },
+      {
+       "epoch": 0,
+       "mAP": 0.7325383942233715
+      },
+      {
+       "epoch": 1,
+       "mAP": 0.7339231221725475
+      },
+      {
+       "epoch": 2,
+       "mAP": 0.7318396159170105
+      },
+      {
+       "epoch": 3,
+       "mAP": 0.7357537465057306
+      },
+      {
+       "epoch": 4,
+       "mAP": 0.7341433034407214
+      },
+      {
+       "epoch": 5,
+       "mAP": 0.7367625823288073
+      },
+      {
+       "epoch": 6,
+       "mAP": 0.7350644687542102
+      },
+      {
+       "epoch": 7,
+       "mAP": 0.7338434608761782
+      }
+     ],
+     "chosen_epoch": 5,
+     "best": 0.7367625823288073,
+     "best_4dp": 0.7368
+    }
+   },
+   "epochs": 8,
+   "final": true,
+   "main_choice": "d10",
+   "main_choice_ambiguous": false,
+   "edge": true,
+   "outer": "d30",
+   "choice_with_outer": "d30",
+   "choice_with_outer_ambiguous": false,
+   "chosen_level": "d30",
+   "status": "確定（外側を足して選び直した。足すのは一度だけ）"
+  }
+ }
+}

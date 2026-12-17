@@ -1,0 +1,627 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "rule": "契約の修正 4 の A（2026-12-10）: 修正 2 で起動した 1 倍以外の学習率の水準の run を今すぐ全部止め、未起動のものは起動しない。出力と epoch ごとの val の記録は消さない",
+ "note": "val の値は train.log の表示（小数第四位）。全桁の値は各 run の work の下の記録に在る。止めた run は選定に使わない（修正 2 は打ち切り。W1 は 1 倍・8 epoch の run で確定する）",
+ "runs": [
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrd3",
+   "wave": 5,
+   "arm": "pred_noCF",
+   "seed": 42,
+   "lr": "d3",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15256,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "2500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7282,
+    "1": 0.7289,
+    "2": 0.7293,
+    "3": 0.7294,
+    "4": 0.7297,
+    "5": 0.7299,
+    "6": 0.7302
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_noCF_seed42_ep8_lrd3",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrx3",
+   "wave": 5,
+   "arm": "pred_noCF",
+   "seed": 42,
+   "lr": "x3",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15320,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "2500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7303,
+    "1": 0.7309,
+    "2": 0.7315,
+    "3": 0.7315,
+    "4": 0.7314,
+    "5": 0.7311,
+    "6": 0.7315
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_noCF_seed42_ep8_lrx3",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrx10",
+   "wave": 5,
+   "arm": "pred_noCF",
+   "seed": 42,
+   "lr": "x10",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15184,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "2500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7307,
+    "1": 0.731,
+    "2": 0.732,
+    "3": 0.7318,
+    "4": 0.7313,
+    "5": 0.7316,
+    "6": 0.7317
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_noCF_seed42_ep8_lrx10",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_pred_noCF_seed42_ep8_lrx30",
+   "wave": 5,
+   "arm": "pred_noCF",
+   "seed": 42,
+   "lr": "x30",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15321,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "2500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7309,
+    "1": 0.7306,
+    "2": 0.7319,
+    "3": 0.7315,
+    "4": 0.7314,
+    "5": 0.7319,
+    "6": 0.7315
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_noCF_seed42_ep8_lrx30",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrd3",
+   "wave": 5,
+   "arm": "pred_CF",
+   "seed": 42,
+   "lr": "d3",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15415,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "2500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7277,
+    "1": 0.728,
+    "2": 0.7281,
+    "3": 0.7282,
+    "4": 0.7283,
+    "5": 0.7284,
+    "6": 0.7284
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_CF_seed42_ep8_lrd3",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrx3",
+   "wave": 5,
+   "arm": "pred_CF",
+   "seed": 42,
+   "lr": "x3",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15223,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "1500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7285,
+    "1": 0.7289,
+    "2": 0.7291,
+    "3": 0.7288,
+    "4": 0.7292,
+    "5": 0.729,
+    "6": 0.729
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_CF_seed42_ep8_lrx3",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrx10",
+   "wave": 5,
+   "arm": "pred_CF",
+   "seed": 42,
+   "lr": "x10",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15416,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "1500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7288,
+    "1": 0.7289,
+    "2": 0.7289,
+    "3": 0.728,
+    "4": 0.729,
+    "5": 0.7287,
+    "6": 0.7289
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_CF_seed42_ep8_lrx10",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_pred_CF_seed42_ep8_lrx30",
+   "wave": 5,
+   "arm": "pred_CF",
+   "seed": 42,
+   "lr": "x30",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15417,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "1500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7283,
+    "1": 0.7282,
+    "2": 0.7282,
+    "3": 0.7269,
+    "4": 0.7289,
+    "5": 0.7279,
+    "6": 0.729
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_pred_CF_seed42_ep8_lrx30",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrd3",
+   "wave": 5,
+   "arm": "shuffle",
+   "seed": 42,
+   "lr": "d3",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15255,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "1500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7274,
+    "1": 0.7274,
+    "2": 0.7274,
+    "3": 0.7275,
+    "4": 0.7273,
+    "5": 0.7273,
+    "6": 0.727
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_shuffle_seed42_ep8_lrd3",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx3",
+   "wave": 5,
+   "arm": "shuffle",
+   "seed": 42,
+   "lr": "x3",
+   "status": "stopped",
+   "stopped_at": "2026-12-10 12:25:43 JST",
+   "signal": "SIGTERM（本体の pid に。引数の --run-name と --task-id の完全一致で特定）",
+   "pid": 15319,
+   "exit_code": "143",
+   "epochs_with_val": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stopped_in_epoch": 7,
+   "last_logged_step": "1500/4809",
+   "val_init_4dp": 0.7273,
+   "val_by_epoch_4dp": {
+    "0": 0.7271,
+    "1": 0.7272,
+    "2": 0.7273,
+    "3": 0.7274,
+    "4": 0.7267,
+    "5": 0.7273,
+    "6": 0.7266
+   },
+   "kept": {
+    "dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test/runs/dia_P2L_shuffle_seed42_ep8_lrx3",
+    "train_log": true,
+    "ckpt": [
+     "epoch-1.pth",
+     "epoch0.pth",
+     "epoch1.pth",
+     "epoch2.pth",
+     "epoch3.pth",
+     "epoch4.pth",
+     "epoch5.pth",
+     "epoch6.pth"
+    ]
+   }
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx10",
+   "wave": 6,
+   "arm": "shuffle",
+   "seed": 42,
+   "lr": "x10",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。"
+  },
+  {
+   "run": "dia_P2L_shuffle_seed42_ep8_lrx30",
+   "wave": 6,
+   "arm": "shuffle",
+   "seed": 42,
+   "lr": "x30",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。"
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrd3",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 42,
+   "lr": "d3",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。"
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx3",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 42,
+   "lr": "x3",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。"
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx10",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 42,
+   "lr": "x10",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。"
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8_lrx30",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 42,
+   "lr": "x30",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。"
+  },
+  {
+   "run": "dia_P2L_empty_seed42_ep8",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 42,
+   "lr": "x1",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。1 倍の 8 epoch の空の腕は修正 2 の (6) の run で、修正 2 の打ち切りにより回さない。W1 の空の腕は 4 epoch の run を使う（修正 4 の B）"
+  },
+  {
+   "run": "dia_P2L_empty_seed123_ep8",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 123,
+   "lr": "x1",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。1 倍の 8 epoch の空の腕は修正 2 の (6) の run で、修正 2 の打ち切りにより回さない。W1 の空の腕は 4 epoch の run を使う（修正 4 の B）"
+  },
+  {
+   "run": "dia_P2L_empty_seed456_ep8",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 456,
+   "lr": "x1",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。1 倍の 8 epoch の空の腕は修正 2 の (6) の run で、修正 2 の打ち切りにより回さない。W1 の空の腕は 4 epoch の run を使う（修正 4 の B）"
+  },
+  {
+   "run": "dia_P2L_empty_seed456_ep8_dup",
+   "wave": 6,
+   "arm": "empty",
+   "seed": 456,
+   "lr": "x1",
+   "status": "not_started",
+   "note": "契約の修正 4 の A で起動しない（after_wave5.sh を 12:25:42 JST に止めた）。1 倍の 8 epoch の空の腕は修正 2 の (6) の run で、修正 2 の打ち切りにより回さない。W1 の空の腕は 4 epoch の run を使う（修正 4 の B）"
+  },
+  {
+   "run": "dia_P1_empty_seed123_w2_dlrx1",
+   "wave": 8,
+   "arm": "empty",
+   "seed": 123,
+   "det_lr": "x1",
+   "epochs": 4,
+   "status": "not_started",
+   "note": "利用者の決定（2026-12-10 14:2x JST）で起こさない。同じ設定を最初から 8 epoch で回す波 9 の run（名前に _ep8）に置き換えた。run_plan.py --waves 7,8 は波 7 の途中で止めた（波 7 の学習は続く）"
+  },
+  {
+   "run": "dia_P1_pred_noCF_seed123_w2_dlrx1",
+   "wave": 8,
+   "arm": "pred_noCF",
+   "seed": 123,
+   "det_lr": "x1",
+   "epochs": 4,
+   "status": "not_started",
+   "note": "利用者の決定（2026-12-10 14:2x JST）で起こさない。同じ設定を最初から 8 epoch で回す波 9 の run（名前に _ep8）に置き換えた。run_plan.py --waves 7,8 は波 7 の途中で止めた（波 7 の学習は続く）"
+  },
+  {
+   "run": "dia_P1_gt_seed123_w2_dlrx1",
+   "wave": 8,
+   "arm": "gt",
+   "seed": 123,
+   "det_lr": "x1",
+   "epochs": 4,
+   "status": "not_started",
+   "note": "利用者の決定（2026-12-10 14:2x JST）で起こさない。同じ設定を最初から 8 epoch で回す波 9 の run（名前に _ep8）に置き換えた。run_plan.py --waves 7,8 は波 7 の途中で止めた（波 7 の学習は続く）"
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrx1",
+   "wave": 8,
+   "arm": "shuffle",
+   "seed": 123,
+   "det_lr": "x1",
+   "epochs": 4,
+   "status": "not_started",
+   "note": "利用者の決定（2026-12-10 14:2x JST）で起こさない。同じ設定を最初から 8 epoch で回す波 9 の run（名前に _ep8）に置き換えた。run_plan.py --waves 7,8 は波 7 の途中で止めた（波 7 の学習は続く）"
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrd3",
+   "wave": 8,
+   "arm": "shuffle",
+   "seed": 123,
+   "det_lr": "d3",
+   "epochs": 4,
+   "status": "not_started",
+   "note": "利用者の決定（2026-12-10 14:2x JST）で起こさない。同じ設定を最初から 8 epoch で回す波 9 の run（名前に _ep8）に置き換えた。run_plan.py --waves 7,8 は波 7 の途中で止めた（波 7 の学習は続く）"
+  },
+  {
+   "run": "dia_P1_shuffle_seed123_w2_dlrd10",
+   "wave": 8,
+   "arm": "shuffle",
+   "seed": 123,
+   "det_lr": "d10",
+   "epochs": 4,
+   "status": "not_started",
+   "note": "利用者の決定（2026-12-10 14:2x JST）で起こさない。同じ設定を最初から 8 epoch で回す波 9 の run（名前に _ep8）に置き換えた。run_plan.py --waves 7,8 は波 7 の途中で止めた（波 7 の学習は続く）"
+  }
+ ]
+}

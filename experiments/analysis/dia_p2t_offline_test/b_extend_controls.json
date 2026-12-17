@@ -1,0 +1,68 @@
+{
+ "last_best": {
+  "vals": [
+   0.7273,
+   0.728,
+   0.729,
+   0.73,
+   0.731
+  ],
+  "chosen": 3,
+  "trigger": true,
+  "expected": true,
+  "ok": true
+ },
+ "mid_best": {
+  "vals": [
+   0.7273,
+   0.728,
+   0.731,
+   0.73,
+   0.729
+  ],
+  "chosen": 1,
+  "trigger": false,
+  "expected": false,
+  "ok": true
+ },
+ "init_best": {
+  "vals": [
+   0.7273,
+   0.727,
+   0.7268,
+   0.7265,
+   0.726
+  ],
+  "chosen": -1,
+  "trigger": false,
+  "expected": false,
+  "ok": true
+ },
+ "mid_best_last_ties_rounded": {
+  "vals": [
+   0.7273,
+   0.728,
+   0.72871,
+   0.72869,
+   0.72866
+  ],
+  "chosen": 1,
+  "trigger": true,
+  "expected": true,
+  "ok": true
+ },
+ "type_none_triggered": {
+  "extend": false,
+  "ok": true
+ },
+ "type_one_triggered": {
+  "extend": true,
+  "arms_extended": [
+   "pred_noCF",
+   "pred_CF",
+   "shuffle"
+  ],
+  "ok": true
+ },
+ "pass": true
+}
