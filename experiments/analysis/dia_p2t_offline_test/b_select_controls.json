@@ -1,0 +1,79 @@
+{
+ "init_best": {
+  "values": [
+   0.73,
+   0.72,
+   0.725,
+   0.71,
+   0.7
+  ],
+  "expected": -1,
+  "chosen": -1,
+  "ok": true
+ },
+ "last_best": {
+  "values": [
+   0.7,
+   0.71,
+   0.72,
+   0.73,
+   0.74
+  ],
+  "expected": 3,
+  "chosen": 3,
+  "ok": true
+ },
+ "tie_rounded_keeps_earlier": {
+  "values": [
+   0.72731,
+   0.72734,
+   0.72729,
+   0.7273,
+   0.7273
+  ],
+  "expected": -1,
+  "chosen": -1,
+  "ok": true
+ },
+ "tie_after_init": {
+  "values": [
+   0.7,
+   0.73001,
+   0.73004,
+   0.72,
+   0.71
+  ],
+  "expected": 0,
+  "chosen": 0,
+  "ok": true
+ },
+ "middle_best": {
+  "values": [
+   0.7,
+   0.71,
+   0.75,
+   0.72,
+   0.71
+  ],
+  "expected": 1,
+  "chosen": 1,
+  "ok": true
+ },
+ "beats_by_rounding": {
+  "values": [
+   0.72734,
+   0.72736,
+   0.7,
+   0.7,
+   0.7
+  ],
+  "expected": 0,
+  "chosen": 0,
+  "ok": true
+ },
+ "refuses_without_init": {
+  "error": "候補に学習前（epoch -1）が無い",
+  "ok": true
+ },
+ "pass": true
+}

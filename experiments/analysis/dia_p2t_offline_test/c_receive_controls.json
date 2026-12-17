@@ -1,0 +1,56 @@
+{
+ "cases": {
+  "good": {
+   "ok": {
+    "hash_bytes": true,
+    "shape": true,
+    "shuffle": true,
+    "crossfit": true,
+    "seeds_and_sets": true,
+    "known_hosts_unchanged": true
+   },
+   "pass": true
+  },
+  "badsha": {
+   "ok": {
+    "hash_bytes": false,
+    "shape": true,
+    "shuffle": true,
+    "crossfit": true,
+    "seeds_and_sets": true,
+    "known_hosts_unchanged": true
+   },
+   "pass": false
+  },
+  "badcf": {
+   "ok": {
+    "hash_bytes": true,
+    "shape": true,
+    "shuffle": true,
+    "crossfit": false,
+    "seeds_and_sets": true,
+    "known_hosts_unchanged": true
+   },
+   "pass": false
+  },
+  "twoseeds": {
+   "ok": {
+    "hash_bytes": true,
+    "shape": true,
+    "shuffle": true,
+    "crossfit": true,
+    "seeds_and_sets": false,
+    "known_hosts_unchanged": true
+   },
+   "pass": false
+  }
+ },
+ "expected_pass": {
+  "good": true,
+  "badsha": false,
+  "badcf": false,
+  "twoseeds": false
+ },
+ "pass": true,
+ "no_signal_marker": "印に信号の項目が無いとき書かずに rc 1 で終わる（実物の印 510611af で確かめた）"
+}

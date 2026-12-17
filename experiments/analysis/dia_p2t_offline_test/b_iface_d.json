@@ -1,0 +1,41 @@
+{
+ "P2L": {
+  "trainable": [
+   "phase_iface.bias",
+   "phase_iface.weight"
+  ],
+  "iface": [
+   "phase_iface.bias",
+   "phase_iface.weight"
+  ],
+  "n_trainable": 135,
+  "match": true,
+  "control_with_detector_param": "backbone.conv1.weight",
+  "control_match": false,
+  "smoke_frozen_before_eq_after": true,
+  "control_frozen_digest_changes_when_detector_shifted": true,
+  "ok": true
+ },
+ "P1": {
+  "trainable": [
+   "phase_iface.mlp.0.bias",
+   "phase_iface.mlp.0.weight",
+   "phase_iface.mlp.2.bias",
+   "phase_iface.mlp.2.weight"
+  ],
+  "iface": [
+   "phase_iface.mlp.0.bias",
+   "phase_iface.mlp.0.weight",
+   "phase_iface.mlp.2.bias",
+   "phase_iface.mlp.2.weight"
+  ],
+  "n_trainable": 266816,
+  "match": true,
+  "control_with_detector_param": "backbone.conv1.weight",
+  "control_match": false,
+  "smoke_frozen_before_eq_after": true,
+  "control_frozen_digest_changes_when_detector_shifted": true,
+  "ok": true
+ },
+ "pass": true
+}

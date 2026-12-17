@@ -1,0 +1,255 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "host": "Andrew",
+ "branch": "feat/dia-p2t-offline-test-andrew",
+ "head": "8eb7a1322e5a5d0de3c197eedb58ef9b905f6b0b",
+ "origin_phase0": "8eb7a1322e5a5d0de3c197eedb58ef9b905f6b0b",
+ "sync_pause": "task_id=T-2026-12-09-dia-p2t-offline-test-andrew\nbranch=feat/dia-p2t-offline-test-andrew\n",
+ "gpus": [
+  "0, NVIDIA RTX A6000, 49140 MiB",
+  "1, NVIDIA RTX A6000, 49140 MiB"
+ ],
+ "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_p2t_offline_test",
+ "store_free_bytes": 1240897642496,
+ "fold_a": {
+  "test": [
+   "04",
+   "05",
+   "07"
+  ],
+  "val": [
+   "09",
+   "10"
+  ],
+  "train": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ]
+ },
+ "materials": [
+  {
+   "name": "検出塔の checkpoint（D*-COCO Fold A seed 42）",
+   "path": "/home/ubuntu/slocal2/m2/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth",
+   "exists": true,
+   "bytes": 195421066,
+   "sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+   "expected_sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4"
+  },
+  {
+   "name": "Fold A の train の注釈",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+   "exists": true,
+   "bytes": 14801507,
+   "sha256": "fc63621ea496ccdc7f49099b1f0b58763d3302e13611f40d6812e258f829db2f"
+  },
+  {
+   "name": "Fold A の val の注釈",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_val.json",
+   "exists": true,
+   "bytes": 2184273,
+   "sha256": "db605c06626ff82407f88d9342af339914bda1c24c2ee291fc860cd46542c615"
+  },
+  {
+   "name": "Fold A の test の注釈",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_test.json",
+   "exists": true,
+   "bytes": 5943287,
+   "sha256": "f4ce5243fd01fc6e856a5747de6ef38f8e91eec7e7c17da1de25178b011cfa88"
+  },
+  {
+   "name": "工程のマニフェスト train",
+   "path": "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/train.json",
+   "exists": true,
+   "bytes": 1068981,
+   "sha256": "f8bee9f9b4651add6f692e4deb70c29bdfb6493cd85eca634446054acfe2b19d"
+  },
+  {
+   "name": "工程のマニフェスト val",
+   "path": "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/val.json",
+   "exists": true,
+   "bytes": 164386,
+   "sha256": "9f935375a093024a5124b873e243954d048d091c518534b7ee50079767309bd2"
+  },
+  {
+   "name": "工程のマニフェスト test",
+   "path": "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/test.json",
+   "exists": true,
+   "bytes": 465823,
+   "sha256": "f2077541feb0b3c98cdef34e7c1707b667c50316cf6f768f2a36f7da3dc6db4d"
+  },
+  {
+   "name": "工程のマニフェスト phase_vocab",
+   "path": "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/phase_vocab.json",
+   "exists": true,
+   "bytes": 164,
+   "sha256": "ad3c1e4a4b0913bc849c66acbecacd31a747a9c6a77191879acc1c92fb11dacf"
+  },
+  {
+   "name": "検出の側の仮想環境の python",
+   "path": "/home/ubuntu/slocal2/m2/.venv-relation-detr/bin/python",
+   "exists": true,
+   "bytes": 21740000,
+   "sha256": "2874a0b9344d06b7767aebb1e6e25a759ffcbdb544e99400ecc74dc6092d1174",
+   "resolves_to": "/home/ubuntu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11",
+   "version": "3.11.16 2.1.2+cu118"
+  },
+  {
+   "name": "過去の測定の道具 run_pd_fix.sh",
+   "path": "/home/ubuntu/slocal2/m2/scripts/stage2pilot/run_pd_fix.sh",
+   "exists": true,
+   "bytes": 5263,
+   "sha256": "91fe35002c7e7da12aaa68dbc756a140386384c7afba1274a1084837014daa63"
+  },
+  {
+   "name": "過去の測定の道具 pd_model.py",
+   "path": "/home/ubuntu/slocal2/m2/scripts/stage2pilot/pd_model.py",
+   "exists": true,
+   "bytes": 6797,
+   "sha256": "05b76a3f1caaf5789aae25ec359781232a44e868b785fc1f9bf21c80533fa46f"
+  },
+  {
+   "name": "過去の測定の道具 pd_eval.py",
+   "path": "/home/ubuntu/slocal2/m2/scripts/stage2pilot/pd_eval.py",
+   "exists": true,
+   "bytes": 6365,
+   "sha256": "c713ac1652ca2d516df1708840a207ae79d23d8f10aba7dae48e0cd495614b5b"
+  },
+  {
+   "name": "過去の測定の道具 det_metrics.py",
+   "path": "/home/ubuntu/slocal2/m2/scripts/stage2pilot/det_metrics.py",
+   "exists": true,
+   "bytes": 4209,
+   "sha256": "de97a4716d124163a235f0d66b3531dd5b27ca933f8032cc69a9351240bfde59"
+  },
+  {
+   "name": "過去の測定の道具 train_t1b.py（本契約で選択肢を一つ足した後）",
+   "path": "/home/ubuntu/slocal2/m2/scripts/train_t1b.py",
+   "exists": true,
+   "bytes": 44964,
+   "sha256": "c2470081f5346f70fdc50fef2ff1d41250520adff05e2c7e6ee98ddaabbf7981",
+   "before_sha256": "501f4413ec29e7edd8b9a9d433d38dccf4e3424bc0b68f58f8a986a098a228f0"
+  },
+  {
+   "name": "過去の測定の設定 pd_clsbias_lin_d9.py",
+   "path": "/home/ubuntu/slocal2/m2/configs/stage2pilot/pd_clsbias_lin_d9.py",
+   "exists": true,
+   "bytes": 4651,
+   "sha256": "b67d3287964a893cec16802ca858b872fe14f11a66045d43f3ebed2545d62f98"
+  },
+  {
+   "name": "過去の測定の設定 pd_film_d9.py",
+   "path": "/home/ubuntu/slocal2/m2/configs/stage2pilot/pd_film_d9.py",
+   "exists": true,
+   "bytes": 4637,
+   "sha256": "a2cab59636f80b03296486f04b4aba9f205746cdc4a0dfdc24814889a51de5fa"
+  },
+  {
+   "name": "取り違えの集計の道具 c_decomp.py（11-22）",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/dtower_class_error_breakdown/tools/c_decomp.py",
+   "exists": true,
+   "bytes": 12692,
+   "sha256": "b28003585ac3e22e2eaf66e42975bc42cf8ac836b6761f1122b8d7de3adbe66c"
+  },
+  {
+   "name": "取り違えの集計の道具 common.py（11-22）",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/dtower_class_error_breakdown/tools/common.py",
+   "exists": true,
+   "bytes": 11296,
+   "sha256": "6975ef97126d54e912bfc4b1fa091bb228449c3440bd26afd960a73d9e60338a"
+  },
+  {
+   "name": "取り違えの集計の記録 decomp_T2_A.json（11-22）",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/dtower_class_error_breakdown/c/decomp_T2_A.json",
+   "exists": true,
+   "bytes": 28921,
+   "sha256": "b9f29f3f13ebd54e293d42582f0cf26f49dba45dc1054ad24d9e6ab6c41f19c1"
+  }
+ ],
+ "materials_all_exist": true,
+ "det_ckpt_sha256_ok": true,
+ "images": {
+  "train": {
+   "split": "train",
+   "root": "/home/ubuntu/slocal2/m2/data/raw/ego",
+   "n_images": 9657,
+   "n_annotations": 32272,
+   "missing_files": 0,
+   "bytes": 765405817,
+   "sha256_of_list": "73cc83d5f798bd9947d2a3afed6bac87a005eeb7398b54683ef869afc0d8aea8",
+   "by_video": {
+    "01": 913,
+    "02": 461,
+    "03": 1089,
+    "06": 1379,
+    "08": 1400,
+    "11": 754,
+    "12": 609,
+    "13": 822,
+    "14": 1810,
+    "15": 420
+   },
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "videos_equal_fold": true
+  },
+  "val": {
+   "split": "val",
+   "root": "/home/ubuntu/slocal2/m2/data/raw/ego",
+   "n_images": 1515,
+   "n_annotations": 4707,
+   "missing_files": 0,
+   "bytes": 149565081,
+   "sha256_of_list": "ccacfc7d8f09a0ac70fe38412fae77a6f810914687617850e728c47005e8f80b",
+   "by_video": {
+    "09": 518,
+    "10": 997
+   },
+   "videos": [
+    "09",
+    "10"
+   ],
+   "videos_equal_fold": true
+  },
+  "test": {
+   "split": "test",
+   "root": "/home/ubuntu/slocal2/m2/data/raw/ego",
+   "n_images": 4265,
+   "n_annotations": 12673,
+   "missing_files": 0,
+   "bytes": 289913997,
+   "sha256_of_list": "9f1a07bad0b2dd5ee6045328e2370384c29ca8eb2791b2e5d34f2810a9f1b10b",
+   "by_video": {
+    "04": 1329,
+    "05": 1225,
+    "07": 1711
+   },
+   "videos": [
+    "04",
+    "05",
+    "07"
+   ],
+   "videos_equal_fold": true
+  }
+ },
+ "control_video_04": 1329,
+ "control_video_99": 0,
+ "pass": true
+}

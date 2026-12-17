@@ -1,0 +1,67 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "written_at": "2026-12-11T09:12:13+09:00",
+ "rule": "契約の修正 4 の C: 腕ごとに seed 42 の三つの水準（x1・d3・d10）のうち val が最良の水準を採る（同点は 1 倍に近い方）。端（x1 か d10）が採られたら、外側（x3 か d30）を seed 42 で一度だけ足して選び直す。各水準の val は、その run の候補（学習前と各 epoch の終わり）の最良（小数第四位の丸め、同点は早い候補）",
+ "source": "bengio の <store>/dia_t2p_offline_test/p1_w2/{l1_e8,l0.333_e8,l0.1_e8}/runs/dia_P1W2_shuffle_seed42/train.log の 'init mAP=' と '[t1b][ep<e>] val mAP='（読むだけ。三本とも exit_code 0。ssh -o StrictHostKeyChecking=yes -o UpdateHostKeys=no、known_hosts の md5 は前後で ce3bd548745c）。表示は小数第四位で、選定の丸めと同じ桁",
+ "arms": {
+  "shuffle": {
+   "levels": {
+    "x1": {
+     "val_4dp_init_ep0_7": [
+      0.7273,
+      0.7257,
+      0.7208,
+      0.7158,
+      0.7215,
+      0.7189,
+      0.7213,
+      0.7212,
+      0.7206
+     ],
+     "chosen_epoch": -1,
+     "best_val_4dp": 0.7273
+    },
+    "d3": {
+     "val_4dp_init_ep0_7": [
+      0.7273,
+      0.7257,
+      0.7261,
+      0.7217,
+      0.7227,
+      0.7194,
+      0.7207,
+      0.7224,
+      0.7221
+     ],
+     "chosen_epoch": -1,
+     "best_val_4dp": 0.7273
+    },
+    "d10": {
+     "val_4dp_init_ep0_7": [
+      0.7273,
+      0.7266,
+      0.7281,
+      0.7232,
+      0.7254,
+      0.7225,
+      0.7243,
+      0.7254,
+      0.723
+     ],
+     "chosen_epoch": 1,
+     "best_val_4dp": 0.7281
+    }
+   },
+   "chosen_level": "d10",
+   "edge": true,
+   "outer_needed": "d30",
+   "final": false,
+   "note": "d10 は端。外側の d30 を seed 42 で足して選び直すまで確定しない（bengio が回す）"
+  }
+ },
+ "pending_arms": {
+  "empty": "seed 42 の x1・d3・d10 の 8 epoch が走行中",
+  "pred_noCF": "seed 42 の d10 の 8 epoch が走行中",
+  "gt": "同上"
+ }
+}

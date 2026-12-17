@@ -1,0 +1,45 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "written_at": "2026-12-10T22:51:02+09:00",
+ "question": "W2 の学習は決定的か。確保の設定（PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True）は計算を変えるか",
+ "trigger": "波 10 の d3（設定つき、8 epoch）の epoch 0 の重みが、波 7 の同じ設定（設定なし、4 epoch）と一致しなかった",
+ "full_runs_epoch0": {
+  "dia_P1_empty_seed123_w2_dlrd3 と dia_P1_empty_seed123_ep8_w2_dlrd3": {
+   "epoch-1": "34/34 同一",
+   "epoch0": "1/34 同一、最大差 4.333e-02",
+   "val_ep0_4dp": [
+    0.7256,
+    0.7256
+   ]
+  },
+  "dia_P1_pred_noCF_seed123_w2_dlrd3 と dia_P1_pred_noCF_seed123_ep8_w2_dlrd3": {
+   "epoch-1": "34/34 同一",
+   "epoch0": "0/34 同一、最大差 7.138e-02",
+   "val_ep0_4dp": [
+    0.7275,
+    0.7277
+   ]
+  }
+ },
+ "smoke_test": {
+  "setting": "run_arm.sh P1 pred_noCF 123 smoke（1 epoch・6 step・val 20 枚）、DIA_TRAINABLE=w2 DIA_DET_LR=d3、GPU0 で順に 1 本ずつ。出力は作業用の場所（結果には使わない）",
+  "runs": {
+   "A": "設定なし",
+   "B": "設定なし",
+   "C": "設定つき"
+  },
+  "epoch0_compare": {
+   "A-B": "5/34 同一、最大差 2.094e-03",
+   "A-C": "5/34 同一、最大差 2.616e-03",
+   "B-C": "5/34 同一、最大差 2.499e-03"
+  },
+  "init_mAP_smoke": [
+   0.8917,
+   0.8917,
+   0.8917
+  ],
+  "ms_deform_attn_ext": true
+ },
+ "conclusion": "W2 の学習は同じ設定・同じ種でも重みが一致しない（設定なしどうしの A-B で既に違う）。確保の設定による差は、設定なしどうしの差と同じ大きさで、原因ではない。W1 の 4 epoch と 8 epoch の完全一致は、界面だけを学ぶ W1 に限った性質である。W2 は検出塔の最後の層を学ぶので、逆伝播の和の順が毎回変わりうる処理（MS-Deform-Attn の逆伝播など）を通ると見られる（機構は確かめていない）",
+ "consequence": "W2 の 8 epoch の run の epoch 0〜3 は、同じ設定の 4 epoch の run と別の実現である。d3・d10 の主の run は 8 epoch の run（波 10・11）で、波 7 の 4 epoch の run は引き金の判定に使ったもの。確保の設定は残す（計算を系統的に変える証拠は無い）。腕のあいだで同じ扱いになる雑音であり、種の散らばりに含まれる"
+}

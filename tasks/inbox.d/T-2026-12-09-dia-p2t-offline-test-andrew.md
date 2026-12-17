@@ -1,0 +1,6 @@
+- [ ] 2026-12-09 [cc] 利用者の指示「選定の記録を commit する前に読まない規則、無視して」で途中の test を読んだ。選定の記録は先に push し（i は保つ）、4 epoch の予測の腕を w の前に採点した（主ではない。score.py の --order-override で記録）（T-2026-12-09-dia-p2t-offline-test-andrew）
+- [ ] 2026-12-10 [cc] 初回の test 9 本は MS-Deform-Attn の拡張が読み込めず代わりの実装で計算されていた。利用者の決定で塔単独・空 42・123 を拡張ありで採点し直した（構成と seed ごとに一度の規則からの逸脱）。score.py は拡張が無ければ採点しない（T-2026-12-09-dia-p2t-offline-test-andrew）
+- [ ] 2026-12-10 [cc] 利用者の決定: 一枚に最大五本で並べる、W2 の「同じ seed は同じ並べ方」を緩めて波を待たずに詰める、これから起こす W2 の run は最初から 8 epoch（T-2026-12-09-dia-p2t-offline-test-andrew）
+- [ ] 2026-12-11 [cc] 利用者の決定「先に回す」「今すぐ回す」で seed 123 の d30 を先回りで回した。空の腕の d30（波 13）は空が d10 に決まったので使わない（T-2026-12-09-dia-p2t-offline-test-andrew）
+- [ ] 2026-12-12 [cc] seed 456（修正 4 の C「先に空いたホスト」）は andrew が先に空いたが、利用者の答えが無いまま bengio が回したので andrew では回さなかった。W2 の test の分担（andrew は seed 123、bengio は 42・456）は bengio の道具から読み取って進めた（T-2026-12-09-dia-p2t-offline-test-andrew）
+- [ ] 2026-12-12 [cc] W1 の w（入れ替えの腕の SD 0.0000618）は予測の腕の SD の約 1/14 と小さい。読みの規則の w の出し方を次の契約で見直すかは起票者が決める（T-2026-12-09-dia-p2t-offline-test-andrew）
