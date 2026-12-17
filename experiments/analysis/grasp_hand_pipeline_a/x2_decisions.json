@@ -1,0 +1,77 @@
+{
+  "rc1:det": {
+    "group": "再判定 1（3.3 節の学習する 6 条件: R-E・R-Ha・R-Has・R-Hb・R-Hbs・R-Hab）",
+    "rule": "12-07 の SPEC 2.2 節の未収束の印（本契約 5.1 節・3 章が引く。最後の一割は切り上げ）",
+    "trigger": [
+      {
+        "config": "R-Ha",
+        "seed": 42,
+        "scale": 3.0,
+        "1x_run": "ghp_rc1_006_R-Ha_lr3_L50_seed42",
+        "1x": 0.7286842907271663,
+        "1x_best_epoch": 47,
+        "2x_run": "ghp_rc1_026_R-Ha_lr3_L100_seed42",
+        "2x": 0.7287985355052927,
+        "2x_best_epoch": 86,
+        "2x_better": true
+      },
+      {
+        "config": "R-Hab",
+        "seed": 123,
+        "scale": 0.3333333333333333,
+        "1x_run": "ghp_rc1_024_R-Hab_lr0.333333_L50_seed123",
+        "1x": 0.7284471369950127,
+        "1x_best_epoch": 50,
+        "2x_run": "ghp_rc1_028_R-Hab_lr0.333333_L100_seed123",
+        "2x": 0.7287876254303839,
+        "2x_best_epoch": 63,
+        "2x_better": true
+      }
+    ],
+    "decision": "印の付いた 2 構成とも二倍の最良が一倍を上回ったため、群の全構成を二倍の長さ（100 epoch）で回し直す。3 水準を seed 42 で回して採り、採った水準で seed 123。6 章の選定・3.4 節の交差適合と点数・集計は二倍の run を使う。一倍の run は参考に残す",
+    "decided_at": "2026-12-15 15:4x JST",
+    "decided_before_seeing": "二倍の群の値"
+  },
+  "T1:W2": {
+    "group": "T1 の W2（空・予測(D0)・予測(D0r)・入れ替え(D0r)）",
+    "rule": "12-07 の SPEC 2.2 節の未収束の印（本契約 5.1 節・3 章が引く。最後の一割は切り上げ）",
+    "trigger": [
+      {
+        "config": "W2/T1/pred_D0r",
+        "seed": 456,
+        "scale": 3.0,
+        "1x_run": "ghp_ph_313_W2_T1_pred_D0r_lr3_L50_seed456",
+        "1x": 0.8407586354556118,
+        "1x_best_epoch": 49,
+        "2x_run": "ghp_ph_456_W2_T1_pred_D0r_lr3_L100_seed456",
+        "2x": 0.8437491124865674,
+        "2x_best_epoch": 52,
+        "2x_better": true
+      }
+    ],
+    "decision": "印の付いた構成の二倍の最良が一倍を上回ったため、群（群 × 学習範囲）の全構成を二倍の長さ（100 epoch）で回し直す。3 水準を seed 42 で回して採り、採った水準で seed 123・456。集計と 6 章の ALL の組は二倍の run を使う。一倍の run は参考に残す",
+    "decided_at": "2026-12-15 22:1x JST",
+    "decided_before_seeing": "二倍の群の値"
+  },
+  "T4:W2": {
+    "group": "T4 の W2（空・予測(元の点数)・予測(3.4 節の点数)・入れ替え(3.4 節の点数)）",
+    "rule": "12-07 の SPEC 2.2 節の未収束の印（本契約 5.1 節・3 章が引く。最後の一割は切り上げ）",
+    "trigger": [
+      {
+        "config": "W2/T4/pred_resc",
+        "seed": 123,
+        "scale": 3.0,
+        "1x_run": "ghp_ph_312_W2_T4_pred_resc_lr3_L50_seed123",
+        "1x": 0.8476728595078908,
+        "1x_best_epoch": 49,
+        "2x_run": "ghp_ph_458_W2_T4_pred_resc_lr3_L100_seed123",
+        "2x": 0.8576303591877313,
+        "2x_best_epoch": 58,
+        "2x_better": true
+      }
+    ],
+    "decision": "印の付いた構成の二倍の最良が一倍を上回ったため、群（群 × 学習範囲）の全構成を二倍の長さ（100 epoch）で回し直す。3 水準を seed 42 で回して採り、採った水準で seed 123・456。集計と 6 章の ALL の組は二倍の run を使う。一倍の run は参考に残す",
+    "decided_at": "2026-12-15 22:1x JST",
+    "decided_before_seeing": "二倍の群の値"
+  }
+}

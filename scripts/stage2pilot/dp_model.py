@@ -505,6 +505,8 @@ class DPReceiver(nn.Module):
 
 
 MULTI_TYPES = ("film", "attn", "graph")                          # 特徴 x を変える型（入力の側）だけを束ねる
+# 契約 T-2026-12-15-grasp-hand-pipeline-a-bengio（SPEC §5.3 の ALL）で足した型。extra_types=True のときだけ束ねる
+MULTI_EXTRA_TYPES = ("concat", "logit_corr")
 
 
 class MultiReceiver(nn.Module):
@@ -513,18 +515,23 @@ class MultiReceiver(nn.Module):
     各界面は DPReceiver と同じ作り方・同じ初期化（最後の層は零初期化）。各界面が特徴に足す分 (iface(x, s) − x) を
     足し合わせて x′ = x + Σ_i (iface_i(x, s_i) − x) とし、時間ヘッドの入力に渡す。学習前の出力は塔単独と一致する。
     parts は {名前: (界面の型, 信号の次元, DPReceiver へ渡す追加の引数)}。forward の sigs は {名前: (s, mask)}。
+
+    extra_types=True（契約 T-2026-12-15-grasp-hand-pipeline-a-bengio、SPEC §5.3 の ALL）では concat と logit_corr も束ねる。
+    どちらも DPReceiver と同じ場所に効く: concat は時間ヘッドの最初の層 stage1.conv_in の出力に iface(s) を足し、
+    logit_corr は最後の段の出力のロジットを直す。既定（extra_types=False）の経路は変えない。
     """
 
-    def __init__(self, head, parts: dict):
+    def __init__(self, head, parts: dict, extra_types: bool = False):
         super().__init__()
         self.head = head
         for p in self.head.parameters():
             p.requires_grad_(False)
         self.types = {}
         ifaces = {}
+        allowed = MULTI_TYPES + (MULTI_EXTRA_TYPES if extra_types else ())
         for name, (iface_type, sig_dim, kwargs) in parts.items():
-            if iface_type not in MULTI_TYPES:
-                raise ValueError(f"MultiReceiver は {MULTI_TYPES} だけを束ねる: {iface_type}")
+            if iface_type not in allowed:
+                raise ValueError(f"MultiReceiver は {allowed} だけを束ねる: {iface_type}")
             one = DPReceiver(head, iface_type, sig_dim, **kwargs)
             ifaces[name] = one.iface
             self.types[name] = iface_type
@@ -539,6 +546,8 @@ class MultiReceiver(nn.Module):
     def forward(self, x, sigs):
         delta = torch.zeros_like(x)
         for name, iface in self.iface.items():
+            if self.types[name] in MULTI_EXTRA_TYPES:
+                continue
             s, m = sigs[name]
             if self.types[name] == "attn":
                 y = iface(x, s, m)
@@ -548,6 +557,9 @@ class MultiReceiver(nn.Module):
         x = x + delta
         st = self.head.stage1
         out = st.conv_in(x.T[None])
+        for name, iface in self.iface.items():
+            if self.types[name] == "concat":                       # extra_types: DPReceiver の concat と同じ場所
+                out = out + iface(sigs[name][0].T[None])
         for layer in st.layers:
             out = layer(out)
         out = st.conv_out(out)
@@ -555,6 +567,9 @@ class MultiReceiver(nn.Module):
         for stage in self.head.refine_stages:
             out = stage(F.softmax(out, dim=1))
             outputs.append(out)
+        for name, iface in self.iface.items():
+            if self.types[name] == "logit_corr":                   # extra_types: 最後の段の出力のロジットだけを変える
+                outputs[-1] = iface(sigs[name][0], outputs[-1])
         return outputs
 
     def iface_last_params(self):
@@ -562,6 +577,10 @@ class MultiReceiver(nn.Module):
         for name, iface in self.iface.items():
             if self.types[name] == "film":
                 out += [iface.mlp[-1].weight, iface.mlp[-1].bias]
+            elif self.types[name] == "concat":
+                out += [iface.weight]
+            elif self.types[name] == "logit_corr":
+                out += [iface.w_out.weight, iface.w_out.bias]
             else:
                 out += [iface.out.weight, iface.out.bias]
         return out

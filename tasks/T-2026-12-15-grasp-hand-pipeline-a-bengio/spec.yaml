@@ -1,0 +1,84 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-15-grasp-hand-pipeline-a-bengio"
+  kind: analysis
+  title: "提案側のパイプラインの下流（手と術具の対応づけ、再判定 1、工程塔へ渡す部分）を、今の把持塔と手の塔の信号で通す（bengio、Fold A、握り方の情報は含めない）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-15T03:00:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-11-20-grasp-hand-graph-pilot
+    - T-2026-12-07-reclass1-offline-ptower-folda
+  amendments: []
+intent:
+  question: "持つ手を再判定の入力と、クラスごとの事前の偏りとして使うと、検出の val の mAP がどう動くか。判定し直した score と、持つ手で分けた術具の score を、複数の interface と複数の渡し方で工程塔へ渡すと、工程の val の macro Jaccard が、入力を空にした場合と、別のフレームと入れ替えた場合に対してどう動くか"
+  decision_at_stake: "作り直した把持塔と手の塔の信号が出た後に起票する契約で、どの渡し方と学習範囲を残すか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（conventions#folds）の train と val。test の動画は読まない"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "scripts/stage2pilot/dp_train.py"
+      - "scripts/stage2pilot/dp_model.py"
+      - "scripts/grasppilot/ghg_graph.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#folds
+    - conventions#crossfit
+    - conventions#symmetry
+    - conventions#det_groups
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/grasp_hand_pipeline_a/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、材料の実在と写し、実装の読み取り", gpu: false, est: "未測定"}
+    - {id: B, name: "実装と対照", gpu: true, est: "未測定"}
+    - {id: C, name: "再判定 1", gpu: true, est: "未測定"}
+    - {id: D, name: "時間ヘッド単独と、工程塔へ渡す実験条件", gpu: true, est: "未測定"}
+    - {id: E, name: "集計・報告・PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "本契約が読む材料がすべて bengio に在り、andrew の元と hash が合い、件数が Fold A の train と val のフレームの集合と合い、bengio に本契約以外の compute が無い", on_fail: stop}
+    - {id: G2, after: B, check: "SPEC の完了判定 b から g の対照が両方向で働く", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: bengio, gpu: 2}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/grasp_hand_pipeline_a/"
+  acceptance:
+    - "a: 開始状態と、本契約が読む材料の在りか・件数・hash が記録され、Fold A の train と val のフレームの集合との集合差が両方向とも空である"
+    - "b: 既存の経路の出力が、変更の前後で一致する"
+    - "c: 零で初期化した interface を足した学習前の出力が、時間ヘッド単独の同じ初期状態の出力と一致する"
+    - "d: 入れ替えが、値の集まりを変えずにフレームまたは bounding box との対応だけを壊している"
+    - "e: 混ぜる重みが零のとき、検出の値が検出塔の元の値と一致する"
+    - "f: 持つ手で分けた信号が SPEC の定義どおりで、分けた部分を合わせると分ける前の信号に戻る"
+    - "g: 持つ手ごとの事前の偏りの表が、学習の bounding box だけから作られている"
+    - "h: 読んだ動画が Fold A の train と val だけである"
+    - "i: 計画した構成の集合と、完了した run の集合が合う"
+    - "j: 保存した値から SPEC の選び方をやり直すと、同じ構成になる"
+    - "k: 既存の保存先の中身、凍結した塔と特徴、andrew の側のファイルを変えていない。forbidden-check の違反が無い"
+    - "l: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "bengio に本契約以外の compute プロセスがある場合（止めずに利用者に伝える）"
+    - "材料が bengio に無く、andrew から読むだけの形で写せない場合"
+    - "写した材料の hash が andrew の元と合わない場合"
+    - "SPEC 3 章から 5 章の定義を変えないと実装できない場合（変えずに止め、変え方は利用者が決める）"
+    - "実行基盤が書き込み、移動、削除、ホストの間の接続を拒む場合"

@@ -1,0 +1,1779 @@
+{
+  "task_id": "T-2026-12-15-grasp-hand-pipeline-a-bengio",
+  "written_before_runs": true,
+  "L": 50,
+  "scales": [
+    0.3333333333333333,
+    1.0,
+    3.0
+  ],
+  "process_seeds": [
+    42,
+    123,
+    456
+  ],
+  "detection_seeds": [
+    42,
+    123
+  ],
+  "configs": [
+    {
+      "task": "C",
+      "group": "rc1",
+      "config": "R0",
+      "scales": [],
+      "seeds": [],
+      "note": "学習しない（元の値）"
+    },
+    {
+      "task": "C",
+      "group": "rc1",
+      "config": "R-E",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.125,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "task": "C",
+      "group": "rc1",
+      "config": "R-Ha",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.125,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "task": "C",
+      "group": "rc1",
+      "config": "R-Has",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.125,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "task": "C",
+      "group": "rc1",
+      "config": "R-Hb",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.125,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "task": "C",
+      "group": "rc1",
+      "config": "R-Hbs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.125,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "task": "C",
+      "group": "rc1",
+      "config": "R-Hab",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "a_grid": [
+        0.125,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "task": "C",
+      "group": "rc1-cf",
+      "config": "3.4 の交差適合（選んだ腕）",
+      "halves": [
+        "H1",
+        "H2"
+      ],
+      "note": "選んだ腕の採った水準・seed 42 で、train の半分ずつ学び、学んでいない側の枠に点数を出す"
+    },
+    {
+      "task": "D",
+      "group": "head",
+      "config": "TO",
+      "scope": "full",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ]
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "W2",
+      "config": "T1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "W2",
+      "config": "T1_pred_D0",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "W2",
+      "config": "T1_pred_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "W2",
+      "config": "T1_shuffle_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T2",
+      "scope": "W2",
+      "config": "T2_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T2",
+      "scope": "W2",
+      "config": "T2_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T2",
+      "scope": "W2",
+      "config": "T2_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "W2",
+      "config": "T3_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "W2",
+      "config": "T3_pred_D0",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "W2",
+      "config": "T3_pred_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "W2",
+      "config": "T3_shuffle_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "W2",
+      "config": "T4_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "W2",
+      "config": "T4_pred_orig",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "W2",
+      "config": "T4_pred_resc",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "W2",
+      "config": "T4_shuffle_resc",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "W2",
+      "config": "M1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "W2",
+      "config": "M1_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "W2",
+      "config": "M1_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "W2",
+      "config": "M1_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "W2",
+      "config": "M2_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "W2",
+      "config": "M2_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "W2",
+      "config": "M2_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "W2",
+      "config": "M2_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "W2",
+      "config": "M3_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "W2",
+      "config": "M3_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "W2",
+      "config": "M3_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "W2",
+      "config": "M3_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "W2",
+      "config": "M4_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "W2",
+      "config": "M4_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "W2",
+      "config": "M4_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "W2",
+      "config": "M4_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S1",
+      "scope": "W2",
+      "config": "S1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S1",
+      "scope": "W2",
+      "config": "S1_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S1",
+      "scope": "W2",
+      "config": "S1_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S2",
+      "scope": "W2",
+      "config": "S2_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S2",
+      "scope": "W2",
+      "config": "S2_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S2",
+      "scope": "W2",
+      "config": "S2_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L1_D",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L1_DGH-U",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L1_DGH",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L1_DGH-S",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L2_DGH-U",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L2_DGH",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "W2",
+      "config": "G-L2_DGH-S",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "ALL",
+      "scope": "W2",
+      "config": "ALL_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": "組は 6 章の規則で学習範囲ごとに決める"
+    },
+    {
+      "task": "D",
+      "group": "ALL",
+      "scope": "W2",
+      "config": "ALL_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": "組は 6 章の規則で学習範囲ごとに決める"
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "full",
+      "config": "T1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "full",
+      "config": "T1_pred_D0",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "full",
+      "config": "T1_pred_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T1",
+      "scope": "full",
+      "config": "T1_shuffle_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T2",
+      "scope": "full",
+      "config": "T2_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T2",
+      "scope": "full",
+      "config": "T2_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T2",
+      "scope": "full",
+      "config": "T2_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "full",
+      "config": "T3_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "full",
+      "config": "T3_pred_D0",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "full",
+      "config": "T3_pred_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T3",
+      "scope": "full",
+      "config": "T3_shuffle_D0r",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "full",
+      "config": "T4_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "full",
+      "config": "T4_pred_orig",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "full",
+      "config": "T4_pred_resc",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "T4",
+      "scope": "full",
+      "config": "T4_shuffle_resc",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "full",
+      "config": "M1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "full",
+      "config": "M1_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "full",
+      "config": "M1_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M1",
+      "scope": "full",
+      "config": "M1_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "full",
+      "config": "M2_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "full",
+      "config": "M2_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "full",
+      "config": "M2_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M2",
+      "scope": "full",
+      "config": "M2_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "full",
+      "config": "M3_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "full",
+      "config": "M3_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "full",
+      "config": "M3_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M3",
+      "scope": "full",
+      "config": "M3_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "full",
+      "config": "M4_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "full",
+      "config": "M4_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "full",
+      "config": "M4_shuffle",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "M4",
+      "scope": "full",
+      "config": "M4_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S1",
+      "scope": "full",
+      "config": "S1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S1",
+      "scope": "full",
+      "config": "S1_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S1",
+      "scope": "full",
+      "config": "S1_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S2",
+      "scope": "full",
+      "config": "S2_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S2",
+      "scope": "full",
+      "config": "S2_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "S2",
+      "scope": "full",
+      "config": "S2_hs",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L1_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L1_D",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L1_DGH-U",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L1_DGH",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L1_DGH-S",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L2_DGH-U",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L2_DGH",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "G",
+      "scope": "full",
+      "config": "G-L2_DGH-S",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": null
+    },
+    {
+      "task": "D",
+      "group": "ALL",
+      "scope": "full",
+      "config": "ALL_empty",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": "組は 6 章の規則で学習範囲ごとに決める"
+    },
+    {
+      "task": "D",
+      "group": "ALL",
+      "scope": "full",
+      "config": "ALL_pred",
+      "scales": [
+        0.3333333333333333,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "note": "組は 6 章の規則で学習範囲ごとに決める"
+    }
+  ]
+}

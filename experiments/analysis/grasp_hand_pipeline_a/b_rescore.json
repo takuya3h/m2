@@ -1,0 +1,29 @@
+{
+  "full_run": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/runs/phase1/ghp_rc1_034_R-E_lr3_L100_seed42",
+  "a": 0.125,
+  "cf_runs": [
+    "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/runs/phase1/ghp_rc1_051_R-E_H1_lr3_L100_seed42",
+    "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/runs/phase1/ghp_rc1_052_R-E_H2_lr3_L100_seed42"
+  ],
+  "parts": {
+    "train": {
+      "frames": 9657,
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescore/q_train.npz",
+      "sha256": "9ea4721555d757e98e0fc3e233d91530a3cc458e8f3f9e248b53e7d33e233e30",
+      "q_sources": {
+        "H2": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/runs/phase1/ghp_rc1_051_R-E_H1_lr3_L100_seed42",
+        "H1": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/runs/phase1/ghp_rc1_052_R-E_H2_lr3_L100_seed42"
+      },
+      "mean_abs_score_change": 0.003884474156968559
+    },
+    "val": {
+      "frames": 1515,
+      "out": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rescore/q_val.npz",
+      "sha256": "88ffb1cc14efecef12e9c5f081924887a0681ccec44722c613d5ec7e4b2f660e",
+      "q_sources": {
+        "val": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/runs/phase1/ghp_rc1_034_R-E_lr3_L100_seed42/predictions/val_q_best.npy"
+      },
+      "mean_abs_score_change": 0.0037544582820759707
+    }
+  }
+}
