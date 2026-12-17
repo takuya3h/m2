@@ -6,8 +6,76 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 174 件）。
-ここに出ない 169 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 175 件）。
+ここに出ない 170 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-09-dia-t2p-offline-test-bengio
+
+状態 `pass` / ホスト `bengio` / 起票 `338` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — a_materials.py で材料の在りか・バイト数・hash を一覧にし、Fold A の train 9,657・val 1,515・test 4,265 フレームが SPEC と一致（all_ok true）。実在の動画で 1 件以上、動画 99 で 0 件。半分の backbone の特徴 H1・H2 は bengio に無く、andrew から別名 andrew の SSH で写し sha256 が写す前と一致（各 91,923,736 バイト）。検出塔の sha256 30d199b1… が C.DET_SHA256 と一致（audit.md:36-48）。
+- `G2` pass — b 出力 8・損失の disinfection 0/11（九工程を残すと 9・11/11 で落ちる）。c 作り物 3 件が手計算と一致、実予測 6 run で差 0.0（一フレーム変えると 6/6 で変わる）。d val の 09 を混ぜると subset_of_train false。e 作り物 7 件が期待どおり。h 恒等の並べ替えで 0.0。i 確定の塔を交差適合として渡すと工程側・検出側とも落ちる。j・k 選定や w を逆にした作り物で落ちる。f は界面を乱数にすると予測の腕が 4 型とも変わる（audit.md:59-76、148-150）。
+- `G3` pass — 工程の群の一覧（phase_groups.json）の commit 6e81951e は 2026-12-09 04:23 JST で、最初の学習（hold3.py を止めた 04:32 JST の後の試し、audit.md:86-111）より前。数えた動画は train の 10 本と一致し 9,657 枚（audit.md:52-57）。push の時刻は audit.md に記録が無い（いまは origin の分岐に含まれる）。
+
+### 起票者の誤り
+
+- `asserted_without_measuring` — SPEC 0.3 の 3 は、12-08 の契約の PR 331 の分岐（先端 dfb491ec）が phase0 に統合されていないと書いた。実測では dfb491ec は origin/phase0 に含まれていた（audit.md:47）。指示どおり Task A の 5 で要る変更をその分岐から取り込もうとすると、既に在る変更を取り込む作業になる（取り込みは不要だった）。
+- `self_contradiction` — SPEC 5 節の予測 5 は「学習前が選ばれる構成が半分を超える」と構成の数で書き、根拠に run の数（12-08 の 51 本中 48 本）を挙げた。指示どおり構成で読むと三つの seed とも学習前は 20/48 で外れ、run で読むと 92/144 で当たりになり、読み方で当たり外れが逆になる（REPORT 5・9 節、arm_selection.json）。報告の道具は run で読んだ。
+- `asymmetric_comparison` — 修正 12 は、付け直す対象の枠に正解のクラスを与えた上限を、取り違えを直す上限の記録 +0.034 と並べよとした。+0.034 は塔 2 Fold A の Δ(b)−(a) で、予測の全件のクラスを書き換えて重複を除く直し方であり、付け直しの対象と直し方が違う（audit.md:620-621）。指示どおり並べると違う量を同じ上限として比べることになるので、上限を二通り出し違う理由を書いた。
+- `asserted_without_measuring` — 修正 13 は枠ごとの付け直しの主の値に時間ヘッドの中間の表現を使うとし、順伝播で作り直さないと書き、andrew から持ってきてよい材料の一覧に S1 を入れなかった。S1 の test はどこにも保存されていなかった（12-10 の道具は train・val だけ作った、audit.md:640-641）。字面どおりでは主の値のうち枠ごとの二つが出せない。利用者に諮り CPU で作った（audit.md:648）。
+- `self_contradiction` — 修正 6 の問いは「外れた水準の 8 epoch の束を 4 epoch で止めるか」で水準単位だったが、利用者の条件の文は 1 倍の三本（空・予測・正解）だけを数えた（audit.md:473）。字面どおりに実行すると、同じ規則に当たる入れ替えの腕（1 倍・1/10 倍）だけが止まらずに 8 epoch まで回り、同じ水準の中で扱いが割れる。実行者は入れ替えも含めた。結果として三水準とも当たりで止めた run は無い（audit.md:539）。
+
+### 逸脱
+
+- `judgement` — GPU が hold3.py 6 本で埋まり preflight の P11 gpu_free が FAIL だったため、利用者に示し、回答（GPU の直前に止め、終われば 36% 程度を 2 本ずつ立て直す）に従って GPU を使わない Task A〜C を preflight の通過の前に進めた。hold3.py 6 本は 2026-12-09 04:32 JST 頃に /proc の exe・cwd・引数を確かめて TERM で止めた（利用者の指示、audit.md:21-32、86-98）。GPU の実験が全て終わった 2026-12-12 10:37 JST に、各 GPU に累積の目標 0.36・0.72 の 2 本（約 36% ずつ）を立て直した（audit.md:779-781）。
+- `environment` — IP 直指定の SSH（ssh -p 50072 … ubuntu@192.168.196.190）は Permission denied、別名 andrew（BatchMode・StrictHostKeyChecking=yes・UpdateHostKeys=no）は通った。known_hosts の md5 は前後で同じ（audit.md:36-38）。
+- `environment` — 値の出る前に止まった失敗: 工程塔の試し 2 epoch で cosine の T_max = 0 の ZeroDivisionError、W&B の資格情報の読み忘れ、.venv-relation-detr を有効化せず MS-Deform-Attn が読めない（audit.md:110-112、130-131）。それぞれ設定を直して呼び直した。
+- `judgement` — 追跡下の scripts/stage2pilot/extract_det_signals.py に --allow-test・--task-id を足した（渡さなければ従来どおり test を拒む）。test では正解の枠を読まず D-GT 系を作らない形に直した（audit.md:62、127-128）。
+- `judgement` — T→P の test の一回目（塔単独と空の腕 39 件）は score_test.py が決定論の設定を呼ばず、seed 123 の 13 件で val の測り直し 0.8322 が選定の記録 0.8317 と一致しなかった。記録ではなく道具を直して採点し直し、一回目の 39 件は消さずに repo の外 $O/firstpass_nondet/ へ移した。一回目の test の値（塔単独 0.43〜0.47）は見えているが、選定は push 済みで test は選定にも w にも使っていない（audit.md:211-224）。
+- `judgement` — 始める前の pytest を測り忘れた。起点 8eb7a132 と 1398cee7 を repo の外に worktree で取り出し、GPU を見せずに同じ条件で回した。どちらも 12 failed・1036 passed・21 skipped、失敗の名前の集合は同じ（audit.md:226-236）。終わりは ddef5967 で同じ条件で測り、同じ 12 件の失敗（audit.md:745-748）。
+- `judgement` — 道具の直し: 計画の todo が W1 の勾配の届かない空の腕 3 構成で seed 42 の 1 倍を二重に数えた（237 → 234 本、計画の最少 324 は元から重複なし、audit.md:153-155）。select_runs.collect が走行中の空の metrics.json で KeyError（audit.md:186-187）。c の「全て外れ」の Edit の手計算を 0 から 50 に直した（audit.md:67）。修正 2 の対照の期待値の誤りを一件直した（audit.md:281）。
+- `judgement` — 修正 1 の延ばし方: train_t1b.py は最適化の状態とデータの順序を保存しないので、最初から 8 epoch で回した。seed 456 は 4 epoch を回さず 8 epoch から始めた。名前は元の run と同じで置き場を $O/p1_e8 に分けた（audit.md:256-264）。最初の 4 epoch は元の 4 epoch の run と 4 桁の丸めでも一致しない（差の最大 0.00027〜0.00131、audit.md:296-298）。
+- `judgement` — 修正 2 の実装の判断: 同点は倍率の対数の絶対値が小さい方、順序は 30 倍を先に、端の腕の seed 123・456 の先回り、波が三本に満たないときの 1 倍の回し直しでの埋め（audit.md:275、286、311-321）。見張りの誤検知（起動直後にプロセスが見えない）を二度直した（audit.md:308-310、460）。
+- `judgement` — 修正 3 の判断: S1 は時間ヘッドの最後の段の出力層の入力（64 次元）、規則の seed は三つの平均、test の行を読まない手段（frame_ids で位置を取る、addaudithook で記録）、利用者の指示で S2 の C の選定だけ GPU0 で行った（audit.md:335-354、363-372）。解き方の照合の基準 1e-2 を S1 seed 42（4.7e-2）・S2（3.2e-2）で満たさず、C を一段ずらす確かめを足した。規則の結果は変わらない（audit.md:376-383）。
+- `judgement` — 修正 4 の A で待ち行列（p1_lr.py queue）を止め、配下の学習 6 本が一緒に終わった（ps で対象を確かめた、audit.md:407-411）。W2 の学習範囲（pd_model.w2_parameter_names）、検出塔の側の学習率の基準 1e-4、界面 5e-4、正解の信号の作り方は実装を読んで決めた（audit.md:414-425）。
+- `judgement` — 修正 6 の対象: 利用者の条件の文は 1 倍の三本を数えたが、問いが水準単位だったので同じ規則に当たる入れ替えの腕（1 倍・1/10 倍）も含めた（audit.md:473）。三水準とも当たりになり、止めた run は無い（audit.md:539）。
+- `judgement` — 修正 6 の (3) の凍結の確かめの代わり（検出塔の重みに epoch3 の学ぶ重みを重ねて val を作り直す）は、終わった run の学習前の重みでも予測の一致の割合 0.708 で、原因は UNKNOWN。確かめに使わず参考に残し、rev 3 と契約の文を測った事実に直した。最初の対照（注意の重みに 0.01）は ΔmAP 2e-10 で無効だった（audit.md:481-490）。
+- `judgement` — 修正 7 の指示は空・予測・正解の回し直しだけを述べたので、入れ替えの 1/10 倍を止めないことと候補を 8 epoch までにすることは実行者の判断で足した。修正 8 で取り消し、回した run は無い（audit.md:494-496、505-506）。
+- `judgement` — 修正 9 で残りの run を一本ずつ一枚 5 本まで詰める pack に替え、見込みの載せ方を早く終わる方へ直した。pack は pid だけで止めて起こし直した（audit.md:516-527）。
+- `environment` — W2 の学習は bengio で決定的でない。同じ設定・同じ seed の 4 epoch と 8 epoch の run の 1 epoch 目の val が最大 0.0012 違う（例 1/3 倍 正解 0.7316 → 0.7328）。原因は未確認。8 epoch の run の候補は自身の val で選ぶので選び方の手続きは変わらない（audit.md:532-536）。
+- `judgement` — 見込みと速さの誤報を重ねた: 16:04 の 2 時間のずれ（audit.md:453）、22:28 の一枚の合計の速さ 4.0・4.4 it/s は過大（audit.md:521、528-530）、全体の見込みで seed 456 を 4 epoch とみて約 5 時間早すぎ（audit.md:555-558）、二本のときを 1.1 it/s とみて遅すぎ（SAT_N、audit.md:627-629）、一本だけのときの速さ（min(合計/本数, 2.9)、audit.md:661-665）。RATE_SOLO・RATE_PAIR の名と seed 456 の二重計上は audit.md に見つからない（二重計上は commit eaf9c277 の件名にだけ在る）。2026-12-12 09:42 には、学習の記録の最後の一行（[t1b] DONE best@ep7）から入れ替えの腕 seed 456 は学習前が選ばれる見込みと書いたが、候補の値では ep0 0.7285 が学習前 0.7273 を上回り ep0 が選ばれた（audit.md:759-761）。
+- `judgement` — plan.json の epochs 欄の「ほかは 8」は修正 5 の列挙（未起動の run）より広く書いた計画の書き方の誤り。外側の水準の run を 4 epoch で計画に足していたので、利用者に問い修正 10 になった（audit.md:549-551、561-564）。
+- `judgement` — 外側の 1/30 倍の run を、見込みの GPU の合計の速さの式（実測の和、起動直後の run に RATE_REF を足す）の誤りで GPU1 の 5 本目に載せた。式を直し、組み立ての錠が無いことを確かめてその run の組だけに SIGTERM を送り、出力先を $O/p1_w2/aborted/ へ移して GPU0 に載せ直した（audit.md:565-573）。
+- `judgement` — 修正 11 の判断: 主の直し方を logit の領域の和と読んだ、1d の窓は自身を含まない、表は八工程 × 15 クラスで disinfection を除く、枠は D0-INST ではなく D0-INST-UQ、1c は PCA で 64 次元に縮めた（audit.md:589-596、604-606）。
+- `judgement` — 修正 11 の確かめ 2・3 の初回は、交差適合の D0 の並び（H1 の動画、H2 の動画の順）を train の並びと同じとみて assert で止まった。値の出る前に止まり、名前で並べ直して回し直した（audit.md:597-599）。
+- `judgement` — 枠ごとの比べの C の格子の下端を 12-10 の格子（1e-4 から）より狭く (1e-2, 1e-1, 1) にしたのは誤りで、十本とも端の 1e-2 を選んだ。1e-3・1e-4 を足して回し直し、最初の格子の値は probe2/box_first_grid.json に残した（audit.md:601-603）。
+- `judgement` — 修正 12 の上限を二通り（背景の枠も下げる A、正解の枠に重なる枠だけ直す B）で出し、記録の +0.034 とは対象と直し方が違うと書いた。修正 11 の最高は利用者の挙げた +0.0050（予測の工程）と正解の工程の +0.0080 の両方を並べた（audit.md:620-624）。
+- `environment` — 待ちの道具の until の pgrep -f が自分自身の命令の行に一致して終わらなかった（修正 11 の確かめ 2・3 と修正 12 の二度）。値には影響しない。[p] の形で探すように直した（audit.md:625-626）。
+- `judgement` — 修正 13: 時間ヘッドの中間（S1）の test は保存されておらず andrew から持ってくる一覧にも無かったので利用者に諮り、回答「CPU で作ってよい」「seed 42 だけ」に従って CPU の順伝播で作った（val の作り直しとの差 0.0、test の softmax と P8_test の差 6.2e-05）。枠ごとの当てはめは保存していなかったので同じ材料・同じ C で当て直し、val の値が box.json・p12.json と一致することを確かめた（audit.md:640-650、643、probe2/REPORT.md 6.1 節）。
+- `judgement` — 私の誤り（2026-12-11 18:45 JST）: 待ち行列を直したコードで起こし直すため、待ち行列の命令を実行基盤の TaskStop で止め、そこから起きた W2 の外側の 4 本（入れ替え 7 epoch 済み、空 5 epoch 済み、予測と正解は起動直後）も止めた。train_t1b.py に再開の仕組みが無いので 4 本とも最初から回し直し、出力先は aborted へ移した。以後、待ち行列は setsid・nohup で実行基盤の外に出した（audit.md:666-679）。
+- `judgement` — 回し直した run で、候補の写し（cache、名前は置き場と run の名前だけ）が前の run のものを読み、22:50 に空と入れ替えの 1/30 倍の最初の 4 epoch の誤った値を書いた。23:40 に写しが起動より古ければ作り直す形に直し、値を直した。入れ替えが 1/30 倍に決まる結論は変わらず、最後の選定は t1b_result.json を使うので影響を受けない（audit.md:693-704）。
+- `judgement` — andrew の seed 123 の 1/30 倍の run が要ると、andrew の分岐を読まずに利用者に手配を頼んだ（22:36〜02:19）。読むと andrew は四つの腕を先回りで回し終えていた（33f115a8、selection_w2_ep8.json）。確かめずに推した誤り（audit.md:719-723）。
+- `judgement` — W2 の test は対の契約の採点の道具の新しい版（andrew の分岐 33f115a8）を p1_tools_w2/ に写して使う（古い写し p1_tools/ は変えない）。採点の経路の陽性対照を学習中の GPU で回し、seed 456 の学習が数分遅れた（audit.md:724-735）。
+- `judgement` — W2 の seed 123 の test をどちらのホストで採点するか（各ホストが自分の seed を採点する／bengio が andrew の重みを写して採点する）を利用者に問い、答えの無いまま、予告どおり各ホストが自分の seed を採点する形で進めた。andrew は選定の push の直後に自分で採点を始めていた（audit.md:762-763、769-773）。w は空の腕の三つの seed（seed 123 は andrew の eb08c5df）から書き、andrew の w と同じ値（andrew の commit 6cc4dfc5 の文言による）。
+- `judgement` — audit.md の冒頭の二行（開始と回答の時刻）は UTC で書いていた（JST で 2026-12-09 04:00・04:10 ごろ）。元の行は書き換えず、03:3x JST に注記を足した（audit.md:739-741）。
+- `judgement` — P1 の W1 は修正 4 で学習率の探索を打ち切り、1 倍・8 epoch の run で確定した。止めた 1/3 倍・3 倍の 6 本は p1_lr/stopped.json、10 倍は未起動。完了判定 e は P1 の W1 では五水準が揃わない（利用者の決定、audit.md:404-412、427-432）。
+- `judgement` — 契約の修正 1〜13 を受け取った。修正 1（12-09 12:28、audit.md:244-247）、2（12-09 17:09、268-272）、3（12-10 11 時台、330-333）、4（12-10 12:2x、404-406）、5（12-10 14:3x、438-443）、6（12-10 19 時台、463-466）、7（12-10 21 時台、492-494）、8（7 の取り消し、503-506）、10（12-11 10:2x、561）、11（12-11 12 時台、575-578）、12（12-11 13 時台、614-616）、13（12-11 15 時台、631-633）は利用者の決定。修正 9（12-10 21 時台、510-515）は andrew の知らせを利用者が渡したもの。各修正は spec.yaml meta.amendments に足し task-validate を通した。
+
+### 申し送り
+
+- 判定の主の規則（動画単位の差と折りをクラスタとするブロック・ブートストラップ）は本契約では当てていない。差は契約の定めた w（seed の揺れ）との比べだけ。主の規則で読むかは利用者が決める。
+- 原因が未確認のもの: W2 の学習が bengio で決定的でない理由（audit.md:532-536）、修正 6 の凍結の確かめの代わりが学習前の重みでも一致しない理由（audit.md:487）。
+- train_t1b.py の終わりの行（[t1b] DONE best@epN）は本契約の選定の規則（学習前を含む九つの候補の最良）と違う epoch を出すことがある（W2 の入れ替え seed 456 は best@ep7 と出たが候補の最良は ep0）。読み手が取り違えないよう、行の意味を道具の側で確かめる（audit.md:759-761）。
+
+### 断定できなかったこと
+
+- G3 の工程の群の一覧を push した時刻は audit.md に無い（commit 6e81951e は 2026-12-09 04:23 JST）
+- 修正 6 の凍結の確かめの代わりの不一致（学習前でも一致の割合 0.708）の原因は UNKNOWN（audit.md:487）
+- W2 の学習の非決定性の原因は未確認（MS-Deform-Attn の逆伝播の atomicAdd という仮説は測っていない、audit.md:535-536）
+- 修正 3 の確かめのうち二つが不成立（入れ替えの対照が S1 を上回る、解き方の照合が S1・S2 で基準 1e-2 を満たさない、audit.md:374-378）。修正 11 の 1b の読みは保留（1e が 1b を上回った、audit.md:597-598）
+- val に一度も入らない動画は Fold A の test に無いので、その副次の集計は作れない（SPEC 6 節）
 
 ## T-2026-12-08-task-start-defaults-gpu-hold
 
@@ -156,43 +224,4 @@
 ### 断定できなかったこと
 
 - 群 2 の D3-L2 の 21 本（9 組の予測 2 を含む）は未測定
-
-## T-2026-12-07-vlm-frame-choice-answers-bengio
-
-状態 `pass` / ホスト `bengio` / 起票 `325` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — bengio の画像 12,484/12,484 が実在。重みは ilya から写して 32 ファイルの sha256 が目録と一致、bengio の vLLM 0.34.0 で GPU 2 枚が動き、compute 0 件。andrew へ ssh と rsync で届く。受け取りの場所は起動時に未定で SPEC 5 節のとおり保留
-- `G2` pass — 追加の動画 17〜21 の 30 枚で形の指示の版 0 が 29/30 で決まった形。版 1 は 22/30、版 2 は 0/30（コードフェンス）。版 0 のプロンプト sha256 976c9b20…f599 を固定
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — SPEC 0.3 の 2 は前回の生成の道具（vlm_caption_signal_pilot）が phase0 に統合されていないと書いたが、実測では origin/phase0 に在った（PR #323、2ee5f7bd）。指示どおりなら未統合の分岐から取り込む手順を考えることになるが、土台として読むだけにして害は無かった
-- `self_contradiction` — SPEC 2 節は「現行の工程塔が使うフレームの集合」と言いながら件数 9,657 / 1,515 は術具注釈もある甲の集合の値で、工程注釈の全フレーム（乙 10,580 / 1,904）と食い違った。読みが割れて利用者に尋ね、乙で生成した結果、甲で書かれた andrew の契約の G3 の集合差で余分 543 件（4 本の時点）が出た
-- `check_does_not_check` — 形の確かめを追加の動画 17〜21 の 30 枚だけで行う指定で、その 30 枚では解析の失敗 1/30 だったが、本番の Fold A では 2,747/12,484（22.0%、空白つきの鍵 1,895 件など）になった。確かめが対象のフレームの分布での出力の形を検証していなかった
-
-### 逸脱
-
-- `judgement` — task-start の前の他の契約の未追跡 49 件（experiments/ の下）は、利用者の「片付けやってほしい」を受け、task-start の間だけ 2 ディレクトリを .git/info/exclude で除外して直後に戻した（49/49 の sha256 一致）
-- `judgement` — 形の指示の直しを 2 回使い、どちらも失敗が増えた（8/30、30/30）ため、実測で最良の版 0（1/30）を固定した。読み取りの規則は緩めていない
-- `judgement` — 対象のフレームの集合は利用者の選択で乙（工程注釈のある全フレームの Fold A、train 10,580・val 1,904）。起票者の値の甲（9,657・1,515）を包含する
-- `judgement` — 受け取りの場所への利用者の回答は「~/slocal2」。その下で andrew の契約の道具が読む /home/ubuntu/slocal2/stage2pilot_store/reclass1_offline_ptower_folda/vlm_answers を送り先とした
-- `judgement` — 利用者の指示で生成の後半を ilya（13・14・15）と andrew（12）の GPU でも並行して回した。画像は送らず各台の自前の写しを sha256 で照合して使い、ほかの台の出力の原文は終わった動画だけ bengio へ取り込んで bengio から送った（spec.yaml の amendments 4・5 件目）
-- `environment` — ilya と andrew では NCCL の初期化か vLLM の独自の all-reduce で生成が止まった（GPU 間は PHB）。この二台だけ NCCL_P2P_DISABLE=1 と disable_custom_all_reduce で回し、bengio は既定のまま。動画によって台・GPU の型・集計の経路が違う
-- `judgement` — andrew の 12 を無駄にしないため bengio の generate を 11 の送り出しの後で止め（rc 143）、その間に repeat を回し、12・13 の取り込みの後に generate を起動し直して答えのファイルと完了の印を送った
-- `judgement` — 実行者の誤り: andrew への重みの送り出しで ls -S の一覧から .gitattributes が漏れ、照合を 3 回行った。andrew の 1 回目の起動の止まり（NCCL の初期化）に 44 分気づかなかった
-- `environment` — make forbidden-check は追跡外のファイルも数え、他の契約の未追跡 67 件で fail になる。本契約の成果を commit したうえで、追跡外のファイルの無い一時の作業ツリーで回した
-
-### 申し送り
-
-- 解析の失敗 2,747 件のうち 1,895 件は鍵の前後の空白だけが崩れ、空白を除けば 12 の記号が揃い値も範囲の中。読み取りの規則を変えて出力の原文（bengio の $S/raw/、ilya・andrew の同名の置き場）から読み直すかは利用者か起票者が決める。変えるなら版を分けた別のファイルにする
-- ilya と andrew に作った置き場（/home/ubuntu/slocal2/vlm_frame_choice_answers_runtime/ と /home/ubuntu/slocal2/stage2pilot_store/vlm_frame_choice_answers/。andrew には重み 52 G と環境 9 G、各台の出力の原文と答え）が残っている。消すかは利用者が決める
-- andrew の .sync-pause は別の契約 T-2026-11-26-vlm-caption-signal-pilot の所有の記録を持ち、andrew の分岐は feat/reclass1-offline-ptower-folda。andrew の自動同期が止まったままの可能性がある
-
-### 断定できなかったこと
-
-- 解析の失敗が形の確かめ（1/30）より大幅に多かった原因は確かめていない
-- 台（GPU の型、集計の経路）が答えに与える影響は測っていない。同じフレームを二台で生成した組は無い
-- andrew の契約の G3 は本契約では回していない
 
