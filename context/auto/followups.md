@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（828 件）
+## 申し送り（830 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1361,7 +1361,12 @@
 - 二倍の後も最良が最後の epoch の run の扱い（三度目の延長を置くか）は未決。次の契約の起票で決めるとよい。
 - 既存の置き場に追記を続ける gpu_watch.sh（PID 1505649、experiments/analysis/grasp_pilot_d_rerun/taskD/gpu_watch.sh）を止めるかは利用者が決める。次の契約の完了判定 k の hash にも同じ 1 件の違いが出る。
 
-## 断定できなかった事項（541 件）
+### T-2026-12-15-grasp-hand-towers-rebuild-tool15
+
+- 次の契約は H4x と G3x の信号（mask を含む）を使う。信号は $O/signals/（H4x_all_val・H4x_H2_onH1_train・H4x_H1_onH2_train・G3x_all_val・G3x_H2_onH1_train・G3x_H1_onH2_train、G3b_all_val）、目録は experiments/analysis/grasp_hand_towers_tool15/records/signals_H4x.json・signals_G3.json
+- 握り方の情報は H4x の自分の手の mask から取り出す（SPEC §12）。H4x の手の channel（540×960 uint8）は $O/signals/*_hand.u8 と _hand_index.json に在る
+
+## 断定できなかった事項（544 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2399,18 +2404,24 @@
 - a < 0.125 の再判定 1 の値、二倍の後も最後が最良の 3 本を三度目に延ばした値は測っていない。
 - 完了判定 k の検査に違反を含む写しを通した結果は測っていない。
 
-## 起票者の誤りの型（507 件）
+### T-2026-12-15-grasp-hand-towers-rebuild-tool15
+
+- SPEC §4.7 の残る依存: H1 の動画に出す G3x の信号は、H1 で学んだ H4x の出力を学習の入力にした G3x_H2 から作るので、H1 の動画の手の注釈に H4x を通して間接に依存する。二分割では除けず、除かずに進めた
+- seed は 42 の一つで、seed 間の揺れの幅は測っていない。G3x − G3b（+0.0554）、H4x − 今の H4（+0.0733）は変更を全部足した差で、どの変更の効果かは分けていない
+- G3x の H1 と H2 の val の差（0.5573 対 0.6036）は H4x の H1・H2（0.6870 対 0.6070）と向きが逆。理由は測っていない
+
+## 起票者の誤りの型（509 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
-| `check_does_not_check` | 124 |
+| `check_does_not_check` | 125 |
 | `asserted_without_measuring` | 228 |
-| `self_contradiction` | 128 |
+| `self_contradiction` | 129 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 6 |
 | `rule_read_narrowly` | 2 |
 
-合計 507 件（対を持つ契約 177 件から）
+合計 509 件（対を持つ契約 178 件から）
 
