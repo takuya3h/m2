@@ -1,0 +1,142 @@
+{
+  "task_id": "T-2026-12-15-grasp-hand-pipeline-a-bengio",
+  "k": 10,
+  "iou_teacher": 0.5,
+  "parts": {
+    "train": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rc1/data_train.npz",
+      "sha256": "7749a3011ac244d8314f0b2620df9ecc27cde5d04cf0acb1867114203eef0249",
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+      "frames": 9657,
+      "videos": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "boxes": 96570,
+      "boxes_with_teacher": 38546,
+      "teacher_class_counts": [
+        658,
+        1766,
+        1011,
+        5885,
+        1112,
+        4892,
+        4929,
+        749,
+        2182,
+        964,
+        2468,
+        343,
+        3928,
+        511,
+        7148
+      ],
+      "holder_state_counts": {
+        "left": 45742,
+        "right": 47353,
+        "both": 1745,
+        "none": 1730
+      },
+      "holder_s_frac_rows_changed": 0.999585792689241,
+      "perm_fixed_points": 2,
+      "G3_H4_source": {
+        "H1": 5582,
+        "H2": 4075
+      },
+      "det_check": {
+        "dets": 2897100,
+        "dets_per_image": [
+          300
+        ],
+        "tokens_without_dets": 0,
+        "max_abs_box_diff_token_vs_det": 9.139378864819747e-08,
+        "max_abs_score_diff_token_vs_det": 0.0,
+        "dets_in_top10_slots": 830120
+      },
+      "rc12": {
+        "frame_ids": true,
+        "tok": true,
+        "teacher": true,
+        "gt_cls": true,
+        "max_iou": true,
+        "holder": true,
+        "perm": true,
+        "holder_s": true
+      }
+    },
+    "val": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_pipeline_a/signals/rc1/data_val.npz",
+      "sha256": "ef20ff2b74042b5984cdaf60f37ea15b7fe2948b1e608f4a58c2ceb6207c829a",
+      "source": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+      "frames": 1515,
+      "videos": [
+        "09",
+        "10"
+      ],
+      "boxes": 15150,
+      "boxes_with_teacher": 6765,
+      "teacher_class_counts": [
+        158,
+        169,
+        145,
+        547,
+        151,
+        1275,
+        917,
+        124,
+        0,
+        213,
+        689,
+        363,
+        628,
+        223,
+        1163
+      ],
+      "holder_state_counts": {
+        "left": 5968,
+        "right": 8004,
+        "both": 317,
+        "none": 861
+      },
+      "holder_s_frac_rows_changed": 0.9967656765676568,
+      "perm_fixed_points": 0,
+      "G3_H4_source": {
+        "all": 1515
+      },
+      "det_check": {
+        "dets": 454500,
+        "dets_per_image": [
+          300
+        ],
+        "tokens_without_dets": 0,
+        "max_abs_box_diff_token_vs_det": 8.521256622540108e-08,
+        "max_abs_score_diff_token_vs_det": 0.0,
+        "dets_in_top10_slots": 123985
+      },
+      "rc12": {
+        "frame_ids": true,
+        "tok": true,
+        "teacher": true,
+        "gt_cls": true,
+        "max_iou": true,
+        "holder": true,
+        "perm": true,
+        "holder_s": true,
+        "det_img": true,
+        "det_score": true,
+        "det_cat": true,
+        "det_bbox": true,
+        "det_slot": true,
+        "tok_bbox": true
+      }
+    }
+  }
+}
