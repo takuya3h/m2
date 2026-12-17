@@ -1,0 +1,121 @@
+{
+ "labels": [
+  "before1",
+  "before2",
+  "after_default",
+  "after_option"
+ ],
+ "train_t1b_sha256_after": "c2470081f5346f70fdc50fef2ff1d41250520adff05e2c7e6ee98ddaabbf7981",
+ "summary": {
+  "before1": {
+   "init_mAP": 0.8916611661166115,
+   "per_epoch_mAP": [
+    0.8916611661166115,
+    0.8916611661166115
+   ],
+   "preds": {
+    "val_inj_best.json.gz": "419ce8f44d73b8bfcfd4f027e28e84b262c9608c30d583ed2de414015fc256ae",
+    "val_inj_ep-1.json.gz": "f9b739a9a74f89c2ca15be81e36c5eaf528756c838e9b90aa2bead2344cedba4"
+   },
+   "exit_code": "0",
+   "each_epoch_files": [],
+   "all_pred_files": [
+    "val_inj_best.json.gz",
+    "val_inj_ep-1.json.gz"
+   ]
+  },
+  "before2": {
+   "init_mAP": 0.8916611661166115,
+   "per_epoch_mAP": [
+    0.8916611661166115,
+    0.8916611661166115
+   ],
+   "preds": {
+    "val_inj_best.json.gz": "419ce8f44d73b8bfcfd4f027e28e84b262c9608c30d583ed2de414015fc256ae",
+    "val_inj_ep-1.json.gz": "f9b739a9a74f89c2ca15be81e36c5eaf528756c838e9b90aa2bead2344cedba4"
+   },
+   "exit_code": "0",
+   "each_epoch_files": [],
+   "all_pred_files": [
+    "val_inj_best.json.gz",
+    "val_inj_ep-1.json.gz"
+   ]
+  },
+  "after_default": {
+   "init_mAP": 0.8916611661166115,
+   "per_epoch_mAP": [
+    0.8916611661166115,
+    0.8916611661166115
+   ],
+   "preds": {
+    "val_inj_best.json.gz": "419ce8f44d73b8bfcfd4f027e28e84b262c9608c30d583ed2de414015fc256ae",
+    "val_inj_ep-1.json.gz": "f9b739a9a74f89c2ca15be81e36c5eaf528756c838e9b90aa2bead2344cedba4"
+   },
+   "exit_code": "0",
+   "each_epoch_files": [],
+   "all_pred_files": [
+    "val_inj_best.json.gz",
+    "val_inj_ep-1.json.gz"
+   ]
+  },
+  "after_option": {
+   "init_mAP": 0.8916611661166115,
+   "per_epoch_mAP": [
+    0.8916611661166115,
+    0.8916611661166115
+   ],
+   "preds": {
+    "val_inj_best.json.gz": "419ce8f44d73b8bfcfd4f027e28e84b262c9608c30d583ed2de414015fc256ae",
+    "val_inj_ep-1.json.gz": "f9b739a9a74f89c2ca15be81e36c5eaf528756c838e9b90aa2bead2344cedba4"
+   },
+   "exit_code": "0",
+   "each_epoch_files": [
+    "epoch-1.pth",
+    "epoch0.pth"
+   ],
+   "all_pred_files": [
+    "val_inj_best.json.gz",
+    "val_inj_ep-1.json.gz",
+    "val_inj_ep0.json.gz"
+   ]
+  }
+ },
+ "before1_eq_before2": true,
+ "after_default_eq_before1": true,
+ "after_option_eq_before1": true,
+ "after_default_has_no_epoch_files": true,
+ "after_option_epoch_files": [
+  "epoch-1.pth",
+  "epoch0.pth"
+ ],
+ "control_shifted_init_mAP_eq": false,
+ "control_shifted_weight_eq": false,
+ "plain_val_vs_record": {
+  "AP": {
+   "measured": 0.7273450248398429,
+   "record": 0.727345,
+   "diff": 2.4839842849289084e-08,
+   "match": true
+  },
+  "target_AP": {
+   "measured": 0.7950748008550897,
+   "record": 0.7950748,
+   "diff": 8.550897767634069e-10,
+   "match": true
+  },
+  "control_AP": {
+   "measured": 0.6726631817581498,
+   "record": 0.6726632,
+   "diff": -1.8241850252564973e-08,
+   "match": true
+  }
+ },
+ "plain_val_det_ckpt_sha256_ok": true,
+ "plain_val_eval_detection_mAP": 0.7273450248398429,
+ "control_plain_shifted_match": {
+  "AP": false,
+  "target_AP": false,
+  "control_AP": false
+ },
+ "pass": true
+}

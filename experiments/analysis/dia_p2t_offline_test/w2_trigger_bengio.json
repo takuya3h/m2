@@ -1,0 +1,96 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "written_at": "2026-12-10T19:22:18+09:00",
+ "rule": "契約の修正 4 の C: 修正 1 の引き金（選んだ候補が学習前でなく、最後の epoch の val が選んだ候補と小数第四位の丸めで同じ）に当たれば、その水準の全部の腕（全部の seed）を 8 epoch にする",
+ "source": "bengio の <store>/dia_t2p_offline_test/p1_w2/l0.1・l0.333/runs/dia_P1W2_*_seed42/train.log の '[t1b][ep<e>] val mAP=' と 'init mAP='（読むだけ。ssh -o StrictHostKeyChecking=yes -o UpdateHostKeys=no、known_hosts の md5 は前後で ce3bd548745c）。表示は小数第四位で、選定の丸めと同じ桁",
+ "runs": {
+  "bengio:dia_P1W2_empty_seed42@d10": {
+   "level": "d10",
+   "arm": "empty",
+   "seed": 42,
+   "val_4dp_init_ep0_3": [
+    0.7273,
+    0.7267,
+    0.7283,
+    0.7242,
+    0.7257
+   ],
+   "chosen_epoch": 1,
+   "trigger": false
+  },
+  "bengio:dia_P1W2_pred_noCF_seed42@d10": {
+   "level": "d10",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "val_4dp_init_ep0_3": [
+    0.7273,
+    0.7303,
+    0.7311,
+    0.7278,
+    0.731
+   ],
+   "chosen_epoch": 1,
+   "trigger": false
+  },
+  "bengio:dia_P1W2_gt_seed42@d10": {
+   "level": "d10",
+   "arm": "gt",
+   "seed": 42,
+   "val_4dp_init_ep0_3": [
+    0.7273,
+    0.7339,
+    0.7344,
+    0.7315,
+    0.7343
+   ],
+   "chosen_epoch": 1,
+   "trigger": false
+  },
+  "bengio:dia_P1W2_empty_seed42@d3": {
+   "level": "d3",
+   "arm": "empty",
+   "seed": 42,
+   "val_4dp_init_ep0_3": [
+    0.7273,
+    0.7264,
+    0.726,
+    0.722,
+    0.7247
+   ],
+   "chosen_epoch": -1,
+   "trigger": false
+  },
+  "bengio:dia_P1W2_pred_noCF_seed42@d3": {
+   "level": "d3",
+   "arm": "pred_noCF",
+   "seed": 42,
+   "val_4dp_init_ep0_3": [
+    0.7273,
+    0.7303,
+    0.7293,
+    0.7273,
+    0.7302
+   ],
+   "chosen_epoch": 0,
+   "trigger": false
+  },
+  "bengio:dia_P1W2_gt_seed42@d3": {
+   "level": "d3",
+   "arm": "gt",
+   "seed": 42,
+   "val_4dp_init_ep0_3": [
+    0.7273,
+    0.7316,
+    0.7319,
+    0.73,
+    0.7348
+   ],
+   "chosen_epoch": 3,
+   "trigger": true
+  }
+ },
+ "triggered_levels": [
+  "d3"
+ ],
+ "note": "andrew の seed 123 の d3・d10（波 7）は 20:40 JST 頃に終わる。d10 は andrew の結果を待って決める"
+}

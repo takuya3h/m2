@@ -1,0 +1,395 @@
+{
+ "cfg": "/home/ubuntu/slocal2/m2/experiments/analysis/dia_p2t_offline_test/tools/configs/pd_film_d8.py",
+ "n_trainable_tensors": 34,
+ "n_trainable_params": 1949139,
+ "trainable": [
+  "phase_iface.mlp.0.bias",
+  "phase_iface.mlp.0.weight",
+  "phase_iface.mlp.2.bias",
+  "phase_iface.mlp.2.weight",
+  "transformer.decoder.bbox_head.5.layers.0.bias",
+  "transformer.decoder.bbox_head.5.layers.0.weight",
+  "transformer.decoder.bbox_head.5.layers.1.bias",
+  "transformer.decoder.bbox_head.5.layers.1.weight",
+  "transformer.decoder.bbox_head.5.layers.2.bias",
+  "transformer.decoder.bbox_head.5.layers.2.weight",
+  "transformer.decoder.class_head.5.bias",
+  "transformer.decoder.class_head.5.weight",
+  "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+  "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+  "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+  "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+  "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+  "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+  "transformer.decoder.layers.5.linear1.bias",
+  "transformer.decoder.layers.5.linear1.weight",
+  "transformer.decoder.layers.5.linear2.bias",
+  "transformer.decoder.layers.5.linear2.weight",
+  "transformer.decoder.layers.5.norm1.bias",
+  "transformer.decoder.layers.5.norm1.weight",
+  "transformer.decoder.layers.5.norm2.bias",
+  "transformer.decoder.layers.5.norm2.weight",
+  "transformer.decoder.layers.5.norm3.bias",
+  "transformer.decoder.layers.5.norm3.weight",
+  "transformer.decoder.layers.5.self_attn.in_proj_bias",
+  "transformer.decoder.layers.5.self_attn.in_proj_weight",
+  "transformer.decoder.layers.5.self_attn.out_proj.bias",
+  "transformer.decoder.layers.5.self_attn.out_proj.weight"
+ ],
+ "definition": [
+  "phase_iface.mlp.0.bias",
+  "phase_iface.mlp.0.weight",
+  "phase_iface.mlp.2.bias",
+  "phase_iface.mlp.2.weight",
+  "transformer.decoder.bbox_head.5.layers.0.bias",
+  "transformer.decoder.bbox_head.5.layers.0.weight",
+  "transformer.decoder.bbox_head.5.layers.1.bias",
+  "transformer.decoder.bbox_head.5.layers.1.weight",
+  "transformer.decoder.bbox_head.5.layers.2.bias",
+  "transformer.decoder.bbox_head.5.layers.2.weight",
+  "transformer.decoder.class_head.5.bias",
+  "transformer.decoder.class_head.5.weight",
+  "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+  "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+  "transformer.decoder.layers.5.cross_attn.output_proj.bias",
+  "transformer.decoder.layers.5.cross_attn.output_proj.weight",
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias",
+  "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight",
+  "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+  "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+  "transformer.decoder.layers.5.linear1.bias",
+  "transformer.decoder.layers.5.linear1.weight",
+  "transformer.decoder.layers.5.linear2.bias",
+  "transformer.decoder.layers.5.linear2.weight",
+  "transformer.decoder.layers.5.norm1.bias",
+  "transformer.decoder.layers.5.norm1.weight",
+  "transformer.decoder.layers.5.norm2.bias",
+  "transformer.decoder.layers.5.norm2.weight",
+  "transformer.decoder.layers.5.norm3.bias",
+  "transformer.decoder.layers.5.norm3.weight",
+  "transformer.decoder.layers.5.self_attn.in_proj_bias",
+  "transformer.decoder.layers.5.self_attn.in_proj_weight",
+  "transformer.decoder.layers.5.self_attn.out_proj.bias",
+  "transformer.decoder.layers.5.self_attn.out_proj.weight"
+ ],
+ "match": true,
+ "control_with_outside_param": "transformer.decoder.layers.0.cross_attn.sampling_offsets.weight",
+ "control_match": false,
+ "frozen_digest_unchanged_when_inside_shifted": true,
+ "frozen_digest_changes_when_outside_shifted": true,
+ "lr_groups": {
+  "d30": {
+   "value": "3.3333333333333333e-06",
+   "groups": [
+    {
+     "lr": 3.3333333333333333e-06,
+     "n_tensors": 11,
+     "n_params": 1610496,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+      "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+      "transformer.decoder.layers.5.cross_attn.output_proj.weight"
+     ]
+    },
+    {
+     "lr": 3.3333333333333335e-07,
+     "n_tensors": 1,
+     "n_params": 65536,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight"
+     ]
+    },
+    {
+     "lr": 3.3333333333333335e-07,
+     "n_tensors": 1,
+     "n_params": 256,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias"
+     ]
+    },
+    {
+     "lr": 3.3333333333333333e-06,
+     "n_tensors": 17,
+     "n_params": 6035,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+      "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+      "transformer.decoder.layers.5.cross_attn.output_proj.bias"
+     ]
+    },
+    {
+     "lr": 0.0005,
+     "n_tensors": 4,
+     "n_params": 266816,
+     "interface": true,
+     "examples": [
+      "phase_iface.mlp.0.weight",
+      "phase_iface.mlp.0.bias",
+      "phase_iface.mlp.2.weight"
+     ]
+    }
+   ],
+   "interface_lr_is_default": true,
+   "detector_lrs": [
+    3.3333333333333335e-07,
+    3.3333333333333333e-06
+   ],
+   "detector_lrs_are_value_or_tenth": true
+  },
+  "d10": {
+   "value": "1e-05",
+   "groups": [
+    {
+     "lr": 1e-05,
+     "n_tensors": 11,
+     "n_params": 1610496,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+      "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+      "transformer.decoder.layers.5.cross_attn.output_proj.weight"
+     ]
+    },
+    {
+     "lr": 1.0000000000000002e-06,
+     "n_tensors": 1,
+     "n_params": 65536,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight"
+     ]
+    },
+    {
+     "lr": 1.0000000000000002e-06,
+     "n_tensors": 1,
+     "n_params": 256,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias"
+     ]
+    },
+    {
+     "lr": 1e-05,
+     "n_tensors": 17,
+     "n_params": 6035,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+      "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+      "transformer.decoder.layers.5.cross_attn.output_proj.bias"
+     ]
+    },
+    {
+     "lr": 0.0005,
+     "n_tensors": 4,
+     "n_params": 266816,
+     "interface": true,
+     "examples": [
+      "phase_iface.mlp.0.weight",
+      "phase_iface.mlp.0.bias",
+      "phase_iface.mlp.2.weight"
+     ]
+    }
+   ],
+   "interface_lr_is_default": true,
+   "detector_lrs": [
+    1.0000000000000002e-06,
+    1e-05
+   ],
+   "detector_lrs_are_value_or_tenth": true
+  },
+  "d3": {
+   "value": "3.3333333333333335e-05",
+   "groups": [
+    {
+     "lr": 3.3333333333333335e-05,
+     "n_tensors": 11,
+     "n_params": 1610496,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+      "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+      "transformer.decoder.layers.5.cross_attn.output_proj.weight"
+     ]
+    },
+    {
+     "lr": 3.3333333333333337e-06,
+     "n_tensors": 1,
+     "n_params": 65536,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight"
+     ]
+    },
+    {
+     "lr": 3.3333333333333337e-06,
+     "n_tensors": 1,
+     "n_params": 256,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias"
+     ]
+    },
+    {
+     "lr": 3.3333333333333335e-05,
+     "n_tensors": 17,
+     "n_params": 6035,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+      "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+      "transformer.decoder.layers.5.cross_attn.output_proj.bias"
+     ]
+    },
+    {
+     "lr": 0.0005,
+     "n_tensors": 4,
+     "n_params": 266816,
+     "interface": true,
+     "examples": [
+      "phase_iface.mlp.0.weight",
+      "phase_iface.mlp.0.bias",
+      "phase_iface.mlp.2.weight"
+     ]
+    }
+   ],
+   "interface_lr_is_default": true,
+   "detector_lrs": [
+    3.3333333333333337e-06,
+    3.3333333333333335e-05
+   ],
+   "detector_lrs_are_value_or_tenth": true
+  },
+  "x1": {
+   "value": "0.0001",
+   "groups": [
+    {
+     "lr": 0.0001,
+     "n_tensors": 11,
+     "n_params": 1610496,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+      "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+      "transformer.decoder.layers.5.cross_attn.output_proj.weight"
+     ]
+    },
+    {
+     "lr": 1e-05,
+     "n_tensors": 1,
+     "n_params": 65536,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight"
+     ]
+    },
+    {
+     "lr": 1e-05,
+     "n_tensors": 1,
+     "n_params": 256,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias"
+     ]
+    },
+    {
+     "lr": 0.0001,
+     "n_tensors": 17,
+     "n_params": 6035,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+      "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+      "transformer.decoder.layers.5.cross_attn.output_proj.bias"
+     ]
+    },
+    {
+     "lr": 0.0005,
+     "n_tensors": 4,
+     "n_params": 266816,
+     "interface": true,
+     "examples": [
+      "phase_iface.mlp.0.weight",
+      "phase_iface.mlp.0.bias",
+      "phase_iface.mlp.2.weight"
+     ]
+    }
+   ],
+   "interface_lr_is_default": true,
+   "detector_lrs": [
+    1e-05,
+    0.0001
+   ],
+   "detector_lrs_are_value_or_tenth": true
+  },
+  "x3": {
+   "value": "0.00030000000000000003",
+   "groups": [
+    {
+     "lr": 0.00030000000000000003,
+     "n_tensors": 11,
+     "n_params": 1610496,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.weight",
+      "transformer.decoder.layers.5.cross_attn.value_proj.weight",
+      "transformer.decoder.layers.5.cross_attn.output_proj.weight"
+     ]
+    },
+    {
+     "lr": 3.0000000000000004e-05,
+     "n_tensors": 1,
+     "n_params": 65536,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.weight"
+     ]
+    },
+    {
+     "lr": 3.0000000000000004e-05,
+     "n_tensors": 1,
+     "n_params": 256,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.sampling_offsets.bias"
+     ]
+    },
+    {
+     "lr": 0.00030000000000000003,
+     "n_tensors": 17,
+     "n_params": 6035,
+     "interface": false,
+     "examples": [
+      "transformer.decoder.layers.5.cross_attn.attention_weights.bias",
+      "transformer.decoder.layers.5.cross_attn.value_proj.bias",
+      "transformer.decoder.layers.5.cross_attn.output_proj.bias"
+     ]
+    },
+    {
+     "lr": 0.0005,
+     "n_tensors": 4,
+     "n_params": 266816,
+     "interface": true,
+     "examples": [
+      "phase_iface.mlp.0.weight",
+      "phase_iface.mlp.0.bias",
+      "phase_iface.mlp.2.weight"
+     ]
+    }
+   ],
+   "interface_lr_is_default": true,
+   "detector_lrs": [
+    3.0000000000000004e-05,
+    0.00030000000000000003
+   ],
+   "detector_lrs_are_value_or_tenth": true
+  }
+ },
+ "pass": true
+}
