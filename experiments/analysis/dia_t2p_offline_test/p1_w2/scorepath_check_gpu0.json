@@ -1,0 +1,60 @@
+{
+ "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+ "what": "score.score_test を val で走らせ、学習中の val の予測と比べる（test は読まない）",
+ "tools": "/home/ubuntu/slocal2/m2/experiments/analysis/dia_t2p_offline_test/p1_tools_w2",
+ "runs": {
+  "dia_P1W2_empty_seed42": {
+   "epoch": 1,
+   "arm": "empty",
+   "level": "0.1",
+   "signal": {
+    "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/scorepath_check/sig/seed42/pred_test.npz",
+    "sha256": "905d1305973ededfe2a0d83cf3de5095fdf3fa5403793e63dce6eb507f57d002"
+   },
+   "vs_training_val_preds": {
+    "comparable": true,
+    "max_abs_score_diff": 0.0,
+    "max_abs_bbox_diff_px": 0.0,
+    "label_mismatch": 0
+   },
+   "match": true,
+   "control_other_epoch": {
+    "epoch": 0,
+    "diff": {
+     "comparable": true,
+     "max_abs_score_diff": 0.4352298751473427,
+     "max_abs_bbox_diff_px": 1940.1382217407227,
+     "label_mismatch": 355402
+    },
+    "match": false
+   }
+  },
+  "dia_P1W2_pred_noCF_seed42": {
+   "epoch": 6,
+   "arm": "pred_noCF",
+   "level": "0.0333",
+   "signal": {
+    "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_w2/scorepath_check/sig/seed42/pred_test.npz",
+    "sha256": "905d1305973ededfe2a0d83cf3de5095fdf3fa5403793e63dce6eb507f57d002"
+   },
+   "vs_training_val_preds": {
+    "comparable": true,
+    "max_abs_score_diff": 0.0,
+    "max_abs_bbox_diff_px": 0.0,
+    "label_mismatch": 0
+   },
+   "match": true,
+   "control_other_epoch": {
+    "epoch": 5,
+    "diff": {
+     "comparable": true,
+     "max_abs_score_diff": 0.5265916399657726,
+     "max_abs_bbox_diff_px": 1954.3379020690918,
+     "label_mismatch": 346898
+    },
+    "match": false
+   }
+  }
+ },
+ "pass": true
+}

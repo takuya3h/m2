@@ -1,0 +1,308 @@
+{
+  "name": "D3-L2_W2_pred_CF",
+  "seed": 42,
+  "scored_at": "2026-12-09T01:34:51.088417+00:00",
+  "git_head": "004f1af4149b1135b1de40927887e16f0a4b8d71",
+  "gate": [
+    {
+      "file": "experiments/analysis/dia_t2p_offline_test/tower_selection.json",
+      "tracked": true,
+      "clean": true,
+      "commit": "0c06eea1e1c7b2800e3a852e960a14ee544ffa58",
+      "commit_time": "2026-12-08T19:45:14Z",
+      "pushed": true,
+      "sha256": "913362541ddf2c04ba7ad437661987a9c60d18855a7a58b4f8e9e56be4285cd8",
+      "ok": true
+    },
+    {
+      "file": "experiments/analysis/dia_t2p_offline_test/arm_selection.json",
+      "tracked": true,
+      "clean": true,
+      "commit": "1398cee7b58533ca54e9b8229c001ab7c54ed7ab",
+      "commit_time": "2026-12-08T22:00:42Z",
+      "pushed": true,
+      "sha256": "e9cdb9adb00fc407f512fed87d0fd3493b90d612fab1413a361ea3bf3e77968a",
+      "ok": true
+    },
+    {
+      "file": "experiments/analysis/dia_t2p_offline_test/w_record.json",
+      "tracked": true,
+      "clean": true,
+      "commit": "004f1af4149b1135b1de40927887e16f0a4b8d71",
+      "commit_time": "2026-12-09T01:21:33Z",
+      "pushed": true,
+      "sha256": "1a1502f9cb7856fb94a65b6f0cfaf8dd7f155829f7e6ec58de5243a991b62157",
+      "ok": true
+    }
+  ],
+  "val_recomputed_equals_recorded": true,
+  "val": {
+    "macro_jaccard": 0.8692618524212452,
+    "macro_precision": 0.9252190649898883,
+    "macro_recall": 0.9160344468760551,
+    "frame_accuracy": 0.9333333333333333,
+    "n_frames": 1515,
+    "present": [
+      "anesthesia",
+      "closure",
+      "design",
+      "dissection",
+      "dressing",
+      "hemostasis",
+      "incision"
+    ],
+    "precision_zero_no_prediction": [],
+    "n_precision_zero_no_prediction": 0,
+    "per_class": {
+      "anesthesia": {
+        "jaccard": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "gt_frames": 98,
+        "pred_frames": 98,
+        "present": true
+      },
+      "closure": {
+        "jaccard": 0.8811188811188811,
+        "precision": 0.9710982658959537,
+        "recall": 0.9048473967684022,
+        "gt_frames": 557,
+        "pred_frames": 519,
+        "present": true
+      },
+      "design": {
+        "jaccard": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "gt_frames": 103,
+        "pred_frames": 103,
+        "present": true
+      },
+      "dissection": {
+        "jaccard": 0.8591800356506238,
+        "precision": 0.8975791433891993,
+        "recall": 0.9525691699604744,
+        "gt_frames": 506,
+        "pred_frames": 537,
+        "present": true
+      },
+      "dressing": {
+        "jaccard": 0.9583333333333334,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "gt_frames": 24,
+        "pred_frames": 23,
+        "present": true
+      },
+      "hemostasis": {
+        "jaccard": 0.4722222222222222,
+        "precision": 0.6938775510204082,
+        "recall": 0.5964912280701754,
+        "gt_frames": 57,
+        "pred_frames": 49,
+        "present": true
+      },
+      "incision": {
+        "jaccard": 0.9139784946236559,
+        "precision": 0.9139784946236559,
+        "recall": 1.0,
+        "gt_frames": 170,
+        "pred_frames": 186,
+        "present": true
+      },
+      "irrigation": {
+        "jaccard": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "gt_frames": 0,
+        "pred_frames": 0,
+        "present": false
+      }
+    },
+    "edit": 86.76470588235294,
+    "f1_10": 0.8166666666666667,
+    "f1_25": 0.7999999999999999,
+    "f1_50": 0.7833333333333334,
+    "per_video": {
+      "09": {
+        "macro_jaccard": 0.9971399938328709,
+        "frame_accuracy": 0.9980694980694981,
+        "edit": 100.0,
+        "f1_10": 1.0,
+        "f1_25": 1.0,
+        "f1_50": 1.0
+      },
+      "10": {
+        "macro_jaccard": 0.8203845080733299,
+        "frame_accuracy": 0.8996990972918756,
+        "edit": 73.52941176470588,
+        "f1_10": 0.6333333333333334,
+        "f1_25": 0.5999999999999999,
+        "f1_50": 0.5666666666666668
+      }
+    },
+    "groups": {
+      "signature_mean_jaccard": 0.8544166056025638,
+      "signature_used": [
+        "anesthesia",
+        "closure",
+        "design",
+        "dissection",
+        "hemostasis",
+        "incision"
+      ],
+      "negative_mean_recall": 0.9583333333333334,
+      "negative_used": [
+        "dressing"
+      ]
+    }
+  },
+  "test": {
+    "macro_jaccard": 0.4720429388626289,
+    "macro_precision": 0.8310442261988245,
+    "macro_recall": 0.5311938815815396,
+    "frame_accuracy": 0.839390386869871,
+    "n_frames": 4265,
+    "present": [
+      "anesthesia",
+      "closure",
+      "design",
+      "dissection",
+      "dressing",
+      "hemostasis",
+      "incision",
+      "irrigation"
+    ],
+    "precision_zero_no_prediction": [],
+    "n_precision_zero_no_prediction": 0,
+    "per_class": {
+      "anesthesia": {
+        "jaccard": 0.5703125,
+        "precision": 0.9012345679012346,
+        "recall": 0.6083333333333333,
+        "gt_frames": 120,
+        "pred_frames": 81,
+        "present": true
+      },
+      "closure": {
+        "jaccard": 0.8357388316151203,
+        "precision": 0.8391994478951,
+        "recall": 0.9950900163666121,
+        "gt_frames": 2444,
+        "pred_frames": 2898,
+        "present": true
+      },
+      "design": {
+        "jaccard": 0.43333333333333335,
+        "precision": 1.0,
+        "recall": 0.43333333333333335,
+        "gt_frames": 30,
+        "pred_frames": 13,
+        "present": true
+      },
+      "dissection": {
+        "jaccard": 0.6268174474959612,
+        "precision": 0.8508771929824561,
+        "recall": 0.7041742286751361,
+        "gt_frames": 1102,
+        "pred_frames": 912,
+        "present": true
+      },
+      "dressing": {
+        "jaccard": 0.045454545454545456,
+        "precision": 0.4444444444444444,
+        "recall": 0.04819277108433735,
+        "gt_frames": 83,
+        "pred_frames": 9,
+        "present": true
+      },
+      "hemostasis": {
+        "jaccard": 0.53125,
+        "precision": 0.7574257425742574,
+        "recall": 0.6401673640167364,
+        "gt_frames": 239,
+        "pred_frames": 202,
+        "present": true
+      },
+      "incision": {
+        "jaccard": 0.6739130434782609,
+        "precision": 0.8551724137931035,
+        "recall": 0.7607361963190185,
+        "gt_frames": 163,
+        "pred_frames": 145,
+        "present": true
+      },
+      "irrigation": {
+        "jaccard": 0.05952380952380952,
+        "precision": 1.0,
+        "recall": 0.05952380952380952,
+        "gt_frames": 84,
+        "pred_frames": 5,
+        "present": true
+      }
+    },
+    "edit": 36.99494949494949,
+    "f1_10": 0.42635655813668194,
+    "f1_25": 0.4017542947284483,
+    "f1_50": 0.26921676794265076,
+    "per_video": {
+      "04": {
+        "macro_jaccard": 0.5606763381321521,
+        "frame_accuracy": 0.8690744920993227,
+        "edit": 18.181818181818176,
+        "f1_10": 0.2926829268292683,
+        "f1_25": 0.2926829268292683,
+        "f1_50": 0.14634146341463414
+      },
+      "05": {
+        "macro_jaccard": 0.6068255305791946,
+        "frame_accuracy": 0.8481632653061224,
+        "edit": 62.5,
+        "f1_10": 0.6567164179104479,
+        "f1_25": 0.6268656716417911,
+        "f1_50": 0.5074626865671642
+      },
+      "07": {
+        "macro_jaccard": 0.39086759217781575,
+        "frame_accuracy": 0.8100526008182349,
+        "edit": 30.303030303030297,
+        "f1_10": 0.32967032967032966,
+        "f1_25": 0.28571428571428564,
+        "f1_50": 0.15384615384615385
+      }
+    },
+    "groups": {
+      "signature_mean_jaccard": 0.6118941926537793,
+      "signature_used": [
+        "anesthesia",
+        "closure",
+        "design",
+        "dissection",
+        "hemostasis",
+        "incision"
+      ],
+      "negative_mean_recall": 0.053858290304073436,
+      "negative_used": [
+        "dressing",
+        "irrigation"
+      ]
+    }
+  },
+  "test_probs": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/test_preds/D3-L2_W2_pred_CF_s42.npz",
+  "test_probs_sha256": "eb50cbf70e6545e70992c6a4b87ea9d3513e92260b3064795b869c011e1b1b22",
+  "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_292_D3-L2_W2_pred_CF_m0.1_L50_seed42/checkpoints/best.pth",
+  "ckpt_sha256": "c3ac8562c780db11705258bf73c9f4847123eaac23b0d0c27cce5b5db4344d49",
+  "epoch": 2,
+  "recorded_val": 0.8692618524212452,
+  "signal_test": {
+    "type": "D3-L2",
+    "arm": "pred_CF",
+    "part": "test",
+    "path": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/det/final/D0-INST-UQ_test.npz",
+    "resolved": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/det/final/D0-INST-UQ_test.npz",
+    "sha256": "cdbebd697f57b1e1b95d5dddf4bcf00abb08110b7828462022c93f91c1fbd05f",
+    "dim": 276,
+    "empty": false
+  },
+  "tower_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_008_TO8_m3_L50_seed42/checkpoints/best.pth"
+}
