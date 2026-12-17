@@ -67,15 +67,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--ann-dir", required=True)
-    ap.add_argument("--part", required=True, choices=["train", "val"])
+    ap.add_argument("--part", required=True, choices=["train", "val", "test"])
     ap.add_argument("--videos", required=True, help="通す動画（カンマ区切り）。注釈のうちこの動画だけ")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--k", type=int, required=True)
     ap.add_argument("--check-map", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    # 契約 T-2026-12-09-dia-t2p-offline-test-bengio で足した。渡さなければ従来どおり test を拒む
+    ap.add_argument("--allow-test", action="store_true", help="test の材料（信号）を作る。--check-map とは併用しない（採点しない）")
+    ap.add_argument("--task-id", default=C.TASK_ID, help="記録に書く契約の識別子（既定は従来の値）")
     a = ap.parse_args()
     videos = sorted(a.videos.split(","))
-    C.assert_no_test(videos, "extract_det_signals")
+    if a.part == "test" and not a.allow_test:
+        raise SystemExit("test は --allow-test を渡したときだけ通す")
+    if a.allow_test and a.check_map:
+        raise SystemExit("--allow-test では --check-map を使わない（test を採点しない）")
+    if not a.allow_test:
+        C.assert_no_test(videos, "extract_det_signals")
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -83,10 +91,11 @@ def main():
     cats = sorted(ann["categories"], key=lambda c: c["id"])
     assert [c["id"] for c in cats] == list(range(NUM_TOOLS))
     images = [im for im in ann["images"] if C.video_of(Path(im["file_name"]).stem) in videos]
-    passed = C.assert_no_test([Path(im["file_name"]).stem for im in images], "extract_det_signals")
+    names = [Path(im["file_name"]).stem for im in images]
+    passed = sorted({C.video_of(n) for n in names}) if a.allow_test else C.assert_no_test(names, "extract_det_signals")
     assert passed == videos, (passed, videos)
     by_img = {}
-    for x in ann["annotations"]:
+    for x in ([] if a.allow_test else ann["annotations"]):  # --allow-test では test の正解の枠を読まない
         by_img.setdefault(x["image_id"], []).append(x)
     if a.limit:
         images = images[:a.limit]
@@ -181,15 +190,18 @@ def main():
         if (i + 1) % 500 == 0:
             print(f"[det-signal] {i + 1}/{len(images)} {time.monotonic() - started:.0f}s", flush=True)
 
-    rec = {"task_id": C.TASK_ID, "ckpt": a.ckpt, "ckpt_sha256": C.sha256(a.ckpt), "ann_dir": a.ann_dir,
+    rec = {"task_id": a.task_id, "ckpt": a.ckpt, "ckpt_sha256": C.sha256(a.ckpt), "ann_dir": a.ann_dir,
            "part": a.part, "videos": videos, "frames": len(ids), "k": a.k, "precision": "fp32",
            "class_order": [c["name"] for c in cats], "dup_query_tokens": int(dup_queries),
            "postprocess_topk_mismatch_frames": int(top_mismatch),
-           "gt_boxes_total": int(sum(gtn)), "gt_present_total": int(np.sum(dgt)),
+           "gt_boxes_total": None if a.allow_test else int(sum(gtn)),
+           "gt_present_total": None if a.allow_test else int(np.sum(dgt)),
            "elapsed_seconds": time.monotonic() - started, "files": {}}
     for name, arr, extra in (("D0", d0, {}), ("D-GT", dgt, {}), ("D0-RT", rt, {}), ("D0-INST", inst, {}),
                              ("D0-INST-UQ", inst_uq, {}),
                              ("D-GT-INST", gti, {"count": np.asarray(gtn, np.int64)})):
+        if a.allow_test and name.startswith("D-GT"):
+            continue  # test の正解の信号は作らない
         path = out / f"{name}_{a.part}.npz"
         rec["files"][name] = {"path": str(path), "shape": list(np.asarray(arr).shape),
                               "sha256": C.save_signal(path, ids, np.asarray(arr, np.float32), **extra)}

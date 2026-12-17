@@ -1,0 +1,373 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "frames": {
+    "train": 9657,
+    "val": 1515,
+    "ann_images": {
+      "train": 9657,
+      "val": 1515
+    },
+    "ok": true
+  },
+  "features_rows": {
+    "train": {
+      "rows_in_file": 15437,
+      "rows_read": 9657
+    },
+    "val": {
+      "rows_in_file": 15437,
+      "rows_read": 1515
+    }
+  },
+  "S0_reproduced_by_cpu_forward": {
+    "max_abs_diff": {
+      "42": {
+        "train": 0.00010907649993896484,
+        "val": 6.696581840515137e-05
+      },
+      "123": {
+        "train": 0.00010466575622558594,
+        "val": 3.820657730102539e-05
+      },
+      "456": {
+        "train": 9.649991989135742e-05,
+        "val": 4.655122756958008e-05
+      }
+    },
+    "ok": true,
+    "note": "P8 は GPU（cuDNN の TF32 を許す）で作った。CPU の順伝播との差は 1e-2 未満なら同じ塔とみなす"
+  },
+  "solver_cross_check": {
+    "gpu_inputs": [
+      "S2"
+    ],
+    "device": "NVIDIA RTX A6000",
+    "by_input": {
+      "S0_s42": {
+        "C_agree": 15,
+        "n_classes": 15,
+        "max_abs_oof_logloss_diff": 0.011363370330102596,
+        "max_abs_prob_diff_sklearn_vs_gpu_refit": 0.004307117407666039,
+        "gpu_max_abs_grad": 9.956270990535247e-05
+      },
+      "S1_s42": {
+        "C_agree": 15,
+        "n_classes": 15,
+        "max_abs_oof_logloss_diff": 0.047533990786419844,
+        "max_abs_prob_diff_sklearn_vs_gpu_refit": 0.047155858717846,
+        "gpu_max_abs_grad": 9.970317540623774e-05
+      }
+    },
+    "gpu_fits": {
+      "S2": {
+        "convergence": {
+          "0.0001": {
+            "n_iter": 630,
+            "max_abs_grad": 0.00020812848210324288,
+            "n_problems": 75,
+            "seconds": 32.4
+          },
+          "0.001": {
+            "n_iter": 1068,
+            "max_abs_grad": 9.927215779834825e-05,
+            "n_problems": 75,
+            "seconds": 54.8
+          },
+          "0.01": {
+            "n_iter": 1209,
+            "max_abs_grad": 9.981352550076809e-05,
+            "n_problems": 75,
+            "seconds": 60.6
+          },
+          "0.1": {
+            "n_iter": 1575,
+            "max_abs_grad": 9.492468364358491e-05,
+            "n_problems": 75,
+            "seconds": 80.7
+          },
+          "1.0": {
+            "n_iter": 1475,
+            "max_abs_grad": 9.709513679171715e-05,
+            "n_problems": 75,
+            "seconds": 74.3
+          },
+          "10.0": {
+            "n_iter": 2879,
+            "max_abs_grad": 9.669818237252356e-05,
+            "n_problems": 75,
+            "seconds": 147.7
+          },
+          "100.0": {
+            "n_iter": 3612,
+            "max_abs_grad": 9.257903006198914e-05,
+            "n_problems": 75,
+            "seconds": 185.7
+          },
+          "refit_C0.0001": {
+            "n_iter": 389,
+            "max_abs_grad": 9.207510369423858e-05,
+            "n_problems": 8
+          },
+          "refit_C0.001": {
+            "n_iter": 343,
+            "max_abs_grad": 8.444580282263741e-05,
+            "n_problems": 4
+          },
+          "refit_C0.01": {
+            "n_iter": 412,
+            "max_abs_grad": 7.83781177135475e-05,
+            "n_problems": 3
+          }
+        },
+        "max_abs_prob_diff_sklearn_vs_gpu_refit": 0.03199536317770715
+      }
+    },
+    "cross_inputs": [
+      "S0_s42",
+      "S1_s42"
+    ],
+    "rule": "照合の入力で、scikit-learn と GPU の道の採る C が全クラスで同じで、最後の当てはめの val の確率の差の最大が 1e-2 未満。S2 では最後の当てはめの val の確率の差の最大が 1e-2 未満（S2 の val の確率は scikit-learn の当てはめ）",
+    "ok": false
+  },
+  "before_reproduces_record": {
+    "before_AP": 0.7273450248398429,
+    "record": 0.7273450248398429,
+    "equal": true,
+    "reversed_scores_AP": 0.016584406668158948,
+    "reversed_differs": true,
+    "ok": true
+  },
+  "past_d_reproduced": {
+    "removal_AP": 0.7549215701145651,
+    "delta": 0.027576545274722197,
+    "past_delta": 0.0276,
+    "delta_rounded4": 0.0276,
+    "removed_preds": 313612,
+    "ok": true
+  },
+  "gt_presence_times_score_equals_removal": {
+    "times_AP": 0.7549215701145651,
+    "removal_AP": 0.7549215701145651,
+    "abs_diff": 0.0
+  },
+  "shuffle_not_above_S1": {
+    "by_seed": {
+      "42": {
+        "S1shuf": 0.7222675013656848,
+        "S1": 0.7118480458186113
+      },
+      "123": {
+        "S1shuf": 0.7205823784347717,
+        "S1": 0.7019073007761005
+      },
+      "456": {
+        "S1shuf": 0.7225852318137063,
+        "S1": 0.7027873119261545
+      }
+    },
+    "ok": false
+  },
+  "observed_val_diffs": {
+    "P1_4ep": {
+      "pred_minus_plain": 0.005700220919374943,
+      "pred_minus_empty": 0.0034739556526248716,
+      "pred_minus_shuffle": 0.0039104640456817386,
+      "seeds": [
+        42,
+        123
+      ]
+    },
+    "P1_8ep_1x": {
+      "pred_minus_plain": 0.0055911126571386305,
+      "pred_minus_empty": 0.0035179617301810406,
+      "pred_minus_shuffle": 0.003604340003780182,
+      "seeds": [
+        42,
+        123,
+        456
+      ]
+    },
+    "P2L_pred_noCF_4ep": {
+      "minus_plain": 0.0033706193854097233,
+      "n": 3,
+      "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+    },
+    "P2L_pred_noCF_8ep": {
+      "minus_plain": 0.003753921619188416,
+      "n": 3,
+      "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+    },
+    "P2L_pred_CF_4ep": {
+      "minus_plain": 0.0012665081808684864,
+      "n": 3,
+      "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+    },
+    "P2L_pred_CF_8ep": {
+      "minus_plain": 0.001452721081098729,
+      "n": 3,
+      "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+    },
+    "P2L_shuffle_4ep": {
+      "minus_plain": 0.00014579298409511665,
+      "n": 3,
+      "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+    },
+    "P2L_shuffle_8ep": {
+      "minus_plain": 0.00016157938112271175,
+      "n": 3,
+      "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+    }
+  },
+  "S0_estimate_vs_observed": {
+    "S0_mean_delta": -0.01660444927242688,
+    "observed": {
+      "P1_4ep": {
+        "pred_minus_plain": 0.005700220919374943,
+        "pred_minus_empty": 0.0034739556526248716,
+        "pred_minus_shuffle": 0.0039104640456817386,
+        "seeds": [
+          42,
+          123
+        ]
+      },
+      "P1_8ep_1x": {
+        "pred_minus_plain": 0.0055911126571386305,
+        "pred_minus_empty": 0.0035179617301810406,
+        "pred_minus_shuffle": 0.003604340003780182,
+        "seeds": [
+          42,
+          123,
+          456
+        ]
+      },
+      "P2L_pred_noCF_4ep": {
+        "minus_plain": 0.0033706193854097233,
+        "n": 3,
+        "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+      },
+      "P2L_pred_noCF_8ep": {
+        "minus_plain": 0.003753921619188416,
+        "n": 3,
+        "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+      },
+      "P2L_pred_CF_4ep": {
+        "minus_plain": 0.0012665081808684864,
+        "n": 3,
+        "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+      },
+      "P2L_pred_CF_8ep": {
+        "minus_plain": 0.001452721081098729,
+        "n": 3,
+        "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+      },
+      "P2L_shuffle_4ep": {
+        "minus_plain": 0.00014579298409511665,
+        "n": 3,
+        "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+      },
+      "P2L_shuffle_8ep": {
+        "minus_plain": 0.00016157938112271175,
+        "n": 3,
+        "source": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/selection.json @ 749f632d450cd310993d7a23507111ec3957d1c2"
+      }
+    }
+  },
+  "no_test_files_opened": {
+    "data_files_opened": [
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-0e67002f03bc407fbbaf2a2385bb4ac4.pkl",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-5d01a278fcf74068b1d4e4b1d3db1855.pkl",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-6590b864da2f4007b4eb82791fa75523.pkl",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-6a3de9c0342047bc99447800f7f35429.pkl",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-948e90722d7c42c59351b3885a17802c.pkl",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-d23988f86516419f832cce5584e0dd29.pkl",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-ee8080980fe54aa7a62b952e9d442866.pkl",
+      "/dev/shm/joblib_memmapping_folder_1465560_fdc1bbf887f94532b415006c5c9fcc14_1b6c0f7006f2415bb0fcf0158af03d52/1465560-128171904767568-eed791a531954e0fad1d6fe35d539c06.pkl",
+      "/home/ubuntu/.cache/huggingface/hub/version.txt",
+      "/home/ubuntu/slocal2/m2/context/conventions.md",
+      "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+      "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_val.json",
+      "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/phase_vocab.json",
+      "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/train.json",
+      "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/val.json",
+      "/home/ubuntu/slocal2/m2/data/splits/ego_test.txt",
+      "/home/ubuntu/slocal2/m2/data/splits/ego_train.txt",
+      "/home/ubuntu/slocal2/m2/data/splits/ego_val.txt",
+      "/home/ubuntu/slocal2/m2/docs/stage0/A1_fold_table.md",
+      "/home/ubuntu/slocal2/m2/experiments/analysis/dia_t2p_offline_test/tools/src",
+      "/home/ubuntu/slocal2/m2/experiments/analysis/dia_t2p_offline_test/tower_selection.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_train.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_val.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/plain/plain_val_preds.json.gz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_empty_seed123/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_empty_seed123/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_empty_seed42/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_empty_seed42/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_pred_noCF_seed123/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_pred_noCF_seed123/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_pred_noCF_seed42/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_pred_noCF_seed42/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_shuffle_seed123/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_shuffle_seed123/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_shuffle_seed42/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/runs/dia_P1_shuffle_seed42/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_empty_seed123/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_empty_seed123/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_empty_seed42/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_empty_seed42/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_empty_seed456/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_empty_seed456/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_pred_noCF_seed123/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_pred_noCF_seed123/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_pred_noCF_seed42/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_pred_noCF_seed42/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_pred_noCF_seed456/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_pred_noCF_seed456/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_shuffle_seed123/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_shuffle_seed123/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_shuffle_seed42/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_shuffle_seed42/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_shuffle_seed456/exit_code.txt",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8/runs/dia_P1_shuffle_seed456/work/t1b_result.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/S1_s123.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/S1_s42.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/S1_s456.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_PH_onehot.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S0_s123.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S0_s42.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S0_s456.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S1_s123.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S1_s42.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S1_s456.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S1shuf_s123.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S1shuf_s42.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S1shuf_s456.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/probs_S2.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_008_TO8_m3_L50_seed42/checkpoints/best.pth",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_015_TO8_m3_L50_seed123/checkpoints/best.pth",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_tower_016_TO8_m3_L50_seed456/checkpoints/best.pth",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_train.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s123/P8_val.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_train.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_val.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_train.npz",
+      "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s456/P8_val.npz",
+      "/proc/stat",
+      "/sys/fs/cgroup/cpu.max",
+      "/usr/share/zoneinfo/UTC"
+    ],
+    "test_like": [],
+    "ok": true,
+    "workers_included": true,
+    "n_jobs": 16,
+    "split_lists_opened": [
+      "/home/ubuntu/slocal2/m2/data/splits/ego_test.txt",
+      "/home/ubuntu/slocal2/m2/data/splits/ego_train.txt",
+      "/home/ubuntu/slocal2/m2/data/splits/ego_val.txt"
+    ],
+    "split_lists_note": "data/splits/ego_*.txt は動画の番号の一覧（ego_test.txt は 04・05・07 の三行）。既存の fold の関数が test の動画を除くために読む。test の注釈・予測・特徴ではない",
+    "note": "特徴のファイルは train・val・test が一つの非圧縮の npz。名前の列だけを読み、train・val の行だけを位置で読んだ"
+  },
+  "all_ok": false
+}

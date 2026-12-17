@@ -1,0 +1,1457 @@
+{
+ "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+ "written_at": "2026-12-10T12:07:20+09:00",
+ "elapsed_s": 35.1,
+ "git_head": "6f20724ccdc09076d805daea517803dfe13975a2",
+ "instruction": "修正 3 の続きの確かめ（利用者の指示 2026-12-10）。学習なし、val と保存済みの予測だけ、test は読まない。点数を直す手順は行わない",
+ "part1_presence": {
+  "detector_max_score": {
+   "mean_AP": 0.9349833074117214,
+   "mean_AUROC": 0.98607424960455,
+   "n_classes": 14,
+   "per_class": {
+    "Bipolar Forceps": {
+     "AP": 0.9394746828626024,
+     "AUROC": 0.9974059830162868,
+     "positives": 53
+    },
+    "Electric Cautery": {
+     "AP": 0.9918150191364788,
+     "AUROC": 0.9987186130211323,
+     "positives": 101
+    },
+    "Forceps": {
+     "AP": 0.7714027943740966,
+     "AUROC": 0.9540405442932518,
+     "positives": 130
+    },
+    "Gauze": {
+     "AP": 0.7840394305239826,
+     "AUROC": 0.964429746307577,
+     "positives": 316
+    },
+    "Hook": {
+     "AP": 0.9056815394053321,
+     "AUROC": 0.9862897526501767,
+     "positives": 100
+    },
+    "Mouth Gag": {
+     "AP": 0.999939909152922,
+     "AUROC": 0.9998885074219456,
+     "positives": 989
+    },
+    "Needle Holders": {
+     "AP": 0.9745923754739118,
+     "AUROC": 0.9911657399278119,
+     "positives": 510
+    },
+    "Raspatory": {
+     "AP": 0.955499685414632,
+     "AUROC": 0.9970277777777778,
+     "positives": 75
+    },
+    "Retractor": {
+     "excluded": "val に枠が無い"
+    },
+    "Scalpel": {
+     "AP": 0.9588598230987264,
+     "AUROC": 0.9936101389330787,
+     "positives": 168
+    },
+    "Scissors": {
+     "AP": 0.9138969907686031,
+     "AUROC": 0.9589492877492878,
+     "positives": 390
+    },
+    "Skewer": {
+     "AP": 0.9985985298339348,
+     "AUROC": 0.9998968618498859,
+     "positives": 103
+    },
+    "Suction Cannula": {
+     "AP": 0.9773988630280064,
+     "AUROC": 0.986486803794496,
+     "positives": 507
+    },
+    "Syringe": {
+     "AP": 0.9378293909617851,
+     "AUROC": 0.9973352713178294,
+     "positives": 96
+    },
+    "Tweezers": {
+     "AP": 0.9807372697290846,
+     "AUROC": 0.979794466403162,
+     "positives": 825
+    }
+   },
+   "preds_per_image": 300
+  },
+  "S0_s42": {
+   "mean_AP": 0.6289115731699111,
+   "mean_AUROC": 0.8653733031114982,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.644198042147472,
+    "Electric Cautery": 0.2703603103284136,
+    "Forceps": 0.3974722727229799,
+    "Gauze": 0.40080596154583775,
+    "Hook": 0.6090801994693119,
+    "Mouth Gag": 0.8715661997501362,
+    "Needle Holders": 0.9286543164447799,
+    "Raspatory": 0.07891609918351382,
+    "Retractor": null,
+    "Scalpel": 0.9929560082432816,
+    "Scissors": 0.5428199584661303,
+    "Skewer": 1.0,
+    "Suction Cannula": 0.41040491253683775,
+    "Syringe": 0.9797236226505911,
+    "Tweezers": 0.6778041208894704
+   }
+  },
+  "S0_s123": {
+   "mean_AP": 0.6482895280729017,
+   "mean_AUROC": 0.8662917838925351,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.6146865710341372,
+    "Electric Cautery": 0.19098437920954972,
+    "Forceps": 0.3621675651799371,
+    "Gauze": 0.42589991194750715,
+    "Hook": 0.8428016491878685,
+    "Mouth Gag": 0.8603299860757817,
+    "Needle Holders": 0.9206745263481679,
+    "Raspatory": 0.07954186924410998,
+    "Retractor": null,
+    "Scalpel": 0.9890000953202651,
+    "Scissors": 0.6923816728350407,
+    "Skewer": 1.0,
+    "Suction Cannula": 0.43052569278120145,
+    "Syringe": 0.9728621103203288,
+    "Tweezers": 0.6941973635367293
+   }
+  },
+  "S0_s456": {
+   "mean_AP": 0.6046560598293749,
+   "mean_AUROC": 0.8516077111658611,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.5555015179196318,
+    "Electric Cautery": 0.5718650527335764,
+    "Forceps": 0.3196633125013304,
+    "Gauze": 0.3767650136688028,
+    "Hook": 0.260003626600029,
+    "Mouth Gag": 0.8446962047069944,
+    "Needle Holders": 0.8960946835056743,
+    "Raspatory": 0.08028937142595727,
+    "Retractor": null,
+    "Scalpel": 0.9925849703313696,
+    "Scissors": 0.4871845875523426,
+    "Skewer": 0.9999066467513069,
+    "Suction Cannula": 0.4418923399053868,
+    "Syringe": 0.9755374484699285,
+    "Tweezers": 0.6632000615389179
+   }
+  },
+  "S1_s42": {
+   "mean_AP": 0.6375888656266353,
+   "mean_AUROC": 0.8638748873672409,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.6819350599874526,
+    "Electric Cautery": 0.319926902346234,
+    "Forceps": 0.6797268073970617,
+    "Gauze": 0.48378444261126685,
+    "Hook": 0.24066794351707432,
+    "Mouth Gag": 0.8654452417109708,
+    "Needle Holders": 0.9451769884724858,
+    "Raspatory": 0.0834259650018982,
+    "Retractor": null,
+    "Scalpel": 0.990478101444659,
+    "Scissors": 0.6200701085696092,
+    "Skewer": 0.9999066467513069,
+    "Suction Cannula": 0.3871270099135833,
+    "Syringe": 0.9835454839196726,
+    "Tweezers": 0.6450274171296183
+   }
+  },
+  "S1_s123": {
+   "mean_AP": 0.6420607216015546,
+   "mean_AUROC": 0.8568253862910679,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.6311918513280561,
+    "Electric Cautery": 0.38937924200370794,
+    "Forceps": 0.5158234824496039,
+    "Gauze": 0.29295972864129644,
+    "Hook": 0.5581623899655656,
+    "Mouth Gag": 0.8720221110623003,
+    "Needle Holders": 0.9386436622276569,
+    "Raspatory": 0.07838374807079115,
+    "Retractor": null,
+    "Scalpel": 0.9741295167375198,
+    "Scissors": 0.723725851103568,
+    "Skewer": 1.0,
+    "Suction Cannula": 0.39679194915977534,
+    "Syringe": 0.9752185295294266,
+    "Tweezers": 0.6424180401424968
+   }
+  },
+  "S1_s456": {
+   "mean_AP": 0.6087461092773563,
+   "mean_AUROC": 0.8544171973557342,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.5823903052116167,
+    "Electric Cautery": 0.4858433238387206,
+    "Forceps": 0.35150455211289444,
+    "Gauze": 0.3228914645547125,
+    "Hook": 0.12981571127030317,
+    "Mouth Gag": 0.8588450137735432,
+    "Needle Holders": 0.9342039915866938,
+    "Raspatory": 0.0795904856858694,
+    "Retractor": null,
+    "Scalpel": 0.9869945101209157,
+    "Scissors": 0.6903295475073026,
+    "Skewer": 0.9998123871603936,
+    "Suction Cannula": 0.4322119668700084,
+    "Syringe": 0.9718013288968129,
+    "Tweezers": 0.6962109412931999
+   }
+  },
+  "S2": {
+   "mean_AP": 0.7643230627065989,
+   "mean_AUROC": 0.9188470108629068,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.6499437743317699,
+    "Electric Cautery": 0.8297511719755515,
+    "Forceps": 0.7362619620120034,
+    "Gauze": 0.7667971205881743,
+    "Hook": 0.7139377207103058,
+    "Mouth Gag": 0.9902605198101491,
+    "Needle Holders": 0.9132241600330765,
+    "Raspatory": 0.17084601829206109,
+    "Retractor": null,
+    "Scalpel": 0.9756417589304615,
+    "Scissors": 0.7930506451319526,
+    "Skewer": 0.9689224917213521,
+    "Suction Cannula": 0.4331442458463688,
+    "Syringe": 0.9676299782554088,
+    "Tweezers": 0.7911113102537484
+   }
+  },
+  "PH_onehot": {
+   "mean_AP": 0.6081526925122398,
+   "mean_AUROC": 0.8603026481382322,
+   "n_classes": 14,
+   "per_class_AP": {
+    "Bipolar Forceps": 0.9298245614035088,
+    "Electric Cautery": 0.19744794002143282,
+    "Forceps": 0.23090586145648312,
+    "Gauze": 0.3562981964169999,
+    "Hook": 0.1976284584980237,
+    "Mouth Gag": 0.85113755106035,
+    "Needle Holders": 0.9156193895870736,
+    "Raspatory": 0.1482213438735178,
+    "Retractor": null,
+    "Scalpel": 0.9882352941176471,
+    "Scissors": 0.5391163480880852,
+    "Skewer": 1.0,
+    "Suction Cannula": 0.45839998252857145,
+    "Syringe": 0.9795918367346939,
+    "Tweezers": 0.7217109313849694
+   }
+  }
+ },
+ "part2_stack": {
+  "directions": {
+   "09->10": {
+    "fit_video": "09",
+    "eval_video": "10",
+    "n_fit": 518,
+    "n_eval": 997,
+    "fittable": [
+     "Electric Cautery",
+     "Forceps",
+     "Gauze",
+     "Hook",
+     "Scalpel",
+     "Scissors",
+     "Skewer",
+     "Syringe",
+     "Tweezers"
+    ],
+    "evaluable": [
+     "Bipolar Forceps",
+     "Electric Cautery",
+     "Forceps",
+     "Gauze",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Scalpel",
+     "Scissors",
+     "Skewer",
+     "Suction Cannula",
+     "Syringe",
+     "Tweezers"
+    ],
+    "main_classes": [
+     "Electric Cautery",
+     "Forceps",
+     "Gauze",
+     "Scalpel",
+     "Scissors",
+     "Skewer",
+     "Syringe",
+     "Tweezers"
+    ],
+    "evaluable_not_fittable": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Suction Cannula"
+    ]
+   },
+   "10->09": {
+    "fit_video": "10",
+    "eval_video": "09",
+    "n_fit": 997,
+    "n_eval": 518,
+    "fittable": [
+     "Bipolar Forceps",
+     "Electric Cautery",
+     "Forceps",
+     "Gauze",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Scalpel",
+     "Scissors",
+     "Skewer",
+     "Suction Cannula",
+     "Syringe",
+     "Tweezers"
+    ],
+    "evaluable": [
+     "Electric Cautery",
+     "Forceps",
+     "Gauze",
+     "Hook",
+     "Scalpel",
+     "Scissors",
+     "Skewer",
+     "Syringe",
+     "Tweezers"
+    ],
+    "main_classes": [
+     "Electric Cautery",
+     "Forceps",
+     "Gauze",
+     "Scalpel",
+     "Scissors",
+     "Skewer",
+     "Syringe",
+     "Tweezers"
+    ],
+    "evaluable_not_fittable": [
+     "Hook"
+    ]
+   }
+  },
+  "inputs": {
+   "i_det": {
+    "by_direction": {
+     "09->10": {
+      "per_class": {
+       "Bipolar Forceps": {
+        "AP": 0.05315947843530592,
+        "AUROC": 0.5,
+        "positives": 53,
+        "fittable": false,
+        "C": null
+       },
+       "Electric Cautery": {
+        "AP": 0.0010080645161290322,
+        "AUROC": 0.005020080321285092,
+        "positives": 1,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Forceps": {
+        "AP": 0.011078937366581457,
+        "AUROC": 0.49105661073206713,
+        "positives": 11,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Gauze": {
+        "AP": 0.05650300995127973,
+        "AUROC": 0.683367451381781,
+        "positives": 20,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Mouth Gag": {
+        "AP": 0.9919759277833501,
+        "AUROC": 0.5,
+        "positives": 989,
+        "fittable": false,
+        "C": null
+       },
+       "Needle Holders": {
+        "AP": 0.5115346038114343,
+        "AUROC": 0.5,
+        "positives": 510,
+        "fittable": false,
+        "C": null
+       },
+       "Raspatory": {
+        "AP": 0.07522567703109329,
+        "AUROC": 0.5,
+        "positives": 75,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.10265996068936685,
+        "AUROC": 0.8679420889348501,
+        "positives": 30,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Scissors": {
+        "AP": 0.4778118218320043,
+        "AUROC": 0.7942767483562463,
+        "positives": 280,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Skewer": {
+        "AP": 0.9028261515891468,
+        "AUROC": 0.9883668142095109,
+        "positives": 18,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Suction Cannula": {
+        "AP": 0.5085255767301906,
+        "AUROC": 0.5,
+        "positives": 507,
+        "fittable": false,
+        "C": null
+       },
+       "Syringe": {
+        "AP": 0.8272030675514134,
+        "AUROC": 0.9906236637957364,
+        "positives": 34,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Tweezers": {
+        "AP": 0.7547830756980176,
+        "AUROC": 0.7614054166019366,
+        "positives": 628,
+        "fittable": true,
+        "C": 0.1
+       }
+      },
+      "main_mean_AP": 0.3917342611492424,
+      "main_mean_AUROC": 0.6977573592916768,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.4057150271527164
+     },
+     "10->09": {
+      "per_class": {
+       "Electric Cautery": {
+        "AP": 0.6895109385066883,
+        "AUROC": 0.8616267942583732,
+        "positives": 100,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Forceps": {
+        "AP": 0.8616819256450252,
+        "AUROC": 0.9582991091173312,
+        "positives": 119,
+        "fittable": true,
+        "C": 0.0001
+       },
+       "Gauze": {
+        "AP": 0.7159065771357801,
+        "AUROC": 0.7551893109325541,
+        "positives": 296,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Hook": {
+        "AP": 0.19305019305019305,
+        "AUROC": 0.5,
+        "positives": 100,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.35990429229989473,
+        "AUROC": 0.7178299008390542,
+        "positives": 138,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Scissors": {
+        "AP": 0.3149277346251889,
+        "AUROC": 0.7460561497326202,
+        "positives": 110,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Skewer": {
+        "AP": 0.9323511085579088,
+        "AUROC": 0.9779377801929086,
+        "positives": 85,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Syringe": {
+        "AP": 1.0,
+        "AUROC": 1.0,
+        "positives": 62,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Tweezers": {
+        "AP": 0.6304862751302401,
+        "AUROC": 0.6634565207078136,
+        "positives": 197,
+        "fittable": true,
+        "C": 1.0
+       }
+      },
+      "main_mean_AP": 0.6880961064875908,
+      "main_mean_AUROC": 0.8350494457225819,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.6330910049945465
+     }
+    },
+    "main_mean_AP": 0.5399151838184166,
+    "main_mean_AUROC": 0.7664034025071292,
+    "n_pairs": 16
+   },
+   "ii_det+S0_s42": {
+    "by_direction": {
+     "09->10": {
+      "per_class": {
+       "Bipolar Forceps": {
+        "AP": 0.05315947843530592,
+        "AUROC": 0.5,
+        "positives": 53,
+        "fittable": false,
+        "C": null
+       },
+       "Electric Cautery": {
+        "AP": 0.0010427528675703858,
+        "AUROC": 0.0381526104417671,
+        "positives": 1,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Forceps": {
+        "AP": 0.01833832498518999,
+        "AUROC": 0.6878111746265905,
+        "positives": 11,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Gauze": {
+        "AP": 0.11485586111442324,
+        "AUROC": 0.7251279426816786,
+        "positives": 20,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Mouth Gag": {
+        "AP": 0.9919759277833501,
+        "AUROC": 0.5,
+        "positives": 989,
+        "fittable": false,
+        "C": null
+       },
+       "Needle Holders": {
+        "AP": 0.5115346038114343,
+        "AUROC": 0.5,
+        "positives": 510,
+        "fittable": false,
+        "C": null
+       },
+       "Raspatory": {
+        "AP": 0.07522567703109329,
+        "AUROC": 0.5,
+        "positives": 75,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.8035617619665284,
+        "AUROC": 0.9836608066184074,
+        "positives": 30,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Scissors": {
+        "AP": 0.37638254941730476,
+        "AUROC": 0.6964833632197649,
+        "positives": 280,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Skewer": {
+        "AP": 1.0,
+        "AUROC": 1.0,
+        "positives": 18,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Suction Cannula": {
+        "AP": 0.5085255767301906,
+        "AUROC": 0.5,
+        "positives": 507,
+        "fittable": false,
+        "C": null
+       },
+       "Syringe": {
+        "AP": 0.9606105371624359,
+        "AUROC": 0.9990837456477918,
+        "positives": 34,
+        "fittable": true,
+        "C": 10.0
+       },
+       "Tweezers": {
+        "AP": 0.852334578490596,
+        "AUROC": 0.773108590958521,
+        "positives": 628,
+        "fittable": true,
+        "C": 0.0001
+       }
+      },
+      "main_mean_AP": 0.5158907957505061,
+      "main_mean_AUROC": 0.7379285292743152,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.4821190484458018
+     },
+     "10->09": {
+      "per_class": {
+       "Electric Cautery": {
+        "AP": 0.9871022354261495,
+        "AUROC": 0.9949043062200956,
+        "positives": 100,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Forceps": {
+        "AP": 0.8485876013571824,
+        "AUROC": 0.9534340051810197,
+        "positives": 119,
+        "fittable": true,
+        "C": 0.0001
+       },
+       "Gauze": {
+        "AP": 0.7399644825553645,
+        "AUROC": 0.769235451667884,
+        "positives": 296,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Hook": {
+        "AP": 0.19305019305019305,
+        "AUROC": 0.5,
+        "positives": 100,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.6204941617801811,
+        "AUROC": 0.8951754385964912,
+        "positives": 138,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Scissors": {
+        "AP": 0.3097605697849528,
+        "AUROC": 0.7344919786096256,
+        "positives": 110,
+        "fittable": true,
+        "C": 10.0
+       },
+       "Skewer": {
+        "AP": 0.9999999999999998,
+        "AUROC": 1.0,
+        "positives": 85,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Syringe": {
+        "AP": 1.0,
+        "AUROC": 1.0,
+        "positives": 62,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Tweezers": {
+        "AP": 0.7950454286371015,
+        "AUROC": 0.8353969985925962,
+        "positives": 197,
+        "fittable": true,
+        "C": 100.0
+       }
+      },
+      "main_mean_AP": 0.7876193099426165,
+      "main_mean_AUROC": 0.8978297723584641,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.7215560747323472
+     }
+    },
+    "main_mean_AP": 0.6517550528465612,
+    "main_mean_AUROC": 0.8178791508163896,
+    "n_pairs": 16
+   },
+   "ii_det+S0_s123": {
+    "by_direction": {
+     "09->10": {
+      "per_class": {
+       "Bipolar Forceps": {
+        "AP": 0.05315947843530592,
+        "AUROC": 0.5,
+        "positives": 53,
+        "fittable": false,
+        "C": null
+       },
+       "Electric Cautery": {
+        "AP": 0.0011001100110011,
+        "AUROC": 0.08835341365461846,
+        "positives": 1,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Forceps": {
+        "AP": 0.02046681773475517,
+        "AUROC": 0.7197123363451964,
+        "positives": 11,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Gauze": {
+        "AP": 0.051805186479182,
+        "AUROC": 0.7230296827021494,
+        "positives": 20,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Mouth Gag": {
+        "AP": 0.9919759277833501,
+        "AUROC": 0.5,
+        "positives": 989,
+        "fittable": false,
+        "C": null
+       },
+       "Needle Holders": {
+        "AP": 0.5115346038114343,
+        "AUROC": 0.5,
+        "positives": 510,
+        "fittable": false,
+        "C": null
+       },
+       "Raspatory": {
+        "AP": 0.07522567703109329,
+        "AUROC": 0.5,
+        "positives": 75,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.9194839246305219,
+        "AUROC": 0.9959324370906585,
+        "positives": 30,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Scissors": {
+        "AP": 0.41630622919835397,
+        "AUROC": 0.7540197250448296,
+        "positives": 280,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Skewer": {
+        "AP": 0.3467102853061781,
+        "AUROC": 0.983940528884349,
+        "positives": 18,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Suction Cannula": {
+        "AP": 0.5085255767301906,
+        "AUROC": 0.5,
+        "positives": 507,
+        "fittable": false,
+        "C": null
+       },
+       "Syringe": {
+        "AP": 0.040172311365739476,
+        "AUROC": 0.5788284161016432,
+        "positives": 34,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Tweezers": {
+        "AP": 0.7374965188442338,
+        "AUROC": 0.7172207550100977,
+        "positives": 628,
+        "fittable": true,
+        "C": 0.001
+       }
+      },
+      "main_mean_AP": 0.3166926729462457,
+      "main_mean_AUROC": 0.6951296618541928,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.35953558825856463
+     },
+     "10->09": {
+      "per_class": {
+       "Electric Cautery": {
+        "AP": 0.9854997118945792,
+        "AUROC": 0.9925598086124403,
+        "positives": 100,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Forceps": {
+        "AP": 0.8605078511886679,
+        "AUROC": 0.9568248351972368,
+        "positives": 119,
+        "fittable": true,
+        "C": 0.0001
+       },
+       "Gauze": {
+        "AP": 0.7406323567676582,
+        "AUROC": 0.7682767226686146,
+        "positives": 296,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Hook": {
+        "AP": 0.19305019305019305,
+        "AUROC": 0.5,
+        "positives": 100,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.3749948262123801,
+        "AUROC": 0.7396834477498094,
+        "positives": 138,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Scissors": {
+        "AP": 0.5778845437797449,
+        "AUROC": 0.8909090909090909,
+        "positives": 110,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Skewer": {
+        "AP": 0.9999999999999998,
+        "AUROC": 1.0,
+        "positives": 85,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Syringe": {
+        "AP": 0.9737899424437426,
+        "AUROC": 0.9980546123372949,
+        "positives": 62,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Tweezers": {
+        "AP": 0.7736667177218175,
+        "AUROC": 0.7521229659851036,
+        "positives": 197,
+        "fittable": true,
+        "C": 1.0
+       }
+      },
+      "main_mean_AP": 0.7858719937510737,
+      "main_mean_AUROC": 0.8873039354324488,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.7200029047843093
+     }
+    },
+    "main_mean_AP": 0.5512823333486597,
+    "main_mean_AUROC": 0.7912167986433208,
+    "n_pairs": 16
+   },
+   "ii_det+S0_s456": {
+    "by_direction": {
+     "09->10": {
+      "per_class": {
+       "Bipolar Forceps": {
+        "AP": 0.05315947843530592,
+        "AUROC": 0.5,
+        "positives": 53,
+        "fittable": false,
+        "C": null
+       },
+       "Electric Cautery": {
+        "AP": 0.001037344398340249,
+        "AUROC": 0.033132530120481896,
+        "positives": 1,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Forceps": {
+        "AP": 0.007063101384208499,
+        "AUROC": 0.18605937672874792,
+        "positives": 11,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Gauze": {
+        "AP": 0.07700423381899331,
+        "AUROC": 0.7035312180143296,
+        "positives": 20,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Mouth Gag": {
+        "AP": 0.9919759277833501,
+        "AUROC": 0.5,
+        "positives": 989,
+        "fittable": false,
+        "C": null
+       },
+       "Needle Holders": {
+        "AP": 0.5115346038114343,
+        "AUROC": 0.5,
+        "positives": 510,
+        "fittable": false,
+        "C": null
+       },
+       "Raspatory": {
+        "AP": 0.07522567703109329,
+        "AUROC": 0.5,
+        "positives": 75,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.16785634722998527,
+        "AUROC": 0.9249913822819718,
+        "positives": 30,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Scissors": {
+        "AP": 0.48976004126047945,
+        "AUROC": 0.7850667463638177,
+        "positives": 280,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Skewer": {
+        "AP": 0.2705602911600267,
+        "AUROC": 0.9762229031891954,
+        "positives": 18,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Suction Cannula": {
+        "AP": 0.5085255767301906,
+        "AUROC": 0.5,
+        "positives": 507,
+        "fittable": false,
+        "C": null
+       },
+       "Syringe": {
+        "AP": 0.34171851225622246,
+        "AUROC": 0.9693360210127665,
+        "positives": 34,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Tweezers": {
+        "AP": 0.8142305876116802,
+        "AUROC": 0.789023527177947,
+        "positives": 628,
+        "fittable": true,
+        "C": 0.01
+       }
+      },
+      "main_mean_AP": 0.271153807389992,
+      "main_mean_AUROC": 0.6709204631111572,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.33151167099317774
+     },
+     "10->09": {
+      "per_class": {
+       "Electric Cautery": {
+        "AP": 0.987833097931007,
+        "AUROC": 0.9952392344497608,
+        "positives": 100,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Forceps": {
+        "AP": 0.8479934171098138,
+        "AUROC": 0.9455361091805143,
+        "positives": 119,
+        "fittable": true,
+        "C": 0.0001
+       },
+       "Gauze": {
+        "AP": 0.7601329219109392,
+        "AUROC": 0.7706811541271,
+        "positives": 296,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Hook": {
+        "AP": 0.19305019305019305,
+        "AUROC": 0.5,
+        "positives": 100,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.9626313146723852,
+        "AUROC": 0.9784897025171624,
+        "positives": 138,
+        "fittable": true,
+        "C": 0.001
+       },
+       "Scissors": {
+        "AP": 0.5055039671952384,
+        "AUROC": 0.8635918003565062,
+        "positives": 110,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Skewer": {
+        "AP": 0.9999999999999998,
+        "AUROC": 1.0,
+        "positives": 85,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Syringe": {
+        "AP": 0.9852853592588344,
+        "AUROC": 0.9986559139784946,
+        "positives": 62,
+        "fittable": true,
+        "C": 10.0
+       },
+       "Tweezers": {
+        "AP": 0.9107227044497463,
+        "AUROC": 0.9422173727406423,
+        "positives": 197,
+        "fittable": true,
+        "C": 0.1
+       }
+      },
+      "main_mean_AP": 0.8700128478159954,
+      "main_mean_AUROC": 0.9368014109187726,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.7947947750642397
+     }
+    },
+    "main_mean_AP": 0.5705833276029938,
+    "main_mean_AUROC": 0.8038609370149649,
+    "n_pairs": 16
+   },
+   "iii_det+S2": {
+    "by_direction": {
+     "09->10": {
+      "per_class": {
+       "Bipolar Forceps": {
+        "AP": 0.05315947843530592,
+        "AUROC": 0.5,
+        "positives": 53,
+        "fittable": false,
+        "C": null
+       },
+       "Electric Cautery": {
+        "AP": 0.001122334455667789,
+        "AUROC": 0.10642570281124497,
+        "positives": 1,
+        "fittable": true,
+        "C": 10.0
+       },
+       "Forceps": {
+        "AP": 0.00916984029710365,
+        "AUROC": 0.3924949290060852,
+        "positives": 11,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Gauze": {
+        "AP": 0.07322669330946414,
+        "AUROC": 0.7613613101330604,
+        "positives": 20,
+        "fittable": true,
+        "C": 0.0001
+       },
+       "Mouth Gag": {
+        "AP": 0.9919759277833501,
+        "AUROC": 0.5,
+        "positives": 989,
+        "fittable": false,
+        "C": null
+       },
+       "Needle Holders": {
+        "AP": 0.5115346038114343,
+        "AUROC": 0.5,
+        "positives": 510,
+        "fittable": false,
+        "C": null
+       },
+       "Raspatory": {
+        "AP": 0.07522567703109329,
+        "AUROC": 0.5,
+        "positives": 75,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.9120941371880248,
+        "AUROC": 0.9939331265081006,
+        "positives": 30,
+        "fittable": true,
+        "C": 0.001
+       },
+       "Scissors": {
+        "AP": 0.4251392138585369,
+        "AUROC": 0.6818290496114764,
+        "positives": 280,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Skewer": {
+        "AP": 0.8066831511062563,
+        "AUROC": 0.9857564408126206,
+        "positives": 18,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Suction Cannula": {
+        "AP": 0.5085255767301906,
+        "AUROC": 0.5,
+        "positives": 507,
+        "fittable": false,
+        "C": null
+       },
+       "Syringe": {
+        "AP": 0.9183981281035142,
+        "AUROC": 0.9962738989676867,
+        "positives": 34,
+        "fittable": true,
+        "C": 0.001
+       },
+       "Tweezers": {
+        "AP": 0.7670278493585252,
+        "AUROC": 0.6726822363765039,
+        "positives": 628,
+        "fittable": true,
+        "C": 0.1
+       }
+      },
+      "main_mean_AP": 0.4891076684596366,
+      "main_mean_AUROC": 0.6988445867783473,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.46563712395911294
+     },
+     "10->09": {
+      "per_class": {
+       "Electric Cautery": {
+        "AP": 0.20793064738862094,
+        "AUROC": 0.5864832535885167,
+        "positives": 100,
+        "fittable": true,
+        "C": 100.0
+       },
+       "Forceps": {
+        "AP": 0.6354086897733258,
+        "AUROC": 0.8831953834165246,
+        "positives": 119,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Gauze": {
+        "AP": 0.7454349651802894,
+        "AUROC": 0.764563550036523,
+        "positives": 296,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Hook": {
+        "AP": 0.19305019305019305,
+        "AUROC": 0.5,
+        "positives": 100,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.9887352736668856,
+        "AUROC": 0.9952898550724638,
+        "positives": 138,
+        "fittable": true,
+        "C": 0.01
+       },
+       "Scissors": {
+        "AP": 0.4717398519399877,
+        "AUROC": 0.8493315508021391,
+        "positives": 110,
+        "fittable": true,
+        "C": 0.1
+       },
+       "Skewer": {
+        "AP": 0.9993328408693283,
+        "AUROC": 0.9998641488928135,
+        "positives": 85,
+        "fittable": true,
+        "C": 10.0
+       },
+       "Syringe": {
+        "AP": 0.9984995347394541,
+        "AUROC": 0.9997877758913413,
+        "positives": 62,
+        "fittable": true,
+        "C": 1.0
+       },
+       "Tweezers": {
+        "AP": 0.7481230567720678,
+        "AUROC": 0.7732023973306767,
+        "positives": 197,
+        "fittable": true,
+        "C": 1.0
+       }
+      },
+      "main_mean_AP": 0.724400607541245,
+      "main_mean_AUROC": 0.8564647393788749,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.6653616725977947
+     }
+    },
+    "main_mean_AP": 0.6067541380004408,
+    "main_mean_AUROC": 0.7776546630786111,
+    "n_pairs": 16
+   },
+   "raw_det_max": {
+    "by_direction": {
+     "09->10": {
+      "per_class": {
+       "Bipolar Forceps": {
+        "AP": 0.9606307335742783,
+        "AUROC": 0.9979213303485769,
+        "positives": 53,
+        "fittable": false,
+        "C": null
+       },
+       "Electric Cautery": {
+        "AP": 0.008771929824561403,
+        "AUROC": 0.8865461847389559,
+        "positives": 1,
+        "fittable": true,
+        "C": null
+       },
+       "Forceps": {
+        "AP": 0.1268474926580082,
+        "AUROC": 0.9543610547667343,
+        "positives": 11,
+        "fittable": true,
+        "C": null
+       },
+       "Gauze": {
+        "AP": 0.822500500535868,
+        "AUROC": 0.96985670419652,
+        "positives": 20,
+        "fittable": true,
+        "C": null
+       },
+       "Mouth Gag": {
+        "AP": 0.9999419384719943,
+        "AUROC": 0.9929221435793731,
+        "positives": 989,
+        "fittable": false,
+        "C": null
+       },
+       "Needle Holders": {
+        "AP": 0.9758625147302399,
+        "AUROC": 0.984386198011032,
+        "positives": 510,
+        "fittable": false,
+        "C": null
+       },
+       "Raspatory": {
+        "AP": 0.9557294993581608,
+        "AUROC": 0.9954013015184382,
+        "positives": 75,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.8187215737507046,
+        "AUROC": 0.9960013788348845,
+        "positives": 30,
+        "fittable": true,
+        "C": null
+       },
+       "Scissors": {
+        "AP": 0.8959703939493693,
+        "AUROC": 0.935724247858139,
+        "positives": 280,
+        "fittable": true,
+        "C": null
+       },
+       "Skewer": {
+        "AP": 0.9773406947319991,
+        "AUROC": 0.9994892747701736,
+        "positives": 18,
+        "fittable": true,
+        "C": null
+       },
+       "Suction Cannula": {
+        "AP": 0.9848309718648665,
+        "AUROC": 0.9859437266030674,
+        "positives": 507,
+        "fittable": false,
+        "C": null
+       },
+       "Syringe": {
+        "AP": 0.8396510392360004,
+        "AUROC": 0.9956936045446216,
+        "positives": 34,
+        "fittable": true,
+        "C": null
+       },
+       "Tweezers": {
+        "AP": 0.9891678998486609,
+        "AUROC": 0.9853969240329346,
+        "positives": 628,
+        "fittable": true,
+        "C": null
+       }
+      },
+      "main_mean_AP": 0.6848714405668965,
+      "main_mean_AUROC": 0.9653836717178704,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.7966128601949779
+     },
+     "10->09": {
+      "per_class": {
+       "Electric Cautery": {
+        "AP": 0.9979074117520861,
+        "AUROC": 0.9995215311004785,
+        "positives": 100,
+        "fittable": true,
+        "C": null
+       },
+       "Forceps": {
+        "AP": 0.857226321315949,
+        "AUROC": 0.9521914028769403,
+        "positives": 119,
+        "fittable": true,
+        "C": null
+       },
+       "Gauze": {
+        "AP": 0.7806293167550808,
+        "AUROC": 0.8256026296566836,
+        "positives": 296,
+        "fittable": true,
+        "C": null
+       },
+       "Hook": {
+        "AP": 0.9481792693311009,
+        "AUROC": 0.9766746411483254,
+        "positives": 100,
+        "fittable": false,
+        "C": null
+       },
+       "Scalpel": {
+        "AP": 0.9791460161791962,
+        "AUROC": 0.9903508771929825,
+        "positives": 138,
+        "fittable": true,
+        "C": null
+       },
+       "Scissors": {
+        "AP": 0.9627991630724607,
+        "AUROC": 0.990975935828877,
+        "positives": 110,
+        "fittable": true,
+        "C": null
+       },
+       "Skewer": {
+        "AP": 0.9999999999999998,
+        "AUROC": 1.0,
+        "positives": 85,
+        "fittable": true,
+        "C": null
+       },
+       "Syringe": {
+        "AP": 1.0,
+        "AUROC": 1.0,
+        "positives": 62,
+        "fittable": true,
+        "C": null
+       },
+       "Tweezers": {
+        "AP": 0.9556791201296136,
+        "AUROC": 0.9723263279409207,
+        "positives": 197,
+        "fittable": true,
+        "C": null
+       }
+      },
+      "main_mean_AP": 0.9416734186505482,
+      "main_mean_AUROC": 0.9663710880746104,
+      "n_main": 8,
+      "all_evaluable_mean_AP": 0.9423962909483874
+     }
+    },
+    "main_mean_AP": 0.8132724296087224,
+    "main_mean_AUROC": 0.9658773798962403,
+    "n_pairs": 16
+   }
+  },
+  "comparison": {
+   "i": 0.5399151838184166,
+   "ii_seed_mean": 0.5912069045994048,
+   "iii": 0.6067541380004408,
+   "ii_minus_i": 0.051291720780988204,
+   "iii_minus_i": 0.06683895418202412,
+   "ii_per_seed_minus_i": {
+    "42": 0.11183986902814458,
+    "123": 0.011367149530243092,
+    "456": 0.030668143784577162
+   },
+   "ii_above_i": true,
+   "iii_above_i": true,
+   "by_direction": {
+    "09->10": {
+     "ii_minus_i": -0.023821835786994483,
+     "iii_minus_i": 0.09737340731039418
+    },
+    "10->09": {
+     "ii_minus_i": 0.1264052773489711,
+     "iii_minus_i": 0.03630450105365424
+    }
+   }
+  }
+ },
+ "C_selection": "当てはめる動画を時間の順に 5 つの連続した塊に分け（GroupKFold）、折りの外の log loss で C を選ぶ。格子は run と同じ",
+ "no_test_files_opened": {
+  "test_like": [],
+  "ok": true
+ }
+}

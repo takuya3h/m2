@@ -1,0 +1,3012 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "configs": [
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W1",
+        "empty"
+      ],
+      "levels_seed42": {
+        "1": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "nograd_w1_empty": true,
+        "skipped_levels": [
+          "0.333",
+          "3",
+          "10",
+          "30"
+        ]
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_016_D1-L1_W1_empty_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_016_D1-L1_W1_empty_m1_L50_seed42",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_007_D1-L1_W1_empty_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_007_D1-L1_W1_empty_m1_L50_seed123",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_015_D1-L1_W1_empty_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_015_D1-L1_W1_empty_m1_L50_seed456",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 3
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W1",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8761221169021679,
+        "1": 0.8748318834201537,
+        "3": 0.8788062760056164,
+        "10": 0.8788062760056164,
+        "30": 0.879728624009555,
+        "100": 0.8882551413790788
+      },
+      "chosen_mult": 100.0,
+      "chosen_tag": "100",
+      "marks": {
+        "edge": true,
+        "edge_level": 30.0,
+        "extra_level": 100.0,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8882551413790788,
+          "best_epoch": 1,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_242_D1-L1_W1_pred_noCF_m100_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_242_D1-L1_W1_pred_noCF_m100_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8789602110899457,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_313_D1-L1_W1_pred_noCF_m100_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_313_D1-L1_W1_pred_noCF_m100_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8782533823853578,
+          "best_epoch": 8,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_311_D1-L1_W1_pred_noCF_m100_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_311_D1-L1_W1_pred_noCF_m100_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W1",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8740833147847299,
+        "1": 0.8740833147847299,
+        "3": 0.8725975363408602,
+        "10": 0.8646407166332802,
+        "30": 0.8616712039065135
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8740833147847299,
+          "best_epoch": 7,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_009_D1-L1_W1_pred_CF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_009_D1-L1_W1_pred_CF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8399719030394681,
+          "best_epoch": 9,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_235_D1-L1_W1_pred_CF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_235_D1-L1_W1_pred_CF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8546021190042296,
+          "best_epoch": 21,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_244_D1-L1_W1_pred_CF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_244_D1-L1_W1_pred_CF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W1",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8711438373426651,
+        "0.333": 0.8711438373426651,
+        "1": 0.8700612170131948,
+        "3": 0.8707044153090068,
+        "10": 0.8651173635041092,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.3333333333333333,
+      "chosen_tag": "0.333",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8711438373426651,
+          "best_epoch": 10,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_019_D1-L1_W1_shuffle_m0.333_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_019_D1-L1_W1_shuffle_m0.333_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8382402733707611,
+          "best_epoch": 22,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_303_D1-L1_W1_shuffle_m0.333_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_303_D1-L1_W1_shuffle_m0.333_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_312_D1-L1_W1_shuffle_m0.333_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_312_D1-L1_W1_shuffle_m0.333_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W2",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8661969885411794,
+        "0.333": 0.8660161309674156,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8661969885411794,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_244_D1-L1_W2_empty_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_244_D1-L1_W2_empty_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_311_D1-L1_W2_empty_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_311_D1-L1_W2_empty_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_307_D1-L1_W2_empty_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_307_D1-L1_W2_empty_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W2",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8684194466797264,
+        "0.333": 0.8667477914190599,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8684194466797264,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_243_D1-L1_W2_pred_noCF_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_243_D1-L1_W2_pred_noCF_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_305_D1-L1_W2_pred_noCF_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_305_D1-L1_W2_pred_noCF_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_308_D1-L1_W2_pred_noCF_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_308_D1-L1_W2_pred_noCF_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W2",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8684194466797264,
+        "0.333": 0.8667477914190599,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8684194466797264,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_241_D1-L1_W2_pred_CF_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_241_D1-L1_W2_pred_CF_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_309_D1-L1_W2_pred_CF_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_309_D1-L1_W2_pred_CF_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_306_D1-L1_W2_pred_CF_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_306_D1-L1_W2_pred_CF_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W2",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8684194466797264,
+        "0.333": 0.8660161309674156,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8684194466797264,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_238_D1-L1_W2_shuffle_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_238_D1-L1_W2_shuffle_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_310_D1-L1_W2_shuffle_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_310_D1-L1_W2_shuffle_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_304_D1-L1_W2_shuffle_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_304_D1-L1_W2_shuffle_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W3",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_045_D1-L1_W3_empty_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_045_D1-L1_W3_empty_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_241_D1-L1_W3_empty_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_241_D1-L1_W3_empty_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_240_D1-L1_W3_empty_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_240_D1-L1_W3_empty_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W3",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_048_D1-L1_W3_pred_noCF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_048_D1-L1_W3_pred_noCF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_239_D1-L1_W3_pred_noCF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_239_D1-L1_W3_pred_noCF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_236_D1-L1_W3_pred_noCF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_236_D1-L1_W3_pred_noCF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W3",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_053_D1-L1_W3_pred_CF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_053_D1-L1_W3_pred_CF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_245_D1-L1_W3_pred_CF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_245_D1-L1_W3_pred_CF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_246_D1-L1_W3_pred_CF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_246_D1-L1_W3_pred_CF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L1",
+        "W3",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_057_D1-L1_W3_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_057_D1-L1_W3_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_248_D1-L1_W3_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_248_D1-L1_W3_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_247_D1-L1_W3_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_247_D1-L1_W3_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W1",
+        "empty"
+      ],
+      "levels_seed42": {
+        "1": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "nograd_w1_empty": true,
+        "skipped_levels": [
+          "0.333",
+          "3",
+          "10",
+          "30"
+        ]
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_061_D1-L2_W1_empty_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_061_D1-L2_W1_empty_m1_L50_seed42",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_062_D1-L2_W1_empty_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_062_D1-L2_W1_empty_m1_L50_seed123",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_063_D1-L2_W1_empty_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_063_D1-L2_W1_empty_m1_L50_seed456",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 3
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W1",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8830887487262027,
+        "1": 0.8912090813573864,
+        "3": 0.8967061653720181,
+        "10": 0.9483359495765796,
+        "30": 0.9187829364475564
+      },
+      "chosen_mult": 10.0,
+      "chosen_tag": "10",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.9483359495765796,
+          "best_epoch": 6,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_066_D1-L2_W1_pred_noCF_m10_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_066_D1-L2_W1_pred_noCF_m10_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8676300368322064,
+          "best_epoch": 12,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_251_D1-L2_W1_pred_noCF_m10_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_251_D1-L2_W1_pred_noCF_m10_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.9320660453434148,
+          "best_epoch": 37,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_250_D1-L2_W1_pred_noCF_m10_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_250_D1-L2_W1_pred_noCF_m10_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W1",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8605388072029647,
+        "1": 0.8676902958152958,
+        "3": 0.8717372201199295,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 3.0,
+      "chosen_tag": "3",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8717372201199295,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_071_D1-L2_W1_pred_CF_m3_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_071_D1-L2_W1_pred_CF_m3_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8605893734664336,
+          "best_epoch": 1,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_249_D1-L2_W1_pred_CF_m3_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_249_D1-L2_W1_pred_CF_m3_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8746117208572389,
+          "best_epoch": 41,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_252_D1-L2_W1_pred_CF_m3_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_252_D1-L2_W1_pred_CF_m3_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W1",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_075_D1-L2_W1_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_075_D1-L2_W1_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_254_D1-L2_W1_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_254_D1-L2_W1_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_253_D1-L2_W1_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_253_D1-L2_W1_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W2",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8661969885411794,
+        "0.333": 0.8660161309674156,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8661969885411794,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_256_D1-L2_W2_empty_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_256_D1-L2_W2_empty_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_314_D1-L2_W2_empty_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_314_D1-L2_W2_empty_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_315_D1-L2_W2_empty_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_315_D1-L2_W2_empty_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W2",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8621783465104584,
+        "30": 0.8603769006138728
+      },
+      "chosen_mult": 10.0,
+      "chosen_tag": "10",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8621783465104584,
+          "best_epoch": 18,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_087_D1-L2_W2_pred_noCF_m10_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_087_D1-L2_W2_pred_noCF_m10_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_255_D1-L2_W2_pred_noCF_m10_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_255_D1-L2_W2_pred_noCF_m10_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.873719865478737,
+          "best_epoch": 9,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_257_D1-L2_W2_pred_noCF_m10_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_257_D1-L2_W2_pred_noCF_m10_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W2",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_090_D1-L2_W2_pred_CF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_090_D1-L2_W2_pred_CF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_258_D1-L2_W2_pred_CF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_258_D1-L2_W2_pred_CF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_259_D1-L2_W2_pred_CF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_259_D1-L2_W2_pred_CF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W2",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_095_D1-L2_W2_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_095_D1-L2_W2_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_260_D1-L2_W2_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_260_D1-L2_W2_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_261_D1-L2_W2_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_261_D1-L2_W2_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W3",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_100_D1-L2_W3_empty_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_100_D1-L2_W3_empty_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_265_D1-L2_W3_empty_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_265_D1-L2_W3_empty_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_267_D1-L2_W3_empty_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_267_D1-L2_W3_empty_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W3",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8815944484074232,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 3.0,
+      "chosen_tag": "3",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8815944484074232,
+          "best_epoch": 1,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_106_D1-L2_W3_pred_noCF_m3_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_106_D1-L2_W3_pred_noCF_m3_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8691417927766928,
+          "best_epoch": 26,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_268_D1-L2_W3_pred_noCF_m3_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_268_D1-L2_W3_pred_noCF_m3_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_263_D1-L2_W3_pred_noCF_m3_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_263_D1-L2_W3_pred_noCF_m3_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W3",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_109_D1-L2_W3_pred_CF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_109_D1-L2_W3_pred_CF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8328607049793983,
+          "best_epoch": 1,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_262_D1-L2_W3_pred_CF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_262_D1-L2_W3_pred_CF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8543963144571162,
+          "best_epoch": 46,
+          "last_tenth": true,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_266_D1-L2_W3_pred_CF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_266_D1-L2_W3_pred_CF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D1-L2",
+        "W3",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_116_D1-L2_W3_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_116_D1-L2_W3_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_264_D1-L2_W3_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_264_D1-L2_W3_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_269_D1-L2_W3_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_269_D1-L2_W3_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W1",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8720941208489154,
+        "0.333": 0.8720941208489154,
+        "1": 0.8676881600423866,
+        "3": 0.8611480233396398,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.3333333333333333,
+      "chosen_tag": "0.333",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8720941208489154,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_121_D2_W1_empty_m0.333_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_121_D2_W1_empty_m0.333_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8391857124963904,
+          "best_epoch": 2,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_316_D2_W1_empty_m0.333_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_316_D2_W1_empty_m0.333_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_317_D2_W1_empty_m0.333_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_317_D2_W1_empty_m0.333_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W1",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8748600204449374,
+        "1": 0.8974721989123621,
+        "3": 0.9153660046899151,
+        "10": 0.9329284310769947,
+        "30": 0.9218791075327822
+      },
+      "chosen_mult": 10.0,
+      "chosen_tag": "10",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.9329284310769947,
+          "best_epoch": 49,
+          "last_tenth": true,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_127_D2_W1_pred_noCF_m10_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_127_D2_W1_pred_noCF_m10_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.878069195699028,
+          "best_epoch": 31,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_271_D2_W1_pred_noCF_m10_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_271_D2_W1_pred_noCF_m10_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8940615211172577,
+          "best_epoch": 30,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_271_D2_W1_pred_noCF_m10_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_271_D2_W1_pred_noCF_m10_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W1",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8722495821083857,
+        "0.333": 0.8722495821083857,
+        "1": 0.8690596248705715,
+        "3": 0.8628634955665768,
+        "10": 0.8623173278159931,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.3333333333333333,
+      "chosen_tag": "0.333",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8722495821083857,
+          "best_epoch": 2,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_128_D2_W1_pred_CF_m0.333_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_128_D2_W1_pred_CF_m0.333_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8437589146463605,
+          "best_epoch": 13,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_320_D2_W1_pred_CF_m0.333_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_320_D2_W1_pred_CF_m0.333_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8586749952084166,
+          "best_epoch": 10,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_318_D2_W1_pred_CF_m0.333_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_318_D2_W1_pred_CF_m0.333_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W1",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8717786433135958,
+        "0.333": 0.8717786433135958,
+        "1": 0.8662759956591708,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.3333333333333333,
+      "chosen_tag": "0.333",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8717786433135958,
+          "best_epoch": 2,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_130_D2_W1_shuffle_m0.333_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_130_D2_W1_shuffle_m0.333_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8360248499347387,
+          "best_epoch": 1,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_319_D2_W1_shuffle_m0.333_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_319_D2_W1_shuffle_m0.333_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_321_D2_W1_shuffle_m0.333_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_321_D2_W1_shuffle_m0.333_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W2",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8676035885184613,
+        "0.333": 0.8625816643301203,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8676035885184613,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_273_D2_W2_empty_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_273_D2_W2_empty_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_322_D2_W2_empty_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_322_D2_W2_empty_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_323_D2_W2_empty_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_323_D2_W2_empty_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W2",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.863053748578788,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.9079121620499772,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 10.0,
+      "chosen_tag": "10",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.9079121620499772,
+          "best_epoch": 44,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_146_D2_W2_pred_noCF_m10_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_146_D2_W2_pred_noCF_m10_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_278_D2_W2_pred_noCF_m10_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_278_D2_W2_pred_noCF_m10_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_279_D2_W2_pred_noCF_m10_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_279_D2_W2_pred_noCF_m10_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W2",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8692618524212452,
+        "0.333": 0.862587785010476,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8692618524212452,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_277_D2_W2_pred_CF_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_277_D2_W2_pred_CF_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_325_D2_W2_pred_CF_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_325_D2_W2_pred_CF_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_324_D2_W2_pred_CF_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_324_D2_W2_pred_CF_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W2",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8692618524212452,
+        "0.333": 0.8616021364870357,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8692618524212452,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_276_D2_W2_shuffle_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_276_D2_W2_shuffle_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_326_D2_W2_shuffle_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_326_D2_W2_shuffle_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_327_D2_W2_shuffle_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_327_D2_W2_shuffle_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W3",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_159_D2_W3_empty_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_159_D2_W3_empty_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_275_D2_W3_empty_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_275_D2_W3_empty_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_280_D2_W3_empty_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_280_D2_W3_empty_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W3",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8691252372953698,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 3.0,
+      "chosen_tag": "3",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8691252372953698,
+          "best_epoch": 28,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_163_D2_W3_pred_noCF_m3_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_163_D2_W3_pred_noCF_m3_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_281_D2_W3_pred_noCF_m3_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_281_D2_W3_pred_noCF_m3_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_282_D2_W3_pred_noCF_m3_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_282_D2_W3_pred_noCF_m3_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W3",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_167_D2_W3_pred_CF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_167_D2_W3_pred_CF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_283_D2_W3_pred_CF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_283_D2_W3_pred_CF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_283_D2_W3_pred_CF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_283_D2_W3_pred_CF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D2",
+        "W3",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_174_D2_W3_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_174_D2_W3_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_284_D2_W3_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_284_D2_W3_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_285_D2_W3_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_285_D2_W3_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W1",
+        "empty"
+      ],
+      "levels_seed42": {
+        "1": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "nograd_w1_empty": true,
+        "skipped_levels": [
+          "0.333",
+          "3",
+          "10",
+          "30"
+        ]
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_178_D3-L2_W1_empty_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_178_D3-L2_W1_empty_m1_L50_seed42",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_179_D3-L2_W1_empty_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_179_D3-L2_W1_empty_m1_L50_seed123",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_181_D3-L2_W1_empty_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_181_D3-L2_W1_empty_m1_L50_seed456",
+          "all_epochs_equal_start": true,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": false,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 3
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W1",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8806852771550514,
+        "1": 0.8824188167487045,
+        "3": 0.873643965515215,
+        "10": 0.8596477121884004,
+        "30": 0.9135920659123519,
+        "100": 0.891009194412294
+      },
+      "chosen_mult": 30.0,
+      "chosen_tag": "30",
+      "marks": {
+        "edge": true,
+        "edge_level": 30.0,
+        "extra_level": 100.0,
+        "extra_chosen": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.9135920659123519,
+          "best_epoch": 34,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_185_D3-L2_W1_pred_noCF_m30_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_185_D3-L2_W1_pred_noCF_m30_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8985371993527472,
+          "best_epoch": 49,
+          "last_tenth": true,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_328_D3-L2_W1_pred_noCF_m30_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_328_D3-L2_W1_pred_noCF_m30_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.9295926585458887,
+          "best_epoch": 44,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_331_D3-L2_W1_pred_noCF_m30_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_331_D3-L2_W1_pred_noCF_m30_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W1",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8662349004496053,
+        "1": 0.8677042907271378,
+        "3": 0.861240673829145,
+        "10": 0.8916636451033506,
+        "30": 0.909593917047034,
+        "100": 0.8649707849890993
+      },
+      "chosen_mult": 30.0,
+      "chosen_tag": "30",
+      "marks": {
+        "edge": true,
+        "edge_level": 30.0,
+        "extra_level": 100.0,
+        "extra_chosen": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.909593917047034,
+          "best_epoch": 8,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_190_D3-L2_W1_pred_CF_m30_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_190_D3-L2_W1_pred_CF_m30_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8439617135195366,
+          "best_epoch": 22,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_332_D3-L2_W1_pred_CF_m30_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_332_D3-L2_W1_pred_CF_m30_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8871110561116533,
+          "best_epoch": 23,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_330_D3-L2_W1_pred_CF_m30_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_330_D3-L2_W1_pred_CF_m30_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W1",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8630058170326101,
+        "1": 0.8640711976837754,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8640711976837754,
+          "best_epoch": 2,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_192_D3-L2_W1_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_192_D3-L2_W1_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8370908027606238,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_287_D3-L2_W1_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_287_D3-L2_W1_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_290_D3-L2_W1_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_290_D3-L2_W1_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W2",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8661969885411794,
+        "0.333": 0.8660161309674156,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8661969885411794,
+          "best_epoch": 3,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_289_D3-L2_W2_empty_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_289_D3-L2_W2_empty_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_329_D3-L2_W2_empty_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_329_D3-L2_W2_empty_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_333_D3-L2_W2_empty_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_333_D3-L2_W2_empty_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W2",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8619341819060472,
+        "100": 0.8596477121884004
+      },
+      "chosen_mult": 30.0,
+      "chosen_tag": "30",
+      "marks": {
+        "edge": true,
+        "edge_level": 30.0,
+        "extra_level": 100.0,
+        "extra_chosen": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8619341819060472,
+          "best_epoch": 34,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_205_D3-L2_W2_pred_noCF_m30_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_205_D3-L2_W2_pred_noCF_m30_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_335_D3-L2_W2_pred_noCF_m30_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_335_D3-L2_W2_pred_noCF_m30_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8682417779487264,
+          "best_epoch": 10,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_334_D3-L2_W2_pred_noCF_m30_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_334_D3-L2_W2_pred_noCF_m30_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W2",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.1": 0.8692618524212452,
+        "0.333": 0.8601689422814532,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 0.1,
+      "chosen_tag": "0.1",
+      "marks": {
+        "edge": true,
+        "edge_level": 0.3333333333333333,
+        "extra_level": 0.1,
+        "extra_chosen": true
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8692618524212452,
+          "best_epoch": 2,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_292_D3-L2_W2_pred_CF_m0.1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_292_D3-L2_W2_pred_CF_m0.1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_336_D3-L2_W2_pred_CF_m0.1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_336_D3-L2_W2_pred_CF_m0.1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_337_D3-L2_W2_pred_CF_m0.1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_337_D3-L2_W2_pred_CF_m0.1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 8
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W2",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_211_D3-L2_W2_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_211_D3-L2_W2_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_293_D3-L2_W2_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_293_D3-L2_W2_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_295_D3-L2_W2_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_295_D3-L2_W2_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W3",
+        "empty"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_217_D3-L2_W3_empty_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_217_D3-L2_W3_empty_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_294_D3-L2_W3_empty_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_294_D3-L2_W3_empty_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_296_D3-L2_W3_empty_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_296_D3-L2_W3_empty_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W3",
+        "pred_noCF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_222_D3-L2_W3_pred_noCF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_222_D3-L2_W3_pred_noCF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_297_D3-L2_W3_pred_noCF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_297_D3-L2_W3_pred_noCF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_298_D3-L2_W3_pred_noCF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_298_D3-L2_W3_pred_noCF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W3",
+        "pred_CF"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_226_D3-L2_W3_pred_CF_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_226_D3-L2_W3_pred_CF_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_299_D3-L2_W3_pred_CF_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_299_D3-L2_W3_pred_CF_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_301_D3-L2_W3_pred_CF_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_301_D3-L2_W3_pred_CF_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    },
+    {
+      "key": [
+        "arm",
+        "D3-L2",
+        "W3",
+        "shuffle"
+      ],
+      "levels_seed42": {
+        "0.333": 0.8596477121884004,
+        "1": 0.8596477121884004,
+        "3": 0.8596477121884004,
+        "10": 0.8596477121884004,
+        "30": 0.8596477121884004
+      },
+      "chosen_mult": 1.0,
+      "chosen_tag": "1",
+      "marks": {
+        "edge": false
+      },
+      "seeds": {
+        "42": {
+          "val": 0.8596477121884004,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_231_D3-L2_W3_shuffle_m1_L50_seed42/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_231_D3-L2_W3_shuffle_m1_L50_seed42",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8596477121884004,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "123": {
+          "val": 0.8317350322535069,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_300_D3-L2_W3_shuffle_m1_L50_seed123/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_300_D3-L2_W3_shuffle_m1_L50_seed123",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8317350322535069,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        },
+        "456": {
+          "val": 0.8527531024815616,
+          "best_epoch": 0,
+          "last_tenth": false,
+          "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_302_D3-L2_W3_shuffle_m1_L50_seed456/checkpoints/best.pth",
+          "exp_dir": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/runs/phase1/dt_arm_302_D3-L2_W3_shuffle_m1_L50_seed456",
+          "all_epochs_equal_start": false,
+          "init_val": 0.8527531024815616,
+          "init_diff": 0.0,
+          "inside_changed": true,
+          "outside_unchanged": true
+        }
+      },
+      "done": true,
+      "todo": [],
+      "n_runs": 7
+    }
+  ],
+  "git_head_at_write": "2214fbbeeca49d5999afed75b0895e59c90ea2ab"
+}

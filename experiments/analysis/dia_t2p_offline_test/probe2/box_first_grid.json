@@ -1,0 +1,971 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "amendment": "spec.yaml meta.amendments 2026-12-11 の修正 11",
+  "part": "確かめ 1 の枠ごとの比べ",
+  "written_at": "2026-12-11T13:04:10+09:00",
+  "git_head": "84b064ea7132d0ff07c1fab23ba28c4d5f1dd36c",
+  "status": "行った",
+  "inputs": {
+    "inst_train_cf": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+      "sha256": "603a1ef90dbb8af219621557fe107bb6496dda0a6c88c909a43013a797d16c79"
+    },
+    "inst_val": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+      "sha256": "3a090681fcbbbb439f9c2bd5c02f35a47af40671d3b0c641a935537edeee3d16"
+    },
+    "gt_inst_train": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D-GT-INST_train.npz",
+      "sha256": "12e308efb6cef7300f9b34a909bc1a35385d26f6abee23cdcc9286d78fd081c9"
+    },
+    "gt_inst_val": {
+      "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D-GT-INST_val.npz",
+      "sha256": "590a72d47bf220c188d24f099c2c42a41ddf78512c8068ab99ec78a5b5e7753f"
+    }
+  },
+  "box_counts": {
+    "train": {
+      "boxes": 106227,
+      "background": 65700
+    },
+    "val": {
+      "boxes": 16665,
+      "background": 9583
+    }
+  },
+  "raw_scores": {
+    "mean_AP": 0.6155793022690295,
+    "n_classes": 14,
+    "per_class": {
+      "Bipolar Forceps": {
+        "AP": 0.4517181350758417,
+        "positives": 176
+      },
+      "Electric Cautery": {
+        "AP": 0.5909827787773366,
+        "positives": 184
+      },
+      "Forceps": {
+        "AP": 0.501250353628647,
+        "positives": 152
+      },
+      "Gauze": {
+        "AP": 0.4498150009260359,
+        "positives": 587
+      },
+      "Hook": {
+        "AP": 0.7662601372491127,
+        "positives": 156
+      },
+      "Mouth Gag": {
+        "AP": 0.8945252222043243,
+        "positives": 1316
+      },
+      "Needle Holders": {
+        "AP": 0.5953980871484928,
+        "positives": 970
+      },
+      "Raspatory": {
+        "AP": 0.5422235789078346,
+        "positives": 132
+      },
+      "Retractor": {
+        "excluded": "val に枠が無い"
+      },
+      "Scalpel": {
+        "AP": 0.7530431670865256,
+        "positives": 220
+      },
+      "Scissors": {
+        "AP": 0.5568933588892424,
+        "positives": 729
+      },
+      "Skewer": {
+        "AP": 0.3553405704366518,
+        "positives": 381
+      },
+      "Suction Cannula": {
+        "AP": 0.8333349204407159,
+        "positives": 646
+      },
+      "Syringe": {
+        "AP": 0.5197680062219203,
+        "positives": 239
+      },
+      "Tweezers": {
+        "AP": 0.8075569147737298,
+        "positives": 1194
+      }
+    }
+  },
+  "results": {
+    "19|det": {
+      "det_dims": 19,
+      "arm": "det",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 1.0123332186028067,
+        "0.1": 1.0763408241237342,
+        "1.0": 1.1375277051734423
+      },
+      "mean_AP": 0.5800728026488654,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.31605374097709665,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.6978922679851804,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.3759676770051715,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.36029490986027135,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.6659513868594436,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.8605057493047681,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.7163833023983819,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.4368250462775606,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.5666264729850641,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.5128351534157374,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.3946938109005065,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8437720367939694,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.534569085395116,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8386485969258487,
+          "positives": 1194
+        }
+      }
+    },
+    "19|1a": {
+      "det_dims": 19,
+      "arm": "1a",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 0.9436955921208272,
+        "0.1": 1.0166803710295516,
+        "1.0": 1.0814689477381527
+      },
+      "mean_AP": 0.696514833334372,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.49493503665647187,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.9089802074597472,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.496175420089163,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.37351643549046487,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.7261532368213751,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.8538125376304877,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.7455595081434736,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.5146950970760801,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.8655620124390709,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.5510826508717398,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.8156835187550413,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8514339997107796,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.7117283420366229,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8418896635006929,
+          "positives": 1194
+        }
+      },
+      "minus_det": 0.11644203068550663
+    },
+    "19|1b": {
+      "det_dims": 19,
+      "arm": "1b",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 0.9657530547074786,
+        "0.1": 1.0811146417170436,
+        "1.0": 1.2095138659684521
+      },
+      "mean_AP": 0.6987374145476277,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.556169951339494,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.9334729685974854,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.5054447781564393,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.3522866757513816,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.6908871190407138,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.8458046226891692,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.7526320225861094,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.553039202052063,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.8547496077731109,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.5625996957868757,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.806256982112169,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8579374476082801,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.6769989170777675,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8340438130957293,
+          "positives": 1194
+        }
+      },
+      "minus_det": 0.11866461189876232
+    },
+    "19|1c": {
+      "det_dims": 19,
+      "arm": "1c",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 1.0475909858389083,
+        "0.1": 1.2110248976499804,
+        "1.0": 1.4819620274207976
+      },
+      "mean_AP": 0.6767233085367523,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.4800488878114935,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.8024151430972056,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.415376099609046,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.4164527871879876,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.750392692421729,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.8663852884151643,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.7434427907476747,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.6179372476408903,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.7920224143203025,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.5633618824723068,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.7441243096032928,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8018694079427329,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.6643518015948153,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8159455666498899,
+          "positives": 1194
+        }
+      },
+      "minus_det": 0.09665050588788693
+    },
+    "19|1e": {
+      "det_dims": 19,
+      "arm": "1e",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 1.0159078328269673,
+        "0.1": 1.0861987516832494,
+        "1.0": 1.1506831088646805
+      },
+      "mean_AP": 0.5764825871937068,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.31135664754674286,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.6970901255095762,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.3647595390992144,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.3622777240813799,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.6728179395424013,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.8613702731499905,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.7081748838715636,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.44005704063502915,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.5611434834731884,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.5120485287106764,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.38962749775783956,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8416993260576873,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.5106845802311021,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8376486310455051,
+          "positives": 1194
+        }
+      },
+      "minus_det": -0.003590215455158585
+    },
+    "275|det": {
+      "det_dims": 275,
+      "arm": "det",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 0.9340655283877316,
+        "0.1": 1.066315451014477,
+        "1.0": 1.209274460911829
+      },
+      "mean_AP": 0.7162189385165499,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.5960717723213156,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.8565671278030922,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.42102025972674967,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.3875093747790296,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.7427085387047717,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.9799844883815081,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.874979097380106,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.646828227508507,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.5563181522273485,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.7030118989198189,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.7131287883315843,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.847168851321056,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.8195062879552445,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8822622738715671,
+          "positives": 1194
+        }
+      }
+    },
+    "275|1a": {
+      "det_dims": 275,
+      "arm": "1a",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 0.8802009675574949,
+        "0.1": 1.012139942798981,
+        "1.0": 1.1582949106283285
+      },
+      "mean_AP": 0.7684356889889695,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.623928837722025,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.9513835939484362,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.438651203756864,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.38058501911811937,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.7718904483937056,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.9806575515094712,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.8767021951095801,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.6622106759306509,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.92933418038667,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.6970330326716615,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.908556452683966,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8188880473949648,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.8364900544114979,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8817883528079612,
+          "positives": 1194
+        }
+      },
+      "minus_det": 0.05221675047241958
+    },
+    "275|1b": {
+      "det_dims": 275,
+      "arm": "1b",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 0.884343258572984,
+        "0.1": 1.0360072105634053,
+        "1.0": 1.2439426865112684
+      },
+      "mean_AP": 0.7746037996225201,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.6739494774850147,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.9557661578165682,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.4417292177407004,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.382982710609047,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.7595177974753697,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.9784559012426565,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.876955702450067,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.7076713024866081,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.9288527703541725,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.7099424605256288,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.9016426307913128,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8313650600134832,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.8135477938101244,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8820742119145264,
+          "positives": 1194
+        }
+      },
+      "minus_det": 0.05838486110597019
+    },
+    "275|1c": {
+      "det_dims": 275,
+      "arm": "1c",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 0.9469389898226379,
+        "0.1": 1.1009244889871863,
+        "1.0": 1.3026258139429485
+      },
+      "mean_AP": 0.7500391062799556,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.6350346896240134,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.917038404159145,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.3965037582852176,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.37643535273153167,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.7646848135999477,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.9758309090095467,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.8659619990279069,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.7485916905262389,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.821570899996078,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.6822799956976823,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.8319995413561456,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8169984982247178,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.8070051673046436,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8606117683765626,
+          "positives": 1194
+        }
+      },
+      "minus_det": 0.033820167763405684
+    },
+    "275|1e": {
+      "det_dims": 275,
+      "arm": "1e",
+      "C": 0.01,
+      "C_at_grid_edge": true,
+      "oof_logloss": {
+        "0.01": 0.9366523846359894,
+        "0.1": 1.0787193599660279,
+        "1.0": 1.2454282118435256
+      },
+      "mean_AP": 0.7136054241842507,
+      "n_classes": 14,
+      "per_class": {
+        "Bipolar Forceps": {
+          "AP": 0.583724751242183,
+          "positives": 176
+        },
+        "Electric Cautery": {
+          "AP": 0.8578777144568834,
+          "positives": 184
+        },
+        "Forceps": {
+          "AP": 0.4003007546119071,
+          "positives": 152
+        },
+        "Gauze": {
+          "AP": 0.3890465216342541,
+          "positives": 587
+        },
+        "Hook": {
+          "AP": 0.7427831998205747,
+          "positives": 156
+        },
+        "Mouth Gag": {
+          "AP": 0.9803711168185306,
+          "positives": 1316
+        },
+        "Needle Holders": {
+          "AP": 0.8748780863049961,
+          "positives": 970
+        },
+        "Raspatory": {
+          "AP": 0.6433016010945309,
+          "positives": 132
+        },
+        "Retractor": {
+          "excluded": "val に枠が無い"
+        },
+        "Scalpel": {
+          "AP": 0.550651290049955,
+          "positives": 220
+        },
+        "Scissors": {
+          "AP": 0.7030605406981805,
+          "positives": 729
+        },
+        "Skewer": {
+          "AP": 0.711793398508727,
+          "positives": 381
+        },
+        "Suction Cannula": {
+          "AP": 0.8472105953843448,
+          "positives": 646
+        },
+        "Syringe": {
+          "AP": 0.822766020418502,
+          "positives": 239
+        },
+        "Tweezers": {
+          "AP": 0.8827103475359395,
+          "positives": 1194
+        }
+      },
+      "minus_det": -0.0026135143322992826
+    }
+  },
+  "checks": {
+    "frames": {
+      "train": 9657,
+      "val": 1515,
+      "ann_images": {
+        "train": 9657,
+        "val": 1515
+      },
+      "ok": true
+    },
+    "no_gpu": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "cuda_available": false,
+      "ok": true
+    },
+    "no_test_files_opened": {
+      "data_files_opened": [
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-07de17c756fe469f8245dce548261ffd.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-17febb2f9f474e019528b5b0a1c1de00.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-1f200b296ec146f4bf42704cb66ca1d7.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-20214cc0321848ca91214f6d98a8ef6d.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-254c058ba1d9496bb870ec2c2794d1ef.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-37c9da78f71246819b24433c729fbfb8.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-3cea389204d94effb00e5746d4445d27.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-3f7ec76eb98c4047867dd123d3d866cd.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-69b70a009f7b457f8a35788a95195cbc.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-6ef0daf0997a4c2881544149d9eb080c.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-867cad4c2df94847a3f71b13f0dc8138.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-894c651eba0f483fab0ad81dca2b09d6.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-9848c5207a3947f6ad9a3e984396ce66.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-a15dec6102f74b5a9c898558dda0b47d.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-aabb55b5061848d598132bd9ca056de8.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-da33effc4b424740bd981d6676d56a41.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-e56f5d83fc1143879f418fd3ad8c8a6c.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-e58f62e6b7e04f87b0dad518138ff426.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-e8146eb1bd8a48159427187333cc071e.pkl",
+        "/dev/shm/joblib_memmapping_folder_1811074_5a112bffd8eb4a13ad2cbe360dcddf62_d6b3dce48aba4f6b9756986e9f392506/1811074-133419571483792-f755bf928b1e4b6fb6423993f24dccd2.pkl",
+        "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+        "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_val.json",
+        "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/train.json",
+        "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/val.json",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_test.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_train.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_val.txt",
+        "/home/ubuntu/slocal2/m2/docs/stage0/A1_fold_table.md",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf/D0-INST-UQ_train.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D-GT-INST_train.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D-GT-INST_val.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/final/D0-INST-UQ_val.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_train.json",
+        "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/signals/shuffle/mapping_val.json",
+        "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1/plain/plain_val_preds.json.gz",
+        "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/probe/S1_s42.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_train.npz",
+        "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/signals/phase/s42/P8_val.npz",
+        "/proc/1811420/stat",
+        "/proc/1811420/statm",
+        "/proc/1811421/stat",
+        "/proc/1811421/statm",
+        "/proc/1811422/stat",
+        "/proc/1811422/statm",
+        "/proc/1811423/stat",
+        "/proc/1811423/statm",
+        "/proc/1811424/stat",
+        "/proc/1811424/statm",
+        "/proc/1811425/stat",
+        "/proc/1811425/statm",
+        "/proc/stat",
+        "/sys/fs/cgroup/cpu.max",
+        "/usr/share/zoneinfo/UTC"
+      ],
+      "test_like": [],
+      "ok": true,
+      "workers_included": true,
+      "n_jobs": 6,
+      "split_lists_opened": [
+        "/home/ubuntu/slocal2/m2/data/splits/ego_test.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_train.txt",
+        "/home/ubuntu/slocal2/m2/data/splits/ego_val.txt"
+      ],
+      "split_lists_note": "data/splits/ego_*.txt は動画の番号の一覧。既存の fold の関数が test の動画を除くために読む。test の注釈・予測・特徴ではない"
+    },
+    "shuffle_not_above_1b": {
+      "19": {
+        "1b": 0.6987374145476277,
+        "1e": 0.5764825871937068,
+        "ok": true
+      },
+      "275": {
+        "1b": 0.7746037996225201,
+        "1e": 0.7136054241842507,
+        "ok": true
+      }
+    }
+  },
+  "report_lines": [
+    "検出塔の枠ごとの特徴は保存済みだった（10-18 の契約の D0-INST-UQ。順伝播で作り直していない）。標的は枠ごとのクラス（IoU 0.5 以上で最も重なる正解の枠のクラス、無ければ背景。16 クラス）。train は交差適合用の検出塔の枠（本番の検出塔の train の予測は使わない）、val は本番の検出塔の枠（一枚 11 個）。当てはめは多クラスのロジスティック回帰、C は train の中の動画単位の 5 分割で選んだ。1c は backbone の特徴を train で 64 次元に縮めた（PCA）。指標は val の枠の、クラスごとの平均適合率の平均（背景を除く、val に枠の在るクラス）。",
+    "枠の数: train 106227（背景 65700）、val 16665（背景 9583）",
+    "",
+    "参考: 当てはめなし（枠の 15 クラスの点数そのもの）0.6156",
+    "",
+    "| 検出塔の特徴 | 足したもの | 平均適合率 | 検出塔の特徴だけとの差 | C |",
+    "|---|---|---|---|---|",
+    "| 点数と枠 19（主） | なし | 0.5801 | — | 0.01（端） |",
+    "| 点数と枠 19（主） | 1a 工程の確率 seed 42 | 0.6965 | +0.1164 | 0.01（端） |",
+    "| 点数と枠 19（主） | 1b 時間ヘッドの中間 seed 42 | 0.6987 | +0.1187 | 0.01（端） |",
+    "| 点数と枠 19（主） | 1c backbone の特徴 | 0.6767 | +0.0967 | 0.01（端） |",
+    "| 点数と枠 19（主） | 1e 対照 1b の入れ替え seed 42 | 0.5765 | -0.0036 | 0.01（端） |",
+    "| ＋埋め込み 275（補足） | なし | 0.7162 | — | 0.01（端） |",
+    "| ＋埋め込み 275（補足） | 1a 工程の確率 seed 42 | 0.7684 | +0.0522 | 0.01（端） |",
+    "| ＋埋め込み 275（補足） | 1b 時間ヘッドの中間 seed 42 | 0.7746 | +0.0584 | 0.01（端） |",
+    "| ＋埋め込み 275（補足） | 1c backbone の特徴 | 0.7500 | +0.0338 | 0.01（端） |",
+    "| ＋埋め込み 275（補足） | 1e 対照 1b の入れ替え seed 42 | 0.7136 | -0.0026 | 0.01（端） |",
+    "",
+    "- 1e が 1b を上回らない: 19 1b 0.6987 / 1e 0.5765 → True、275 1b 0.7746 / 1e 0.7136 → True",
+    "- test のファイルを開いていない → True。GPU を使っていない → True"
+  ],
+  "elapsed_s": 1427.8829629421234
+}
