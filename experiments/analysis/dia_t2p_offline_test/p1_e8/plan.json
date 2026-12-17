@@ -1,0 +1,112 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "type": "P1",
+  "trainable": "W1（界面だけ。--trainable film）",
+  "epochs": 8,
+  "lr": "一定（train_t1b.py の既定。探索しない）",
+  "amendment": "spec.yaml meta.amendments 2026-12-09",
+  "trigger_record": "p1/trigger_4ep.json",
+  "fired": [
+    "dia_P1_empty_seed123",
+    "dia_P1_pred_noCF_seed123",
+    "dia_P1_shuffle_seed123"
+  ],
+  "how": "最初から 8 epoch（train_t1b.py は最適化の状態とデータの順序の状態を保存しないので、続きからは同じ学習にならない）",
+  "runner": "tools/run_arm_e8.sh（p1_tools/run_arm.sh との差は EPOCHS=8、設定を読む場所、説明の一行）",
+  "store": "/home/ubuntu/slocal2/stage2pilot_store/dia_t2p_offline_test/p1_e8",
+  "dest": "/home/ubuntu/slocal2/m2/experiments/analysis/dia_t2p_offline_test/p1_e8",
+  "naming": "元の run と同じ名前で置き場だけを分ける（対の道具が run の名前を固定の形で引くため）",
+  "arrangement": "RTX A6000、一枚に同時に三本（一つの seed の三つの腕を同じ GPU に載せる）。4 epoch と同じ",
+  "order": "seed 123（GPU1）と seed 42（GPU0）を同時に、seed 456 は seed 42 の後に GPU0 で",
+  "runs": [
+    {
+      "run": "dia_P1_empty_seed42",
+      "type": "P1",
+      "arm": "empty",
+      "seed": 42,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed42",
+      "type": "P1",
+      "arm": "pred_noCF",
+      "seed": 42,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_shuffle_seed42",
+      "type": "P1",
+      "arm": "shuffle",
+      "seed": 42,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_empty_seed123",
+      "type": "P1",
+      "arm": "empty",
+      "seed": 123,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed123",
+      "type": "P1",
+      "arm": "pred_noCF",
+      "seed": 123,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_shuffle_seed123",
+      "type": "P1",
+      "arm": "shuffle",
+      "seed": 123,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_empty_seed456",
+      "type": "P1",
+      "arm": "empty",
+      "seed": 456,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed456",
+      "type": "P1",
+      "arm": "pred_noCF",
+      "seed": 456,
+      "epochs": 8
+    },
+    {
+      "run": "dia_P1_shuffle_seed456",
+      "type": "P1",
+      "arm": "shuffle",
+      "seed": 456,
+      "epochs": 8
+    }
+  ],
+  "replaced_4ep_not_run": [
+    {
+      "run": "dia_P1_empty_seed456",
+      "reason": "引き金が型で当たったので、4 epoch では回さず 8 epoch の run で置き換えた"
+    },
+    {
+      "run": "dia_P1_pred_noCF_seed456",
+      "reason": "引き金が型で当たったので、4 epoch では回さず 8 epoch の run で置き換えた"
+    },
+    {
+      "run": "dia_P1_shuffle_seed456",
+      "reason": "引き金が型で当たったので、4 epoch では回さず 8 epoch の run で置き換えた"
+    }
+  ],
+  "omitted": [
+    {
+      "arm": "pred_CF",
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "reason": "SPEC Task G の腕は空・予測（交差適合なし）・入れ替えの三つ"
+    }
+  ],
+  "git_head_at_write": "c8f928cded348ca852db7db2f4fa5d42f7d87c33"
+}

@@ -1,0 +1,442 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "rule": "spec.yaml meta.amendments 2026-12-09 の (6): 8 epoch でも引き金に当たる run に印を付け、それ以上延ばさない",
+  "judged_at": "2026-12-10T10:27:21+09:00",
+  "git_head": "faa61027f60fef1dec3aac7f4c39c94b9c83ed6b",
+  "runs": {
+    "dia_P1_empty_seed42": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 1,
+      "chosen_mAP": 0.7292687090285886,
+      "last_epoch": 7,
+      "last_mAP": 0.7261361788811305,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.7285845182326235
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7292687090285886
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.7261319459236251
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7270219428051545
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.7265498400040692
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7269848681534553
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.7261962713931494
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7261361788811305
+        }
+      ]
+    },
+    "dia_P1_pred_noCF_seed42": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 1,
+      "chosen_mAP": 0.7321139089457009,
+      "last_epoch": 7,
+      "last_mAP": 0.7309105671502066,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.7300868696359455
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7321139089457009
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.728023579916296
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7314753461227722
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.7316054386863784
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7312001197273935
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.7309428072700914
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7309105671502066
+        }
+      ]
+    },
+    "dia_P1_shuffle_seed42": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 1,
+      "chosen_mAP": 0.7296620917128557,
+      "last_epoch": 7,
+      "last_mAP": 0.7241566490793643,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.726569099665373
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7296620917128557
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.7241688720016426
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7264535683876343
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.725533136757388
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7258234239081344
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.7261458369260304
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7241566490793643
+        }
+      ]
+    },
+    "dia_P1_empty_seed123": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 3,
+      "chosen_mAP": 0.7291363129043277,
+      "last_epoch": 7,
+      "last_mAP": 0.7285674111045438,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.7262914995636309
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7268962521638435
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.724923320923282
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7291363129043277
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.7269638120155646
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7261245642860398
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.727045183456963
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7285674111045438
+        }
+      ]
+    },
+    "dia_P1_pred_noCF_seed123": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 3,
+      "chosen_mAP": 0.7342161151738592,
+      "last_epoch": 7,
+      "last_mAP": 0.7324190534241298,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.7296775814588693
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7297762182811621
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.7282172113353448
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7342161151738592
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.7303056969308266
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7297054886256011
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.7320785125484854
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7324190534241298
+        }
+      ]
+    },
+    "dia_P1_shuffle_seed123": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 3,
+      "chosen_mAP": 0.7289883861863421,
+      "last_epoch": 7,
+      "last_mAP": 0.7281640411908694,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.7247353185757253
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7255890196312209
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.7256862113490345
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7289883861863421
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.7263113932767767
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7257325558267738
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.725604486069128
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7281640411908694
+        }
+      ]
+    },
+    "dia_P1_empty_seed456": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 0,
+      "chosen_mAP": 0.729849505367485,
+      "last_epoch": 7,
+      "last_mAP": 0.7235340320106187,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.729849505367485
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.727538346785284
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.7270894924009657
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7285365047756588
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.7273647175345042
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.728212078466541
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.7264578413613979
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7235340320106187
+        }
+      ]
+    },
+    "dia_P1_pred_noCF_seed456": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 3,
+      "chosen_mAP": 0.7324783883713845,
+      "last_epoch": 7,
+      "last_mAP": 0.7310039406943766,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.7323728420536214
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7317035280143979
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.7322101930193707
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7324783883713845
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.7310319893177059
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7318798904087439
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.7311115161870123
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7310039406943766
+        }
+      ]
+    },
+    "dia_P1_shuffle_seed456": {
+      "state": "完了",
+      "epochs": 8,
+      "chosen_epoch": 0,
+      "chosen_mAP": 0.7293449145804062,
+      "last_epoch": 7,
+      "last_mAP": 0.7226149110735148,
+      "chosen_is_init": false,
+      "trigger": false,
+      "per_epoch": [
+        {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        },
+        {
+          "epoch": 0,
+          "mAP": 0.7293449145804062
+        },
+        {
+          "epoch": 1,
+          "mAP": 0.7274828466906479
+        },
+        {
+          "epoch": 2,
+          "mAP": 0.7288241849263131
+        },
+        {
+          "epoch": 3,
+          "mAP": 0.7288782656748733
+        },
+        {
+          "epoch": 4,
+          "mAP": 0.725963234701581
+        },
+        {
+          "epoch": 5,
+          "mAP": 0.7282788950325958
+        },
+        {
+          "epoch": 6,
+          "mAP": 0.7260625350437124
+        },
+        {
+          "epoch": 7,
+          "mAP": 0.7226149110735148
+        }
+      ]
+    }
+  },
+  "marked": [],
+  "not_finished": []
+}

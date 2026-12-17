@@ -1,0 +1,350 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "rule": {
+    "exclusive_share": 0.8,
+    "signature_bias_ge": 0.5,
+    "negative_bias_lt": 0.1,
+    "excluded": "disinfection",
+    "denominator": "Fold A train の術具注釈のあるフレーム（disinfection を含む）"
+  },
+  "source": {
+    "tools": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+    "phases": "/home/ubuntu/slocal2/m2/data/processed/phase_manifest/train.json",
+    "tools_sha256": "fc63621ea496ccdc7f49099b1f0b58763d3302e13611f40d6812e258f829db2f",
+    "phases_sha256": "f8bee9f9b4651add6f692e4deb70c29bdfb6493cd85eca634446054acfe2b19d"
+  },
+  "fold_train": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+  ],
+  "videos_counted": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+  ],
+  "n_frames": 9657,
+  "tools": {
+    "Bipolar Forceps": {
+      "frames": 446,
+      "by_phase": {
+        "dissection": 1,
+        "hemostasis": 445
+      },
+      "top_phase": "hemostasis",
+      "top_share": 0.9977578475336323,
+      "exclusive_to": "hemostasis"
+    },
+    "Electric Cautery": {
+      "frames": 1396,
+      "by_phase": {
+        "dissection": 1253,
+        "hemostasis": 140,
+        "incision": 2,
+        "irrigation": 1
+      },
+      "top_phase": "dissection",
+      "top_share": 0.8975644699140402,
+      "exclusive_to": "dissection"
+    },
+    "Forceps": {
+      "frames": 1476,
+      "by_phase": {
+        "closure": 97,
+        "dissection": 1034,
+        "hemostasis": 313,
+        "incision": 29,
+        "irrigation": 3
+      },
+      "top_phase": "dissection",
+      "top_share": 0.7005420054200542,
+      "exclusive_to": null
+    },
+    "Gauze": {
+      "frames": 4034,
+      "by_phase": {
+        "anesthesia": 136,
+        "closure": 923,
+        "design": 29,
+        "dissection": 1985,
+        "dressing": 9,
+        "hemostasis": 613,
+        "incision": 280,
+        "irrigation": 59
+      },
+      "top_phase": "dissection",
+      "top_share": 0.4920674268715915,
+      "exclusive_to": null
+    },
+    "Hook": {
+      "frames": 807,
+      "by_phase": {
+        "closure": 5,
+        "dissection": 722,
+        "hemostasis": 60,
+        "incision": 20
+      },
+      "top_phase": "dissection",
+      "top_share": 0.8946716232961586,
+      "exclusive_to": "dissection"
+    },
+    "Mouth Gag": {
+      "frames": 3805,
+      "by_phase": {
+        "anesthesia": 85,
+        "closure": 1985,
+        "design": 85,
+        "dissection": 1234,
+        "hemostasis": 157,
+        "incision": 247,
+        "irrigation": 12
+      },
+      "top_phase": "closure",
+      "top_share": 0.5216819973718791,
+      "exclusive_to": null
+    },
+    "Needle Holders": {
+      "frames": 2987,
+      "by_phase": {
+        "closure": 2983,
+        "dissection": 4
+      },
+      "top_phase": "closure",
+      "top_share": 0.9986608637428859,
+      "exclusive_to": "closure"
+    },
+    "Raspatory": {
+      "frames": 651,
+      "by_phase": {
+        "closure": 151,
+        "dissection": 500
+      },
+      "top_phase": "dissection",
+      "top_share": 0.7680491551459293,
+      "exclusive_to": null
+    },
+    "Retractor": {
+      "frames": 1196,
+      "by_phase": {
+        "closure": 33,
+        "dissection": 985,
+        "hemostasis": 85,
+        "incision": 90,
+        "irrigation": 3
+      },
+      "top_phase": "dissection",
+      "top_share": 0.8235785953177257,
+      "exclusive_to": "dissection"
+    },
+    "Scalpel": {
+      "frames": 738,
+      "by_phase": {
+        "closure": 4,
+        "dissection": 19,
+        "hemostasis": 3,
+        "incision": 712
+      },
+      "top_phase": "incision",
+      "top_share": 0.964769647696477,
+      "exclusive_to": "incision"
+    },
+    "Scissors": {
+      "frames": 1778,
+      "by_phase": {
+        "closure": 182,
+        "dissection": 1573,
+        "hemostasis": 22,
+        "incision": 1
+      },
+      "top_phase": "dissection",
+      "top_share": 0.8847019122609674,
+      "exclusive_to": "dissection"
+    },
+    "Skewer": {
+      "frames": 211,
+      "by_phase": {
+        "design": 210,
+        "incision": 1
+      },
+      "top_phase": "design",
+      "top_share": 0.995260663507109,
+      "exclusive_to": "design"
+    },
+    "Suction Cannula": {
+      "frames": 3130,
+      "by_phase": {
+        "anesthesia": 10,
+        "closure": 300,
+        "dissection": 2011,
+        "hemostasis": 443,
+        "incision": 323,
+        "irrigation": 43
+      },
+      "top_phase": "dissection",
+      "top_share": 0.6424920127795527,
+      "exclusive_to": null
+    },
+    "Syringe": {
+      "frames": 327,
+      "by_phase": {
+        "anesthesia": 272,
+        "closure": 1,
+        "irrigation": 54
+      },
+      "top_phase": "anesthesia",
+      "top_share": 0.8318042813455657,
+      "exclusive_to": "anesthesia"
+    },
+    "Tweezers": {
+      "frames": 5764,
+      "by_phase": {
+        "anesthesia": 13,
+        "closure": 2504,
+        "design": 37,
+        "dissection": 2183,
+        "dressing": 1,
+        "hemostasis": 603,
+        "incision": 423
+      },
+      "top_phase": "closure",
+      "top_share": 0.4344205412907703,
+      "exclusive_to": null
+    }
+  },
+  "phases": {
+    "anesthesia": {
+      "frames": 281,
+      "exclusive_tools": [
+        "Syringe"
+      ],
+      "frames_with_exclusive_tool": 272,
+      "bias": 0.9679715302491103,
+      "group": "signature"
+    },
+    "closure": {
+      "frames": 3595,
+      "exclusive_tools": [
+        "Needle Holders"
+      ],
+      "frames_with_exclusive_tool": 2983,
+      "bias": 0.8297635605006954,
+      "group": "signature"
+    },
+    "design": {
+      "frames": 245,
+      "exclusive_tools": [
+        "Skewer"
+      ],
+      "frames_with_exclusive_tool": 210,
+      "bias": 0.8571428571428571,
+      "group": "signature"
+    },
+    "disinfection": {
+      "frames": 11,
+      "exclusive_tools": [],
+      "frames_with_exclusive_tool": 0,
+      "bias": 0.0,
+      "group": null
+    },
+    "dissection": {
+      "frames": 3832,
+      "exclusive_tools": [
+        "Electric Cautery",
+        "Hook",
+        "Retractor",
+        "Scissors"
+      ],
+      "frames_with_exclusive_tool": 3216,
+      "bias": 0.8392484342379958,
+      "group": "signature"
+    },
+    "dressing": {
+      "frames": 12,
+      "exclusive_tools": [],
+      "frames_with_exclusive_tool": 0,
+      "bias": 0.0,
+      "group": "negative_control"
+    },
+    "hemostasis": {
+      "frames": 825,
+      "exclusive_tools": [
+        "Bipolar Forceps"
+      ],
+      "frames_with_exclusive_tool": 445,
+      "bias": 0.5393939393939394,
+      "group": "signature"
+    },
+    "incision": {
+      "frames": 763,
+      "exclusive_tools": [
+        "Scalpel"
+      ],
+      "frames_with_exclusive_tool": 712,
+      "bias": 0.9331585845347313,
+      "group": "signature"
+    },
+    "irrigation": {
+      "frames": 93,
+      "exclusive_tools": [],
+      "frames_with_exclusive_tool": 0,
+      "bias": 0.0,
+      "group": "negative_control"
+    }
+  },
+  "signature": [
+    "anesthesia",
+    "closure",
+    "design",
+    "dissection",
+    "hemostasis",
+    "incision"
+  ],
+  "negative_control": [
+    "dressing",
+    "irrigation"
+  ],
+  "issuer_expectation": {
+    "signature": [
+      "design",
+      "anesthesia",
+      "incision",
+      "hemostasis",
+      "closure"
+    ],
+    "negative_control": [
+      "irrigation",
+      "dressing"
+    ]
+  },
+  "check": {
+    "videos_counted": [
+      "01",
+      "02",
+      "03",
+      "06",
+      "08",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "subset_of_train": true,
+    "equal_train": true,
+    "outside_train": []
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "task_id": "T-2026-12-09-dia-t2p-offline-test-bengio",
+  "amendment": "修正 4 の B",
+  "judged_at": "2026-12-10 12:49:23 JST",
+  "git_head": "36dd5652b4793eec29295690562707138c78e736",
+  "runs": {
+    "dia_P1_empty_seed42": {
+      "arm": "empty",
+      "seed": 42,
+      "chosen_epoch": 1,
+      "val_chosen": 0.7292687090285886,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7261361788811305,
+      "val_4ep": 0.7298192465975354,
+      "val_4ep_source": "4 epoch の run"
+    },
+    "dia_P1_empty_seed123": {
+      "arm": "empty",
+      "seed": 123,
+      "chosen_epoch": 3,
+      "val_chosen": 0.7291363129043277,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7285674111045438,
+      "val_4ep": 0.7293233336156506,
+      "val_4ep_source": "4 epoch の run"
+    },
+    "dia_P1_empty_seed456": {
+      "arm": "empty",
+      "seed": 456,
+      "chosen_epoch": 0,
+      "val_chosen": 0.729849505367485,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7235340320106187,
+      "val_4ep": 0.729849505367485,
+      "val_4ep_source": "4 epoch の run が無い。8 epoch の run の学習前〜epoch 3 から"
+    },
+    "dia_P1_pred_noCF_seed42": {
+      "arm": "pred_noCF",
+      "seed": 42,
+      "chosen_epoch": 1,
+      "val_chosen": 0.7321139089457009,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7309105671502066,
+      "val_4ep": 0.7317782604139396,
+      "val_4ep_source": "4 epoch の run"
+    },
+    "dia_P1_pred_noCF_seed123": {
+      "arm": "pred_noCF",
+      "seed": 123,
+      "chosen_epoch": 3,
+      "val_chosen": 0.7342161151738592,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7324190534241298,
+      "val_4ep": 0.734312231104496,
+      "val_4ep_source": "4 epoch の run"
+    },
+    "dia_P1_pred_noCF_seed456": {
+      "arm": "pred_noCF",
+      "seed": 456,
+      "chosen_epoch": 3,
+      "val_chosen": 0.7324783883713845,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7310039406943766,
+      "val_4ep": 0.7324783883713845,
+      "val_4ep_source": "4 epoch の run が無い。8 epoch の run の学習前〜epoch 3 から"
+    },
+    "dia_P1_shuffle_seed42": {
+      "arm": "shuffle",
+      "seed": 42,
+      "chosen_epoch": 1,
+      "val_chosen": 0.7296620917128557,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7241566490793643,
+      "val_4ep": 0.7293306294885918,
+      "val_4ep_source": "4 epoch の run"
+    },
+    "dia_P1_shuffle_seed123": {
+      "arm": "shuffle",
+      "seed": 123,
+      "chosen_epoch": 3,
+      "val_chosen": 0.7289883861863421,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7281640411908694,
+      "val_4ep": 0.7289389339384803,
+      "val_4ep_source": "4 epoch の run"
+    },
+    "dia_P1_shuffle_seed456": {
+      "arm": "shuffle",
+      "seed": 456,
+      "chosen_epoch": 0,
+      "val_chosen": 0.7293449145804062,
+      "mark_best_at_last_epoch": false,
+      "last_epoch_mAP": 0.7226149110735148,
+      "val_4ep": 0.7293449145804062,
+      "val_4ep_source": "4 epoch の run が無い。8 epoch の run の学習前〜epoch 3 から"
+    }
+  },
+  "lr_search_aborted_reference_seed42": {
+    "empty": {
+      "0.333": {
+        "state": "止めた",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.727195941272321,
+          "1": 0.7300080660515872
+        },
+        "epochs_completed": 2,
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7300080660515872
+        }
+      },
+      "1": {
+        "state": "完了（8 epoch）",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7285845182326235,
+          "1": 0.7292687090285886,
+          "2": 0.7261319459236251,
+          "3": 0.7270219428051545,
+          "4": 0.7265498400040692,
+          "5": 0.7269848681534553,
+          "6": 0.7261962713931494,
+          "7": 0.7261361788811305
+        },
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7292687090285886
+        }
+      },
+      "3": {
+        "state": "止めた",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7240898041649012
+        },
+        "epochs_completed": 1,
+        "best_so_far": {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        }
+      },
+      "10": {
+        "state": "未起動（起動しない）",
+        "val_by_epoch": {},
+        "epochs_completed": null
+      },
+      "30": {
+        "state": "完了",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.71833501984327,
+          "1": 0.7295656497692312,
+          "2": 0.7239636445440178,
+          "3": 0.7235992386117299,
+          "4": 0.7231690188796548,
+          "5": 0.7254411038214638,
+          "6": 0.7222675889942084,
+          "7": 0.7272218151556721
+        },
+        "epochs_completed": 8,
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7295656497692312
+        }
+      }
+    },
+    "pred_noCF": {
+      "0.333": {
+        "state": "止めた",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7317033287067867,
+          "1": 0.7337580255428384
+        },
+        "epochs_completed": 2,
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7337580255428384
+        }
+      },
+      "1": {
+        "state": "完了（8 epoch）",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7300868696359455,
+          "1": 0.7321139089457009,
+          "2": 0.728023579916296,
+          "3": 0.7314753461227722,
+          "4": 0.7316054386863784,
+          "5": 0.7312001197273935,
+          "6": 0.7309428072700914,
+          "7": 0.7309105671502066
+        },
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7321139089457009
+        }
+      },
+      "3": {
+        "state": "止めた",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7256347384676549
+        },
+        "epochs_completed": 1,
+        "best_so_far": {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        }
+      },
+      "10": {
+        "state": "未起動（起動しない）",
+        "val_by_epoch": {},
+        "epochs_completed": null
+      },
+      "30": {
+        "state": "完了",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7233152941718783,
+          "1": 0.7300580338462627,
+          "2": 0.7246409997505426,
+          "3": 0.72219001789901,
+          "4": 0.7236391178055163,
+          "5": 0.7249906664712186,
+          "6": 0.7221156703878412,
+          "7": 0.7271500339969856
+        },
+        "epochs_completed": 8,
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7300580338462627
+        }
+      }
+    },
+    "shuffle": {
+      "0.333": {
+        "state": "止めた",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7259369638780264,
+          "1": 0.7287637833885781
+        },
+        "epochs_completed": 2,
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7287637833885781
+        }
+      },
+      "1": {
+        "state": "完了（8 epoch）",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.726569099665373,
+          "1": 0.7296620917128557,
+          "2": 0.7241688720016426,
+          "3": 0.7264535683876343,
+          "4": 0.725533136757388,
+          "5": 0.7258234239081344,
+          "6": 0.7261458369260304,
+          "7": 0.7241566490793643
+        },
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7296620917128557
+        }
+      },
+      "3": {
+        "state": "止めた",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7250374858308262
+        },
+        "epochs_completed": 1,
+        "best_so_far": {
+          "epoch": -1,
+          "mAP": 0.7273450248398429
+        }
+      },
+      "10": {
+        "state": "未起動（起動しない）",
+        "val_by_epoch": {},
+        "epochs_completed": null
+      },
+      "30": {
+        "state": "完了",
+        "val_by_epoch": {
+          "-1": 0.7273450248398429,
+          "0": 0.7211251004105448,
+          "1": 0.7289833396068711,
+          "2": 0.726269386244205,
+          "3": 0.7216319330575055,
+          "4": 0.7227583437936729,
+          "5": 0.7263366788689258,
+          "6": 0.7231150954806576,
+          "7": 0.7280221177433055
+        },
+        "epochs_completed": 8,
+        "best_so_far": {
+          "epoch": 1,
+          "mAP": 0.7289833396068711
+        }
+      }
+    }
+  },
+  "lr_search_note": "学習率の探索は途中で打ち切った。途中までの水準ごとの val の値（seed 42、参考）"
+}

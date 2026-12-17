@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（818 件）
+## 申し送り（821 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1342,7 +1342,13 @@
 - bengio の空きの値・常駐の確保量・切り離しの可否を、bengio の次の契約の終わりの常駐の起動で測って env-facts に足す
 - 手順書の「6. 報告する」の make forbidden-check は起点を省くため、phase0 が進むと別の契約の変更で fail する。分岐の起点（merge-base）を既定にするかを決める
 
-## 断定できなかった事項（532 件）
+### T-2026-12-09-dia-t2p-offline-test-bengio
+
+- 判定の主の規則（動画単位の差と折りをクラスタとするブロック・ブートストラップ）は本契約では当てていない。差は契約の定めた w（seed の揺れ）との比べだけ。主の規則で読むかは利用者が決める。
+- 原因が未確認のもの: W2 の学習が bengio で決定的でない理由（audit.md:532-536）、修正 6 の凍結の確かめの代わりが学習前の重みでも一致しない理由（audit.md:487）。
+- train_t1b.py の終わりの行（[t1b] DONE best@epN）は本契約の選定の規則（学習前を含む九つの候補の最良）と違う epoch を出すことがある（W2 の入れ替え seed 456 は best@ep7 と出たが候補の最良は ep0）。読み手が取り違えないよう、行の意味を道具の側で確かめる（audit.md:759-761）。
+
+## 断定できなかった事項（537 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2362,18 +2368,26 @@
 - 切り離した常駐がこのセッションの終わりの後も生き残るかは確かめていない
 - GPU の使用は時点の観測（6 回）で確かめた。連続の監視はしていない
 
-## 起票者の誤りの型（496 件）
+### T-2026-12-09-dia-t2p-offline-test-bengio
+
+- G3 の工程の群の一覧を push した時刻は audit.md に無い（commit 6e81951e は 2026-12-09 04:23 JST）
+- 修正 6 の凍結の確かめの代わりの不一致（学習前でも一致の割合 0.708）の原因は UNKNOWN（audit.md:487）
+- W2 の学習の非決定性の原因は未確認（MS-Deform-Attn の逆伝播の atomicAdd という仮説は測っていない、audit.md:535-536）
+- 修正 3 の確かめのうち二つが不成立（入れ替えの対照が S1 を上回る、解き方の照合が S1・S2 で基準 1e-2 を満たさない、audit.md:374-378）。修正 11 の 1b の読みは保留（1e が 1b を上回った、audit.md:597-598）
+- val に一度も入らない動画は Fold A の test に無いので、その副次の集計は作れない（SPEC 6 節）
+
+## 起票者の誤りの型（501 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
 | `check_does_not_check` | 123 |
-| `asserted_without_measuring` | 221 |
-| `self_contradiction` | 126 |
+| `asserted_without_measuring` | 223 |
+| `self_contradiction` | 128 |
 | `shell_assumption` | 19 |
-| `asymmetric_comparison` | 5 |
+| `asymmetric_comparison` | 6 |
 | `rule_read_narrowly` | 2 |
 
-合計 496 件（対を持つ契約 174 件から）
+合計 501 件（対を持つ契約 175 件から）
 

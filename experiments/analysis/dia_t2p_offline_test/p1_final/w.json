@@ -1,0 +1,40 @@
+{
+ "task_id": "T-2026-12-09-dia-p2t-offline-test-andrew",
+ "rule": "w = sqrt(標本分散 ddof=1)。差の絶対値が w 以下なら「中」、超えたら「外」",
+ "w_from_arm": "empty",
+ "type": "P1",
+ "written_at": "2026-12-10T14:12:45+09:00",
+ "test": {
+  "values_by_seed": {
+   "42": 0.5081630499407126,
+   "123": 0.5050328582021794,
+   "456": 0.508199277611259
+  },
+  "mean": 0.5071317285847171,
+  "w": 0.0018177653239757298
+ },
+ "val": {
+  "values_by_seed": {
+   "42": 0.7292687090285886,
+   "123": 0.7291363129043277,
+   "456": 0.729849505367485
+  },
+  "mean": 0.7294181757668005,
+  "w": 0.0003793627574629324
+ },
+ "val_pooled_all_configs": {
+  "w": 0.0007116842423110796,
+  "n_configs": 3,
+  "var_by_config": {
+   "empty": 1.4391610174987967e-07,
+   "pred_noCF": 1.261968452915517e-06,
+   "shuffle": 1.1359882759628975e-07
+  }
+ },
+ "test_scores_present_at_write": [
+  "dia_P1_empty_seed123.json",
+  "dia_P1_empty_seed42.json",
+  "dia_P1_empty_seed456.json",
+  "plain.json"
+ ]
+}

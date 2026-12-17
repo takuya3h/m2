@@ -177,3 +177,12 @@ seed456 検出が compute-apps に出ず「ハング?」と誤認しかけた）
 **症状**: 契約を始めるたびに、他の契約の道具（`experiments/analysis/**/tools/*.py`）や証跡が未追跡として task-start を止め、forbidden-check を落とした。`.git/info/exclude` のファイル単位の除外は効かず、16〜22 契約がディレクトリ単位の一時除外で回避していた。
 **原因**: `.stglobalignore` が `!experiments/**/*.py`・`logs` を同期する一方、`.gitignore` は `!experiments/analysis/**/*.py` などで同じファイルを追跡へ戻していた。統合前のファイルが Syncthing で先に全台へ届く。`.gitignore` の再包含は `.git/info/exclude` より強い。
 **ルール**: 同期してよいのは git が無視するものだけにする。`.gitignore` に `!` 行を足したら `.stglobalignore` の「git が追跡へ戻すファイル」の節も見直す（`tests/test_stglobalignore_git_overlap.py` が落ちる）。同期で届いた未追跡を見たら、その場の除外で済ませず、規則の漏れか、規則がその台へ届いていないかを調べる。
+
+## L: 実行基盤の TaskStop は、別のセッションにしたプロセスも止める（2026-12-11）
+
+**症状**: 待ち行列（`p1_w2.py pack`）を直したコードで起こし直そうと、待ち行列を回していた裏の命令を TaskStop で止めたら、待ち行列が起こして
+走っていた学習の 4 本（最長は 8 epoch 中 7 epoch を終えていた）も消えた。exit_code も残らなかった（`T-2026-12-09-dia-t2p-offline-test-bengio` の audit）。
+**原因**: 学習の run は `subprocess.Popen(..., start_new_session=True)` で別のセッションにしてあり、親を止めても残ると考えていた。TaskStop は
+その命令から起きたプロセスを、セッションやプロセスの組に関係なく全部止める。
+**ルール**: 長い学習を起こす常駐（待ち行列など）を TaskStop で止めない。止めるなら、その常駐の python のプロセスだけを PID で止める。
+起こし直しは、その常駐が起こした run が走っていないときに行う。学習の run は、止めてよい親の下で起こさない（nohup・setsid で実行基盤の外に出す）。
