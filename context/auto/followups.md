@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（833 件）
+## 申し送り（837 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1372,7 +1372,14 @@
 - 手の正解の mask が、手ではなく持っている術具を覆っている例が在る（術具の正解と持つ手の正解の IoU が 0.5 以上の術具が val で 38 個）。手の塔の正解にも同じ mask が入る。train の数は測っていない
 - 手を検出するモデルの正解（hand_seg か hand4 か）と、bounding box を SAM 3 に渡す構成を次の実験に採るかは利用者が決める（SPEC 0 章）。材料は RESULT の 3 章
 
-## 断定できなかった事項（547 件）
+### T-2026-12-18-hand-merge-fix-and-detector-prep
+
+- 動画 17〜21 の手と把持の注釈は andrew の data・保存先・repo に見つからない。利用者の記憶にある注釈が別の台か外部に在るなら、場所を確かめてから学習のフレームを決める
+- 手だけを検出するモデルの実験の起票。正解は data/annotations/egosurgery_tool_hand/train.json・val.json。extra のフレームの人が描いた手の bounding box（train の動画 2,986 フレーム・7,897 個、data/raw/OpenSurgery_Dataset の 00_master_annotations/annotations_raw）を学習に足すか、Objects365 で事前学習した重みを使ってよいか、左右をどう決めるかは未決
+- 4 つのモデルとも、標準の左右反転は左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）を使うか反転を切る
+- 術具と手の 19 クラスを使う契約は instances_{train,val,test}_handfix.json を読む。s2_hand.yaml などの既定の読み先は今も前のファイルのままである
+
+## 断定できなかった事項（551 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2422,18 +2429,25 @@
 - seed 間の標準偏差。SAM 3 の測定は 1 回で、P-H と T-G の AP の差（−0.0213、−0.0311）の揺れは測っていない
 - SAM 3 の mask と塔の mask の差のうち、HTS の正解の mask が SAM で作られたことに由来する分
 
-## 起票者の誤りの型（512 件）
+### T-2026-12-18-hand-merge-fix-and-detector-prep
+
+- ずれた手が過去の成果（手の特徴の 18 run、2026-05 の 19 クラスの 3 run、注釈の集計、工程塔の帰属の train 側）の値に与えた影響。やり直さない決定による
+- 開けなかったファイル（data 25、保存先 4,502、repo 3,904。重みなど）の中に、動画 16〜22 の注釈が在るかどうか
+- 公式の表に parameter の数が無い構成のうち、試走していないもの。D-FINE の backbone と、RF-DETR の COCO の前の段の事前学習のデータ
+- 複数の GPU での学習が andrew で動くか（手段を文書で確かめただけ）
+
+## 起票者の誤りの型（515 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
 | `check_does_not_check` | 125 |
-| `asserted_without_measuring` | 230 |
-| `self_contradiction` | 130 |
+| `asserted_without_measuring` | 232 |
+| `self_contradiction` | 131 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 6 |
 | `rule_read_narrowly` | 2 |
 
-合計 512 件（対を持つ契約 179 件から）
+合計 515 件（対を持つ契約 180 件から）
 

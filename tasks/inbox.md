@@ -13,7 +13,7 @@
 このファイルが併合で衝突した場合は、`make inbox` で再生成すれば解消する。
 書式と面の一覧は `tasks/README.md` の「判断の受け皿」を参照。
 
-## 未処理（867 件）
+## 未処理（872 件）
 
 - [ ] 2026-08-08 [human] inbox を開設した（T-2026-08-08-session-durability）
 - [ ] 2026-08-08 [cc] 検査コマンドが対象を検査できない誤りが 4 task 連続で出ている。陽性と陰性の両方を投げる作法を tasks/README.md へ記した。次の起票からは SPEC 側でも対を要求したい（T-2026-08-08-session-durability）
@@ -882,6 +882,11 @@
 - [ ] 2026-12-18 [cc] instances_train.json の手は 03_2_0538 から後ろの 8,032 フレームで別のフレームに付いている（scripts/build_tool_hand_coco.py が画像の番号を対応づけずに併合するため。val はずれない）。hand4 を train の正解に使うなら、同じフォルダの train.json を読む。過去の成果への影響は未調査（T-2026-12-18 の RESULT 3.4・6 章）
 - [ ] 2026-12-18 [cc] 完了判定 k の対照（術具の正解の mask はすべて「術具を返した」）が 86/2,628 で成り立たない。正解の mask どうしの重なりのためで、定義は変えず、重なっている術具を分けた数を添えて進めた
 - [ ] 2026-12-18 [cc] SAM 3 は公式の実装の predict_inst に bounding box を 1 個ずつ渡した（まとめて渡すと bfloat16 の丸めで値が一緒に渡したものに依る）。仮想環境は .venv-sam3、andrew では LD_LIBRARY_PATH を外して起動する
+- [ ] 2026-12-18 [cc] 術具と手を合わせた注釈は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json を使う（ファイル名で対応づけた版）。instances_train.json・instances_test.json、退避先の hand4、oracle_handfeature の train は使わない
+- [ ] 2026-12-18 [cc] 動画 16〜22 の手・把持・術具の注釈は、andrew の data/・保存先・repo に見つからなかった（在るのは画像・工程・視線・特徴）。利用者の記憶にある注釈が別の台か外部に在るなら、場所を知らせてほしい
+- [ ] 2026-12-18 [cc] extra のフレームの人が描いた手の bounding box は data/raw/OpenSurgery_Dataset/ の 00_master_annotations/annotations_raw/*/annotations.json に在る（train の動画 2,986 フレーム・7,897 個）。次の契約で学習に足すかは未決
+- [ ] 2026-12-18 [cc] RF-DETR・D-FINE・Relation-DETR・DINO は、どれも標準の左右反転で左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換を足すか、反転を切る（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）
+- [ ] 2026-12-18 [cc] Relation-DETR の最大の公開構成 Focal-L（1200×2000）は、A6000 1 枚では batch 1・fp16 でも学習が載らない。試走は Focal-L（800×1333、Objects365 の重み、batch 1）で行った。batch 2 は載らない
 
 ## 処理済み（21 件）
 
