@@ -1,0 +1,4 @@
+- [ ] 2026-12-18 [cc] hand4 の読み先は、利用者の決定で data/annotations/egosurgery_tool_hand/instances_{train,val}.json の手の 4 クラスにした（SPEC の経路は退避済み）。退避先の train・val と bounding box・クラスが全数一致
+- [ ] 2026-12-18 [cc] instances_train.json の手は 03_2_0538 から後ろの 8,032 フレームで別のフレームに付いている（scripts/build_tool_hand_coco.py が画像の番号を対応づけずに併合するため。val はずれない）。hand4 を train の正解に使うなら、同じフォルダの train.json を読む。過去の成果への影響は未調査（T-2026-12-18 の RESULT 3.4・6 章）
+- [ ] 2026-12-18 [cc] 完了判定 k の対照（術具の正解の mask はすべて「術具を返した」）が 86/2,628 で成り立たない。正解の mask どうしの重なりのためで、定義は変えず、重なっている術具を分けた数を添えて進めた
+- [ ] 2026-12-18 [cc] SAM 3 は公式の実装の predict_inst に bounding box を 1 個ずつ渡した（まとめて渡すと bfloat16 の丸めで値が一緒に渡したものに依る）。仮想環境は .venv-sam3、andrew では LD_LIBRARY_PATH を外して起動する

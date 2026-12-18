@@ -1,0 +1,90 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-18-hand-box-errors-sam3-box-prompt"
+  kind: analysis
+  title: "手の塔の予測から手の bounding box の誤りの内訳を測り、bounding box を SAM 3 の prompt にしたときの mask を測る（andrew、Fold A の val、学習なし）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-17T18:40:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-15-grasp-hand-towers-rebuild-tool15
+  amendments: []
+intent:
+  question: "手の塔の予測を bounding box として見たとき、誤りは位置、左右、自分と他者、背景のどこにあるか。正解の bounding box、ずらした bounding box、塔の予測の bounding box を、学習していない SAM 系の最新のモデル（SPEC の五章）に prompt として渡すと、手の mask と持たれた術具の mask は、塔自身の mask と比べてどうなるか。持たれた術具の bounding box を渡したとき、返る mask は術具か手か"
+  decision_at_stake: "手だけを検出するモデルを学習する実験と、bounding box を SAM 系の prompt にして mask を作る実験を、どの正解、どの指標、どの構成で起票するか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（conventions#folds）の val の動画。二種類の手の正解の突き合わせだけは train の動画も使う。test の動画は一度も通さない。学習は行わない"
+    split_files: ["data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "experiments/analysis/grasp_hand_towers_tool15/tools/ght15_tower.py"
+      - "experiments/analysis/grasp_hand_towers_tool15/tools/ght15_checks.py"
+      - "scripts/grasppilot/ghg_tower.py"
+      - "scripts/diag_hand_coord_mismatch.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/hand_box_sam3_probe/"
+plan:
+  phases:
+    - {id: A, name: "開始状態と、材料の実在と hash の確認", gpu: false, est: "未測定"}
+    - {id: B, name: "手の bounding box の誤りの内訳と、二種類の手の正解の突き合わせ", gpu: false, est: "未測定"}
+    - {id: C, name: "SAM 系のモデルの用意（別の仮想環境、重み、渡し方の確認）と試走", gpu: true, est: "未測定"}
+    - {id: D, name: "手の bounding box を prompt にする測定", gpu: true, est: "未測定"}
+    - {id: E, name: "持たれた術具の bounding box を prompt にする測定", gpu: true, est: "未測定"}
+    - {id: F, name: "集計・報告・PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "材料が保存先に在り、hash が前の契約の記録と一致し、保存先の空きが足りる", on_fail: stop}
+    - {id: G2, after: B, check: "保存された予測から前の契約の値が再現され、評価の道具の対照が両方向で働く", on_fail: stop}
+    - {id: G3, after: C, check: "別の仮想環境でモデルが読み込め、渡し方の対照が働き、既存の仮想環境の hash が開始時と同じ", on_fail: ask}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 2, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/hand_box_sam3_probe/"
+  acceptance:
+    - "a: 開始状態（分岐、起点、材料の在否と hash、未追跡、compute プロセスの一覧、保存先の空き、試験の失敗の名前、既存の仮想環境の hash）が記録されている"
+    - "b: 保存された予測から、前の契約が記録した手の塔の val の mask mAP が再現されている"
+    - "c: 手の bounding box の評価が、四通りのクラスのまとめ方で並び、クラス別の値がある"
+    - "d: 正解の手ごとの誤りの内訳と混同の表が、score の閾値ごとに記録されている"
+    - "e: 二種類の手の正解を、クラスを使わずに対応づけたときの、対応の数、IoU の分布、クラスの一致の表が記録されている"
+    - "f: SAM 系のモデルが別の仮想環境で動き、版、重みの hash、license、渡し方、入力の大きさ、仮想環境の場所と大きさが記録されている"
+    - "g: bounding box の渡し方が正しいことが、対照で示されている"
+    - "h: 正解の bounding box と、もう一種類の手の注釈の bounding box を渡したときの手の mask の IoU の分布が、クラス別に記録されている"
+    - "i: ずらした bounding box、広げた bounding box、縮めた bounding box を渡したときの手の mask の IoU が、ずれの段ごとに記録されている"
+    - "j: 手の塔の予測の bounding box を渡したときの mask と、手の塔自身の mask が、同じ bounding box、同じ label、同じ score の上で並んでいる"
+    - "k: 持たれた術具の bounding box を二通りの作り方で渡したとき、返った mask が術具か手かの数が、クラス別に記録されている"
+    - "l: 把持塔の予測の bounding box を渡したときの mask と、把持塔自身の mask が、同じ bounding box、同じ label、同じ score の上で並んでいる"
+    - "m: test の動画をどの段にも通していないことが、各段で通した動画の集合で示されている"
+    - "n: 既存の仮想環境、保存先の既存の中身、data の raw と external と注釈、凍結した塔、既存の checkpoint、third_party を変えていない。秘匿の値がどの出力にも無い。試験の失敗が増えていない"
+    - "o: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew に本契約以外の compute プロセスがある場合（GPU の排他確保の常駐は除く。止めずに利用者に伝える）"
+    - "材料（SPEC 1.3 節）が保存先に無い、または hash が前の契約の記録と違う場合"
+    - "重みの配布元の認証が andrew で通らない場合（秘匿の値を会話や出力に出さず、利用者に伝えて利用者の操作を待つ）"
+    - "実行基盤が外部からの取得、書き込み、移動、削除を拒む場合"
+    - "モデルが要る package が、別の仮想環境だけでは入らない場合（既存の仮想環境と OS の package は変えない）"
+    - "SPEC 三章から七章の定義を変えないと実装できない場合（変えずに止め、変え方は利用者が決める）"
+    - "保存先の空きが足りない場合"
