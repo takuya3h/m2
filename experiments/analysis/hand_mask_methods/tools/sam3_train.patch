@@ -1,0 +1,14 @@
+diff --git a/sam3/model/vitdet.py b/sam3/model/vitdet.py
+index d358d56..dd4ad0a 100644
+--- a/sam3/model/vitdet.py
++++ b/sam3/model/vitdet.py
+@@ -68,7 +68,8 @@ class Mlp(nn.Module):
+         self.drop2 = nn.Dropout(drop_probs[1])
+ 
+     def forward(self, x):
+-        x = addmm_act(type(self.act), self.fc1, x)
++        # addmm_act は推論専用（勾配を切る）。学習のときは同じ計算を普通に行う
++        x = self.act(self.fc1(x)) if torch.is_grad_enabled() else addmm_act(type(self.act), self.fc1, x)
+         x = self.drop1(x)
+         x = self.norm(x)
+         x = self.fc2(x)

@@ -1,0 +1,148 @@
+{
+ "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+ "reference": "transformers 5.27.1（.venv-rfdetr）",
+ "cnxl": {
+  "relative_l2_and_cosine": {
+   "cnx0": [
+    4.810970608559728e-07,
+    1.0000001192092896
+   ],
+   "cnx1": [
+    4.880796950601507e-06,
+    1.0
+   ],
+   "cnx2": [
+    6.722285434079822e-06,
+    0.9999999403953552
+   ],
+   "cnx3": [
+    2.0266015781089664e-05,
+    0.9999999403953552
+   ]
+  },
+  "control_one_layer_scale_x1.5": {
+   "cnx0": [
+    0.6426195502281189,
+    0.7919931411743164
+   ],
+   "cnx1": [
+    0.33386069536209106,
+    0.9510409235954285
+   ],
+   "cnx2": [
+    0.18600665032863617,
+    0.9827898740768433
+   ],
+   "cnx3": [
+    0.35114598274230957,
+    0.9449583292007446
+   ]
+  },
+  "load": {
+   "dino_weight": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/weights/dinov3-convnext-large-pretrain-lvd1689m/model.safetensors",
+   "dino_sha256": "8bab82eaa133954d0557bebf70416e0b667fa417a19ea47b697683b34190633d",
+   "dino_tensors": 342,
+   "dino_tensors_used": 340,
+   "dino_tensors_loaded_as": 340
+  },
+  "params": 196233024,
+  "output_shapes": [
+   [
+    1,
+    192,
+    128,
+    224
+   ],
+   [
+    1,
+    384,
+    64,
+    112
+   ],
+   [
+    1,
+    768,
+    32,
+    56
+   ],
+   [
+    1,
+    1536,
+    16,
+    28
+   ]
+  ]
+ },
+ "vitl": {
+  "relative_l2_and_cosine": {
+   "vit4": [
+    4.166757889834116e-07,
+    1.0
+   ],
+   "vit11": [
+    1.2113026741644717e-06,
+    0.9999999403953552
+   ],
+   "vit17": [
+    2.2116837499197572e-06,
+    0.9999998807907104
+   ],
+   "vit23": [
+    2.126480012520915e-06,
+    1.0
+   ]
+  },
+  "control_one_layer_scale_x1.5": {
+   "vit4": [
+    0.11862786114215851,
+    0.9940999746322632
+   ],
+   "vit11": [
+    0.05587565526366234,
+    0.9984632134437561
+   ],
+   "vit17": [
+    0.07101014256477356,
+    0.9974846839904785
+   ],
+   "vit23": [
+    0.0725020319223404,
+    0.997372031211853
+   ]
+  },
+  "load": {
+   "dino_weight": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/weights/dinov3-vitl16-pretrain-lvd1689m/model.safetensors",
+   "dino_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179",
+   "dino_tensors": 415,
+   "dino_tensors_used": 414,
+   "dino_tensors_loaded_as": 366
+  },
+  "params": 319782848,
+  "output_shapes": [
+   [
+    1,
+    1024,
+    128,
+    224
+   ],
+   [
+    1,
+    1024,
+    64,
+    112
+   ],
+   [
+    1,
+    1024,
+    32,
+    56
+   ],
+   [
+    1,
+    1024,
+    16,
+    28
+   ]
+  ]
+ }
+}

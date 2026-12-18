@@ -1,0 +1,165 @@
+{
+ "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+ "files": {
+  "H4_train.json": {
+   "bytes": 98540838,
+   "sha256": "fb2e16c8b60ed0dd2ebad8f5a15deb577c25bb5130af4b39c8cae5176ef9c4ee"
+  },
+  "H4_val.json": {
+   "bytes": 14763015,
+   "sha256": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e"
+  },
+  "det1_train.json": {
+   "bytes": 5917863,
+   "sha256": "ad140286704b131ef8038f3bad8112d12bf31d42293681c04dc9903c98314307"
+  },
+  "det1_val.json": {
+   "bytes": 762343,
+   "sha256": "dcf0239c8fbc628d7001400ad69c1f9df53b2d3409ecbc052f867663e8230367"
+  },
+  "det4_train.json": {
+   "bytes": 5918041,
+   "sha256": "222a3d50de51a262ff1676fafc33f4dc55147271e6a088c3c9394b5315587dcd"
+  },
+  "det4_val.json": {
+   "bytes": 762521,
+   "sha256": "df92a9e4a8edd51104e6222199200ff80cbfc63a63b67e63a0f0c619e3669077"
+  },
+  "rfdetr1/train/_annotations.coco.json": {
+   "bytes": 5917863,
+   "sha256": "ad140286704b131ef8038f3bad8112d12bf31d42293681c04dc9903c98314307"
+  },
+  "rfdetr1/valid/_annotations.coco.json": {
+   "bytes": 762343,
+   "sha256": "dcf0239c8fbc628d7001400ad69c1f9df53b2d3409ecbc052f867663e8230367"
+  },
+  "rfdetr4/train/_annotations.coco.json": {
+   "bytes": 5918041,
+   "sha256": "222a3d50de51a262ff1676fafc33f4dc55147271e6a088c3c9394b5315587dcd"
+  },
+  "rfdetr4/valid/_annotations.coco.json": {
+   "bytes": 762521,
+   "sha256": "df92a9e4a8edd51104e6222199200ff80cbfc63a63b67e63a0f0c619e3669077"
+  },
+  "sam_train.json": {
+   "bytes": 91929184,
+   "sha256": "33be74c7ce59ab4e7eee970222389559baf56a585b02e96570ba1116ef290c2e"
+  }
+ },
+ "train_frames": {
+  "split": 9627,
+  "no_hand": 30,
+  "no_hand_stems": [
+   "03_2_0538",
+   "03_2_0569",
+   "03_2_0596",
+   "03_2_0598",
+   "03_2_0813",
+   "03_2_0843",
+   "03_2_0844",
+   "03_2_0867",
+   "03_2_0868",
+   "03_2_0897",
+   "03_2_0944",
+   "03_2_0952",
+   "03_2_1076",
+   "03_2_1214",
+   "03_2_1278",
+   "03_2_1472",
+   "03_2_1544",
+   "06_2_0579",
+   "06_2_0609",
+   "06_2_0710",
+   "06_2_0715",
+   "08_1_1266",
+   "08_1_1290",
+   "08_2_0525",
+   "11_1_1206",
+   "11_1_1329",
+   "12_1_1310",
+   "13_1_0719",
+   "13_1_0800",
+   "13_1_1058"
+  ],
+  "extra_train_videos": 2986,
+  "total": 12643,
+  "videos": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "per_video": {
+   "01": 982,
+   "02": 529,
+   "03": 1423,
+   "06": 1894,
+   "08": 1602,
+   "11": 887,
+   "12": 1188,
+   "13": 1053,
+   "14": 1955,
+   "15": 1130
+  },
+  "common_with_val_test_videos": [],
+  "common_with_val_frames": 0,
+  "control_04_added_common": [
+   "04"
+  ],
+  "stems_sha256": "8ba99d49a5dc6e981f43b884db1de27e3d889a9fb7b31ac68960c648a1c17998"
+ },
+ "masks": {
+  "split": 27726,
+  "extra": 7897,
+  "total": 35623,
+  "per_class": {
+   "1": 10940,
+   "2": 10459,
+   "3": 8443,
+   "4": 5781
+  },
+  "empty_masks": 0
+ },
+ "boxes": {
+  "split": 27726,
+  "extra": 7897,
+  "removed_zero_size": [
+   [
+    "01_1_0843",
+    2,
+    [
+     1428.0,
+     753.0,
+     0.0,
+     7.0
+    ]
+   ]
+  ],
+  "total": 35622,
+  "per_class": {
+   "1": 10940,
+   "2": 10458,
+   "3": 8443,
+   "4": 5781
+  },
+  "val_images": 1515,
+  "val": 4918,
+  "source": {
+   "anns_without_image": 0,
+   "frames_listed_twice": 0
+  }
+ },
+ "sam_pairs": {
+  "frames": 12609,
+  "pairs": 35539,
+  "unpaired_boxes": 83,
+  "iou_median": 0.9253600554040111,
+  "iou_min": 0.5008854034910195
+ }
+}

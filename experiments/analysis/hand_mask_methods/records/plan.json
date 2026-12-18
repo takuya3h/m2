@@ -1,0 +1,207 @@
+{
+ "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+ "written_at": "2026-12-19T01:02:30+09:00",
+ "rule": "最初の学習の開始から 24 時間。見積もりを足すと超える学習は始めない。走っている学習は止めない",
+ "epochs_assumed": "手の塔 C-1〜C-5 は、今の手の塔と同じ 9 epoch と置いた。検出は 12〜13 epoch と置いた（実際は停止規則で決まる）",
+ "trials": {
+  "C-1": {
+   "秒/更新": 2.22,
+   "出所": "前の契約の H4x_all の実測（9 epoch で停止、最良 5）",
+   "1 epoch の秒（学習＋評価）": 3830,
+   "GPU メモリ GiB": 24
+  },
+  "C-2": {
+   "秒/更新": 1.47,
+   "1 epoch の秒（学習＋評価）": 2700,
+   "GPU メモリ GiB": 16.7
+  },
+  "C-3": {
+   "秒/更新": 4.17,
+   "1 epoch の秒（学習＋評価）": 7050,
+   "GPU メモリ GiB": 22.5,
+   "注": "1 度に 1 枚。2 枚だと 4.41 秒、41 GiB"
+  },
+  "C-4": {
+   "秒/更新": 3.4,
+   "1 epoch の秒（学習＋評価）": 5900,
+   "GPU メモリ GiB": 33.8,
+   "注": "ViT-L。ViT-H は 5.89 秒で、9 epoch に 24.6 時間"
+  },
+  "C-5": {
+   "秒/更新": 2.87,
+   "1 epoch の秒（学習＋評価）": 4930,
+   "GPU メモリ GiB": 26.6,
+   "注": "checkpointing なし。ありは 3.45 秒、15.7 GiB"
+  },
+  "検出 RF-DETR L": {
+   "秒/反復": 0.13,
+   "1 epoch の秒（学習＋評価）": 440,
+   "GPU メモリ GiB": 5.8,
+   "注": "400 反復の試走が単独 72 秒、2 本同時 129 秒"
+  },
+  "検出 D-FINE X": {
+   "秒/反復": 0.453,
+   "1 epoch の秒（学習＋評価）": 756,
+   "GPU メモリ GiB": 19.6,
+   "注": "200 反復の試走が単独 138 秒、2 本同時 224 秒"
+  },
+  "D-1": {
+   "秒/フレーム": 0.2,
+   "注": "画像 0.10 秒、bounding box 1 個 0.003 秒ほか"
+  },
+  "D-2": {
+   "秒/更新": 0.43,
+   "1 epoch の秒（学習＋評価）": 1560,
+   "GPU メモリ GiB": 8.6
+  },
+  "S-1": {
+   "秒/更新": 0.94,
+   "1 epoch の秒（学習）": 11900,
+   "GPU メモリ GiB": 18.0,
+   "推論の秒": 540
+  }
+ },
+ "total_gpu_hours": 79,
+ "longest_lane_hours": 22.1,
+ "left_out": "見積もりの時点で残す候補は無い。S-1 は優先が最も低いので、bengio の先に空いた GPU で動かす。残りが 7.3 時間より短ければ 1 epoch に縮め、3.8 時間より短ければ回さない",
+ "lanes": {
+  "andrew0": {
+   "host": "andrew",
+   "gpu": 0,
+   "jobs": [
+    {
+     "id": "C1",
+     "training": true,
+     "est_hours": 9.6,
+     "env": {},
+     "cmd": "PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py train --tower H4 --arch swinl --aug lsj --run-dir $P/runs/ght15_hmm_C1_seed42 --ckpt-dir $P/ckpt/ght15_hmm_C1_seed42 --ann-dir $P/ann --videos all --micro 2 --workers 8 && { PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py evalckpt --tower H4 --arch swinl --ckpt $P/ckpt/ght15_hmm_C1_seed42/best.pth --ann-dir $P/ann --save-preds $P/ckpt/ght15_hmm_C1_seed42/preds_best.json --out $P/runs/ght15_hmm_C1_seed42/eval_best.json; PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py evalckpt --tower H4 --arch swinl --ckpt $P/ckpt/ght15_hmm_C1_seed42/last.pth --ann-dir $P/ann --save-preds $P/ckpt/ght15_hmm_C1_seed42/preds_last.json --out $P/runs/ght15_hmm_C1_seed42/eval_last.json; }"
+    },
+    {
+     "id": "det_rfdetr4_seed42",
+     "group": "det_rfdetr",
+     "training": true,
+     "est_hours": 3.0,
+     "cmd": "mkdir -p $P/cwd/det_rfdetr4_seed42 && cd $P/cwd/det_rfdetr4_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-rfdetr/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py train rfdetr --cls 4 --run-dir $P/runs/det_rfdetr4_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-rfdetr/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py infer rfdetr --cls 4 --run-dir $P/runs/det_rfdetr4_seed42 --part val"
+    },
+    {
+     "id": "det_rfdetr1_seed42",
+     "group": "det_rfdetr",
+     "training": true,
+     "est_hours": 3.0,
+     "cmd": "mkdir -p $P/cwd/det_rfdetr1_seed42 && cd $P/cwd/det_rfdetr1_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-rfdetr/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py train rfdetr --cls 1 --run-dir $P/runs/det_rfdetr1_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-rfdetr/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py infer rfdetr --cls 1 --run-dir $P/runs/det_rfdetr1_seed42 --part val && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-rfdetr/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py infer rfdetr --cls 1 --run-dir $P/runs/det_rfdetr1_seed42 --part train && /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_cls.py --run-dir $P/runs/det_rfdetr1_seed42"
+    },
+    {
+     "id": "det_dfine4_seed42",
+     "group": "det_dfine",
+     "training": true,
+     "est_hours": 4.6,
+     "cmd": "mkdir -p $P/cwd/det_dfine4_seed42 && cd $P/cwd/det_dfine4_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-dfine/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py train dfine --cls 4 --run-dir $P/runs/det_dfine4_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-dfine/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py infer dfine --cls 4 --run-dir $P/runs/det_dfine4_seed42 --part val"
+    },
+    {
+     "id": "det_dfine1_seed42",
+     "group": "det_dfine",
+     "training": true,
+     "est_hours": 4.6,
+     "cmd": "mkdir -p $P/cwd/det_dfine1_seed42 && cd $P/cwd/det_dfine1_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-dfine/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py train dfine --cls 1 --run-dir $P/runs/det_dfine1_seed42 && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-dfine/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py infer dfine --cls 1 --run-dir $P/runs/det_dfine1_seed42 --part val && env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-dfine/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_det.py infer dfine --cls 1 --run-dir $P/runs/det_dfine1_seed42 --part train && /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_cls.py --run-dir $P/runs/det_dfine1_seed42"
+    },
+    {
+     "id": "D1",
+     "needs": [
+      "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_rfdetr4_seed42/infer_val.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_rfdetr1_seed42/infer_val.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_dfine4_seed42/infer_val.json",
+      "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_dfine1_seed42/infer_val.json"
+     ],
+     "cmd": "mkdir -p $P/sam $P/preds && bash $P/setup/sam.sh $R prompts --det-run $P/runs/det_rfdetr4_seed42 $P/runs/det_rfdetr1_seed42 $P/runs/det_dfine4_seed42 $P/runs/det_dfine1_seed42 --out $P/sam/prompts.jsonl && bash $P/setup/sam.sh $R run --prompts $P/sam/prompts.jsonl --out $P/sam/D1.jsonl --report $P/sam/D1.report.json && bash $P/setup/sam.sh $R collect --det-run $P/runs/det_rfdetr4_seed42 $P/runs/det_rfdetr1_seed42 $P/runs/det_dfine4_seed42 $P/runs/det_dfine1_seed42 --sam $P/sam/D1.jsonl --out-dir $P/preds --tag D1"
+    },
+    {
+     "id": "D2",
+     "training": true,
+     "est_hours": 2.4,
+     "cmd": "bash $P/setup/sam.sh $R d2train --run-dir $P/runs/hmm_D2_seed42"
+    },
+    {
+     "id": "D2_infer",
+     "needs": [
+      "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/hmm_D2_seed42/metrics.json"
+     ],
+     "cmd": "bash $P/setup/sam.sh $R run --prompts $P/sam/prompts.jsonl --out $P/sam/D2best.jsonl --report $P/sam/D2best.report.json --weights $P/runs/hmm_D2_seed42/best.pth && bash $P/setup/sam.sh $R collect --det-run $P/runs/det_rfdetr4_seed42 $P/runs/det_rfdetr1_seed42 $P/runs/det_dfine4_seed42 $P/runs/det_dfine1_seed42 --sam $P/sam/D2best.jsonl --out-dir $P/preds --tag D2best && bash $P/setup/sam.sh $R run --prompts $P/sam/prompts.jsonl --out $P/sam/D2last.jsonl --report $P/sam/D2last.report.json --weights $P/runs/hmm_D2_seed42/last.pth && bash $P/setup/sam.sh $R collect --det-run $P/runs/det_rfdetr4_seed42 $P/runs/det_rfdetr1_seed42 $P/runs/det_dfine4_seed42 $P/runs/det_dfine1_seed42 --sam $P/sam/D2last.jsonl --out-dir $P/preds --tag D2last"
+    }
+   ]
+  },
+  "andrew1": {
+   "host": "andrew",
+   "gpu": 1,
+   "jobs": [
+    {
+     "id": "C2",
+     "training": true,
+     "est_hours": 6.8,
+     "env": {},
+     "cmd": "PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py train --tower H4 --arch cnxl --aug lsj --run-dir $P/runs/ght15_hmm_C2_seed42 --ckpt-dir $P/ckpt/ght15_hmm_C2_seed42 --ann-dir $P/ann --videos all --micro 2 --workers 8 && { PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py evalckpt --tower H4 --arch cnxl --ckpt $P/ckpt/ght15_hmm_C2_seed42/best.pth --ann-dir $P/ann --save-preds $P/ckpt/ght15_hmm_C2_seed42/preds_best.json --out $P/runs/ght15_hmm_C2_seed42/eval_best.json; PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py evalckpt --tower H4 --arch cnxl --ckpt $P/ckpt/ght15_hmm_C2_seed42/last.pth --ann-dir $P/ann --save-preds $P/ckpt/ght15_hmm_C2_seed42/preds_last.json --out $P/runs/ght15_hmm_C2_seed42/eval_last.json; }"
+    },
+    {
+     "id": "C5",
+     "training": true,
+     "est_hours": 12.4,
+     "env": {
+      "HMM_CP": "0"
+     },
+     "cmd": "PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py train --tower H4 --arch vitl --aug lsj --run-dir $P/runs/ght15_hmm_C5_seed42 --ckpt-dir $P/ckpt/ght15_hmm_C5_seed42 --ann-dir $P/ann --videos all --micro 2 --workers 8 && { PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py evalckpt --tower H4 --arch vitl --ckpt $P/ckpt/ght15_hmm_C5_seed42/best.pth --ann-dir $P/ann --save-preds $P/ckpt/ght15_hmm_C5_seed42/preds_best.json --out $P/runs/ght15_hmm_C5_seed42/eval_best.json; PYTHONPATH=src /home/ubuntu/slocal2/m2/.venv/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_tower.py evalckpt --tower H4 --arch vitl --ckpt $P/ckpt/ght15_hmm_C5_seed42/last.pth --ann-dir $P/ann --save-preds $P/ckpt/ght15_hmm_C5_seed42/preds_last.json --out $P/runs/ght15_hmm_C5_seed42/eval_last.json; }"
+    }
+   ]
+  },
+  "bengio0": {
+   "host": "bengio",
+   "gpu": 0,
+   "jobs": [
+    {
+     "id": "C3",
+     "training": true,
+     "est_hours": 17.6,
+     "cmd": "env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-d2/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_d2.py train --arch maskdino --micro 1 --workers 8 --run-dir $P/runs/hmm_C3_seed42 --ckpt-dir $P/ckpt/hmm_C3_seed42"
+    },
+    {
+     "id": "S1",
+     "claim": "S-1",
+     "training": true,
+     "est_hours": 7.3,
+     "cmd": "bash $P/setup/s1.sh $R train --run-dir $P/runs/hmm_S1_seed42 --epochs 2 && { bash $P/setup/s1.sh $R infer --run-dir $P/runs/hmm_S1_seed42 --epoch 1 ; bash $P/setup/s1.sh $R infer --run-dir $P/runs/hmm_S1_seed42 --epoch 2 ; }"
+    },
+    {
+     "id": "S1short",
+     "claim": "S-1",
+     "training": true,
+     "est_hours": 3.8,
+     "cmd": "bash $P/setup/s1.sh $R train --run-dir $P/runs/hmm_S1short_seed42 --epochs 1 && { bash $P/setup/s1.sh $R infer --run-dir $P/runs/hmm_S1short_seed42 --epoch 1 ; }"
+    }
+   ]
+  },
+  "bengio1": {
+   "host": "bengio",
+   "gpu": 1,
+   "jobs": [
+    {
+     "id": "C4",
+     "training": true,
+     "est_hours": 14.8,
+     "cmd": "env -u LD_LIBRARY_PATH -u PYTHONPATH XDG_CACHE_HOME=$P/cache/xdg TORCH_HOME=$P/cache/torch /home/ubuntu/slocal2/m2/.venv-d2/bin/python $R/experiments/analysis/hand_mask_methods/tools/hmm_d2.py train --arch vitdet_l --micro 2 --workers 8 --run-dir $P/runs/hmm_C4_seed42 --ckpt-dir $P/ckpt/hmm_C4_seed42"
+    },
+    {
+     "id": "S1",
+     "claim": "S-1",
+     "training": true,
+     "est_hours": 7.3,
+     "cmd": "bash $P/setup/s1.sh $R train --run-dir $P/runs/hmm_S1_seed42 --epochs 2 && { bash $P/setup/s1.sh $R infer --run-dir $P/runs/hmm_S1_seed42 --epoch 1 ; bash $P/setup/s1.sh $R infer --run-dir $P/runs/hmm_S1_seed42 --epoch 2 ; }"
+    },
+    {
+     "id": "S1short",
+     "claim": "S-1",
+     "training": true,
+     "est_hours": 3.8,
+     "cmd": "bash $P/setup/s1.sh $R train --run-dir $P/runs/hmm_S1short_seed42 --epochs 1 && { bash $P/setup/s1.sh $R infer --run-dir $P/runs/hmm_S1short_seed42 --epoch 1 ; }"
+    }
+   ]
+  }
+ }
+}

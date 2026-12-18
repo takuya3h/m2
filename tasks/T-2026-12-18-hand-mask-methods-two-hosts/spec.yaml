@@ -1,0 +1,89 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-18-hand-mask-methods-two-hosts"
+  kind: analysis
+  title: "手の mask の作り方を比べる（手の塔のモデルを替えたもの、手の検出の bounding box を SAM 3 に渡すもの、SAM 3 の fine-tune。andrew から bengio を ssh で動かす）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-18T14:50:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-18-hand-merge-fix-and-detector-prep
+  amendments: []
+intent:
+  question: "手の mask を、今の手の塔より高い mask の AP で出せる作り方は在るか。候補は、手の塔のモデルを替えたもの、手だけを検出するモデルの bounding box を SAM 系のモデルに渡すもの、SAM 系のモデルを fine-tune したもの"
+  decision_at_stake: "手の mask をどの作り方で出すか。次の契約で seed を増やして確かめる候補をどれにするか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（conventions#folds）。学習は train の動画のフレームと、HTS の extra のうち train の動画のフレーム。評価は val の動画。test の動画のフレームはどのモデルにも通さない"
+    split_files: ["data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "experiments/analysis/grasp_hand_towers_tool15/tools/ght15_tower.py"
+      - "experiments/analysis/grasp_hand_towers_tool15/tools/ght15_checks.py"
+      - "experiments/analysis/hand_box_sam3_probe/tools/hbs_sam.py"
+      - "experiments/analysis/hand_box_sam3_probe/tools/hbs_measure.py"
+      - "experiments/analysis/hand_detector_prep/tools/hdp_train.py"
+      - "experiments/analysis/hand_detector_prep/tools/hdp_flip.py"
+      - "experiments/analysis/hand_detector_prep/tools/hdp_extra.py"
+      - "src/egosurgery/models/heads/mask_dino_head.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/hand_mask_methods/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、二台の確認、環境と重みの用意、設定の表の確定", gpu: false, est: "未測定"}
+    - {id: B, name: "時間の見積もりと、二台への割り当て", gpu: true, est: "未測定"}
+    - {id: C, name: "手の塔の候補の学習と評価", gpu: true, est: "未測定"}
+    - {id: D, name: "手の検出の学習、クラスを決める部分、SAM 系のモデルに渡した mask の評価", gpu: true, est: "未測定"}
+    - {id: E, name: "SAM 系のモデルの fine-tune と評価", gpu: true, est: "未測定"}
+    - {id: F, name: "集計、報告、PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "andrew の材料が在り、評価の道具が今の手の塔の記録の値を再現する。bengio が使えるかどうかが確かめられている", on_fail: stop}
+    - {id: G2, after: B, check: "候補ごとの時間の見積もりと、二台への割り当てと、回さずに残す候補が記録されている", on_fail: ask}
+    - {id: G3, after: E, check: "候補ごとに、学習が落ちずに回り、評価の対照が働く。動かない候補は原因を記録して次へ進む", on_fail: skip}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 2, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/hand_mask_methods/"
+  acceptance:
+    - "a: 開始状態が、andrew と bengio のそれぞれについて記録されている"
+    - "b: 保存された予測から、今の手の塔の val の mask の AP の記録の値が再現されている"
+    - "c: 候補ごとの環境、重み、license、学習の設定の表が、学習の前に確定して記録されている"
+    - "d: 候補ごとの時間の見積もりと、二台への割り当てと、回した順が記録されている"
+    - "e: 回した候補ごとに、val の mask の AP とクラス別の値が、同じ採点で並んでいる"
+    - "f: 手の検出について、bounding box の AP が、人が描いた側の正解で記録されている"
+    - "g: クラスを決める部分の二つの案について、四クラスの AP が、四クラスをそのまま検出した条件と並んでいる"
+    - "h: 学習に使ったフレームの集合が、候補ごとに記録され、val と test の動画のフレームを含まない"
+    - "i: 回さなかった候補と動かなかった候補が、理由と一緒に記録されている"
+    - "j: bengio で行った操作と、bengio に残したものの一覧が記録されている"
+    - "k: 既存の仮想環境、data の既存のファイル、保存先の既存の中身、凍結した塔、既存の checkpoint、検査の道具を、二台とも変えていない。秘匿の値がどの出力にも無い。試験の失敗が増えていない"
+    - "l: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew か bengio に本契約以外の compute プロセスがある場合（GPU の排他確保の常駐は除く。止めずに利用者に伝える）"
+    - "材料（SPEC 1.3 節）が無い、または評価の道具が記録の値を再現しない場合"
+    - "実行基盤が、ssh、認証の情報の利用、取得、書き込み、移動、削除を拒む場合（回避せず、利用者に伝える）"
+    - "bengio の repo の作業中の分岐や未追跡のファイルを変えないと進められない場合"
+    - "保存先の空きが足りない場合"
