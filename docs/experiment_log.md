@@ -3957,3 +3957,23 @@ W2 で差が大きく出ることは、受け取り手が自分の train 動画�
 - **解釈**: 手の誤りの多くは他者の手に在る（左右だけ違う 276 個のうち 270 個、見つからない 317 個のうち 300 個が他者の手）。正解の bounding box を渡した値は、正解の mask も SAM で作られているため高く出やすく、上限とは読まない。
   train の hand4 は `instances_train.json` の中で別のフレームにずれており（val はずれない）、2026-07-29 の「別の世代の独立した注釈」という判定の根拠の低い IoU も、多くはこのずれで説明できる見込み
 - **次**: 手だけを検出するモデルの正解と、bounding box を SAM 3 に渡す構成を採るかは利用者が決める。`instances_train.json` の手を使った過去の成果への影響は未調査
+
+## 2026-12-18 — 術具と手を合わせた注釈のずれの修正と、手を検出するモデルの実験の前の調査（andrew）
+
+契約 `T-2026-12-18-hand-merge-fix-and-detector-prep`（impl、学習なし）。全部の表は `experiments/analysis/hand_detector_prep/REPORT.md`、記録は `tasks/T-2026-12-18-hand-merge-fix-and-detector-prep/`。
+
+- **仮説**: `scripts/build_tool_hand_coco.py` の併合を、画像の番号ではなくファイル名で対応づける形に直すと、手が手だけの注釈と全行で一致する
+- **実験**: 併合の道具を直して試験を足し、書き出す前にメモリの中で手だけの注釈と突き合わせてから、新しい名前で書き出して読み直した。あわせて、動画 16〜22 の注釈と extra のフレームの在りか、手の正解の検査、
+  ずれたファイルを読んだ成果の一覧、手を検出する 4 つのモデルの環境と反復 200 回の試走を調べた
+- **結果**: 直した併合の手は train 27,726 行・val 4,918 行・test 13,676 行の全行で手だけの注釈と一致し、術具の注釈と画像の一覧は今のファイルと同じ。今のファイルと手が違うフレームは train 8,062/9,657、val 0/1,515、test 2,881/4,265。
+  直したファイルは `data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json`。動画 16〜22 の手・把持・術具の注釈は見つからなかった
+- **訂正（使ってはいけないファイル）**: `data/annotations/egosurgery_tool_hand/instances_train.json`・`instances_test.json`、退避先の hand4（`data/annotations/_deprecated/egosurgery_hand4/`）の train・test、`data/processed/oracle_handfeature` の train は、
+  手が別のフレームのものである。既存のファイルは、過去の run が読んだものとして残してある。手だけを使うなら `train.json`・`val.json`・`test.json`
+- **訂正（ずれた手を読んだ成果。やり直していない。値への影響は UNKNOWN）**:
+  手の特徴の 18 run（`experiments/transfer/haux_hand_*`、2026-07-01〜02 の項。「手は術具に冗長」という読みの根拠）と、それを引く `experiments/analysis/` の haux・delta_convention_2026-07-29・g2_main_2026-07-29・nondeterminism_audit_impact・repro_variance_2026-07-29・frame_signal_audit。
+  2026-05-23 の [S2] の 3 run（同じ規則でずれた、今とは別の版のファイル）。注釈の集計（`docs/phase_tool_annotation_stats.md` の元の `scripts/analyze_annotations_{eda,advanced,extra}.py` と annotations_eda）の train・test の手。
+  工程塔の帰属（ptower_attribution）の train 側の 5 動画の手の枠。val だけを読む測定は受けない。道具ごとの表は REPORT 5 章
+- **訂正（2 種類の手の注釈）**: 2026-07-29 の項の「2 種類の手の注釈は別の世代の独立した注釈である」「座標系が違う」という記録は誤りである。根拠になった低い IoU（中央値 0.5175）は、ずれたファイルで測った値だった。ファイル名で対応づけると、EgoSurgery-Tool の側の手と HTS の側の手は同じ手に付いた注釈で、
+  対応は train 27,655/27,726・val 4,916/4,918、IoU の中央値は 0.9257・0.9485
+- **解釈**: ずれは番号だけで対応づけたことから生じ、件数の照合では見つからない（行の数は前後で同じ）。2026-05 の 19 クラスの学習の崩れがこのずれによるかどうかは測っていない
+- **次**: 手だけを検出するモデルの構成・正解・学習のフレーム（extra を足すか）は、利用者が次の契約で決める。材料は REPORT 3・4・7 章

@@ -1,0 +1,72 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "mode": "memory",
+ "script_sha256": "c936e1696017895955467bab68de94dccdab92db0c9f161356da587533dfb256",
+ "parts": {
+  "train": {
+   "images": 9657,
+   "annotations": 59998,
+   "hand_rows": 27726,
+   "hand_only_rows": 27726,
+   "hands_equal_hand_only_all_rows": true,
+   "hand_rows_not_in_hand_only": 0,
+   "images_equal_placed": true,
+   "tool_annotations_equal_placed": true,
+   "categories_equal_placed": true,
+   "info_equal_placed": true,
+   "frames_with_different_hands_from_placed": 8062,
+   "hand_rows_equal_placed": false,
+   "pass": true
+  },
+  "val": {
+   "images": 1515,
+   "annotations": 9625,
+   "hand_rows": 4918,
+   "hand_only_rows": 4918,
+   "hands_equal_hand_only_all_rows": true,
+   "hand_rows_not_in_hand_only": 0,
+   "images_equal_placed": true,
+   "tool_annotations_equal_placed": true,
+   "categories_equal_placed": true,
+   "info_equal_placed": true,
+   "frames_with_different_hands_from_placed": 0,
+   "hand_rows_equal_placed": true,
+   "whole_dict_equal_placed": true,
+   "annotation_fields_that_differ": {},
+   "top_level_keys_that_differ": [],
+   "pass": true
+  },
+  "test": {
+   "images": 4265,
+   "annotations": 26349,
+   "hand_rows": 13676,
+   "hand_only_rows": 13676,
+   "hands_equal_hand_only_all_rows": true,
+   "hand_rows_not_in_hand_only": 0,
+   "images_equal_placed": true,
+   "tool_annotations_equal_placed": true,
+   "categories_equal_placed": true,
+   "info_equal_placed": true,
+   "frames_with_different_hands_from_placed": 2881,
+   "hand_rows_equal_placed": false,
+   "pass": true
+  }
+ },
+ "control_placed_file_as_input": {
+  "train": {
+   "hands_equal_hand_only_all_rows": false,
+   "hand_rows_not_in_hand_only": 22922
+  },
+  "val": {
+   "hands_equal_hand_only_all_rows": true,
+   "hand_rows_not_in_hand_only": 0
+  },
+  "test": {
+   "hands_equal_hand_only_all_rows": false,
+   "hand_rows_not_in_hand_only": 8565
+  }
+ },
+ "control_pass": true,
+ "train_frames_different_vs_recorded_8062": true,
+ "pass": true
+}

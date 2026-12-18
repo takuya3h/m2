@@ -1,0 +1,94 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-18-hand-merge-fix-and-detector-prep"
+  kind: impl
+  title: "術具と手を合わせた注釈の併合のずれを直し、手を検出するモデルの実験の前に要る調査をまとめて行う（andrew、学習なし、短い試走だけ GPU 1 枚）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-18T09:20:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-18-hand-box-errors-sam3-box-prompt
+  amendments: []
+intent:
+  question: "術具と手を合わせた注釈の併合を、画像のファイル名で対応づける形に直すと、手が元の手だけの注釈と全行で一致するか。今の data の中に、動画十六から二十二の手と把持の注釈、および extra のフレームが、どこにどれだけ在るか。手を検出する四つのモデルは andrew で動くか"
+  decision_at_stake: "手だけを検出するモデルの実験を、どの正解のファイル、どの学習のフレーム、どのモデルの構成と環境で起票するか"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の術具と手の注釈（data/annotations/egosurgery_tool と egosurgery_tool_hand）、HTS の注釈、data の全体（読むだけ）。試走は Fold A（conventions#folds）の train の動画で学習の反復を回し、val の動画で評価の道具を通す。test の動画のフレームはモデルに通さない"
+    split_files: ["data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "scripts/build_tool_hand_coco.py"
+      - "scripts/build_hand_coco.py"
+      - "scripts/build_oracle_handfeature.py"
+      - "experiments/analysis/hand_box_sam3_probe/tools/hbs_hand4check.py"
+      - "experiments/analysis/hand_box_sam3_probe/tools/hbs_hash.py"
+      - "experiments/analysis/hand_box_sam3_probe/tools/hbs_boxes.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+    - conventions#naming
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/hand_detector_prep/"
+plan:
+  phases:
+    - {id: A, name: "開始状態と、材料の実在と hash の確認", gpu: false, est: "未測定"}
+    - {id: B, name: "data の今の状態の調査、手の正解の検査、ずれたファイルを読んだ成果の一覧", gpu: false, est: "未測定"}
+    - {id: C, name: "併合の script の修正と試験、書き出す前の確認", gpu: false, est: "未測定"}
+    - {id: D, name: "直した注釈の書き出しと読み直し", gpu: false, est: "未測定"}
+    - {id: E, name: "手を検出する四つのモデルの環境の調査と短い試走", gpu: true, est: "未測定"}
+    - {id: F, name: "記録の訂正、集計、報告、PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "材料が在り、hash が前の契約の記録と一致し、保存先の空きが足りる", on_fail: stop}
+    - {id: G2, after: C, check: "直した併合の手が、手だけの元の注釈と全行で一致し、術具の注釈が変わらず、試験の対照が両方向で働く", on_fail: stop}
+    - {id: G3, after: E, check: "モデルごとに、試走が落ちずに回り、評価の道具の対照が働く。動かないモデルは原因を記録して次へ進む", on_fail: skip}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 1, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/hand_detector_prep/"
+  acceptance:
+    - "a: 開始状態（分岐、起点、材料の在否と hash、未追跡、compute プロセスの一覧、保存先の空き、試験の失敗の名前、既存の仮想環境の hash）が記録されている"
+    - "b: data の全体を二通りの異質な方法で探した結果として、動画十六から二十二の手と把持と術具の注釈の在る場所の表が記録されている"
+    - "c: extra のフレームの、動画ごとの数と、Fold A の train と val と test の動画に分けた数が、三種類の注釈について記録されている"
+    - "d: 手の正解（EgoSurgery-Tool の側の手だけの注釈）の検査の表が、train と val について記録されている"
+    - "e: ずれたファイルを読む道具と、それを使った成果の一覧が記録されている"
+    - "f: 併合の script が画像のファイル名で対応づける形に直り、試験が足されている"
+    - "g: 書き出す前に、直した併合の手が手だけの元の注釈と全行で一致することが、train と val と test で示されている"
+    - "h: 直した注釈が新しい名前で書き出され、読み直した中身が g と同じ確認を通り、同じフォルダの既存のファイルの hash が前後で同じである"
+    - "i: 四つのモデルについて、取得元、版、license、重み、環境、入力の大きさ、クラスの数の変え方、左右反転と label の入れ替え、embedding の取り出し方、評価と seed の手段の表が記録されている"
+    - "j: 動いたモデルごとに、短い試走の記録（GPU メモリ、反復の時間、評価の道具が通ること）がある"
+    - "k: 評価の道具と、左右反転のときの label の入れ替えが正しいことが、対照で示されている"
+    - "l: 誤りと分かった記録への訂正と、使ってはいけないファイルの説明が、文書に書かれている"
+    - "m: test の動画のフレームをモデルに通していないことと、test の注釈から出した値が数の照合だけであることが示されている"
+    - "n: 既存の仮想環境、data の既存のファイル、保存先の既存の中身、凍結した塔、既存の checkpoint、third_party、検査の道具を変えていない。秘匿の値がどの出力にも無い。試験の失敗が増えていない"
+    - "o: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew に本契約以外の compute プロセスがある場合（GPU の排他確保の常駐は除く。止めずに利用者に伝える）"
+    - "材料（SPEC 1.3 節）が無い、または hash が前の契約の記録と違う場合"
+    - "書き出す前の確認（SPEC 6.3 節）が期待どおりにならない場合（書き出さずに止まる）"
+    - "直した注釈の書き出しが、同じフォルダの既存のファイルを変えずにはできない場合"
+    - "検査の道具や実行基盤が、取得、書き込み、移動、削除を拒む場合（道具を変えず、回避せず、利用者に伝える）"
+    - "重みやコードの取得に、認証、同意、申請が要る場合（秘匿の値を出さず、同意の操作をせず、取得せずに記録する）"
+    - "モデルが要る package が、新しい仮想環境だけでは入らない場合（既存の仮想環境と OS の package は変えない）"
+    - "保存先の空きが足りない場合"

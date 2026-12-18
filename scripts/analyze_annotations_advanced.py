@@ -14,6 +14,9 @@
 出力 (experiments/analysis/annotations_eda/):
   stats_advanced.json / 追加CSV / fig_adv_*.png
 数値は実データ集計のみ。未結合・例外は明示。
+
+注意: data/annotations/egosurgery_tool_hand/instances_{train,test}.json の手は別のフレームに付いている（併合が番号で対応づけていた。val は正しい）。
+直した版は instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 

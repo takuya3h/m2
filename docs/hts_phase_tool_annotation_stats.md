@@ -92,6 +92,16 @@
 - extra のフレームは工程ラベルを持たないので、本書の工程の分析には入らない。canonical の README は extra を学習に混ぜると術具 bbox の split へのリーク源になりうると注意している（`data/annotations/egosurgery_hts/hand_tool_seg/README.md` §8）
 - HTS の動画は 01〜15 の 15 本で、動画 17〜21 は含まない
 
+**追記（2026-12-18、`T-2026-12-18-hand-merge-fix-and-detector-prep` の調査 1。全部の値は `experiments/analysis/hand_detector_prep/REPORT.md`）**
+
+- 動画 16〜22 の手・把持・術具の注釈は、andrew の `data/`、版管理の外の保存先、repo のほかの場所のどこにも見つからなかった（ファイルの名前と、開けるファイルの中身の 2 つの方法。開けなかったものの数は REPORT）。
+  在るのは、工程の CSV（17〜21 と 22）、視線の CSV（16〜21）、画像（17〜21）だけで、上の「動画 17〜21 は含まない」と合う
+- extra のフレームのうち、Fold A の train の動画のもの: hand_seg 2,986、tool_seg 2,634、hand_tool_seg 2,492。extra と 3 分割に共通するフレームは 0
+- extra のフレームには、人が描いた手の bounding box も在る。`data/raw/OpenSurgery_Dataset/00_master_annotations/annotations_raw/*/annotations.json` は、手だけの注釈（`egosurgery_tool_hand/{train,val}.json`）の
+  11,142 フレームと行が完全に一致し、extra の 4,035 フレームも含む（train の動画 2,986 フレーム・7,897 個）。`data/annotations/egosurgery_tool_hand/` のファイルには extra は入っていない。
+  同じ置き場の `bbox/by_video/hands/` は、正解と一致するのが 11,142 フレーム中 4,289 だけなので使わない（原因は確かめていない）
+- 本書の手は HTS の側の hand_seg で、`egosurgery_tool_hand/instances_{train,test}.json` のずれ（併合が画像の番号で対応づけていた）を受けない
+
 ### <a id="s0-3"></a>0.3 注釈どうしの構造（実測）
 
 | 関係 | 結果 |

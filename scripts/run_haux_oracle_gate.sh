@@ -19,6 +19,8 @@
 # 使い方:
 #   bash scripts/run_haux_oracle_gate.sh
 # ============================================================================
+# 注意: oracle_handfeature の train・test は、手が別のフレームに付いた注釈から作られている（val は正しい。作り直していない）。
+# 直した版の注釈は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 set -euo pipefail
 
 EPOCHS=50

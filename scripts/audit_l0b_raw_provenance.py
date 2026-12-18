@@ -7,6 +7,9 @@ bbox からマスクを作らない。未達は未達として実測値で報告
 
 出力: experiments/analysis/hts_raw_provenance_2026-07-29/<task>.json + REPORT.md
 実行: PYTHONPATH=src .venv-relation-detr/bin/python scripts/audit_l0b_raw_provenance.py
+
+注意: hand4（egosurgery_hand4、退避先を含む）の train・test の手は別のフレームに付いている（val は正しい。作り直していない）。
+直した版は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 

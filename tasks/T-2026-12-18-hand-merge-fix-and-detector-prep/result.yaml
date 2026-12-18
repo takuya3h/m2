@@ -1,0 +1,110 @@
+result_version: 3
+task_id: "T-2026-12-18-hand-merge-fix-and-detector-prep"
+status: pass
+host: "andrew"
+branch: "feat/hand-merge-fix-and-detector-prep"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "1.3 節の材料が在り、1.1 節の 4 つの sha256 の先頭 16 桁が一致。空き 1,183,562,649,600 B。本契約以外の compute 0 件（数え方の対照 0 件／6 件）。"
+  - id: G2
+    verdict: pass
+    note: "直した併合の手が手だけの注釈と全行一致（train 27,726・val 4,918・test 13,676）。画像・術具の注釈・クラスは置いてある版と同じ。置いてある版を入れると train で 22,922 行が合わない。直す前の版では新しい試験が 5 件落ちる。"
+  - id: G3
+    verdict: pass
+    note: "RF-DETR L（batch 4）・D-FINE X（batch 8）・Relation-DETR Focal-L 800×1333（batch 1）・DINO Swin-L 5scale（batch 2）の 4 つとも 200 反復が落ちずに回り、loss は有限、val 1,515 枚の推論と評価の対照が働いた。飛ばしたモデルは無い。Relation-DETR Focal-L 1200×2000 は batch 1・fp16 でも GPU 1 枚に載らない。"
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1064
+
+deviations:
+  - type: spec_defect
+    note: "6.5 節の注意の comment を、experiments/ の中の読み手には足さなかった（2 章が既存の experiments/ の変更を禁じるため）。REPORT 5.1 の一覧に載せた。"
+  - type: spec_defect
+    note: "0.2 節の 6 は重みごとの license で構成を選ぶが、Relation-DETR と DINO（mmdet）の重みには license の記載が無い。配布元の repo の license（Apache-2.0）で読んで選んだ。"
+  - type: judgement
+    note: "D-FINE は、README が商用可と見なすべきでないと注記する Objects365 の重みを避けて COCO の X を使った。Relation-DETR は Objects365 で事前学習した Focal-L を使った（その repo に同じ注記は無い）。"
+  - type: judgement
+    note: "Relation-DETR は、800×1333 の Focal-L の公開の重みを見落として Swin-L を先に試走した。parameter の数は Focal-L 229.9M、Swin-L 218.8M なので、規則どおり Focal-L を測り直して正とし、Swin-L は追加の材料として残した。"
+  - type: judgement
+    note: "試走の左右反転は、左右の label を入れ替える変換に差し替えた。200 反復は 200 × batch 枚の部分集合の 1 epoch で回し、学習の直後に自動で回る評価は 8 枚だけにした。"
+  - type: judgement
+    note: "コード・重みの取得と新しい仮想環境の作成を段 A〜B と並行して始めた。2026-05 の 19 クラスの run が読んだ版の復元は SPEC に無い追加の測定である。"
+  - type: environment
+    note: ".venv-dfine に公式の一覧に無い matplotlib を足し、faster-coco-eval を 1.6.6 にした。andrew の既定の LD_LIBRARY_PATH（CUDA 12.9）が在ると cu128 の torch の cuBLAS が落ちるため、新しい 2 つの環境のプロセスからだけ外した。"
+  - type: environment
+    note: "cache を保存先に向ける前の動作の確認が、家の cache に matplotlib の font の一覧（38,177 B）を 1 つ作った。重み・コード・package の cache は保存先の下だけ。"
+
+issuer_defects:
+  - type: self_contradiction
+    note: "6.5 節は 5 章で見つけた、ずれたファイルを読む道具と設定のすべてに comment を足すよう求めるが、2 章は既存の experiments/ の中を変えることを禁じる。読む道具の一部は experiments/ に在り、指示どおり足すと禁止に触れて forbidden-check で止まる。"
+  - type: asserted_without_measuring
+    note: "3.4 節は存在しない動画の番号 99 では 0 件になることを対照にしたが、探す範囲に保存先と repo が入ることを見ていない。指示どおり探すと、SAM 3 の例の画像 99.jpg と、script・試験の中の文字列に当たり、保存先 1 件・repo 2 件になる。"
+  - type: asserted_without_measuring
+    note: "0.2 節の 6 は、重みの license が Apache-2.0 か MIT と分かる構成から最大のものを選ぶと書いたが、配布元に重みだけの license の記載が在るかを確かめていない。字面どおりに選ぶと Relation-DETR と DINO は条件を満たす重みが 1 つも無くなり、試走できない。"
+
+positive_controls:
+  - judgement: "a compute プロセスの数え方"
+    breaking_input: "存在しない実行ファイルで数える／実在する /usr/bin/zsh で数える"
+    observed: "0 件／6 件"
+  - judgement: "b 動画 16〜22 の注釈の探し方"
+    breaking_input: "在ると分かっている動画 01 の手と 17〜21 の工程を同じ方法で探す／存在しない動画 99 を探す"
+    observed: "動画 01 の手は COCO 形式 33 ファイル・名前 12,218 ファイル、17〜21 の工程は両方法で 2・4・12・12・10 本。99 は data で 0/0、保存先で 1/0、repo で 0/2（注釈ではない名前と文字列の当たり）"
+  - judgement: "c extra と分割のフレームの共通が 0"
+    breaking_input: "分割のファイルを extra として入れる"
+    observed: "15,397/15,397、14,977/14,977、14,967/14,967 が共通になる"
+  - judgement: "d 幅か高さが 0 以下の検査"
+    breaking_input: "幅 0 の bounding box を 1 個足した写し"
+    observed: "train 1 → 2、val 0 → 1"
+  - judgement: "e ずれたファイルを読む道具の探し方"
+    breaking_input: "既知の build_oracle_handfeature.py を探す／存在しない名前 egosurgery_tool_hand9 で探す"
+    observed: "見つかる／0 件"
+  - judgement: "f 併合の試験"
+    breaking_input: "直す前の版（起点の commit の実装）に同じ試験を通す"
+    observed: "5 failed・1 skipped。1 つ目の試験は手が 0002 の画像に付いて落ちる（直した版は 6 passed）"
+  - judgement: "g 手が手だけの注釈と全行一致"
+    breaking_input: "置いてある instances_*.json をそのまま入れる"
+    observed: "train 22,922 行・test 8,565 行が合わない。val は合う"
+  - judgement: "h 既存のファイルの sha256 が前後で同じ"
+    breaking_input: "写しを 1 バイト変える／書き出しをもう一度呼ぶ"
+    observed: "e8d88510… → 63bb25b6…／FileExistsError で止まり、何も書かない"
+  - judgement: "j 試走の GPU メモリ"
+    breaking_input: "反復 0 回で起動する"
+    observed: "割り当ての最大が 0.31〜1.72 GiB（200 反復では 4.76〜35.00 GiB）"
+  - judgement: "k 評価の道具"
+    breaking_input: "左右の label を入れ替えた予測を入れる"
+    observed: "RF-DETR 0.5767 → 0.1291、D-FINE 0.4883 → 0.1642、Relation-DETR 0.4504 → 0.2381、DINO 0.5908 → 0.1533。正解を入れると 1.0、正解の左右を入れ替えると 4.3e-05"
+  - judgement: "k 左右反転のときの label の入れ替え"
+    breaking_input: "入れ替えを切る"
+    observed: "4 モデルとも label が [1,0,3,2] のまま（入れ替えありでは [0,1,2,3]）"
+  - judgement: "l 記録の訂正"
+    breaking_input: "起点の commit の docs/experiment_log.md と README.md で _handfix を数える"
+    observed: "0 件・0 件（今は 1 件・3 件）"
+  - judgement: "m test を通さない"
+    breaking_input: "通した動画の集合に 04 を足す／道具に 04 のフレームを渡す"
+    observed: "共通が ['04'] になる／道具が止まる（本物の共通は 0）"
+  - judgement: "n 秘匿の検査と禁止領域の検査"
+    breaking_input: "秘匿の形をした偽の文字列を一時ファイルに置く／task を付けずに forbidden-check を回す"
+    observed: "偽の文字列 1 件を検出（種類 hf。検査の後に消した。本物は 322 ファイルで 0 件）／status fail、本契約の新しいファイル 34 件が「禁止領域 experiments/ の内側」として出る（task 付きは pass、違反 0）"
+  - judgement: "o PR が base phase0 で Draft でない"
+    breaking_input: "gh pr view の応答の baseRefName・headRefName・isDraft を読む"
+    observed: "UNKNOWN"
+
+followups:
+  - "動画 17〜21 の手と把持の注釈は andrew の data・保存先・repo に見つからない。利用者の記憶にある注釈が別の台か外部に在るなら、場所を確かめてから学習のフレームを決める"
+  - "手だけを検出するモデルの実験の起票。正解は data/annotations/egosurgery_tool_hand/train.json・val.json。extra のフレームの人が描いた手の bounding box（train の動画 2,986 フレーム・7,897 個、data/raw/OpenSurgery_Dataset の 00_master_annotations/annotations_raw）を学習に足すか、Objects365 で事前学習した重みを使ってよいか、左右をどう決めるかは未決"
+  - "4 つのモデルとも、標準の左右反転は左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）を使うか反転を切る"
+  - "術具と手の 19 クラスを使う契約は instances_{train,val,test}_handfix.json を読む。s2_hand.yaml などの既定の読み先は今も前のファイルのままである"
+
+unknowns:
+  - "ずれた手が過去の成果（手の特徴の 18 run、2026-05 の 19 クラスの 3 run、注釈の集計、工程塔の帰属の train 側）の値に与えた影響。やり直さない決定による"
+  - "開けなかったファイル（data 25、保存先 4,502、repo 3,904。重みなど）の中に、動画 16〜22 の注釈が在るかどうか"
+  - "公式の表に parameter の数が無い構成のうち、試走していないもの。D-FINE の backbone と、RF-DETR の COCO の前の段の事前学習のデータ"
+  - "複数の GPU での学習が andrew で動くか（手段を文書で確かめただけ）"
+
+commits: []

@@ -13,6 +13,9 @@ Usage (one tower per process):
     python scripts/ptower_attribution.py baseline
     python scripts/ptower_attribution.py run --fold A --chain coco --device cuda:1
     python scripts/ptower_attribution.py positional --fold A --chain coco --device cuda:1
+
+注意: data/annotations/egosurgery_tool_hand/instances_{train,test}.json の手は別のフレームに付いている（併合が番号で対応づけていた。val は正しい）。
+直した版は instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 

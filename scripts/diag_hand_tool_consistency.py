@@ -13,6 +13,9 @@ L2 は手の局在を注入する。手が tool とズレていれば陰性が�
 IoU median 0.52 は独立アノテにしては低く（通常0.75-0.85）時刻ずれの兆候。
 
 出力: experiments/analysis/hts_raw_provenance_2026-07-29/hand_tool_consistency.json
+
+注意: data/annotations/egosurgery_tool_hand/instances_{train,test}.json の手は別のフレームに付いている（併合が番号で対応づけていた。val は正しい）。
+直した版は instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 import json

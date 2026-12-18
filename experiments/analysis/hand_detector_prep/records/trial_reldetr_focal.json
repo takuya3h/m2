@@ -1,0 +1,70 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "oom": [
+  {
+   "input": "1200×2000",
+   "batch": 2,
+   "precision": "fp32",
+   "result": "OutOfMemoryError（最初の反復）",
+   "message": "CUDA out of memory. Tried to allocate 284.00 MiB. GPU 0 has a total capacty of 47.40 GiB of which 289.94 MiB is free. Including non-PyTorch memory, this process has 47.10 GiB memory in use. Of the allocated memory 46.33 GiB is allocated by PyTorch, and 440.08 MiB is reserved by PyTorch but unallocated."
+  },
+  {
+   "input": "1200×2000",
+   "batch": 1,
+   "precision": "fp32",
+   "result": "OutOfMemoryError（0 反復の後）",
+   "message": "CUDA out of memory. Tried to allocate 1.00 GiB. GPU 0 has a total capacty of 47.40 GiB of which 669.94 MiB is free. Including non-PyTorch memory, this process has 46.73 GiB memory in use. Of the allocated memory 45.09 GiB is allocated by PyTorch, and 1.29 GiB is reserved by PyTorch but unallocated.",
+   "optimizer_steps": 0,
+   "input_shapes": {
+    "1x3x1120x1984": 3
+   }
+  },
+  {
+   "input": "1200×2000",
+   "batch": 1,
+   "precision": "fp16",
+   "result": "OutOfMemoryError（10 反復の後）",
+   "message": "CUDA out of memory. Tried to allocate 2.01 GiB. GPU 0 has a total capacty of 47.40 GiB of which 801.94 MiB is free. Including non-PyTorch memory, this process has 46.60 GiB memory in use. Of the allocated memory 41.61 GiB is allocated by PyTorch, and 4.61 GiB is reserved by PyTorch but unallocated.",
+   "optimizer_steps": 2,
+   "input_shapes": {
+    "1x3x1120x1984": 6,
+    "1x3x1056x1888": 6,
+    "1x3x1024x1792": 3,
+    "1x3x768x832": 3,
+    "1x3x864x1536": 3,
+    "1x3x832x928": 3,
+    "1x3x736x864": 3,
+    "1x3x832x1472": 3,
+    "1x3x1152x2016": 3
+   }
+  },
+  {
+   "input": "800×1333",
+   "batch": 2,
+   "precision": "fp32",
+   "result": "OutOfMemoryError（5 反復の後）",
+   "message": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacty of 47.40 GiB of which 95.94 MiB is free. Including non-PyTorch memory, this process has 47.29 GiB memory in use. Of the allocated memory 45.34 GiB is allocated by PyTorch, and 1.58 GiB is reserved by PyTorch but unallocated.",
+   "optimizer_steps": 5,
+   "input_shapes": {
+    "2x3x896x608": 3,
+    "2x3x768x832": 3,
+    "2x3x672x1216": 3,
+    "2x3x928x832": 3,
+    "2x3x640x992": 3,
+    "2x3x704x1280": 3
+   }
+  }
+ ],
+ "focal_800_1333_with_coco_weight_not_used": {
+  "batch": 1,
+  "amp_arg": null,
+  "optimizer_steps": 200,
+  "backward_calls": 200,
+  "loss_all_finite": true,
+  "max_memory_allocated_bytes": 29068022272,
+  "max_memory_reserved_bytes": 39583744000,
+  "device_used_bytes_max": 40000552960,
+  "iter_seconds_median": 0.786270396783948,
+  "iter_seconds_mean_between_syncs": 0.8012803270162752
+ }
+}

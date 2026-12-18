@@ -13,6 +13,9 @@
 
 出力 (experiments/analysis/annotations_eda/): stats_extra.json / fig_ext_*.png
 全て実データ集計。数値捏造なし。
+
+注意: data/annotations/egosurgery_tool_hand/instances_{train,test}.json の手は別のフレームに付いている（併合が番号で対応づけていた。val は正しい）。
+直した版は instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 

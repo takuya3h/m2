@@ -1,0 +1,825 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "note": "試走は動作の確認であり、AP は性能として読まない",
+ "gt": {
+  "images": 1515,
+  "annotations": 4918,
+  "videos": [
+   "09",
+   "10"
+  ]
+ },
+ "control_gt_as_prediction": {
+  "AP": 1.0,
+  "AP50": 1.0
+ },
+ "control_gt_lr_swapped": {
+  "AP": 4.325678502401536e-05,
+  "AP50": 0.00025416715532223773
+ },
+ "models": {
+  "rfdetr": {
+   "run": "rfdetr/b4",
+   "train": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "rfdetr",
+    "batch": 4,
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": false,
+    "optimizer_steps": 200,
+    "backward_calls": 200,
+    "loss_all_finite": true,
+    "loss_first_last": [
+     9.784710884094238,
+     5.2016191482543945
+    ],
+    "max_memory_allocated_bytes": 5116072960,
+    "max_memory_reserved_bytes": 6203375616,
+    "device_used_bytes_max": 6584532992,
+    "input_shapes": {
+     "4x3x640x640": 120,
+     "4x3x768x768": 115,
+     "4x3x576x576": 115,
+     "4x3x832x832": 105,
+     "4x3x800x800": 100,
+     "4x3x704x704": 85,
+     "4x3x736x736": 80,
+     "4x3x608x608": 75,
+     "4x3x544x544": 75,
+     "4x3x672x672": 75,
+     "4x3x864x864": 55
+    },
+    "iter_seconds_median": 0.13070368766784668,
+    "iter_seconds_p90": 0.14940184727311134,
+    "iter_seconds_max": 0.15720735490322113,
+    "iter_seconds_counted": 149,
+    "iter_seconds_mean_between_syncs": 0.13008186247374787
+   },
+   "zero": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "rfdetr",
+    "batch": 4,
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": true,
+    "optimizer_steps": 0,
+    "backward_calls": 0,
+    "loss_all_finite": false,
+    "loss_first_last": null,
+    "max_memory_allocated_bytes": 335910400,
+    "max_memory_reserved_bytes": 364904448,
+    "device_used_bytes_max": 710410240,
+    "input_shapes": {}
+   },
+   "infer": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "rfdetr",
+    "run": "b4",
+    "videos": [
+     "09",
+     "10"
+    ],
+    "images": 1515,
+    "predictions": 435877,
+    "pred_sha256": "0257a3d11974a33c5b9a77e20595c0c6f90031cafcabb72f6dc7f3af1f602f27",
+    "seconds_per_frame_median": 0.014683758839964867,
+    "seconds_per_frame_p90": 0.014995468780398369,
+    "frames_timed": 1505,
+    "image_decode_seconds_median_pil": 0.007967881858348846,
+    "max_memory_allocated_bytes": 227849728,
+    "parameters": 33623790,
+    "embedding_input_to_class_head": {
+     "shape": [
+      4,
+      1,
+      300,
+      256
+     ],
+     "dtype": "torch.float32"
+    },
+    "class_head_weight_shape": [
+     5,
+     256
+    ],
+    "checkpoint": "trial/rfdetr/b4/run/checkpoint_best_total.pth",
+    "checkpoint_bytes": 134829275,
+    "checkpoint_files": {
+     "run/checkpoint_best_ema.pth": 134836443,
+     "run/checkpoint_best_total.pth": 134829275,
+     "run/last.ckpt": 538860579,
+     "run/last_ema.pth": 134830787
+    }
+   },
+   "eval_not_performance": {
+    "AP": 0.5766607632285197,
+    "AP50": 0.6725856675152847
+   },
+   "eval_lr_swapped": {
+    "AP": 0.12909014938948324,
+    "AP50": 0.17399867153997034
+   },
+   "predictions_from_images": 1515,
+   "checks": {
+    "backward_200": true,
+    "loss_all_finite": true,
+    "zero_memory_smaller": true,
+    "zero_has_no_steps": true,
+    "lr_swap_lowers_ap": true
+   }
+  },
+  "dfine": {
+   "run": "dfine/b8",
+   "train": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "dfine",
+    "batch": 8,
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": false,
+    "optimizer_steps": 200,
+    "backward_calls": 200,
+    "loss_all_finite": true,
+    "loss_first_last": [
+     78.76547241210938,
+     44.47563552856445
+    ],
+    "max_memory_allocated_bytes": 18802958848,
+    "max_memory_reserved_bytes": 21040726016,
+    "device_used_bytes_max": 21417689088,
+    "input_shapes": {
+     "8x3x640x640": 210,
+     "8x3x480x480": 95,
+     "8x3x672x672": 85,
+     "8x3x576x576": 85,
+     "8x3x608x608": 85,
+     "8x3x704x704": 80,
+     "8x3x768x768": 80,
+     "8x3x800x800": 75,
+     "8x3x544x544": 75,
+     "8x3x736x736": 70,
+     "8x3x512x512": 60
+    },
+    "iter_seconds_median": 0.44417537562549114,
+    "iter_seconds_p90": 0.5437175687402487,
+    "iter_seconds_max": 0.6151601653546095,
+    "iter_seconds_counted": 149,
+    "iter_seconds_mean_between_syncs": 0.4526884789084828
+   },
+   "zero": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "dfine",
+    "batch": 8,
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": true,
+    "optimizer_steps": 0,
+    "backward_calls": 0,
+    "loss_all_finite": false,
+    "loss_first_last": null,
+    "max_memory_allocated_bytes": 1851083264,
+    "max_memory_reserved_bytes": 1912602624,
+    "device_used_bytes_max": 2272788480,
+    "input_shapes": {}
+   },
+   "infer": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "dfine",
+    "run": "b8",
+    "videos": [
+     "09",
+     "10"
+    ],
+    "images": 1515,
+    "predictions": 454500,
+    "pred_sha256": "529e8a66e1b3e299cb8c5061e866f642ea678514188ab2f1b15d76de862e3902",
+    "seconds_per_frame_median": 0.02946528233587742,
+    "seconds_per_frame_p90": 0.029834384098649025,
+    "frames_timed": 1505,
+    "image_decode_seconds_median_pil": 0.0031389035284519196,
+    "max_memory_allocated_bytes": 405256704,
+    "parameters": 61543115,
+    "embedding_input_to_class_head": {
+     "shape": [
+      1,
+      300,
+      256
+     ],
+     "dtype": "torch.float32"
+    },
+    "class_head_weight_shape": [
+     4,
+     256
+    ],
+    "checkpoint": "trial/dfine/b8/run/last.pth",
+    "checkpoint_bytes": 1002832093,
+    "checkpoint_files": {
+     "run/best_stg1.pth": 1003102205,
+     "run/last.pth": 1002832093
+    }
+   },
+   "eval_not_performance": {
+    "AP": 0.48828883902115927,
+    "AP50": 0.5944421114495613
+   },
+   "eval_lr_swapped": {
+    "AP": 0.16424800266553197,
+    "AP50": 0.21252287843854947
+   },
+   "predictions_from_images": 1515,
+   "checks": {
+    "backward_200": true,
+    "loss_all_finite": true,
+    "zero_memory_smaller": true,
+    "zero_has_no_steps": true,
+    "lr_swap_lowers_ap": true
+   }
+  },
+  "reldetr": {
+   "run": "reldetr/focal800_b1",
+   "train": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "reldetr",
+    "batch": 1,
+    "variant": "focal800",
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": false,
+    "optimizer_steps": 200,
+    "backward_calls": 200,
+    "loss_all_finite": true,
+    "loss_first_last": [
+     78.09526062011719,
+     43.29890823364258
+    ],
+    "max_memory_allocated_bytes": 29070317056,
+    "max_memory_reserved_bytes": 36385587200,
+    "device_used_bytes_max": 36802396160,
+    "input_shapes": {
+     "1x3x768x1344": 60,
+     "1x3x544x992": 51,
+     "1x3x640x1152": 36,
+     "1x3x576x1024": 33,
+     "1x3x608x1088": 30,
+     "1x3x480x864": 24,
+     "1x3x704x1280": 24,
+     "1x3x512x928": 21,
+     "1x3x736x1312": 21,
+     "1x3x544x736": 9,
+     "1x3x640x736": 9,
+     "1x3x576x800": 9,
+     "1x3x768x992": 9,
+     "1x3x544x512": 9,
+     "1x3x736x672": 6,
+     "1x3x672x1216": 6,
+     "1x3x608x544": 6,
+     "1x3x672x864": 6,
+     "1x3x608x928": 6,
+     "1x3x704x800": 6,
+     "1x3x800x768": 6,
+     "1x3x704x864": 6,
+     "1x3x480x672": 6,
+     "1x3x608x800": 6,
+     "1x3x704x896": 6,
+     "1x3x608x672": 6,
+     "1x3x704x960": 6,
+     "1x3x832x768": 6,
+     "1x3x864x768": 6,
+     "1x3x512x608": 3,
+     "1x3x672x800": 3,
+     "1x3x832x640": 3,
+     "1x3x480x512": 3,
+     "1x3x768x896": 3,
+     "1x3x640x544": 3,
+     "1x3x608x864": 3,
+     "1x3x544x608": 3,
+     "1x3x768x928": 3,
+     "1x3x768x800": 3,
+     "1x3x768x736": 3
+    },
+    "iter_seconds_median": 0.7410407848656178,
+    "iter_seconds_p90": 1.0793582759797573,
+    "iter_seconds_max": 1.1611126363277435,
+    "iter_seconds_counted": 149,
+    "iter_seconds_mean_between_syncs": 0.7755296841738808
+   },
+   "zero": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "reldetr",
+    "batch": 1,
+    "variant": "focal800",
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": true,
+    "optimizer_steps": 0,
+    "backward_calls": 0,
+    "loss_all_finite": false,
+    "loss_first_last": null,
+    "max_memory_allocated_bytes": 935818240,
+    "max_memory_reserved_bytes": 983564288,
+    "device_used_bytes_max": 1350041600,
+    "input_shapes": {}
+   },
+   "infer": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "reldetr",
+    "run": "focal800_b1",
+    "videos": [
+     "09",
+     "10"
+    ],
+    "images": 1515,
+    "predictions": 454500,
+    "pred_sha256": "6ebf4403959f129ca74383e806f700062fb3977fa05982acc25250531a5201ba",
+    "seconds_per_frame_median": 0.3497598059475422,
+    "seconds_per_frame_p90": 0.35046730749309063,
+    "frames_timed": 1505,
+    "image_decode_seconds_median_pil": 0.003008682280778885,
+    "max_memory_allocated_bytes": 2720507904,
+    "parameters": 229897152,
+    "embedding_input_to_class_head": {
+     "shape": [
+      1,
+      900,
+      256
+     ],
+     "dtype": "torch.float32"
+    },
+    "class_head_weight_shape": [
+     4,
+     256
+    ],
+    "checkpoint": "trial/reldetr/focal800_b1/run/checkpoints/checkpoint_0/pytorch_model.bin",
+    "checkpoint_bytes": 919943650,
+    "checkpoint_files": {
+     "run/best_ap.pth": 919938086,
+     "run/best_ap50.pth": 919940282,
+     "run/checkpoints/checkpoint_0/optimizer.bin": 1839880929,
+     "run/checkpoints/checkpoint_0/pytorch_model.bin": 919943650
+    }
+   },
+   "eval_not_performance": {
+    "AP": 0.45042555674658086,
+    "AP50": 0.5319070776725209
+   },
+   "eval_lr_swapped": {
+    "AP": 0.23811317153724965,
+    "AP50": 0.2865236085206773
+   },
+   "predictions_from_images": 1515,
+   "checks": {
+    "backward_200": true,
+    "loss_all_finite": true,
+    "zero_memory_smaller": true,
+    "zero_has_no_steps": true,
+    "lr_swap_lowers_ap": true
+   }
+  },
+  "dino": {
+   "run": "dino/b2",
+   "train": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "dino",
+    "batch": 2,
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": false,
+    "optimizer_steps": 200,
+    "backward_calls": 200,
+    "loss_all_finite": true,
+    "loss_first_last": [
+     42.66278839111328,
+     12.87083625793457
+    ],
+    "max_memory_allocated_bytes": 37576023040,
+    "max_memory_reserved_bytes": 49853497344,
+    "device_used_bytes_max": 46235385856,
+    "input_shapes": {
+     "2x3x750x1333": 111,
+     "2x3x704x1252": 52,
+     "2x3x736x1308": 44,
+     "2x3x752x1336": 37,
+     "2x3x640x1138": 36,
+     "2x3x576x1024": 16,
+     "2x3x672x1195": 15,
+     "2x3x608x1081": 15,
+     "2x3x608x1024": 12,
+     "2x3x640x1140": 12,
+     "2x3x512x910": 9,
+     "2x3x800x1308": 8,
+     "2x3x544x967": 6,
+     "2x3x480x853": 6,
+     "2x3x768x1195": 6,
+     "2x3x672x1196": 5,
+     "2x3x608x1084": 5,
+     "2x3x768x1024": 4,
+     "2x3x800x1188": 4,
+     "2x3x928x936": 4,
+     "2x3x576x692": 4,
+     "2x3x704x1024": 4,
+     "2x3x768x980": 4,
+     "2x3x640x692": 4,
+     "2x3x576x892": 4,
+     "2x3x736x1024": 4,
+     "2x3x732x1024": 4,
+     "2x3x672x1024": 4,
+     "2x3x672x916": 4,
+     "2x3x544x788": 4,
+     "2x3x768x944": 4,
+     "2x3x704x1059": 3,
+     "2x3x817x800": 3,
+     "2x3x780x1333": 3,
+     "2x3x704x1005": 3,
+     "2x3x736x889": 3,
+     "2x3x795x768": 3,
+     "2x3x768x1013": 3,
+     "2x3x861x768": 3,
+     "2x3x576x666": 3
+    },
+    "iter_seconds_median": 1.8266805689781904,
+    "iter_seconds_p90": 2.1853978130966425,
+    "iter_seconds_max": 3.3569152038544416,
+    "iter_seconds_counted": 149,
+    "iter_seconds_mean_between_syncs": 1.802025696850263
+   },
+   "zero": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "dino",
+    "batch": 2,
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": true,
+    "optimizer_steps": 0,
+    "backward_calls": 0,
+    "loss_all_finite": false,
+    "loss_first_last": null,
+    "max_memory_allocated_bytes": 943900672,
+    "max_memory_reserved_bytes": 958398464,
+    "device_used_bytes_max": 1303904256,
+    "input_shapes": {}
+   },
+   "infer": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "dino",
+    "run": "b2",
+    "videos": [
+     "09",
+     "10"
+    ],
+    "images": 1515,
+    "predictions": 454500,
+    "pred_sha256": "1175579098dc8b969956320d6edfc78088e18ebd7c20f4731c8a9dc4c5eeb621",
+    "seconds_per_frame_median": 0.29655701108276844,
+    "seconds_per_frame_p90": 0.29776671901345253,
+    "frames_timed": 1505,
+    "image_decode_seconds_median_pil": 0.002919752150774002,
+    "max_memory_allocated_bytes": 2107217408,
+    "parameters": 218176364,
+    "embedding_input_to_class_head": {
+     "shape": [
+      1,
+      900,
+      256
+     ],
+     "dtype": "torch.float32"
+    },
+    "class_head_weight_shape": [
+     4,
+     256
+    ],
+    "checkpoint": "trial/dino/b2/run/epoch_1.pth",
+    "checkpoint_bytes": 2623221085,
+    "checkpoint_files": {
+     "run/epoch_1.pth": 2623221085
+    }
+   },
+   "eval_not_performance": {
+    "AP": 0.5908431832260038,
+    "AP50": 0.7037034885626813
+   },
+   "eval_lr_swapped": {
+    "AP": 0.15330296188418485,
+    "AP50": 0.2051381154047423
+   },
+   "predictions_from_images": 1515,
+   "checks": {
+    "backward_200": true,
+    "loss_all_finite": true,
+    "zero_memory_smaller": true,
+    "zero_has_no_steps": true,
+    "lr_swap_lowers_ap": true
+   }
+  },
+  "reldetr_swinl": {
+   "run": "reldetr/swinl_b2",
+   "train": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "reldetr",
+    "batch": 2,
+    "variant": "swinl",
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": false,
+    "optimizer_steps": 200,
+    "backward_calls": 200,
+    "loss_all_finite": true,
+    "loss_first_last": [
+     80.54688262939453,
+     49.454959869384766
+    ],
+    "max_memory_allocated_bytes": 26851375616,
+    "max_memory_reserved_bytes": 30165434368,
+    "device_used_bytes_max": 30580146176,
+    "input_shapes": {
+     "2x3x768x1344": 81,
+     "2x3x640x1152": 45,
+     "2x3x736x1312": 39,
+     "2x3x672x1216": 36,
+     "2x3x704x1280": 33,
+     "2x3x576x1024": 18,
+     "2x3x736x1024": 15,
+     "2x3x608x1088": 15,
+     "2x3x544x992": 15,
+     "2x3x640x928": 9,
+     "2x3x800x1024": 9,
+     "2x3x608x768": 9,
+     "2x3x800x1088": 9,
+     "2x3x512x864": 9,
+     "2x3x736x992": 6,
+     "2x3x672x1152": 6,
+     "2x3x800x832": 6,
+     "2x3x544x864": 6,
+     "2x3x544x928": 6,
+     "2x3x672x864": 6,
+     "2x3x800x1184": 6,
+     "2x3x736x832": 6,
+     "2x3x768x1088": 6,
+     "2x3x608x928": 6,
+     "2x3x768x1280": 6,
+     "2x3x640x864": 6,
+     "2x3x576x768": 6,
+     "2x3x768x1024": 6,
+     "2x3x832x1088": 6,
+     "2x3x672x960": 6,
+     "2x3x736x768": 6,
+     "2x3x768x800": 6,
+     "2x3x608x1024": 6,
+     "2x3x800x1312": 6,
+     "2x3x800x1344": 6,
+     "2x3x704x1152": 3,
+     "2x3x1024x800": 3,
+     "2x3x864x768": 3,
+     "2x3x896x800": 3,
+     "2x3x800x1056": 3
+    },
+    "iter_seconds_median": 0.9308649804443121,
+    "iter_seconds_p90": 1.1062778979539871,
+    "iter_seconds_max": 1.1809358317404985,
+    "iter_seconds_counted": 149,
+    "iter_seconds_mean_between_syncs": 0.9318552534002186
+   },
+   "zero": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "reldetr",
+    "batch": 2,
+    "variant": "swinl",
+    "amp_arg": null,
+    "iters": 200,
+    "train_videos": [
+     "01",
+     "02",
+     "03",
+     "06",
+     "08",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ],
+    "torch": "2.1.2+cu118",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_bytes_before": 299368448,
+    "zero_iterations": true,
+    "optimizer_steps": 0,
+    "backward_calls": 0,
+    "loss_all_finite": false,
+    "loss_first_last": null,
+    "max_memory_allocated_bytes": 931995136,
+    "max_memory_reserved_bytes": 945815552,
+    "device_used_bytes_max": 1312292864,
+    "input_shapes": {}
+   },
+   "infer": {
+    "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+    "model": "reldetr",
+    "run": "swinl_b2",
+    "videos": [
+     "09",
+     "10"
+    ],
+    "images": 1515,
+    "predictions": 454500,
+    "pred_sha256": "e4cdfbc7535bdce53aca9b6074c63fa16e28c6000dd47c1c562125ba612bc76b",
+    "seconds_per_frame_median": 0.1965208649635315,
+    "seconds_per_frame_p90": 0.19722212851047516,
+    "frames_timed": 1505,
+    "image_decode_seconds_median_pil": 0.0026881080120801926,
+    "max_memory_allocated_bytes": 1605993984,
+    "parameters": 218796636,
+    "embedding_input_to_class_head": {
+     "shape": [
+      1,
+      900,
+      256
+     ],
+     "dtype": "torch.float32"
+    },
+    "class_head_weight_shape": [
+     4,
+     256
+    ],
+    "checkpoint": "trial/reldetr/swinl_b2/run/checkpoints/checkpoint_0/pytorch_model.bin",
+    "checkpoint_bytes": 875913066,
+    "checkpoint_files": {
+     "run/best_ap.pth": 875908514,
+     "run/best_ap50.pth": 875910330,
+     "run/checkpoints/checkpoint_0/optimizer.bin": 1741309212,
+     "run/checkpoints/checkpoint_0/pytorch_model.bin": 875913066
+    }
+   },
+   "eval_not_performance": {
+    "AP": 0.4882271311206258,
+    "AP50": 0.5996830867909222
+   },
+   "eval_lr_swapped": {
+    "AP": 0.14921242779551547,
+    "AP50": 0.20645750221651296
+   },
+   "predictions_from_images": 1515,
+   "checks": {
+    "backward_200": true,
+    "loss_all_finite": true,
+    "zero_memory_smaller": true,
+    "zero_has_no_steps": true,
+    "lr_swap_lowers_ap": true
+   }
+  }
+ },
+ "videos_passed_to_models": {
+  "videos": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "common_with_test": [],
+  "control_with_04_added": [
+   "04"
+  ],
+  "guard_stops_on_04": true
+ }
+}
