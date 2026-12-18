@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（830 件）
+## 申し送り（833 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1366,7 +1366,13 @@
 - 次の契約は H4x と G3x の信号（mask を含む）を使う。信号は $O/signals/（H4x_all_val・H4x_H2_onH1_train・H4x_H1_onH2_train・G3x_all_val・G3x_H2_onH1_train・G3x_H1_onH2_train、G3b_all_val）、目録は experiments/analysis/grasp_hand_towers_tool15/records/signals_H4x.json・signals_G3.json
 - 握り方の情報は H4x の自分の手の mask から取り出す（SPEC §12）。H4x の手の channel（540×960 uint8）は $O/signals/*_hand.u8 と _hand_index.json に在る
 
-## 断定できなかった事項（544 件）
+### T-2026-12-18-hand-box-errors-sam3-box-prompt
+
+- data/annotations/egosurgery_tool_hand/instances_train.json の手は、03_2_0538 から後ろの 8,032 フレームで 1〜30 枚ずれたフレームに付いている（scripts/build_tool_hand_coco.py が画像の番号を対応づけずに併合するため）。この手を読む過去の成果（例: scripts/build_oracle_handfeature.py、configs/stage/s2_hand.yaml・s3_phase_frame.yaml）への影響の調査と、併合の道具の修正。hand4 を train の正解に使うときは、同じフォルダの train.json（手だけ）を読む
+- 手の正解の mask が、手ではなく持っている術具を覆っている例が在る（術具の正解と持つ手の正解の IoU が 0.5 以上の術具が val で 38 個）。手の塔の正解にも同じ mask が入る。train の数は測っていない
+- 手を検出するモデルの正解（hand_seg か hand4 か）と、bounding box を SAM 3 に渡す構成を次の実験に採るかは利用者が決める（SPEC 0 章）。材料は RESULT の 3 章
+
+## 断定できなかった事項（547 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2410,18 +2416,24 @@
 - seed は 42 の一つで、seed 間の揺れの幅は測っていない。G3x − G3b（+0.0554）、H4x − 今の H4（+0.0733）は変更を全部足した差で、どの変更の効果かは分けていない
 - G3x の H1 と H2 の val の差（0.5573 対 0.6036）は H4x の H1・H2（0.6870 対 0.6070）と向きが逆。理由は測っていない
 
-## 起票者の誤りの型（509 件）
+### T-2026-12-18-hand-box-errors-sam3-box-prompt
+
+- instances_train.json の手のずれが過去の成果に及ぼす影響。test の分割のファイルは開いていないので、test のずれの有無も UNKNOWN
+- seed 間の標準偏差。SAM 3 の測定は 1 回で、P-H と T-G の AP の差（−0.0213、−0.0311）の揺れは測っていない
+- SAM 3 の mask と塔の mask の差のうち、HTS の正解の mask が SAM で作られたことに由来する分
+
+## 起票者の誤りの型（512 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
 | `check_does_not_check` | 125 |
-| `asserted_without_measuring` | 228 |
-| `self_contradiction` | 129 |
+| `asserted_without_measuring` | 230 |
+| `self_contradiction` | 130 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 6 |
 | `rule_read_narrowly` | 2 |
 
-合計 509 件（対を持つ契約 178 件から）
+合計 512 件（対を持つ契約 179 件から）
 

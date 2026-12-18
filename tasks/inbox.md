@@ -13,7 +13,7 @@
 このファイルが併合で衝突した場合は、`make inbox` で再生成すれば解消する。
 書式と面の一覧は `tasks/README.md` の「判断の受け皿」を参照。
 
-## 未処理（863 件）
+## 未処理（867 件）
 
 - [ ] 2026-08-08 [human] inbox を開設した（T-2026-08-08-session-durability）
 - [ ] 2026-08-08 [cc] 検査コマンドが対象を検査できない誤りが 4 task 連続で出ている。陽性と陰性の両方を投げる作法を tasks/README.md へ記した。次の起票からは SPEC 側でも対を要求したい（T-2026-08-08-session-durability）
@@ -878,6 +878,10 @@
 - [ ] 2026-12-16 [cc] G3x_H1 は GPU0 の lane で G3x_all の後に回した（G3x_H2 が先に終わり GPU1 が空いたが、走っている lane を止めずに順番を変えなかった。所要 4.98 h 分遅れた）
 - [ ] 2026-12-16 [cc] 持つ手の一致は G4 の前に試しに回し（trial_3towers.json）、G4 の後に同じ入力で正式に回した（holder.json。塔ごとの結果は同じ）
 - [ ] 2026-12-16 [cc] 完了判定 i の表に並ぶ今の H4 の値も、本契約の道具で今の H4 の重みを評価し直して予測から測り直した（記録と差 0.0）
+- [ ] 2026-12-18 [cc] hand4 の読み先は、利用者の決定で data/annotations/egosurgery_tool_hand/instances_{train,val}.json の手の 4 クラスにした（SPEC の経路は退避済み）。退避先の train・val と bounding box・クラスが全数一致
+- [ ] 2026-12-18 [cc] instances_train.json の手は 03_2_0538 から後ろの 8,032 フレームで別のフレームに付いている（scripts/build_tool_hand_coco.py が画像の番号を対応づけずに併合するため。val はずれない）。hand4 を train の正解に使うなら、同じフォルダの train.json を読む。過去の成果への影響は未調査（T-2026-12-18 の RESULT 3.4・6 章）
+- [ ] 2026-12-18 [cc] 完了判定 k の対照（術具の正解の mask はすべて「術具を返した」）が 86/2,628 で成り立たない。正解の mask どうしの重なりのためで、定義は変えず、重なっている術具を分けた数を添えて進めた
+- [ ] 2026-12-18 [cc] SAM 3 は公式の実装の predict_inst に bounding box を 1 個ずつ渡した（まとめて渡すと bfloat16 の丸めで値が一緒に渡したものに依る）。仮想環境は .venv-sam3、andrew では LD_LIBRARY_PATH を外して起動する
 
 ## 処理済み（21 件）
 
