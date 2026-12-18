@@ -51,3 +51,14 @@
 ## G2（段 B の後）: 通過
 
 `records/plan.json`（見積もり、4 枚への割り当て、残す候補）と `records/settings.json`（候補ごとの設定）に書いた。学習の前の時刻が `written_at` に在る。見積もりの時点で残す候補は無い。
+
+## bengio で行った操作（学習を始めるまで）
+
+- 2026-12-19 01:03:29 JST: 利用者の指示で、GPU を占有していた hold4.py の 2 つ（pid 3178806・3178807、`.venv/bin/python hold4.py <gpu> 0.51 12`、作業場所 `~/slocal2/vram_hold`）を、命令と作業場所を照合してから TERM で止めた。直後に hold4.py は 0 件、GPU の使用は 39・37 MiB。ほかの compute プロセスは無かった
+- 新しく作ったもの: repo の直下の `.venv-d2` と `.venv-sam3tr`、保存先の `hand_mask_methods/`（コードの写し `code/m2` は commit c6515daf。その中の `data/raw` は、bengio の repo の `data/raw` への symlink）
+- 変形注意の照合（bengio の `.venv-d2`）: 相対差 1.78e-7、対照 0.403
+- 学習を始めた後も、bengio の repo の `git status` は空のまま
+
+## 学習の開始
+
+2026-12-19 01:06:46 JST に、4 枚の GPU で C-1・C-2（andrew）、C-3・C-4（bengio）を同時に始めた（`records/clock.json`）。24 時間の期限は 2026-12-20 01:06:46 JST。
