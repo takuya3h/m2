@@ -310,3 +310,10 @@ denominator・frozen_source・sigma_policy の参照は無い。`inputs.data.spl
     make forbidden-check TASK=本契約: status pass、changed 30、permitted 22、violations 0、rejected_allowances 0
     対照 make forbidden-check（--task なし）: status fail、violations 22（本契約の新しいファイルが「禁止領域 experiments/ の内側」として出る）
     make task-validate: OK（終了コード 0）
+
+### F-4 送出（完了判定 o）
+
+    commit ef1d6216（30 ファイル）→ git push -u origin feat/hand-box-errors-sam3-box-prompt
+    gh pr create --base phase0 → https://github.com/takuya3h/m2/pull/346
+    gh pr view --json number,baseRefName,headRefName,isDraft,state,url:
+    {"baseRefName":"phase0","headRefName":"feat/hand-box-errors-sam3-box-prompt","isDraft":false,"number":346,"state":"OPEN","url":"https://github.com/takuya3h/m2/pull/346"}
