@@ -1,0 +1,107 @@
+result_version: 3
+task_id: "T-2026-12-18-hand-box-errors-sam3-box-prompt"
+status: pass
+host: "andrew"
+branch: "feat/hand-box-errors-sam3-box-prompt"
+pr: 346
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "最初は hand4 が SPEC 1.3 節の経路に無く、重みの認証も無いため止まって諮った。利用者の決定で読み先を egosurgery_tool_hand の手の 4 クラスに変え、退避先と train 27,726 手・val 4,918 手の bounding box とクラスが全数一致（違うフレーム 0、対照で 1）。ほかの材料の sha256 は前の契約の記録と一致、空き 1.20 TB、本契約以外の compute 0 件。"
+  - id: G2
+    verdict: pass
+    note: "保存された予測から H4x 0.6777540176968195・H4cur 0.6044968167327793 が全桁で再現し、3.5 節の 4 つの対照と 4 章の 2 つの対照が両方向で働いた。正解の bbox の欄と mask の外接の一致 4,918/4,918。"
+  - id: G3
+    verdict: pass
+    note: ".venv-sam3 で SAM 3 が動き、正解の bounding box の IoU の中央値 0.9606 に対し、重ならない場所 0.0、横と縦の入れ替え 0.0003、同じ入力の 2 回は 123/123 で同一。既存の仮想環境 2 つのファイルの hash と package の一覧の hash は開始時と同じ。"
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1058
+
+deviations:
+  - type: spec_defect
+    note: "hand4 の読み先を、利用者の決定で data/annotations/egosurgery_tool_hand/instances_{train,val}.json の手の 4 クラスに変えた。SPEC の経路 data/annotations/egosurgery_hand4 は 2026-07-31 に退避されて無い。"
+  - type: judgement
+    note: "退避先を見つけたとき、要約値の計算で test の分割ファイル instances_test.json のバイトも読んだ。JSON としては読んでおらず、動画・手・bounding box は見ていない。以後の照合と道具から test を除いた。"
+  - type: judgement
+    note: "完了判定 k の対照の片方（術具の正解の mask を入れるとすべて「術具を返した」になる）が 2,542/2,628 で全数にならなかった。SPEC 7.2 節の定義を変えず、止まらずに進め、外れた 86 個が正解の mask どうしの重なりと完全に一致することを確かめて、分けた数を別の表に足した。"
+  - type: judgement
+    note: "4 章の train の hand4 の自身との突き合わせは、幅 0 の bounding box 1 個（01_1_0843）を対照からだけ除いて 1.0 になった。除かない値（AP 0.9975・0.9901）も記録した。測定の表からは除いていない。"
+  - type: judgement
+    note: "SPEC に無い測定を 2 つ足した。train の hand4 の手がどのフレームに付いているか、術具の正解の mask と手の正解の mask の重なり。どちらも GPU を使わない。"
+  - type: judgement
+    note: "bounding box は最初 64 個ずつまとめて渡して試した。bfloat16 の丸めで同じ bounding box の値が一緒に渡したものに依る（mask の IoU が最小 0.9979）ため、1 個ずつに変えて試走をやり直し、本番を回した。"
+  - type: environment
+    note: "SAM 3 の仮想環境に、公式の依存に書かれていない psutil と scikit-image を足した。andrew の既定の LD_LIBRARY_PATH（CUDA 12.9）が在ると torch 同梱の cuBLAS の bfloat16 の行列積が落ちるため、SAM 3 のプロセスからだけ外した。"
+
+issuer_defects:
+  - type: asserted_without_measuring
+    note: "1.3 節と 4 章が hand4 の置き場を data/annotations/egosurgery_hand4 と書いたが、2026-07-31 に _deprecated へ退避されていて今は無い。指示どおりに進めると G1 で材料が見つからず止まり、利用者に読み先を諮ることになった。"
+  - type: asserted_without_measuring
+    note: "7.4 節は、術具の正解の mask を返った mask として入れるとすべて「術具を返した」になると書いたが、術具と手の正解の mask の重なりを測っていない。指示どおり回すと 86/2,628 が「手を返した」になり、道具が正しくても対照が満たされない。"
+  - type: self_contradiction
+    note: "5.1 節は仮想環境の hash の取り方を前の契約（package の一覧の hash）に合わせると書くが、完了判定 f の対照はファイルを 1 つ変えると hash が変わることを求める。一覧の hash はファイルを変えても変わらず対照が働かないので、ファイルの中身の hash を足した。"
+
+positive_controls:
+  - judgement: "a compute プロセスの列挙"
+    breaking_input: "存在しない実行ファイル /nonexistent/bin/python9 で数える／実在する /usr/bin/zsh で数える"
+    observed: "0 件／6 件"
+  - judgement: "hand4 の読み先と退避先の一致"
+    breaking_input: "1 個の bounding box を 1 画素ずらす／1 個のクラスを変える"
+    observed: "train・val とも、どちらの写しでも違うフレーム 1（本物は 0）"
+  - judgement: "b 記録の値の再現"
+    breaking_input: "正解と対応する、score が最も高い予測の mask を 1 個だけ空にする"
+    observed: "0.6777540176968195 → 0.6771361629186479"
+  - judgement: "c bounding box の評価"
+    breaking_input: "予測の左右を入れ替える／bounding box を幅の 2 割だけ横へずらす"
+    observed: "E4 0.6545 → 0.0539、ES 0.7029 → 0.0393 で EO・E1 は不変／bbox の AP75 が E4 0.6550 → 0.0009 で mask の AP は不変。正解を予測に入れると 8 つの AP が 1.0"
+  - judgement: "d 誤りの内訳"
+    breaking_input: "正解を予測に入れる／予測を空にする"
+    observed: "4,918 がすべて「位置もクラスも合う」／4,918 がすべて「見つからない」"
+  - judgement: "e 2 種類の正解のクラスの一致"
+    breaking_input: "片方の左右の label を入れ替える"
+    observed: "クラスの一致が val 1.0 → 0.0、train 0.9735 → 0.0097、E1 の AP は不変"
+  - judgement: "f 仮想環境の hash"
+    breaking_input: ".venv の pyvenv.cfg の中身を変えた写し"
+    observed: "dd3f42be…（元は 22a19b32…）"
+  - judgement: "g bounding box の渡し方"
+    breaking_input: "正解と重ならない場所へ動かす／横と縦を入れ替える"
+    observed: "IoU の中央値 0.9606 → 0.0／0.0003"
+  - judgement: "h 返った mask の IoU"
+    breaking_input: "空の mask を返った mask として入れる"
+    observed: "4,918 個すべて 0（正解の mask を入れるとすべて 1.0）"
+  - judgement: "i ずらした bounding box"
+    breaking_input: "IoU 0.5 までずらす（ずらさないものは P-A と同じになるはず）"
+    observed: "IoU の中央値 0.9616 → 0.4409。ずらさないものは 4,918 個すべて P-A と同じ値"
+  - judgement: "j・l 塔の mask と SAM 3 の mask の比較"
+    breaking_input: "塔自身の mask を SAM 3 の mask として入れる（差が 0 にならなければ比較の道具が誤り）"
+    observed: "H4x は 2 つの AP が 0.654910339605444 で差がすべて 0、G3x は 2 つの AP が 0.6323547793243322"
+  - judgement: "k 術具か手か"
+    breaking_input: "持つ側の手の mask を返った mask として入れる／術具の正解の mask を入れる"
+    observed: "2,628/2,628 が「手を返した」／2,542 が「術具を返した」、86 が「手を返した」（期待は全数「術具」。86 個は術具の正解の半分以上が手の正解の中に在る術具と一致）"
+  - judgement: "m test を通さない"
+    breaking_input: "推論の動画の集合に 04 を足す"
+    observed: "共通 1（本物は 10 段すべて 0）"
+  - judgement: "n 秘匿の検査と禁止領域の検査"
+    breaking_input: "秘匿の形をした偽の文字列を一時ファイルに置く／--task を付けずに forbidden-check を回す"
+    observed: "偽の文字列 1 件を検出（種類 hf。検査の後に消した。本物は 89 ファイルで 0 件）／status fail、本契約の新しいファイル 22 件が「禁止領域 experiments/ の内側」として出る（--task 付きは pass、違反 0）"
+  - judgement: "o PR が base phase0 で Draft でない"
+    breaking_input: "gh pr view の応答の baseRefName・headRefName・isDraft を読む"
+    observed: "PR 346: baseRefName phase0、headRefName feat/hand-box-errors-sam3-box-prompt、isDraft false、state OPEN"
+
+followups:
+  - "data/annotations/egosurgery_tool_hand/instances_train.json の手は、03_2_0538 から後ろの 8,032 フレームで 1〜30 枚ずれたフレームに付いている（scripts/build_tool_hand_coco.py が画像の番号を対応づけずに併合するため）。この手を読む過去の成果（例: scripts/build_oracle_handfeature.py、configs/stage/s2_hand.yaml・s3_phase_frame.yaml）への影響の調査と、併合の道具の修正。hand4 を train の正解に使うときは、同じフォルダの train.json（手だけ）を読む"
+  - "手の正解の mask が、手ではなく持っている術具を覆っている例が在る（術具の正解と持つ手の正解の IoU が 0.5 以上の術具が val で 38 個）。手の塔の正解にも同じ mask が入る。train の数は測っていない"
+  - "手を検出するモデルの正解（hand_seg か hand4 か）と、bounding box を SAM 3 に渡す構成を次の実験に採るかは利用者が決める（SPEC 0 章）。材料は RESULT の 3 章"
+
+unknowns:
+  - "instances_train.json の手のずれが過去の成果に及ぼす影響。test の分割のファイルは開いていないので、test のずれの有無も UNKNOWN"
+  - "seed 間の標準偏差。SAM 3 の測定は 1 回で、P-H と T-G の AP の差（−0.0213、−0.0311）の揺れは測っていない"
+  - "SAM 3 の mask と塔の mask の差のうち、HTS の正解の mask が SAM で作られたことに由来する分"
+
+commits:
+  - "ef1d6216"

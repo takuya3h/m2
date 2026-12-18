@@ -2058,6 +2058,19 @@ run と信号と写した材料は版管理の外 `/home/ubuntu/slocal2/stage2pi
 - 学習後の G3x で手の channel を 0 にすると val が 0.6372 → 0.6228 に下がる。境界の r は 4 画素
 - Swin-L の重み（panoptic、sha256 82f8d28d…）は metafile の配布元から版管理の外へ取得した。third_party・注釈・既存の run・今の塔の重みと信号・仮想環境は変えていない（要約値の前後一致）
 
+### 手の bounding box の誤りの内訳と、bounding box を SAM 3 に渡したときの mask（2026-12-18、andrew）
+
+契約 `T-2026-12-18-hand-box-errors-sam3-box-prompt`（analysis、学習なし。Fold A の val の値だけ。test は通さない）。手の塔 H4x の予測を bounding box として見たときの誤りの内訳、2 種類の手の正解（hand_seg と hand4）のクラスの一致、
+学習していない SAM 3 に bounding box を渡したときの手と持たれた術具の mask を測った。全値は `experiments/analysis/hand_box_sam3_probe/REPORT.md`（`tools/hbs_report.py` が記録から作る）、
+記録は同じ場所の `records/` と `tasks/T-2026-12-18-hand-box-errors-sam3-box-prompt/`、コード・重み・返った mask は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/`。
+
+- 変更: 道具を `experiments/analysis/hand_box_sam3_probe/tools/` に足した（`hbs_boxes.py` 評価・誤りの内訳・2 種類の正解、`hbs_prompts.py` 渡す bounding box、`hbs_sam.py`・`sam_env.sh` SAM 3 の推論、
+  `hbs_measure.py` 返った mask の測定、`hbs_report.py` REPORT、`hbs_final.py`・`hbs_hash.py`・`hbs_hand4check.py` 検査）。SAM 3 用の仮想環境 `.venv-sam3` を新しく作った（git と同期の対象外）。既存の道具と仮想環境は変えていない
+- H4x の bounding box の AP: 4 クラス 0.6545、左右をまとめる 0.7051、自他をまとめる 0.7029、手だけ 0.7475。F1 最大の閾値で、正解の手の 0.833 が位置もクラスも合い、0.056 が左右だけ違い、0.064 が見つからない
+- SAM 3 に渡した mask の IoU の中央値: 正解の bounding box 0.9616、hand4 の bounding box 0.9588、IoU 0.7 までずらすと 0.8095。同じ予測の集合の mask AP は手が H4x 0.6549 対 SAM 3 0.6337、術具が G3x 0.6324 対 SAM 3 0.6013
+- **注意**: `data/annotations/egosurgery_tool_hand/instances_train.json` の手は、`03_2_0538` から後ろで別のフレームに付いている（`scripts/build_tool_hand_coco.py` が画像の番号を対応づけずに併合するため。val はずれない）。
+  train の hand4 を使うときは同じフォルダの `train.json` を読む。この手を使った過去の成果への影響は調べていない
+
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 
 契約 `T-2026-11-22-dtower-class-error-breakdown`（analysis。**非公式の記述。関門の判定と設計の判断に使わない**）。凍結した検出塔（T-2026-11-07-dtower-rerun の
