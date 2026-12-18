@@ -133,4 +133,4 @@ P-4 と同じ 4,916 手の P-A は 0.9616 / 0.9431。P-A の mask の AP（参�
 ## 7. 送出
 
 - PR: #346（https://github.com/takuya3h/m2/pull/346、base phase0、Draft でない）
-- make task-report: この commit の後に送る
+- make task-report: 終了コード 0

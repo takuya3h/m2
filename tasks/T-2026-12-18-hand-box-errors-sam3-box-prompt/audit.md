@@ -317,3 +317,5 @@ denominator・frozen_source・sigma_policy の参照は無い。`inputs.data.spl
     gh pr create --base phase0 → https://github.com/takuya3h/m2/pull/346
     gh pr view --json number,baseRefName,headRefName,isDraft,state,url:
     {"baseRefName":"phase0","headRefName":"feat/hand-box-errors-sam3-box-prompt","isDraft":false,"number":346,"state":"OPEN","url":"https://github.com/takuya3h/m2/pull/346"}
+    make task-report（commit c59bac8a の後）: 終了コード 0
+    {"task_id": "T-2026-12-18-hand-box-errors-sam3-box-prompt", "verdict": "pass", "n_issuer_defects": 3, "report_sha256": "8449b49f608f3296a3329f06df6bb6b3ef628592566542a1b26dc95f8c43d88b", "report_bytes": 14893, "replaced_blocks": 0}
