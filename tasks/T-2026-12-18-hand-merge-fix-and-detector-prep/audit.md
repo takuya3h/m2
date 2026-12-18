@@ -163,4 +163,6 @@ commit d20a50ae（62 ファイル）→ git push -u origin feat/hand-merge-fix-a
 gh pr create --base phase0 → https://github.com/takuya3h/m2/pull/348
 gh pr view --json number,baseRefName,headRefName,isDraft,state,url:
 {"baseRefName":"phase0","headRefName":"feat/hand-merge-fix-and-detector-prep","isDraft":false,"number":348,"state":"OPEN","url":"https://github.com/takuya3h/m2/pull/348"}
+make task-report（commit e437e471 の後）: 終了コード 0
+{"task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep", "verdict": "pass", "n_issuer_defects": 3, "report_sha256": "06a0f2a2c4af5040b171e3a04a34117f0673da984bbffe1b56177613e2519c70", "report_bytes": 13707, "replaced_blocks": 0}
 ```

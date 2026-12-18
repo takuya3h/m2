@@ -124,4 +124,4 @@
 ## 7. 送出
 
 - PR: #348（https://github.com/takuya3h/m2/pull/348、base phase0、Draft でない）
-- make task-report: 未送信
+- make task-report: 終了コード 0
