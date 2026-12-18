@@ -3,7 +3,7 @@ task_id: "T-2026-12-18-hand-merge-fix-and-detector-prep"
 status: pass
 host: "andrew"
 branch: "feat/hand-merge-fix-and-detector-prep"
-pr: null
+pr: 348
 merged: false
 
 gates:
@@ -93,7 +93,7 @@ positive_controls:
     observed: "偽の文字列 1 件を検出（種類 hf。検査の後に消した。本物は 322 ファイルで 0 件）／status fail、本契約の新しいファイル 34 件が「禁止領域 experiments/ の内側」として出る（task 付きは pass、違反 0）"
   - judgement: "o PR が base phase0 で Draft でない"
     breaking_input: "gh pr view の応答の baseRefName・headRefName・isDraft を読む"
-    observed: "UNKNOWN"
+    observed: "PR 348: baseRefName phase0、headRefName feat/hand-merge-fix-and-detector-prep、isDraft false、state OPEN"
 
 followups:
   - "動画 17〜21 の手と把持の注釈は andrew の data・保存先・repo に見つからない。利用者の記憶にある注釈が別の台か外部に在るなら、場所を確かめてから学習のフレームを決める"
@@ -107,4 +107,5 @@ unknowns:
   - "公式の表に parameter の数が無い構成のうち、試走していないもの。D-FINE の backbone と、RF-DETR の COCO の前の段の事前学習のデータ"
   - "複数の GPU での学習が andrew で動くか（手段を文書で確かめただけ）"
 
-commits: []
+commits:
+  - "d20a50ae"

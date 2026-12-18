@@ -155,3 +155,12 @@ make forbidden-check TASK=本契約: status pass、changed 62、permitted 34、v
 make task-validate: OK（終了コード 0）
 ruff: 新しいファイルと併合の script は指摘 0。comment を足した既存の script に残る 5 件は、起点の版と同じ指摘（直していない）
 ```
+
+### 6.4 送出（完了判定 o）
+
+```
+commit d20a50ae（62 ファイル）→ git push -u origin feat/hand-merge-fix-and-detector-prep
+gh pr create --base phase0 → https://github.com/takuya3h/m2/pull/348
+gh pr view --json number,baseRefName,headRefName,isDraft,state,url:
+{"baseRefName":"phase0","headRefName":"feat/hand-merge-fix-and-detector-prep","isDraft":false,"number":348,"state":"OPEN","url":"https://github.com/takuya3h/m2/pull/348"}
+```
