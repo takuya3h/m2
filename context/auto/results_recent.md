@@ -6,8 +6,46 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 178 件）。
-ここに出ない 173 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 179 件）。
+ここに出ない 174 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-18-hand-box-errors-sam3-box-prompt
+
+状態 `pass` / ホスト `andrew` / 起票 `346` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — 最初は hand4 が SPEC 1.3 節の経路に無く、重みの認証も無いため止まって諮った。利用者の決定で読み先を egosurgery_tool_hand の手の 4 クラスに変え、退避先と train 27,726 手・val 4,918 手の bounding box とクラスが全数一致（違うフレーム 0、対照で 1）。ほかの材料の sha256 は前の契約の記録と一致、空き 1.20 TB、本契約以外の compute 0 件。
+- `G2` pass — 保存された予測から H4x 0.6777540176968195・H4cur 0.6044968167327793 が全桁で再現し、3.5 節の 4 つの対照と 4 章の 2 つの対照が両方向で働いた。正解の bbox の欄と mask の外接の一致 4,918/4,918。
+- `G3` pass — .venv-sam3 で SAM 3 が動き、正解の bounding box の IoU の中央値 0.9606 に対し、重ならない場所 0.0、横と縦の入れ替え 0.0003、同じ入力の 2 回は 123/123 で同一。既存の仮想環境 2 つのファイルの hash と package の一覧の hash は開始時と同じ。
+
+### 起票者の誤り
+
+- `asserted_without_measuring` — 1.3 節と 4 章が hand4 の置き場を data/annotations/egosurgery_hand4 と書いたが、2026-07-31 に _deprecated へ退避されていて今は無い。指示どおりに進めると G1 で材料が見つからず止まり、利用者に読み先を諮ることになった。
+- `asserted_without_measuring` — 7.4 節は、術具の正解の mask を返った mask として入れるとすべて「術具を返した」になると書いたが、術具と手の正解の mask の重なりを測っていない。指示どおり回すと 86/2,628 が「手を返した」になり、道具が正しくても対照が満たされない。
+- `self_contradiction` — 5.1 節は仮想環境の hash の取り方を前の契約（package の一覧の hash）に合わせると書くが、完了判定 f の対照はファイルを 1 つ変えると hash が変わることを求める。一覧の hash はファイルを変えても変わらず対照が働かないので、ファイルの中身の hash を足した。
+
+### 逸脱
+
+- `spec_defect` — hand4 の読み先を、利用者の決定で data/annotations/egosurgery_tool_hand/instances_{train,val}.json の手の 4 クラスに変えた。SPEC の経路 data/annotations/egosurgery_hand4 は 2026-07-31 に退避されて無い。
+- `judgement` — 退避先を見つけたとき、要約値の計算で test の分割ファイル instances_test.json のバイトも読んだ。JSON としては読んでおらず、動画・手・bounding box は見ていない。以後の照合と道具から test を除いた。
+- `judgement` — 完了判定 k の対照の片方（術具の正解の mask を入れるとすべて「術具を返した」になる）が 2,542/2,628 で全数にならなかった。SPEC 7.2 節の定義を変えず、止まらずに進め、外れた 86 個が正解の mask どうしの重なりと完全に一致することを確かめて、分けた数を別の表に足した。
+- `judgement` — 4 章の train の hand4 の自身との突き合わせは、幅 0 の bounding box 1 個（01_1_0843）を対照からだけ除いて 1.0 になった。除かない値（AP 0.9975・0.9901）も記録した。測定の表からは除いていない。
+- `judgement` — SPEC に無い測定を 2 つ足した。train の hand4 の手がどのフレームに付いているか、術具の正解の mask と手の正解の mask の重なり。どちらも GPU を使わない。
+- `judgement` — bounding box は最初 64 個ずつまとめて渡して試した。bfloat16 の丸めで同じ bounding box の値が一緒に渡したものに依る（mask の IoU が最小 0.9979）ため、1 個ずつに変えて試走をやり直し、本番を回した。
+- `environment` — SAM 3 の仮想環境に、公式の依存に書かれていない psutil と scikit-image を足した。andrew の既定の LD_LIBRARY_PATH（CUDA 12.9）が在ると torch 同梱の cuBLAS の bfloat16 の行列積が落ちるため、SAM 3 のプロセスからだけ外した。
+
+### 申し送り
+
+- data/annotations/egosurgery_tool_hand/instances_train.json の手は、03_2_0538 から後ろの 8,032 フレームで 1〜30 枚ずれたフレームに付いている（scripts/build_tool_hand_coco.py が画像の番号を対応づけずに併合するため）。この手を読む過去の成果（例: scripts/build_oracle_handfeature.py、configs/stage/s2_hand.yaml・s3_phase_frame.yaml）への影響の調査と、併合の道具の修正。hand4 を train の正解に使うときは、同じフォルダの train.json（手だけ）を読む
+- 手の正解の mask が、手ではなく持っている術具を覆っている例が在る（術具の正解と持つ手の正解の IoU が 0.5 以上の術具が val で 38 個）。手の塔の正解にも同じ mask が入る。train の数は測っていない
+- 手を検出するモデルの正解（hand_seg か hand4 か）と、bounding box を SAM 3 に渡す構成を次の実験に採るかは利用者が決める（SPEC 0 章）。材料は RESULT の 3 章
+
+### 断定できなかったこと
+
+- instances_train.json の手のずれが過去の成果に及ぼす影響。test の分割のファイルは開いていないので、test のずれの有無も UNKNOWN
+- seed 間の標準偏差。SAM 3 の測定は 1 回で、P-H と T-G の AP の差（−0.0213、−0.0311）の揺れは測っていない
+- SAM 3 の mask と塔の mask の差のうち、HTS の正解の mask が SAM で作られたことに由来する分
 
 ## T-2026-12-15-grasp-hand-towers-rebuild-tool15
 
@@ -197,45 +235,4 @@
 
 - 動画単位の対の差とブロック・ブートストラップは、本契約の読み方の規則（w に対する読み）に無いので測っていない
 - W2 の空の腕は seed 123 で学習前、seed 42・456 で学習後が選ばれ、w には選ばれた候補の違いも入る。その寄与は分けて測っていない
-
-## T-2026-12-08-task-start-defaults-gpu-hold
-
-状態 `pass` / ホスト `andrew` / 起票 `336` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 分岐 feat/task-start-defaults-gpu-hold・起点 01d7cfce、作業ツリーは契約の未追跡だけ、目印の所有はこの契約、GPU の計算のプロセス 0 件（17:40:26）
-- `G2` pass — tests/test_task_start_auto.py 19 件が通り、既存の task_start の試験は変えずに通った。全体 6 failed / 1038 passed で失敗の名前の集合は前と同じ
-- `G3` pass — tests/test_gpu_hold.py 20 件が通り、6 種の誤りを入れた写しでどれも落ちた。止める操作は照合を通した記録の常駐だけ。全体 6 failed / 1058 passed、全契約の検証 193/0 で前と同じ
-- `G4` pass — andrew の GPU0 で常駐は held と判定され、記録の無い 3799308 は埋まりに数えられ常駐の停止の後も生存、起動時刻 +1 の記録では止めず元の記録で止めて 16 MiB へ解放、終わりの計算のプロセス 0 件
-
-### 起票者の誤り
-
-- `check_does_not_check` — 完了判定 k の「本契約のプロセスを /proc/PID/exe で絞る」は見分けにならない。常駐も記録の無いプロセスも他人の python も同じ uv の python3.11 を指すので、指示どおり絞ると他人のプロセスを本契約のものに数える。PID と起動時刻で見分けた
-- `check_does_not_check` — Task G の 3 の make forbidden-check（契約を指定して）は、起点を省くと進んだ origin/phase0 と作業ツリーを比べる。指示どおりに回すと、別の契約が起点の後に phase0 へ入れた experiments の 44 件で fail し、本契約の変更を検査しない
-- `asserted_without_measuring` — §2.5 は escalate_if の出所を SKILL.md の「5. 実行する」とするが、改訂の前の手順書に escalate_if は書かれていない。指示どおり問う箇所を §2.5 と一致させると、手順書に無かった問いを一つ足すことになる
-
-### 逸脱
-
-- `judgement` — 開始時の P11 を FAIL させた別のセッションの gpu_hold.py 6 本（PID 3494210〜3494215）を、利用者の返事「6 本を止めてよい」を受けて、起動時刻・引数・実体を照合してから PID で止めた（2026-12-08 17:35:52）。§6.1 の外である
-- `judgement` — 自動の処理は task_start.sh の --auto（make では AUTO=1）を付けたときだけ行う。付けなければ従来と同じで、旧来の止まり方を前提にした既存の試験を変えずに通した。手順書は常に AUTO=1 で呼ぶ
-- `judgement` — P11 は埋まりも常駐も無い GPU が必要な枚数あるときだけ通す。preflight は環境を変えないので、待ちと常駐の停止は make gpu-acquire に置き、手順書は P11 の GPU の埋まりの FAIL で待ちへ戻る
-- `judgement` — 測り直しで注入する節が変わったときは全体を書かない読み（読み 1、道具の今の振る舞い）を採った。conventions_rev だけ残して created_from を書く読み 2 もあり、注意 14 に従い両方を audit と inbox.d に列挙した。決めるのは利用者か起票者
-- `judgement` — 終える段の OWNER_UNREADABLE のうち実行前から在った目印は、§2.4 の 2（記録して進む・終わりに外さない）に合わせて問わない扱いにした。改訂の前の数え方（A.6）では S16 の一部に数えていた
-- `judgement` — §2.5 に名の無い停止を対応づけた。S8（取り込みの失敗）は task-start の失敗の行、S14（gate の stop・skip）は gate と escalate_if の行、GPU の待ちの道具の失敗は L3 の FAIL の行に当てた
-- `judgement` — 起票時の値は契約 Task A の 4 の指示に従って make task-restamp WRITE=1 で測り直し、旧手順書の了承の順は踏まなかった。注入する節の変化は無かった
-- `judgement` — forbidden-check は起点を省くと進んだ origin/phase0 と比べて別の契約の 44 件で fail するため、分岐の起点 01d7cfce を BASE に渡した形（pass、14 件）で判定した
-- `judgement` — G3 の後に gpu_hold.py の status の表示「ほか GPU0: なし」を「埋まり なし」に直した（表示だけ）。tests/test_gpu_hold.py と全体の試験をやり直した
-
-### 申し送り
-
-- 測り直しで注入する節が変わったときの扱いを決める。読み 1（今の手順書と道具。全体を書かない）と読み 2（conventions_rev だけ残して created_from を書く。restamp_task.py に口を足す）
-- bengio の空きの値・常駐の確保量・切り離しの可否を、bengio の次の契約の終わりの常駐の起動で測って env-facts に足す
-- 手順書の「6. 報告する」の make forbidden-check は起点を省くため、phase0 が進むと別の契約の変更で fail する。分岐の起点（merge-base）を既定にするかを決める
-
-### 断定できなかったこと
-
-- 待ちの後に道具が選んだ GPU の常駐を止める道は、差し替えの nvidia-smi でだけ確かめた。本物の GPU では常駐を先に gpu-hold-stop で止めたので通っていない
-- 切り離した常駐がこのセッションの終わりの後も生き残るかは確かめていない
-- GPU の使用は時点の観測（6 回）で確かめた。連続の監視はしていない
 
