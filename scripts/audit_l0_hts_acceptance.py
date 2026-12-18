@@ -31,6 +31,9 @@
 使い方: .venv-relation-detr/bin/python scripts/audit_l0_hts_acceptance.py
         [--hand-dir DIR --hand-prefix P --hand-splits train,val,test,extra --toolhand-dir DIR --toolhand-prefix P --out JSON]
         （stdlib のみ。pycocotools 不要。引数を渡さなければ入力と出力は従来の経路）
+
+注意: hand4（egosurgery_hand4、退避先を含む）の train・test の手は別のフレームに付いている（val は正しい。作り直していない）。
+直した版は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 

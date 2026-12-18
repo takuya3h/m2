@@ -1,0 +1,1010 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "image_files": {
+  "data/raw/ego": 25898,
+  "data/raw/OpenSurgery_Dataset/01_frames/initial_videos": 27535,
+  "data/raw/EgoSurgery_HTS2/images": 19496
+ },
+ "tool_split_frames": {
+  "train": 9657,
+  "val": 1515,
+  "test": 4265
+ },
+ "types": {
+  "hand_seg": {
+   "file_sha256": "16b867832d6194e6f24ee5e9843b44ec219e8c22da254124598d6169354ceba7",
+   "frames": 4035,
+   "anns": 10853,
+   "frames_with_ann": 4035,
+   "n_clips": 25,
+   "clips": {
+    "01_1": {
+     "part": "train",
+     "frames": 69,
+     "anns": 223
+    },
+    "02_1": {
+     "part": "train",
+     "frames": 68,
+     "anns": 185
+    },
+    "03_1": {
+     "part": "train",
+     "frames": 127,
+     "anns": 270
+    },
+    "03_2": {
+     "part": "train",
+     "frames": 207,
+     "anns": 348
+    },
+    "04_1": {
+     "part": "test",
+     "frames": 69,
+     "anns": 261
+    },
+    "04_2": {
+     "part": "test",
+     "frames": 17,
+     "anns": 70
+    },
+    "05_1": {
+     "part": "test",
+     "frames": 197,
+     "anns": 499
+    },
+    "05_2": {
+     "part": "test",
+     "frames": 37,
+     "anns": 76
+    },
+    "06_1": {
+     "part": "train",
+     "frames": 297,
+     "anns": 634
+    },
+    "06_2": {
+     "part": "train",
+     "frames": 218,
+     "anns": 563
+    },
+    "07_1": {
+     "part": "test",
+     "frames": 347,
+     "anns": 942
+    },
+    "07_2": {
+     "part": "test",
+     "frames": 90,
+     "anns": 284
+    },
+    "08_1": {
+     "part": "train",
+     "frames": 131,
+     "anns": 265
+    },
+    "08_2": {
+     "part": "train",
+     "frames": 71,
+     "anns": 139
+    },
+    "09_1": {
+     "part": "val",
+     "frames": 73,
+     "anns": 155
+    },
+    "10_1": {
+     "part": "val",
+     "frames": 158,
+     "anns": 491
+    },
+    "10_2": {
+     "part": "val",
+     "frames": 61,
+     "anns": 178
+    },
+    "11_1": {
+     "part": "train",
+     "frames": 133,
+     "anns": 297
+    },
+    "12_1": {
+     "part": "train",
+     "frames": 571,
+     "anns": 1380
+    },
+    "12_2": {
+     "part": "train",
+     "frames": 8,
+     "anns": 8
+    },
+    "13_1": {
+     "part": "train",
+     "frames": 231,
+     "anns": 481
+    },
+    "14_1": {
+     "part": "train",
+     "frames": 93,
+     "anns": 268
+    },
+    "14_2": {
+     "part": "train",
+     "frames": 52,
+     "anns": 130
+    },
+    "15_1": {
+     "part": "train",
+     "frames": 393,
+     "anns": 1466
+    },
+    "15_2": {
+     "part": "train",
+     "frames": 317,
+     "anns": 1240
+    }
+   },
+   "by_video": {
+    "01": {
+     "frames": 69,
+     "anns": 223
+    },
+    "02": {
+     "frames": 68,
+     "anns": 185
+    },
+    "03": {
+     "frames": 334,
+     "anns": 618
+    },
+    "04": {
+     "frames": 86,
+     "anns": 331
+    },
+    "05": {
+     "frames": 234,
+     "anns": 575
+    },
+    "06": {
+     "frames": 515,
+     "anns": 1197
+    },
+    "07": {
+     "frames": 437,
+     "anns": 1226
+    },
+    "08": {
+     "frames": 202,
+     "anns": 404
+    },
+    "09": {
+     "frames": 73,
+     "anns": 155
+    },
+    "10": {
+     "frames": 219,
+     "anns": 669
+    },
+    "11": {
+     "frames": 133,
+     "anns": 297
+    },
+    "12": {
+     "frames": 579,
+     "anns": 1388
+    },
+    "13": {
+     "frames": 231,
+     "anns": 481
+    },
+    "14": {
+     "frames": 145,
+     "anns": 398
+    },
+    "15": {
+     "frames": 710,
+     "anns": 2706
+    }
+   },
+   "by_part": {
+    "test": {
+     "frames": 757,
+     "anns": 2132
+    },
+    "train": {
+     "frames": 2986,
+     "anns": 7897
+    },
+    "val": {
+     "frames": 292,
+     "anns": 824
+    }
+   },
+   "train_videos_per_class": {
+    "First Person's Left Hand": 2236,
+    "First Person's Right Hand": 2012,
+    "Other Person's Left Hand": 1901,
+    "Other Person's Right Hand": 1748
+   },
+   "frames_with_image_file": {
+    "いずれか": 4035,
+    "data/raw/ego": 0,
+    "data/raw/OpenSurgery_Dataset/01_frames/initial_videos": 4035,
+    "data/raw/EgoSurgery_HTS2/images": 4035
+   },
+   "train_videos_frames_with_image_file": {
+    "data/raw/ego": 0,
+    "data/raw/OpenSurgery_Dataset/01_frames/initial_videos": 2986,
+    "data/raw/EgoSurgery_HTS2/images": 2986
+   },
+   "frame_number_gap_to_tool_split_same_clip_train_videos": {
+    "n": 2534,
+    "min_q1_med_q3_max": [
+     1.0,
+     5.0,
+     20.0,
+     88.0,
+     1006.0
+    ],
+    "hist": {
+     "1": 206,
+     "2": 162,
+     "3-5": 307,
+     "6-10": 282,
+     "11-30": 496,
+     "31-": 1081
+    },
+    "frames_in_clips_without_split_frames": {
+     "15_2": 317,
+     "03_1": 127,
+     "12_2": 8
+    }
+   },
+   "videos_16_to_22": [],
+   "control_common_with_own_split": 0,
+   "control_common_with_tool_split": 0,
+   "control_split_put_in_as_extra": {
+    "put_in": 15397,
+    "common": 15397,
+    "with_tool_split": 15397
+   }
+  },
+  "hand_tool_seg": {
+   "file_sha256": "3b1986df9bc1b8f94ba2b351a29d2976730f2ce5a4993f8611d6988909c9bae2",
+   "frames": 3420,
+   "anns": 9945,
+   "frames_with_ann": 3420,
+   "n_clips": 24,
+   "clips": {
+    "01_1": {
+     "part": "train",
+     "frames": 69,
+     "anns": 237
+    },
+    "02_1": {
+     "part": "train",
+     "frames": 67,
+     "anns": 194
+    },
+    "03_1": {
+     "part": "train",
+     "frames": 123,
+     "anns": 345
+    },
+    "03_2": {
+     "part": "train",
+     "frames": 196,
+     "anns": 585
+    },
+    "04_1": {
+     "part": "test",
+     "frames": 69,
+     "anns": 212
+    },
+    "04_2": {
+     "part": "test",
+     "frames": 17,
+     "anns": 53
+    },
+    "05_1": {
+     "part": "test",
+     "frames": 188,
+     "anns": 542
+    },
+    "05_2": {
+     "part": "test",
+     "frames": 36,
+     "anns": 95
+    },
+    "06_1": {
+     "part": "train",
+     "frames": 258,
+     "anns": 666
+    },
+    "06_2": {
+     "part": "train",
+     "frames": 213,
+     "anns": 714
+    },
+    "07_1": {
+     "part": "test",
+     "frames": 267,
+     "anns": 640
+    },
+    "07_2": {
+     "part": "test",
+     "frames": 66,
+     "anns": 160
+    },
+    "08_1": {
+     "part": "train",
+     "frames": 128,
+     "anns": 372
+    },
+    "08_2": {
+     "part": "train",
+     "frames": 69,
+     "anns": 222
+    },
+    "09_1": {
+     "part": "val",
+     "frames": 72,
+     "anns": 236
+    },
+    "10_1": {
+     "part": "val",
+     "frames": 156,
+     "anns": 532
+    },
+    "10_2": {
+     "part": "val",
+     "frames": 57,
+     "anns": 215
+    },
+    "11_1": {
+     "part": "train",
+     "frames": 131,
+     "anns": 448
+    },
+    "12_1": {
+     "part": "train",
+     "frames": 243,
+     "anns": 480
+    },
+    "13_1": {
+     "part": "train",
+     "frames": 224,
+     "anns": 643
+    },
+    "14_1": {
+     "part": "train",
+     "frames": 82,
+     "anns": 236
+    },
+    "14_2": {
+     "part": "train",
+     "frames": 52,
+     "anns": 126
+    },
+    "15_1": {
+     "part": "train",
+     "frames": 340,
+     "anns": 1112
+    },
+    "15_2": {
+     "part": "train",
+     "frames": 297,
+     "anns": 880
+    }
+   },
+   "by_video": {
+    "01": {
+     "frames": 69,
+     "anns": 237
+    },
+    "02": {
+     "frames": 67,
+     "anns": 194
+    },
+    "03": {
+     "frames": 319,
+     "anns": 930
+    },
+    "04": {
+     "frames": 86,
+     "anns": 265
+    },
+    "05": {
+     "frames": 224,
+     "anns": 637
+    },
+    "06": {
+     "frames": 471,
+     "anns": 1380
+    },
+    "07": {
+     "frames": 333,
+     "anns": 800
+    },
+    "08": {
+     "frames": 197,
+     "anns": 594
+    },
+    "09": {
+     "frames": 72,
+     "anns": 236
+    },
+    "10": {
+     "frames": 213,
+     "anns": 747
+    },
+    "11": {
+     "frames": 131,
+     "anns": 448
+    },
+    "12": {
+     "frames": 243,
+     "anns": 480
+    },
+    "13": {
+     "frames": 224,
+     "anns": 643
+    },
+    "14": {
+     "frames": 134,
+     "anns": 362
+    },
+    "15": {
+     "frames": 637,
+     "anns": 1992
+    }
+   },
+   "by_part": {
+    "test": {
+     "frames": 643,
+     "anns": 1702
+    },
+    "train": {
+     "frames": 2492,
+     "anns": 7260
+    },
+    "val": {
+     "frames": 285,
+     "anns": 983
+    }
+   },
+   "train_videos_per_class": {
+    "First Person's Left Hand": 2236,
+    "First Person's Right Hand": 2012,
+    "Left Hand Tool": 1340,
+    "Right Hand Tool": 1222,
+    "Two Hands Tool": 450
+   },
+   "frames_with_image_file": {
+    "いずれか": 3420,
+    "data/raw/ego": 0,
+    "data/raw/OpenSurgery_Dataset/01_frames/initial_videos": 3420,
+    "data/raw/EgoSurgery_HTS2/images": 3420
+   },
+   "train_videos_frames_with_image_file": {
+    "data/raw/ego": 0,
+    "data/raw/OpenSurgery_Dataset/01_frames/initial_videos": 2492,
+    "data/raw/EgoSurgery_HTS2/images": 2492
+   },
+   "frame_number_gap_to_tool_split_same_clip_train_videos": {
+    "n": 2072,
+    "min_q1_med_q3_max": [
+     1.0,
+     4.0,
+     17.0,
+     103.25,
+     1006.0
+    ],
+    "hist": {
+     "1": 185,
+     "2": 150,
+     "3-5": 264,
+     "6-10": 252,
+     "11-30": 378,
+     "31-": 843
+    },
+    "frames_in_clips_without_split_frames": {
+     "15_2": 297,
+     "03_1": 123
+    }
+   },
+   "videos_16_to_22": [],
+   "control_common_with_own_split": 0,
+   "control_common_with_tool_split": 0,
+   "control_split_put_in_as_extra": {
+    "put_in": 14977,
+    "common": 14977,
+    "with_tool_split": 14977
+   }
+  },
+  "tool_seg": {
+   "file_sha256": "e787f72295f4d6b2c2d78edb21dfcb1988dea396f7aabb8ca8929af3c3689425",
+   "frames": 3532,
+   "anns": 8337,
+   "frames_with_ann": 3532,
+   "n_clips": 24,
+   "clips": {
+    "01_1": {
+     "part": "train",
+     "frames": 69,
+     "anns": 117
+    },
+    "02_1": {
+     "part": "train",
+     "frames": 69,
+     "anns": 147
+    },
+    "03_2": {
+     "part": "train",
+     "frames": 186,
+     "anns": 395
+    },
+    "04_1": {
+     "part": "test",
+     "frames": 58,
+     "anns": 84
+    },
+    "04_2": {
+     "part": "test",
+     "frames": 16,
+     "anns": 35
+    },
+    "05_1": {
+     "part": "test",
+     "frames": 154,
+     "anns": 255
+    },
+    "05_2": {
+     "part": "test",
+     "frames": 28,
+     "anns": 28
+    },
+    "06_1": {
+     "part": "train",
+     "frames": 198,
+     "anns": 355
+    },
+    "06_2": {
+     "part": "train",
+     "frames": 206,
+     "anns": 482
+    },
+    "07_1": {
+     "part": "test",
+     "frames": 291,
+     "anns": 842
+    },
+    "07_2": {
+     "part": "test",
+     "frames": 79,
+     "anns": 279
+    },
+    "08_1": {
+     "part": "train",
+     "frames": 98,
+     "anns": 113
+    },
+    "08_2": {
+     "part": "train",
+     "frames": 55,
+     "anns": 69
+    },
+    "09_1": {
+     "part": "val",
+     "frames": 70,
+     "anns": 104
+    },
+    "10_1": {
+     "part": "val",
+     "frames": 155,
+     "anns": 288
+    },
+    "10_2": {
+     "part": "val",
+     "frames": 47,
+     "anns": 56
+    },
+    "11_1": {
+     "part": "train",
+     "frames": 118,
+     "anns": 315
+    },
+    "12_1": {
+     "part": "train",
+     "frames": 561,
+     "anns": 1284
+    },
+    "12_2": {
+     "part": "train",
+     "frames": 8,
+     "anns": 13
+    },
+    "13_1": {
+     "part": "train",
+     "frames": 221,
+     "anns": 362
+    },
+    "14_1": {
+     "part": "train",
+     "frames": 94,
+     "anns": 253
+    },
+    "14_2": {
+     "part": "train",
+     "frames": 41,
+     "anns": 89
+    },
+    "15_1": {
+     "part": "train",
+     "frames": 393,
+     "anns": 1321
+    },
+    "15_2": {
+     "part": "train",
+     "frames": 317,
+     "anns": 1051
+    }
+   },
+   "by_video": {
+    "01": {
+     "frames": 69,
+     "anns": 117
+    },
+    "02": {
+     "frames": 69,
+     "anns": 147
+    },
+    "03": {
+     "frames": 186,
+     "anns": 395
+    },
+    "04": {
+     "frames": 74,
+     "anns": 119
+    },
+    "05": {
+     "frames": 182,
+     "anns": 283
+    },
+    "06": {
+     "frames": 404,
+     "anns": 837
+    },
+    "07": {
+     "frames": 370,
+     "anns": 1121
+    },
+    "08": {
+     "frames": 153,
+     "anns": 182
+    },
+    "09": {
+     "frames": 70,
+     "anns": 104
+    },
+    "10": {
+     "frames": 202,
+     "anns": 344
+    },
+    "11": {
+     "frames": 118,
+     "anns": 315
+    },
+    "12": {
+     "frames": 569,
+     "anns": 1297
+    },
+    "13": {
+     "frames": 221,
+     "anns": 362
+    },
+    "14": {
+     "frames": 135,
+     "anns": 342
+    },
+    "15": {
+     "frames": 710,
+     "anns": 2372
+    }
+   },
+   "by_part": {
+    "test": {
+     "frames": 626,
+     "anns": 1523
+    },
+    "train": {
+     "frames": 2634,
+     "anns": 6366
+    },
+    "val": {
+     "frames": 272,
+     "anns": 448
+    }
+   },
+   "train_videos_per_class": {
+    "Tweezers": 1647,
+    "Retractor": 1344,
+    "Gauze": 884,
+    "Suction Cannula": 777,
+    "Needle Holders": 418,
+    "Forceps": 351,
+    "Nasogastric Tube": 187,
+    "Malleable Retractor": 121,
+    "Raspatory": 96,
+    "Scissors": 89,
+    "Screwdriver": 79,
+    "Drill": 75,
+    "Hook": 69,
+    "Electric Cautery": 56,
+    "Scalpel": 45,
+    "Chisel": 42,
+    "Hammer": 26,
+    "Spoon": 16,
+    "Ruler": 14,
+    "BiClamp": 8,
+    "Bipolar Forceps": 7,
+    "Trephine": 6,
+    "Petri Dish": 4,
+    "Syringe": 3,
+    "Cup": 2
+   },
+   "frames_with_image_file": {
+    "いずれか": 3532,
+    "data/raw/ego": 0,
+    "data/raw/OpenSurgery_Dataset/01_frames/initial_videos": 3532,
+    "data/raw/EgoSurgery_HTS2/images": 3532
+   },
+   "train_videos_frames_with_image_file": {
+    "data/raw/ego": 0,
+    "data/raw/OpenSurgery_Dataset/01_frames/initial_videos": 2634,
+    "data/raw/EgoSurgery_HTS2/images": 2634
+   },
+   "frame_number_gap_to_tool_split_same_clip_train_videos": {
+    "n": 2309,
+    "min_q1_med_q3_max": [
+     1.0,
+     5.0,
+     19.0,
+     87.0,
+     1006.0
+    ],
+    "hist": {
+     "1": 200,
+     "2": 149,
+     "3-5": 274,
+     "6-10": 257,
+     "11-30": 446,
+     "31-": 983
+    },
+    "frames_in_clips_without_split_frames": {
+     "15_2": 317,
+     "12_2": 8
+    }
+   },
+   "videos_16_to_22": [],
+   "control_common_with_own_split": 0,
+   "control_common_with_tool_split": 0,
+   "control_split_put_in_as_extra": {
+    "put_in": 14967,
+    "common": 14967,
+    "with_tool_split": 14967
+   }
+  }
+ },
+ "human_hand_boxes": {
+  "egosurgery_tool_bbox/annotations/bbox/by_video/hands/*/annotations.json": {
+   "frames": 19432,
+   "hands": 56880,
+   "anns_without_image": 293,
+   "frames_listed_twice": 0,
+   "n_clips": 25,
+   "gt_train_val_frames": 11142,
+   "gt_frames_found": 11142,
+   "gt_frames_identical_rows": 4289,
+   "frames_identical_to_hand_seg_mask_box": [
+    0,
+    14420
+   ],
+   "extra_frames_found": 4035,
+   "extra_frames_with_hand": 3985,
+   "extra_hands": 11010,
+   "extra_by_part": {
+    "train": {
+     "frames_with_hand": 2948,
+     "hands": 7989
+    },
+    "val": {
+     "frames_with_hand": 292,
+     "hands": 824
+    },
+    "test": {
+     "frames_with_hand": 745,
+     "hands": 2197
+    }
+   },
+   "extra_train_videos_per_class": {
+    "自分の左手": 2246,
+    "自分の右手": 2097,
+    "他者の左手": 1903,
+    "他者の右手": 1743
+   },
+   "extra_train_frames_same_class_counts_as_hand_seg": [
+    2046,
+    2986
+   ],
+   "frames_outside_tool_split_and_extra": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+   }
+  },
+  "egosurgery_tool_bbox/annotations/bbox/by_split/hands/*.json": {
+   "frames": 15397,
+   "hands": 46320,
+   "anns_without_image": 0,
+   "frames_listed_twice": 0,
+   "n_clips": 22,
+   "gt_train_val_frames": 11142,
+   "gt_frames_found": 11142,
+   "gt_frames_identical_rows": 11142,
+   "frames_identical_to_hand_seg_mask_box": [
+    0,
+    11142
+   ],
+   "extra_frames_found": 0,
+   "extra_frames_with_hand": 0,
+   "extra_hands": 0,
+   "extra_by_part": {
+    "train": {
+     "frames_with_hand": 0,
+     "hands": 0
+    },
+    "val": {
+     "frames_with_hand": 0,
+     "hands": 0
+    },
+    "test": {
+     "frames_with_hand": 0,
+     "hands": 0
+    }
+   },
+   "extra_train_videos_per_class": {
+    "自分の左手": 0,
+    "自分の右手": 0,
+    "他者の左手": 0,
+    "他者の右手": 0
+   },
+   "extra_train_frames_same_class_counts_as_hand_seg": [
+    0,
+    2986
+   ],
+   "frames_outside_tool_split_and_extra": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+   }
+  },
+  "00_master_annotations/annotations_raw/*/annotations.json": {
+   "frames": 19560,
+   "hands": 57173,
+   "anns_without_image": 0,
+   "frames_listed_twice": 0,
+   "n_clips": 25,
+   "gt_train_val_frames": 11142,
+   "gt_frames_found": 11142,
+   "gt_frames_identical_rows": 11142,
+   "frames_identical_to_hand_seg_mask_box": [
+    0,
+    14420
+   ],
+   "extra_frames_found": 4035,
+   "extra_frames_with_hand": 4035,
+   "extra_hands": 10853,
+   "extra_by_part": {
+    "train": {
+     "frames_with_hand": 2986,
+     "hands": 7897
+    },
+    "val": {
+     "frames_with_hand": 292,
+     "hands": 824
+    },
+    "test": {
+     "frames_with_hand": 757,
+     "hands": 2132
+    }
+   },
+   "extra_train_videos_per_class": {
+    "自分の左手": 2236,
+    "自分の右手": 2012,
+    "他者の左手": 1901,
+    "他者の右手": 1748
+   },
+   "extra_train_frames_same_class_counts_as_hand_seg": [
+    2986,
+    2986
+   ],
+   "frames_outside_tool_split_and_extra": {
+    "train": 72,
+    "val": 0,
+    "test": 16
+   }
+  },
+  "（比べる相手）HTS の hand_seg の bbox の欄（mask の外接）": {
+   "frames": 15177,
+   "hands": 43497,
+   "n_clips": 25,
+   "gt_train_val_frames": 11142,
+   "gt_frames_found": 11142,
+   "gt_frames_identical_rows": 0,
+   "frames_identical_to_hand_seg_mask_box": [
+    14420,
+    14420
+   ],
+   "extra_frames_found": 4035,
+   "extra_frames_with_hand": 4035,
+   "extra_hands": 10853,
+   "extra_by_part": {
+    "train": {
+     "frames_with_hand": 2986,
+     "hands": 7897
+    },
+    "val": {
+     "frames_with_hand": 292,
+     "hands": 824
+    },
+    "test": {
+     "frames_with_hand": 757,
+     "hands": 2132
+    }
+   },
+   "extra_train_videos_per_class": {
+    "自分の左手": 2236,
+    "自分の右手": 2012,
+    "他者の左手": 1901,
+    "他者の右手": 1748
+   },
+   "extra_train_frames_same_class_counts_as_hand_seg": [
+    2986,
+    2986
+   ],
+   "frames_outside_tool_split_and_extra": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+   }
+  }
+ },
+ "by_video_vs_master_on_extra_train": {
+  "frames": 2948,
+  "identical_rows": 1307
+ },
+ "iou_with_hand_seg": {
+  "extra（train の動画）by_video": {
+   "hand_seg_hands": 7897,
+   "matched": 5199,
+   "iou_median": 0.9176671509775433,
+   "identical_box": 1,
+   "class_agree": 5164
+  },
+  "extra（train の動画）master": {
+   "hand_seg_hands": 7897,
+   "matched": 7885,
+   "iou_median": 0.9224463422419095,
+   "identical_box": 1,
+   "class_agree": 7885
+  },
+  "分割の train（手だけの注釈）": {
+   "hand_seg_hands": 27726,
+   "matched": 27655,
+   "iou_median": 0.9256806139228942,
+   "identical_box": 0,
+   "class_agree": 27651
+  }
+ }
+}

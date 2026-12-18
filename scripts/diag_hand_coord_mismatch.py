@@ -10,6 +10,9 @@
 対応付け: 同一フレーム・カテゴリ対応（raw02 cat = hand4 cat + 1）で 1:1 の組のみ採用
   （多重時は中心最近傍でも組むが、fit は 1:1 純度の高い組だけで頑健化）。
 出力: experiments/analysis/hts_raw_provenance_2026-07-29/hand_coord_mismatch.json
+
+注意: hand4（egosurgery_hand4、退避先を含む）の train・test の手は別のフレームに付いている（val は正しい。作り直していない）。
+直した版は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 import json

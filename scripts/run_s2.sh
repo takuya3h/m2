@@ -12,6 +12,8 @@
 #   2) experiments/baselines/s0_001_maskdino_bbox_seed42/best_val_mAP_epoch_*.pth
 #      が存在する（S0 完走済み）
 # ============================================================================
+# 注意: data/annotations/egosurgery_tool_hand/instances_{train,test}.json の手は別のフレームに付いている（併合が番号で対応づけていた。val は正しい）。
+# 直した版は instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

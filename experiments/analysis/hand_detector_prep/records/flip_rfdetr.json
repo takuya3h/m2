@@ -1,0 +1,79 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "model": "rfdetr",
+ "image": "01_1_0241.jpg",
+ "labels_0based": [
+  1,
+  0,
+  3,
+  2
+ ],
+ "boxes_xyxy": [
+  [
+   1124.0,
+   257.0,
+   1740.0,
+   947.0
+  ],
+  [
+   469.0,
+   463.0,
+   1074.0,
+   1038.0
+  ],
+  [
+   0.0,
+   0.0,
+   298.0,
+   625.0
+  ],
+  [
+   196.0,
+   0.0,
+   650.0,
+   352.0
+  ]
+ ],
+ "swap_on": {
+  "labels": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "boxes_mirrored_within_1px": true,
+  "labels_as_expected": true
+ },
+ "swap_off": {
+  "labels": [
+   1,
+   0,
+   3,
+   2
+  ],
+  "boxes_mirrored_within_1px": true,
+  "labels_as_expected": true
+ },
+ "own_left_example": {
+  "before": [
+   0,
+   [
+    469.0,
+    463.0,
+    1074.0,
+    1038.0
+   ]
+  ],
+  "after_swap_on": [
+   1,
+   [
+    846.0,
+    463.0,
+    1451.0,
+    1038.0
+   ]
+  ],
+  "after_swap_off": 0
+ },
+ "pass": true
+}

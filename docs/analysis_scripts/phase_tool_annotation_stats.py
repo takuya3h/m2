@@ -4,6 +4,9 @@
 別冊: 動画 17〜21 の工程 CSV       → docs/phase_annotation_stats_videos17-21.md
 実行（リポジトリのルートで）:
   .venv/bin/python docs/analysis_scripts/phase_tool_annotation_stats.py [本編の出力先 [別冊の出力先]]
+
+注意: data/annotations/egosurgery_tool_hand/instances_{train,test}.json の手は別のフレームに付いている（併合が番号で対応づけていた。val は正しい）。
+直した版は instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 import collections
 import csv

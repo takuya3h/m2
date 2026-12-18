@@ -1,0 +1,11 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "how": "python -c の版、uv pip list の行の数、du -shL の大きさ（2026-12-18 andrew）。freeze の一覧は版管理の外の $P/logs/ と $P/start/",
+ "envs": {
+  "rfdetr": {"venv": ".venv-rfdetr", "new": true, "python": "Python 3.11.16", "torch": "torch 2.10.0+cu128", "packages": "112 個", "size": "7.7 GB", "freeze": "$P/logs/freeze_rfdetr.txt"},
+  "dfine": {"venv": ".venv-dfine", "new": true, "python": "Python 3.11.16", "torch": "torch 2.10.0+cu128", "packages": "85 個", "size": "7.3 GB", "freeze": "$P/logs/freeze_dfine.txt"},
+  "reldetr": {"venv": ".venv-relation-detr", "new": false, "python": "Python 3.11.16", "torch": "torch 2.1.2+cu118", "packages": "72 個", "size": "4.8 GB", "freeze": "$P/start/a5_pkgs_venv-relation-detr.txt"},
+  "dino": {"venv": ".venv", "new": false, "python": "Python 3.11.16", "torch": "torch 2.1.2+cu118", "packages": "108 個", "size": "6.2 GB", "freeze": "$P/start/a5_pkgs_venv.txt"}
+ },
+ "rfdetr_multi_gpu": "`torchrun` と `train(devices=\"auto\")`（PyTorch Lightning の DDP）"
+}

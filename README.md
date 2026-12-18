@@ -2068,8 +2068,21 @@ run と信号と写した材料は版管理の外 `/home/ubuntu/slocal2/stage2pi
   `hbs_measure.py` 返った mask の測定、`hbs_report.py` REPORT、`hbs_final.py`・`hbs_hash.py`・`hbs_hand4check.py` 検査）。SAM 3 用の仮想環境 `.venv-sam3` を新しく作った（git と同期の対象外）。既存の道具と仮想環境は変えていない
 - H4x の bounding box の AP: 4 クラス 0.6545、左右をまとめる 0.7051、自他をまとめる 0.7029、手だけ 0.7475。F1 最大の閾値で、正解の手の 0.833 が位置もクラスも合い、0.056 が左右だけ違い、0.064 が見つからない
 - SAM 3 に渡した mask の IoU の中央値: 正解の bounding box 0.9616、hand4 の bounding box 0.9588、IoU 0.7 までずらすと 0.8095。同じ予測の集合の mask AP は手が H4x 0.6549 対 SAM 3 0.6337、術具が G3x 0.6324 対 SAM 3 0.6013
-- **注意**: `data/annotations/egosurgery_tool_hand/instances_train.json` の手は、`03_2_0538` から後ろで別のフレームに付いている（`scripts/build_tool_hand_coco.py` が画像の番号を対応づけずに併合するため。val はずれない）。
-  train の hand4 を使うときは同じフォルダの `train.json` を読む。この手を使った過去の成果への影響は調べていない
+- **注意**: `data/annotations/egosurgery_tool_hand/instances_{train,test}.json` の手は別のフレームに付いている（train は `03_2_0538` から後ろ。併合が画像の番号で対応づけていたため。val はずれない）。
+  直した版は同じフォルダの `instances_{train,val,test}_handfix.json`、手だけなら `train.json`。この手を使った過去の成果の一覧は `experiments/analysis/hand_detector_prep/REPORT.md`（下の項）
+
+### 術具と手を合わせた注釈のずれの修正と、手を検出するモデルの実験の前の調査（2026-12-18、andrew）
+
+契約 `T-2026-12-18-hand-merge-fix-and-detector-prep`（impl、学習なし。モデルごとの反復 200 回の試走だけ GPU 1 枚）。全部の表は `experiments/analysis/hand_detector_prep/REPORT.md`（`tools/hdp_report.py` が記録から作る）、
+記録は同じ場所の `records/` と `tasks/T-2026-12-18-hand-merge-fix-and-detector-prep/`、コード・重み・試走の出力は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/hand_detector_prep/`。
+
+- 変更: `scripts/build_tool_hand_coco.py` が、手の画像を術具の画像に**ファイル名で**対応づける（前は画像の番号）。対応づかない画像か重複する名前が在れば何も書かずに止まる。出力の名前は `instances_{split}_handfix.json` で、既存のファイルには書き出せない。
+  試験 `tests/test_build_tool_hand_coco.py`（直す前の版では落ちる）。ずれたファイルを読む道具と設定 17 個に、2 行の注意を足した（動作は変えていない）
+- 直した注釈: `data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json`。手は手だけの注釈と全行で一致（27,726・4,918・13,676 行）。既存のファイルは残した
+- **使ってはいけないもの**: 同じフォルダの `instances_train.json`・`instances_test.json`、退避先の hand4、`data/processed/oracle_handfeature` の train。過去の測定（手の特徴の 18 run、2026-05 の 19 クラスの 3 run など）はやり直していない
+- 動画 16〜22 の手・把持・術具の注釈は、`data/`・保存先・repo のどこにも見つからなかった。extra のうち train の動画は手の mask 2,986 フレーム・7,897 個で、人が描いた手の bounding box も同じフレームに在る（`data/raw/OpenSurgery_Dataset/` の `00_master_annotations/annotations_raw/`）
+- 手を検出する 4 つのモデル（RF-DETR・D-FINE・Relation-DETR・DINO）は andrew で試走が回った。RF-DETR は新しい `.venv-rfdetr`、D-FINE は新しい `.venv-dfine`（どちらも `LD_LIBRARY_PATH` を外して起動する）、残る 2 つは既存の環境。
+  **4 つとも、標準の左右反転は左右の label を入れ替えない。** 入れ替える変換は `tools/hdp_flip.py` に在る
 
 ### 検出塔のクラス別の誤りの分解と、直した場合の上限の目安（2026-11-22、andrew）
 

@@ -1,0 +1,1853 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "scans": {
+  "data": {
+   "what": "data/（symlink の先を含む）",
+   "roots": [
+    "data"
+   ],
+   "excluded": [],
+   "n_files": 236176,
+   "n_image_files": 235364,
+   "n_opened": 787,
+   "n_unopened": 25,
+   "unopened_by_reason": {
+    "重みか実行の形 .pth": 24,
+    "文字でない 拡張子なし": 1
+   },
+   "unopened_by_place_top20": [
+    [
+     "data/external/weights",
+     21
+    ],
+    [
+     "data/processed/c5neck",
+     3
+    ],
+    [
+     "data/raw/ego",
+     1
+    ]
+   ],
+   "n_coco_files": 347,
+   "videos_in_coco_files": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ]
+  },
+  "store": {
+   "what": "版管理の外の保存先 $S（本契約の $P を除く）",
+   "roots": [
+    "/home/ubuntu/slocal2/stage2pilot_store"
+   ],
+   "excluded": [
+    "/home/ubuntu/slocal2/stage2pilot_store/hand_detector_prep"
+   ],
+   "n_files": 42220,
+   "n_image_files": 315,
+   "n_opened": 37403,
+   "n_unopened": 4502,
+   "unopened_by_reason": {
+    "重みか実行の形 .pth": 1864,
+    "文字でない .wandb": 1105,
+    "重みか実行の形 .so": 295,
+    "重みか実行の形 .bin": 241,
+    "文字でない .pkl": 164,
+    "文字でない .mat": 110,
+    "FileNotFoundError": 104,
+    "文字でない .rkyv": 87,
+    "文字でない .msgpack": 82,
+    "重みか実行の形 .pt": 81,
+    "文字でない .0": 70,
+    "文字でない .http": 63,
+    "文字でない .sav": 47,
+    "文字でない .wav": 22,
+    "文字でない .exe": 16,
+    "文字でない .dat": 14,
+    "文字でない .12": 12,
+    "文字でない .3": 12,
+    "文字でない 拡張子なし": 10,
+    "文字でない .a": 9,
+    "文字でない .9": 8,
+    "ValueError": 8,
+    "文字でない .1": 7,
+    "大きすぎる": 6,
+    "文字でない .gz": 6,
+    "文字でない .bc": 5,
+    "文字でない .100": 5,
+    "文字でない .11": 4,
+    "文字でない .bz2": 4,
+    "文字でない .2": 4,
+    "文字でない .8": 3,
+    "文字でない .nc": 3,
+    "文字でない .gif": 3,
+    "重みか実行の形 .safetensors": 2,
+    "文字でない .7": 2,
+    "文字でない .a99": 2,
+    "文字でない .b99": 2,
+    "文字でない .tif": 2,
+    "文字でない .4": 2,
+    "重みか実行の形 .whl": 2,
+    "BadZipFile": 1,
+    "文字でない .16": 1,
+    "文字でない .ani": 1,
+    "文字でない .mod": 1,
+    "文字でない .egg": 1,
+    "文字でない .10": 1,
+    "文字でない .6": 1,
+    "文字でない .19": 1,
+    "文字でない .17": 1,
+    "文字でない .idx": 1,
+    "文字でない .pack": 1,
+    "文字でない .rev": 1,
+    "文字でない .mp4": 1,
+    "文字でない .tiff": 1
+   },
+   "unopened_by_place_top20": [
+    [
+     "hand_box_sam3_probe/cache/uv",
+     885
+    ],
+    [
+     "grasp_hand_irn_hice_htt/wandb/wandb",
+     253
+    ],
+    [
+     "reclass1_offline_ptower_folda/wandb/wandb",
+     230
+    ],
+    [
+     "reclass1_offline_ptower_folda/runs/phase1",
+     218
+    ],
+    [
+     "T-2026-11-01-stage2-w23-bengio/wandb/wandb",
+     208
+    ],
+    [
+     "grasp_hand_graph_t2p/wandb/wandb",
+     191
+    ],
+    [
+     "remeasure_vlm_reread_joint_arms_folda/wandb/wandb",
+     122
+    ],
+    [
+     "remeasure_vlm_reread_joint_arms_folda/runs/phase1",
+     117
+    ],
+    [
+     "grasp_hand_graph/wandb/wandb",
+     110
+    ],
+    [
+     "T-2026-11-06-dtower-batch-search/runs/dtowerbatch_b2_dcoco_foldA_seed123",
+     34
+    ],
+    [
+     "T-2026-11-06-dtower-batch-search/runs/dtowerbatch_b2_dcoco_foldA_seed42",
+     34
+    ],
+    [
+     "T-2026-11-06-dtower-batch-search/runs/dtowerbatch_b4_dcoco_foldA_seed123",
+     34
+    ],
+    [
+     "T-2026-11-06-dtower-batch-search/runs/dtowerbatch_b4_dcoco_foldA_seed42",
+     34
+    ],
+    [
+     "T-2026-11-06-dtower-batch-search/runs/dtowerbatch_b6_dcoco_foldA_seed123",
+     34
+    ],
+    [
+     "T-2026-11-06-dtower-batch-search/runs/dtowerbatch_b6_dcoco_foldA_seed42",
+     34
+    ],
+    [
+     "T-2026-11-07-dtower-rerun/runs/dtowerrerun_p12_dcoco_foldA_seed123",
+     34
+    ],
+    [
+     "T-2026-11-07-dtower-rerun/runs/dtowerrerun_p12_dcoco_foldA_seed42",
+     34
+    ],
+    [
+     "T-2026-11-07-dtower-rerun/runs/dtowerrerun_p12_dcoco_foldB_seed123",
+     34
+    ],
+    [
+     "T-2026-11-07-dtower-rerun/runs/dtowerrerun_p12_dcoco_foldB_seed42",
+     34
+    ],
+    [
+     "T-2026-11-07-dtower-rerun/runs/dtowerrerun_p12_dcoco_foldC_seed42",
+     34
+    ]
+   ],
+   "n_coco_files": 63,
+   "videos_in_coco_files": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ]
+  },
+  "repo_rest": {
+   "what": "repo のほかの場所（data・.git・仮想環境を除く）",
+   "roots": [
+    "."
+   ],
+   "excluded": [
+    "data",
+    ".git",
+    ".venv",
+    ".venv-relation-detr",
+    ".venv-sam3",
+    "third_party"
+   ],
+   "n_files": 61437,
+   "n_image_files": 521,
+   "n_opened": 57012,
+   "n_unopened": 3904,
+   "unopened_by_reason": {
+    "重みか実行の形 .pth": 1762,
+    "FileNotFoundError": 822,
+    "重みか実行の形 .bin": 484,
+    "文字でない .pkl": 330,
+    "文字でない .wandb": 252,
+    "重みか実行の形 .pt": 145,
+    "文字でない 拡張子なし": 47,
+    "文字でない .gz": 31,
+    "文字でない .0": 28,
+    "文字でない .db": 1,
+    "文字でない .gpg": 1,
+    "文字でない .pdf": 1
+   },
+   "unopened_by_place_top20": [
+    [
+     "experiments/baselines/stage1_dtower",
+     462
+    ],
+    [
+     "experiments/baselines/stage1_dtower_r2",
+     462
+    ],
+    [
+     "tasks/T-2026-08-15-training-determinism/audit",
+     35
+    ],
+    [
+     "experiments/detector_improve/augstrong_seed42",
+     32
+    ],
+    [
+     "experiments/detector_improve/augstrong_seed456",
+     31
+    ],
+    [
+     "experiments/detector_improve/augstrong_hires_seed42",
+     27
+    ],
+    [
+     "experiments/detector_improve/augstrong_seed123",
+     27
+    ],
+    [
+     "experiments/baselines/_smoke_prior_simplehead",
+     18
+    ],
+    [
+     "experiments/baselines/_legacy_score_thr_0",
+     9
+    ],
+    [
+     "tasks/T-2026-08-15-injection-sweep-deterministic/audit",
+     9
+    ],
+    [
+     "experiments/_orphan_no_metrics/transfer",
+     6
+    ],
+    [
+     "experiments/baselines/_smoke_v2_part3",
+     6
+    ],
+    [
+     "experiments/baselines/s0_001_maskdino_bbox_seed42",
+     5
+    ],
+    [
+     "experiments/baselines/s0_002_maskdino_bbox_seed123",
+     5
+    ],
+    [
+     "experiments/baselines/s0_003_maskdino_bbox_seed456",
+     5
+    ],
+    [
+     "experiments/baselines/s0_004_varifocanet_bbox_seed42",
+     5
+    ],
+    [
+     "experiments/baselines/s0_005_varifocanet_bbox_seed123",
+     5
+    ],
+    [
+     "experiments/baselines/s0_006_varifocanet_bbox_seed456",
+     5
+    ],
+    [
+     "experiments/baselines/s0_007_codetr_bbox_seed42",
+     4
+    ],
+    [
+     "experiments/baselines/s0_008_codetr_bbox_seed123",
+     4
+    ]
+   ],
+   "n_coco_files": 0,
+   "videos_in_coco_files": []
+  }
+ },
+ "videos": {
+  "16": {
+   "method1_names": {
+    "data": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "特徴か視線",
+       "dir": "data/raw/gaze",
+       "files": 2
+      }
+     ],
+     "n_files_total": 2,
+     "n_dirs_total": 1
+    },
+    "store": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+       "files": 1
+      }
+     ],
+     "n_files_total": 1,
+     "n_dirs_total": 1
+    },
+    "repo_rest": {
+     "dirs": [],
+     "files": [],
+     "n_files_total": 0,
+     "n_dirs_total": 0
+    }
+   },
+   "method2_content": {
+    "data": [
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/16_1.csv",
+      "format": "csv",
+      "frame_names": 741
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/16_2.csv",
+      "format": "csv",
+      "frame_names": 280
+     }
+    ],
+    "store": [],
+    "repo_rest": []
+   },
+   "coco_files_with_frames": []
+  },
+  "17": {
+   "method1_names": {
+    "data": {
+     "dirs": [
+      "data/raw/ego/other(17~21)/17"
+     ],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "data/raw/ego/other(17~21)/17",
+       "files": 56
+      },
+      {
+       "kind": "特徴か視線",
+       "dir": "data/raw/gaze",
+       "files": 2
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/annotations/egosurgery_phase",
+       "files": 1
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase",
+       "files": 1
+      }
+     ],
+     "n_files_total": 60,
+     "n_dirs_total": 4
+    },
+    "store": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+       "files": 1
+      }
+     ],
+     "n_files_total": 1,
+     "n_dirs_total": 1
+    },
+    "repo_rest": {
+     "dirs": [],
+     "files": [],
+     "n_files_total": 0,
+     "n_dirs_total": 0
+    }
+   },
+   "method2_content": {
+    "data": [
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/17_1.csv",
+      "format": "csv",
+      "frame_names": 1683
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/17_2.csv",
+      "format": "csv",
+      "frame_names": 565
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/17_1.csv",
+      "format": "csv",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_manifest/train.json",
+      "format": "json",
+      "frame_names": 56
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/17_1.csv",
+      "format": "csv",
+      "frame_names": 56
+     }
+    ],
+    "store": [
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph_t2p/start/k_listing_start.json",
+      "format": "json",
+      "frame_names": 56
+     },
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_irn_hice_htt/start/j_listing_start.json",
+      "format": "json",
+      "frame_names": 56
+     }
+    ],
+    "repo_rest": [
+     {
+      "kind": "工程の CSV",
+      "file": "experiments/analysis/frame_signal_audit/phase_only_frames.csv",
+      "format": "csv",
+      "frame_names": 56
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_end.json",
+      "format": "json",
+      "frame_names": 56
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start.json",
+      "format": "json",
+      "frame_names": 56
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start_fix.json",
+      "format": "json",
+      "frame_names": 56
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "tasks/T-2026-10-23-gaze-data-survey/audit.md",
+      "format": "md",
+      "frame_names": 8
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/frame_signal_audit/summary_method_a.json",
+      "format": "json",
+      "frame_names": 5
+     }
+    ]
+   },
+   "coco_files_with_frames": []
+  },
+  "18": {
+   "method1_names": {
+    "data": {
+     "dirs": [
+      "data/raw/ego/other(17~21)/18"
+     ],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "data/raw/ego/other(17~21)/18",
+       "files": 946
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/annotations/egosurgery_phase",
+       "files": 2
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase",
+       "files": 2
+      },
+      {
+       "kind": "特徴か視線",
+       "dir": "data/raw/gaze",
+       "files": 2
+      }
+     ],
+     "n_files_total": 952,
+     "n_dirs_total": 4
+    },
+    "store": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+       "files": 1
+      }
+     ],
+     "n_files_total": 1,
+     "n_dirs_total": 1
+    },
+    "repo_rest": {
+     "dirs": [],
+     "files": [],
+     "n_files_total": 0,
+     "n_dirs_total": 0
+    }
+   },
+   "method2_content": {
+    "data": [
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_manifest/train.json",
+      "format": "json",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/18_2.csv",
+      "format": "csv",
+      "frame_names": 613
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/18_1.csv",
+      "format": "csv",
+      "frame_names": 581
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/18_2.csv",
+      "format": "csv",
+      "frame_names": 558
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/18_2.csv",
+      "format": "csv",
+      "frame_names": 558
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/18_1.csv",
+      "format": "csv",
+      "frame_names": 388
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/18_1.csv",
+      "format": "csv",
+      "frame_names": 388
+     }
+    ],
+    "store": [
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph_t2p/start/k_listing_start.json",
+      "format": "json",
+      "frame_names": 946
+     },
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_irn_hice_htt/start/j_listing_start.json",
+      "format": "json",
+      "frame_names": 946
+     }
+    ],
+    "repo_rest": [
+     {
+      "kind": "工程の CSV",
+      "file": "experiments/analysis/frame_signal_audit/phase_only_frames.csv",
+      "format": "csv",
+      "frame_names": 946
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_end.json",
+      "format": "json",
+      "frame_names": 946
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start.json",
+      "format": "json",
+      "frame_names": 946
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start_fix.json",
+      "format": "json",
+      "frame_names": 946
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "tasks/T-2026-10-23-gaze-data-survey/audit.md",
+      "format": "md",
+      "frame_names": 6
+     }
+    ]
+   },
+   "coco_files_with_frames": []
+  },
+  "19": {
+   "method1_names": {
+    "data": {
+     "dirs": [
+      "data/raw/ego/other(17~21)/19"
+     ],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "data/raw/ego/other(17~21)/19",
+       "files": 5179
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/annotations/egosurgery_phase",
+       "files": 6
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase",
+       "files": 6
+      },
+      {
+       "kind": "特徴か視線",
+       "dir": "data/raw/gaze",
+       "files": 6
+      }
+     ],
+     "n_files_total": 5197,
+     "n_dirs_total": 4
+    },
+    "store": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+       "files": 1
+      }
+     ],
+     "n_files_total": 1,
+     "n_dirs_total": 1
+    },
+    "repo_rest": {
+     "dirs": [],
+     "files": [],
+     "n_files_total": 0,
+     "n_dirs_total": 0
+    }
+   },
+   "method2_content": {
+    "data": [
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_manifest/train.json",
+      "format": "json",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/19_6.csv",
+      "format": "csv",
+      "frame_names": 1692
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/19_1.csv",
+      "format": "csv",
+      "frame_names": 1682
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/19_3.csv",
+      "format": "csv",
+      "frame_names": 1488
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/19_6.csv",
+      "format": "csv",
+      "frame_names": 1466
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/19_6.csv",
+      "format": "csv",
+      "frame_names": 1466
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/19_1.csv",
+      "format": "csv",
+      "frame_names": 1364
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/19_1.csv",
+      "format": "csv",
+      "frame_names": 1364
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/19_3.csv",
+      "format": "csv",
+      "frame_names": 1245
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/19_3.csv",
+      "format": "csv",
+      "frame_names": 1245
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/19_5.csv",
+      "format": "csv",
+      "frame_names": 590
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/19_5.csv",
+      "format": "csv",
+      "frame_names": 561
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/19_5.csv",
+      "format": "csv",
+      "frame_names": 561
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/19_2.csv",
+      "format": "csv",
+      "frame_names": 506
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/19_2.csv",
+      "format": "csv",
+      "frame_names": 437
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/19_2.csv",
+      "format": "csv",
+      "frame_names": 437
+     }
+    ],
+    "store": [
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph_t2p/start/k_listing_start.json",
+      "format": "json",
+      "frame_names": 5179
+     },
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_irn_hice_htt/start/j_listing_start.json",
+      "format": "json",
+      "frame_names": 5179
+     }
+    ],
+    "repo_rest": [
+     {
+      "kind": "工程の CSV",
+      "file": "experiments/analysis/frame_signal_audit/phase_only_frames.csv",
+      "format": "csv",
+      "frame_names": 5179
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_end.json",
+      "format": "json",
+      "frame_names": 5179
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start.json",
+      "format": "json",
+      "frame_names": 5179
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start_fix.json",
+      "format": "json",
+      "frame_names": 5179
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "tasks/T-2026-10-23-gaze-data-survey/audit.md",
+      "format": "md",
+      "frame_names": 17
+     },
+     {
+      "kind": "そのほか",
+      "file": "tasks/T-2026-09-27-stage1-ptower-20/result.yaml",
+      "format": "yaml",
+      "frame_names": 2
+     }
+    ]
+   },
+   "coco_files_with_frames": []
+  },
+  "20": {
+   "method1_names": {
+    "data": {
+     "dirs": [
+      "data/raw/ego/other(17~21)/20"
+     ],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "data/raw/ego/other(17~21)/20",
+       "files": 1560
+      },
+      {
+       "kind": "特徴か視線",
+       "dir": "data/raw/gaze",
+       "files": 14
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/annotations/egosurgery_phase",
+       "files": 6
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase",
+       "files": 6
+      }
+     ],
+     "n_files_total": 1586,
+     "n_dirs_total": 4
+    },
+    "store": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+       "files": 1
+      }
+     ],
+     "n_files_total": 1,
+     "n_dirs_total": 1
+    },
+    "repo_rest": {
+     "dirs": [],
+     "files": [],
+     "n_files_total": 0,
+     "n_dirs_total": 0
+    }
+   },
+   "method2_content": {
+    "data": [
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_15.csv",
+      "format": "csv",
+      "frame_names": 1649
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_manifest/train.json",
+      "format": "json",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_12.csv",
+      "format": "csv",
+      "frame_names": 1505
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_10.csv",
+      "format": "csv",
+      "frame_names": 772
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_2.csv",
+      "format": "csv",
+      "frame_names": 686
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_11.csv",
+      "format": "csv",
+      "frame_names": 623
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/20_2.csv",
+      "format": "csv",
+      "frame_names": 473
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/20_2.csv",
+      "format": "csv",
+      "frame_names": 473
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_4.csv",
+      "format": "csv",
+      "frame_names": 417
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/20_4.csv",
+      "format": "csv",
+      "frame_names": 414
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/20_4.csv",
+      "format": "csv",
+      "frame_names": 414
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_5.csv",
+      "format": "csv",
+      "frame_names": 367
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/20_5.csv",
+      "format": "csv",
+      "frame_names": 335
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/20_5.csv",
+      "format": "csv",
+      "frame_names": 335
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_14.csv",
+      "format": "csv",
+      "frame_names": 296
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/20_6.csv",
+      "format": "csv",
+      "frame_names": 283
+     }
+    ],
+    "store": [
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph_t2p/start/k_listing_start.json",
+      "format": "json",
+      "frame_names": 1560
+     },
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_irn_hice_htt/start/j_listing_start.json",
+      "format": "json",
+      "frame_names": 1560
+     }
+    ],
+    "repo_rest": [
+     {
+      "kind": "工程の CSV",
+      "file": "experiments/analysis/frame_signal_audit/phase_only_frames.csv",
+      "format": "csv",
+      "frame_names": 1560
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_end.json",
+      "format": "json",
+      "frame_names": 1560
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start.json",
+      "format": "json",
+      "frame_names": 1560
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start_fix.json",
+      "format": "json",
+      "frame_names": 1560
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "tasks/T-2026-10-23-gaze-data-survey/audit.md",
+      "format": "md",
+      "frame_names": 23
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "experiments/analysis/gaze_data_survey/REPORT.md",
+      "format": "md",
+      "frame_names": 3
+     },
+     {
+      "kind": "そのほか",
+      "file": "context/auto/followups.md",
+      "format": "md",
+      "frame_names": 2
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "tasks/T-2026-10-23-gaze-data-survey/RESULT.md",
+      "format": "md",
+      "frame_names": 2
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "tasks/T-2026-10-23-gaze-data-survey/result.yaml",
+      "format": "yaml",
+      "frame_names": 2
+     }
+    ]
+   },
+   "coco_files_with_frames": []
+  },
+  "21": {
+   "method1_names": {
+    "data": {
+     "dirs": [
+      "data/raw/ego/other(17~21)/21"
+     ],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "data/raw/ego/other(17~21)/21",
+       "files": 2720
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/annotations/egosurgery_phase",
+       "files": 5
+      },
+      {
+       "kind": "工程の CSV",
+       "dir": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase",
+       "files": 5
+      },
+      {
+       "kind": "特徴か視線",
+       "dir": "data/raw/gaze",
+       "files": 5
+      }
+     ],
+     "n_files_total": 2735,
+     "n_dirs_total": 4
+    },
+    "store": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+       "files": 1
+      }
+     ],
+     "n_files_total": 1,
+     "n_dirs_total": 1
+    },
+    "repo_rest": {
+     "dirs": [],
+     "files": [],
+     "n_files_total": 0,
+     "n_dirs_total": 0
+    }
+   },
+   "method2_content": {
+    "data": [
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_coco_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed123/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldA_seed456/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldB_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldC_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldD_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_imagenet_lr0.0001_foldE_seed42/all_gap.npz",
+      "format": "npz",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/processed/stage1_features/p20_manifest/train.json",
+      "format": "json",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/21_4.csv",
+      "format": "csv",
+      "frame_names": 1686
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/21_3.csv",
+      "format": "csv",
+      "frame_names": 1276
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/21_4.csv",
+      "format": "csv",
+      "frame_names": 1122
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/21_4.csv",
+      "format": "csv",
+      "frame_names": 1122
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/21_5.csv",
+      "format": "csv",
+      "frame_names": 917
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/21_2.csv",
+      "format": "csv",
+      "frame_names": 899
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/21_3.csv",
+      "format": "csv",
+      "frame_names": 862
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/21_3.csv",
+      "format": "csv",
+      "frame_names": 862
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/21_2.csv",
+      "format": "csv",
+      "frame_names": 464
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/21_2.csv",
+      "format": "csv",
+      "frame_names": 464
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/21_5.csv",
+      "format": "csv",
+      "frame_names": 203
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/21_5.csv",
+      "format": "csv",
+      "frame_names": 203
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "data/raw/gaze/21_1.csv",
+      "format": "csv",
+      "frame_names": 104
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/annotations/egosurgery_phase/21_1.csv",
+      "format": "csv",
+      "frame_names": 69
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/21_1.csv",
+      "format": "csv",
+      "frame_names": 69
+     }
+    ],
+    "store": [
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_graph_t2p/start/k_listing_start.json",
+      "format": "json",
+      "frame_names": 2720
+     },
+     {
+      "kind": "そのほか",
+      "file": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_irn_hice_htt/start/j_listing_start.json",
+      "format": "json",
+      "frame_names": 2720
+     }
+    ],
+    "repo_rest": [
+     {
+      "kind": "工程の CSV",
+      "file": "experiments/analysis/frame_signal_audit/phase_only_frames.csv",
+      "format": "csv",
+      "frame_names": 2720
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_end.json",
+      "format": "json",
+      "frame_names": 2720
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start.json",
+      "format": "json",
+      "frame_names": 2720
+     },
+     {
+      "kind": "そのほか",
+      "file": "experiments/analysis/stage2_slides_qual/logs/snapshot_start_fix.json",
+      "format": "json",
+      "frame_names": 2720
+     },
+     {
+      "kind": "特徴か視線",
+      "file": "tasks/T-2026-10-23-gaze-data-survey/audit.md",
+      "format": "md",
+      "frame_names": 15
+     },
+     {
+      "kind": "そのほか",
+      "file": "tasks/T-2026-11-26-vlm-caption-signal-pilot/audit.md",
+      "format": "md",
+      "frame_names": 1
+     }
+    ]
+   },
+   "coco_files_with_frames": []
+  },
+  "22": {
+   "method1_names": {
+    "data": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "工程の CSV",
+       "dir": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase",
+       "files": 3
+      }
+     ],
+     "n_files_total": 3,
+     "n_dirs_total": 1
+    },
+    "store": {
+     "dirs": [],
+     "files": [
+      {
+       "kind": "画像",
+       "dir": "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+       "files": 1
+      }
+     ],
+     "n_files_total": 1,
+     "n_dirs_total": 1
+    },
+    "repo_rest": {
+     "dirs": [],
+     "files": [],
+     "n_files_total": 0,
+     "n_dirs_total": 0
+    }
+   },
+   "method2_content": {
+    "data": [
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/22_1.csv",
+      "format": "csv",
+      "frame_names": 1461
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/22_3.csv",
+      "format": "csv",
+      "frame_names": 921
+     },
+     {
+      "kind": "工程の CSV",
+      "file": "data/raw/OpenSurgery_Dataset/05_egosurgery_hts/egosurgery_tool_bbox/annotations/phase/22_2.csv",
+      "format": "csv",
+      "frame_names": 706
+     }
+    ],
+    "store": [],
+    "repo_rest": []
+   },
+   "coco_files_with_frames": []
+  }
+ },
+ "controls": {
+  "動画 01 の手（方法 2 の COCO のファイル数）": 33,
+  "動画 01（方法 1 の名前のファイル数）": 12218,
+  "動画 17〜21 の工程の CSV": {
+   "17": {
+    "方法 1": 2,
+    "方法 2": 2
+   },
+   "18": {
+    "方法 1": 4,
+    "方法 2": 4
+   },
+   "19": {
+    "方法 1": 12,
+    "方法 2": 12
+   },
+   "20": {
+    "方法 1": 12,
+    "方法 2": 12
+   },
+   "21": {
+    "方法 1": 10,
+    "方法 2": 10
+   }
+  },
+  "動画 99（存在しない番号）": {
+   "data": {
+    "方法 1": 0,
+    "方法 2": 0
+   },
+   "store": {
+    "方法 1": 1,
+    "方法 2": 0
+   },
+   "repo_rest": {
+    "方法 1": 0,
+    "方法 2": 2
+   }
+  },
+  "動画 99 の方法 2 の当たり": {
+   "data": [],
+   "store": [],
+   "repo_rest": [
+    "scripts/analysis/hts_denominator.py",
+    "tests/test_joint_dataset.py"
+   ]
+  },
+  "動画 99 の方法 1 の当たり": {
+   "data": [],
+   "store": [
+    [
+     "/home/ubuntu/slocal2/stage2pilot_store/hand_box_sam3_probe/inputs/sam3_code/assets/videos/0001",
+     ".jpg",
+     1
+    ]
+   ],
+   "repo_rest": []
+  }
+ },
+ "conclusion": {
+  "coco_annotation_files_with_videos_16_22": {
+   "16": [],
+   "17": [],
+   "18": [],
+   "19": [],
+   "20": [],
+   "21": [],
+   "22": []
+  }
+ }
+}

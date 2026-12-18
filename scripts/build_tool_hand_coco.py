@@ -2,9 +2,16 @@
 
 S2 (手検出追加) で mmdet の検出ヘッドを 19 クラスで学習させるため、
 ``data/annotations/egosurgery_tool/instances_{train,val,test}.json`` と
-``data/annotations/egosurgery_tool/hand/{train,val,test}.json`` を画像 ID で
-マージし、新しい annotation ファイル
-``data/annotations/egosurgery_tool_hand/instances_{train,val,test}.json`` を生成する。
+``data/annotations/egosurgery_tool/hand/{train,val,test}.json`` を画像の
+**ファイル名**でマージし、新しい annotation ファイル
+``data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json``
+を生成する。
+
+画像の番号（id）では対応づけない。手だけの注釈は手の無い画像を載せておらず、
+番号が術具の側とずれるためである。以前の版は番号で対応づけており、その出力
+``instances_{train,test}.json`` の手は別のフレームに付いている（val は正しい）。
+以前の出力は、過去の run が読んだファイルとして残してあり、この道具は上書きしない。
+出所: T-2026-12-18-hand-merge-fix-and-detector-prep
 
 カテゴリ ID の割当:
     - tool:  0-14（変更なし、constants.TOOL_CLASSES に一致）
@@ -16,8 +23,10 @@ S2 (手検出追加) で mmdet の検出ヘッドを 19 クラスで学習させ
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
@@ -32,6 +41,8 @@ from egosurgery.datasets.constants import (  # noqa: E402
 TOOL_DIR = PROJECT_DIR / "data" / "annotations" / "egosurgery_tool"
 HAND_DIR = TOOL_DIR / "hand"
 OUT_DIR = PROJECT_DIR / "data" / "annotations" / "egosurgery_tool_hand"
+OUT_NAME = "instances_{split}_handfix.json"
+SPLITS = ("train", "val", "test")
 
 
 def _hand_cat_shift(orig_id: int) -> int:
@@ -53,8 +64,16 @@ def _normalize_hand_file_name(file_name: str, split: str) -> str:
     return f"{split}/{head}/{file_name}"
 
 
+def _duplicates(names: list[str]) -> list[str]:
+    return sorted(n for n, c in Counter(names).items() if c > 1)
+
+
 def merge_split(split: str) -> dict:
-    """1 split を tool + hand から 1 つの COCO 辞書へマージする。"""
+    """1 split を tool + hand から 1 つの COCO 辞書へマージする。
+
+    手の画像は、ファイル名で術具の側の画像に対応づける。対応づかない手の画像か、
+    重複するファイル名が 1 つでもあれば ``ValueError`` で止まる。
+    """
     tool_path = TOOL_DIR / f"instances_{split}.json"
     hand_path = HAND_DIR / f"{split}.json"
     if not tool_path.exists() or not hand_path.exists():
@@ -65,31 +84,35 @@ def merge_split(split: str) -> dict:
 
     # tool 側の file_name を真として保持。hand 側は短縮形式 (例: 14_1_0250.jpg)
     # を tool 形式 (train/14/14_1_0250.jpg) へ正規化する。
-    tool_imgs = {img["id"]: img for img in tool["images"]}
-    hand_imgs: dict = {}
-    for img in hand["images"]:
-        img2 = dict(img)
-        img2["file_name"] = _normalize_hand_file_name(img2["file_name"], split)
-        hand_imgs[img2["id"]] = img2
-
-    only_tool = set(tool_imgs) - set(hand_imgs)
-    only_hand = set(hand_imgs) - set(tool_imgs)
-    if only_tool or only_hand:
-        print(
-            f"  WARN [{split}]: only_tool={len(only_tool)} only_hand={len(only_hand)} "
-            f"images (tool={len(tool_imgs)} hand={len(hand_imgs)})"
+    tool_names = [img["file_name"] for img in tool["images"]]
+    hand_names = [
+        _normalize_hand_file_name(img["file_name"], split) for img in hand["images"]
+    ]
+    for side, names in (("tool", tool_names), ("hand", hand_names)):
+        if dup := _duplicates(names):
+            raise ValueError(
+                f"[{split}] {side} に重複する file_name が {len(dup)} 件: {dup[:5]}"
+            )
+    tool_id = {img["file_name"]: img["id"] for img in tool["images"]}
+    if unmatched := [n for n in hand_names if n not in tool_id]:
+        raise ValueError(
+            f"[{split}] tool に無い hand の画像が {len(unmatched)} 件: {unmatched[:5]}"
         )
+    hand_to_tool = {
+        img["id"]: tool_id[name]
+        for img, name in zip(hand["images"], hand_names, strict=True)
+    }
 
-    # 画像は tool 側を真とし、hand 側固有のものは正規化後のものを採用。
+    # 画像は tool 側を真とする（手の無い画像も残る）。
     images = list(tool["images"])
-    for img_id in only_hand:
-        images.append(hand_imgs[img_id])
 
-    # annotations を結合: tool は id をそのまま、hand は category_id をシフト。
+    # annotations を結合: tool は id をそのまま、hand は category_id をシフトし、
+    # image_id を対応づけた tool 側の画像の id に付け替える。
     next_ann_id = max((a["id"] for a in tool["annotations"]), default=0) + 1
     annotations = list(tool["annotations"])
     for ann in hand["annotations"]:
         ann2 = dict(ann)
+        ann2["image_id"] = hand_to_tool[ann["image_id"]]
         ann2["category_id"] = _hand_cat_shift(ann["category_id"])
         ann2["id"] = next_ann_id
         next_ann_id += 1
@@ -113,16 +136,32 @@ def merge_split(split: str) -> dict:
     return merged
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--out-name",
+        default=OUT_NAME,
+        help="出力のファイル名。{split} を含める（既定: %(default)s）",
+    )
+    args = parser.parse_args(argv)
+
+    out_paths = {s: OUT_DIR / args.out_name.format(split=s) for s in SPLITS}
+    if len(set(out_paths.values())) != len(SPLITS):
+        raise ValueError(f"--out-name に {{split}} が無い: {args.out_name}")
+    if existing := [str(p) for p in out_paths.values() if p.exists()]:
+        raise FileExistsError(f"既存のファイルは上書きしない: {existing}")
+
+    # 3 split とも作れることを確かめてから、初めて書き出す。
+    merged = {split: merge_split(split) for split in SPLITS}
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     print(f"output: {OUT_DIR}")
-    for split in ("train", "val", "test"):
-        merged = merge_split(split)
-        out_path = OUT_DIR / f"instances_{split}.json"
-        out_path.write_text(
-            json.dumps(merged, ensure_ascii=False, separators=(",", ":")) + "\n",
-            encoding="utf-8",
-        )
+    for split, out_path in out_paths.items():
+        with out_path.open("x", encoding="utf-8") as f:
+            f.write(
+                json.dumps(merged[split], ensure_ascii=False, separators=(",", ":"))
+                + "\n"
+            )
         print(f"  wrote {out_path} ({out_path.stat().st_size / 1e6:.1f} MB)")
 
 

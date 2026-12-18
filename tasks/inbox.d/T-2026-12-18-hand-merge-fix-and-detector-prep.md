@@ -1,0 +1,5 @@
+- [ ] 2026-12-18 [cc] 術具と手を合わせた注釈は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json を使う（ファイル名で対応づけた版）。instances_train.json・instances_test.json、退避先の hand4、oracle_handfeature の train は使わない
+- [ ] 2026-12-18 [cc] 動画 16〜22 の手・把持・術具の注釈は、andrew の data/・保存先・repo に見つからなかった（在るのは画像・工程・視線・特徴）。利用者の記憶にある注釈が別の台か外部に在るなら、場所を知らせてほしい
+- [ ] 2026-12-18 [cc] extra のフレームの人が描いた手の bounding box は data/raw/OpenSurgery_Dataset/ の 00_master_annotations/annotations_raw/*/annotations.json に在る（train の動画 2,986 フレーム・7,897 個）。次の契約で学習に足すかは未決
+- [ ] 2026-12-18 [cc] RF-DETR・D-FINE・Relation-DETR・DINO は、どれも標準の左右反転で左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換を足すか、反転を切る（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）
+- [ ] 2026-12-18 [cc] Relation-DETR の最大の公開構成 Focal-L（1200×2000）は、A6000 1 枚では batch 1・fp16 でも学習が載らない。試走は Focal-L（800×1333、Objects365 の重み、batch 1）で行った。batch 2 は載らない

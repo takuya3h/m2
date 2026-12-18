@@ -29,6 +29,9 @@ GAP(2048) に **手由来の特徴**を入力連結し、工程認識（TeCNO）
   .venv/bin/python scripts/train_haux.py --hand-feature-type presence --hand-source oracle --with-tool --tool-source oracle  # H-6
   .venv/bin/python scripts/train_haux.py --hand-feature-type presence --hand-source oracle --shuffle-hand  # §4.3 shuffle control
   .venv/bin/python scripts/train_haux.py --smoke  # 数 epoch・少 clip で疎通確認（証跡なし）
+
+注意: oracle_handfeature の train・test は、手が別のフレームに付いた注釈から作られている（val は正しい。作り直していない）。
+直した版の注釈は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 """
 from __future__ import annotations
 

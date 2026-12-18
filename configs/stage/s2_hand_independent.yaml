@@ -32,6 +32,8 @@
 # 【中止条件（runbook）】best epoch が序盤（epoch 1-2）に固定されて以降更新しない
 #   場合は中止する（旧 S2 の catastrophic forgetting 予兆。ここでは tool head が
 #   無いので forgetting は起きない設計だが、学習が早期に頭打ちする兆候として監視）。
+# 注意: hand4（egosurgery_hand4、退避先を含む）の train・test の手は別のフレームに付いている（val は正しい。作り直していない）。
+# 直した版は data/annotations/egosurgery_tool_hand/instances_{train,val,test}_handfix.json（T-2026-12-18-hand-merge-fix-and-detector-prep）。
 
 experiment:
   category: "phase0"

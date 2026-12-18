@@ -1,0 +1,375 @@
+{
+ "task_id": "T-2026-12-18-hand-merge-fix-and-detector-prep",
+ "pattern": "egosurgery_tool_hand|egosurgery_tool/hand|egosurgery_hand4|oracle_handfeature|oraclehand",
+ "extensions": [
+  "*.py",
+  "*.sh",
+  "*.yaml",
+  "*.yml",
+  "*.toml",
+  "*.cfg",
+  "*.ipynb",
+  "Makefile"
+ ],
+ "table": [
+  {
+   "tool": "scripts/build_tool_hand_coco.py",
+   "reads": "手だけの train/val/test.json（入力）→ instances_*.json（19 クラス）（出力）",
+   "affected": "作る側。train と test の手がずれる",
+   "used_by": "下の各行",
+   "cited_in": "—"
+  },
+  {
+   "tool": "scripts/build_hand_coco.py",
+   "reads": "instances_*.json（19 クラス） → hand4",
+   "affected": "受ける（train・test）",
+   "used_by": "hand4 を学習に使った run は 0 件",
+   "cited_in": "docs/history/README_log_2026-05_to_2026-08.md 2026-07-31"
+  },
+  {
+   "tool": "scripts/build_oracle_handfeature.py",
+   "reads": "instances_*.json（19 クラス） → oracle_handfeature",
+   "affected": "受ける（train・test）",
+   "used_by": "haux の 18 run",
+   "cited_in": "docs/experiment_log.md 2026-07-01〜02"
+  },
+  {
+   "tool": "scripts/train_haux.py",
+   "reads": "oracle_handfeature",
+   "affected": "受ける（学習に train、評価は val）",
+   "used_by": "haux の 18 run（experiments/transfer/haux_hand_*）",
+   "cited_in": "experiments/analysis/haux/REPORT.md ほか（haux_citations）"
+  },
+  {
+   "tool": "scripts/run_haux_oracle_gate.sh",
+   "reads": "oracle_handfeature",
+   "affected": "受ける（train_haux.py を呼ぶ）",
+   "used_by": "haux の 18 run",
+   "cited_in": "同上"
+  },
+  {
+   "tool": "scripts/ptower_attribution.py",
+   "reads": "instances_*.json（19 クラス）",
+   "affected": "受ける（train 側の 5 動画の手の枠）。val 09・10 は受けない",
+   "used_by": "学習の run は 0。帰属の図と表 1 組",
+   "cited_in": "experiments/analysis/ptower_attribution/REPORT.md、docs/experiment_log.md（T-2026-10-04-ptower-attribution-val）"
+  },
+  {
+   "tool": "scripts/run_s2.sh",
+   "reads": "instances_*.json（19 クラス）",
+   "affected": "受ける（学習に train）。無ければ併合の script を呼ぶ",
+   "used_by": "S2 の 3 run（2026-05。今の版ではない）",
+   "cited_in": "docs/experiment_log.md 2026-05-23 [S2]"
+  },
+  {
+   "tool": "configs/stage/s2_hand.yaml",
+   "reads": "instances_*.json（19 クラス）",
+   "affected": "受ける（学習に train）",
+   "used_by": "S2 の 3 run（2026-05。今の版ではない）",
+   "cited_in": "docs/experiment_log.md 2026-05-23 [S2]"
+  },
+  {
+   "tool": "configs/stage/s2_hand_independent.yaml",
+   "reads": "hand4",
+   "affected": "受ける（学習に train）。今は読み先のファイルが無い（退避済み）",
+   "used_by": "run は 0 件",
+   "cited_in": "—"
+  },
+  {
+   "tool": "configs/stage/s3_phase_frame.yaml",
+   "reads": "instances_*.json（19 クラス）",
+   "affected": "受けない（S3 の学習は工程の CSV と画像だけを読む。この欄は画像の数を記録に書くのに使う）",
+   "used_by": "S3 の 3 run（2026-05）",
+   "cited_in": "docs/experiment_log.md 2026-05-23 [S3]"
+  },
+  {
+   "tool": "scripts/analyze_annotations_eda.py",
+   "reads": "instances_*.json（19 クラス）",
+   "affected": "受ける（train の手）",
+   "used_by": "集計 1 組",
+   "cited_in": "docs/phase_tool_annotation_stats.md（手の出所の違いを注記済み）、experiments/analysis/annotations_eda/REPORT.md、docs/experiment_log.md 2026-06-20"
+  },
+  {
+   "tool": "scripts/analyze_annotations_advanced.py",
+   "reads": "instances_*.json（19 クラス）",
+   "affected": "受ける（train の手）",
+   "used_by": "集計 1 組",
+   "cited_in": "docs/phase_tool_annotation_stats.md（手の出所の違いを注記済み）、experiments/analysis/annotations_eda/REPORT.md、docs/experiment_log.md 2026-06-20"
+  },
+  {
+   "tool": "scripts/analyze_annotations_extra.py",
+   "reads": "instances_*.json（19 クラス）",
+   "affected": "受ける（train・test の手。手と術具の接触の統計を含む）",
+   "used_by": "集計 1 組",
+   "cited_in": "docs/phase_tool_annotation_stats.md（手の出所の違いを注記済み）、experiments/analysis/annotations_eda/REPORT.md、docs/experiment_log.md 2026-06-20"
+  },
+  {
+   "tool": "scripts/diag_hand_coord_mismatch.py",
+   "reads": "hand4",
+   "affected": "受ける（train・test）。「2 種の手は座標系が違う」の根拠になった",
+   "used_by": "診断 1 件",
+   "cited_in": "experiments/analysis/hts_raw_provenance_2026-07-29/REPORT.md、docs/experiment_log.md 2026-07-29"
+  },
+  {
+   "tool": "scripts/diag_hand_tool_consistency.py",
+   "reads": "instances_*.json（19 クラス）、hand4",
+   "affected": "受ける（train・test）。「術具と整合するのは raw02」の根拠になった",
+   "used_by": "診断 1 件",
+   "cited_in": "同上"
+  },
+  {
+   "tool": "scripts/audit_l0b_raw_provenance.py",
+   "reads": "hand4",
+   "affected": "受ける（幾何の一致 C8）。件数は受けない",
+   "used_by": "監査 1 件",
+   "cited_in": "同上"
+  },
+  {
+   "tool": "scripts/audit_l0_hts_acceptance.py",
+   "reads": "hand4、instances_*.json（19 クラス）",
+   "affected": "受けない（件数・クラス・mask の型だけを見る）",
+   "used_by": "監査（2026-07-29、2026-08-30）",
+   "cited_in": "experiments/analysis/hts_candidate_acceptance/REPORT.md"
+  },
+  {
+   "tool": "scripts/audit_tool_class_distribution.py",
+   "reads": "手だけの train/val/test.json",
+   "affected": "受けない（手だけの注釈を読む）",
+   "used_by": "監査 1 件",
+   "cited_in": "experiments/audit/tool_class_distribution_2026-07-31/REPORT.md"
+  },
+  {
+   "tool": "scripts/audit_hts_coverage_export.py",
+   "reads": "手だけの train/val/test.json",
+   "affected": "受けない（手だけの注釈のファイル名だけ）",
+   "used_by": "監査 1 件",
+   "cited_in": "experiments/analysis/hts_coverage_2026-07-30/REPORT.md"
+  },
+  {
+   "tool": "scripts/audit_hts_vs_tool_phase.py",
+   "reads": "手だけの train/val/test.json",
+   "affected": "受けない（該当する行は comment の中）",
+   "used_by": "監査 1 件",
+   "cited_in": "同上"
+  },
+  {
+   "tool": "docs/analysis_scripts/phase_tool_annotation_stats.py",
+   "reads": "instances_*.json（19 クラス）、手だけの train/val/test.json",
+   "affected": "受けない（手の集計は HTS の側。19 クラス版は、ずれの割合を測るために読む）",
+   "used_by": "集計 1 組",
+   "cited_in": "docs/phase_tool_annotation_stats.md"
+  },
+  {
+   "tool": "experiments/analysis/dataset_eda/analyze.py",
+   "reads": "手だけの train/val/test.json",
+   "affected": "受けない（手だけの注釈を読む）",
+   "used_by": "集計 1 組",
+   "cited_in": "experiments/analysis/dataset_eda/"
+  },
+  {
+   "tool": "experiments/analysis/frame_signal_audit/tools/time_alignment_check.py",
+   "reads": "instances_*.json（19 クラス）、oracle_handfeature",
+   "affected": "受けない（val だけを読む）",
+   "used_by": "監査 1 件",
+   "cited_in": "experiments/analysis/frame_signal_audit/REPORT.md"
+  },
+  {
+   "tool": "experiments/analysis/hand_box_sam3_probe/tools/hbs_boxes.py",
+   "reads": "instances_*.json（19 クラス）、手だけの train/val/test.json",
+   "affected": "受ける（ずれを見つけた測定そのもの）",
+   "used_by": "前の契約",
+   "cited_in": "tasks/T-2026-12-18-hand-box-errors-sam3-box-prompt/RESULT.md 3.4 節"
+  },
+  {
+   "tool": "experiments/analysis/hand_box_sam3_probe/tools/hbs_common.py",
+   "reads": "instances_*.json（19 クラス）、hand4",
+   "affected": "受ける（ずれを見つけた測定そのもの）",
+   "used_by": "前の契約",
+   "cited_in": "同上"
+  },
+  {
+   "tool": "experiments/analysis/hand_box_sam3_probe/tools/hbs_hand4check.py",
+   "reads": "instances_*.json（19 クラス）、hand4",
+   "affected": "受ける（ずれを見つけた測定そのもの）",
+   "used_by": "前の契約",
+   "cited_in": "同上"
+  },
+  {
+   "tool": "experiments/analysis/hts_candidate_acceptance/apply_criteria.py",
+   "reads": "instances_*.json（19 クラス）、hand4、手だけの train/val/test.json",
+   "affected": "受けない（件数・クラス・mask の型だけ）",
+   "used_by": "監査 1 件",
+   "cited_in": "experiments/analysis/hts_candidate_acceptance/REPORT.md"
+  },
+  {
+   "tool": "experiments/analysis/hts_candidate_acceptance/hand_count.py",
+   "reads": "instances_*.json（19 クラス）、hand4、手だけの train/val/test.json",
+   "affected": "受けない（件数だけ）",
+   "used_by": "監査 1 件",
+   "cited_in": "同上"
+  },
+  {
+   "tool": "experiments/analysis/hts_candidate_acceptance/make_outputs.py",
+   "reads": "置き場の名前だけ",
+   "affected": "受けない",
+   "used_by": "監査 1 件",
+   "cited_in": "同上"
+  }
+ ],
+ "run_configs_mentioning": [
+  "experiments/phase0/_failed_s3_weighted/_004_partial/config.yaml",
+  "experiments/phase0/_failed_s3_weighted/_005_partial/config.yaml",
+  "experiments/phase0/_failed_s3_weighted/_006_partial/config.yaml",
+  "experiments/phase0/_failed_s3_weighted/s3_001_phase_frame_seed42/config.yaml",
+  "experiments/phase0/_failed_s3_weighted/s3_002_phase_frame_seed123/config.yaml",
+  "experiments/phase0/_failed_s3_weighted/s3_003_phase_frame_seed456/config.yaml",
+  "experiments/phase0/_pre_redo_s0_smoke/s2_001_hand_detection_seed42/config.yaml",
+  "experiments/phase0/_pre_redo_s0_smoke/s2_002_hand_detection_seed123/config.yaml",
+  "experiments/phase0/_pre_redo_s0_smoke/s2_003_hand_detection_seed456/config.yaml",
+  "experiments/phase0/_pre_redo_s0_smoke/s3_001_phase_frame_seed42/config.yaml",
+  "experiments/phase0/_pre_redo_s0_smoke/s3_002_phase_frame_seed123/config.yaml",
+  "experiments/phase0/_pre_redo_s0_smoke/s3_003_phase_frame_seed456/config.yaml",
+  "experiments/phase0/_prior_no_eval_recipe/s2_001_hand_detection_seed42/config.yaml",
+  "experiments/phase0/_prior_no_eval_recipe/s2_002_hand_detection_seed123/config.yaml",
+  "experiments/phase0/_prior_no_eval_recipe/s2_003_hand_detection_seed456/config.yaml",
+  "experiments/phase0/_prior_no_eval_recipe/s3_001_phase_frame_seed42/config.yaml",
+  "experiments/phase0/_prior_no_eval_recipe/s3_002_phase_frame_seed123/config.yaml",
+  "experiments/phase0/_prior_no_eval_recipe/s3_003_phase_frame_seed456/config.yaml",
+  "outputs/2026-05-25/07-19-01/.hydra/config.yaml",
+  "outputs/2026-05-25/07-19-26/.hydra/config.yaml",
+  "outputs/2026-05-25/07-19-37/.hydra/config.yaml",
+  "outputs/2026-05-25/07-20-53/.hydra/config.yaml",
+  "outputs/2026-05-25/07-21-18/.hydra/config.yaml",
+  "outputs/2026-05-25/07-21-38/.hydra/config.yaml"
+ ],
+ "haux_runs": {
+  "n": 18,
+  "by_arm": {
+   "haux_hand_count_oracle": 3,
+   "haux_hand_geom_oracle": 3,
+   "haux_hand_own_other_oracle": 3,
+   "haux_hand_presence_oracle": 3,
+   "haux_hand_presence_oracle_shuffle": 3,
+   "haux_hand_presence_oracle_withtooloracle": 3
+  },
+  "dirs": [
+   "haux_hand_count_oracle_001_haux_hand_count_oracle_seed42",
+   "haux_hand_count_oracle_002_haux_hand_count_oracle_seed123",
+   "haux_hand_count_oracle_003_haux_hand_count_oracle_seed456",
+   "haux_hand_geom_oracle_001_haux_hand_geom_oracle_seed42",
+   "haux_hand_geom_oracle_002_haux_hand_geom_oracle_seed123",
+   "haux_hand_geom_oracle_003_haux_hand_geom_oracle_seed456",
+   "haux_hand_own_other_oracle_001_haux_hand_own_other_oracle_seed42",
+   "haux_hand_own_other_oracle_002_haux_hand_own_other_oracle_seed123",
+   "haux_hand_own_other_oracle_003_haux_hand_own_other_oracle_seed456",
+   "haux_hand_presence_oracle_001_haux_hand_presence_oracle_seed42",
+   "haux_hand_presence_oracle_002_haux_hand_presence_oracle_seed123",
+   "haux_hand_presence_oracle_003_haux_hand_presence_oracle_seed456",
+   "haux_hand_presence_oracle_shuffle_001_haux_hand_presence_oracle_shuffle_seed42",
+   "haux_hand_presence_oracle_shuffle_002_haux_hand_presence_oracle_shuffle_seed123",
+   "haux_hand_presence_oracle_shuffle_003_haux_hand_presence_oracle_shuffle_seed456",
+   "haux_hand_presence_oracle_withtooloracle_001_haux_hand_presence_oracle_withtooloracle_seed42",
+   "haux_hand_presence_oracle_withtooloracle_002_haux_hand_presence_oracle_withtooloracle_seed123",
+   "haux_hand_presence_oracle_withtooloracle_003_haux_hand_presence_oracle_withtooloracle_seed456"
+  ]
+ },
+ "haux_citations": [
+  "docs/experiment_log.md",
+  "docs/history/README_log_2026-05_to_2026-08.md",
+  "docs/task_drafts/2026-12-18-hand-merge-fix-and-haux-redo.md",
+  "experiments/analysis/delta_convention_2026-07-29/REPORT.md",
+  "experiments/analysis/frame_signal_audit/REPORT.md",
+  "experiments/analysis/g2_main_2026-07-29/REPORT.md",
+  "experiments/analysis/haux/REPORT.md",
+  "experiments/analysis/nondeterminism_audit_impact/REPORT.md",
+  "experiments/analysis/repro_variance_2026-07-29/REPORT.md",
+  "runindex/anomalies.md",
+  "runindex/anomalies/backlog.md",
+  "runindex/anomalies/dedup_sensitivity.csv",
+  "runindex/anomalies/determinism_audit.csv",
+  "runindex/anomalies/paired_feasibility.csv",
+  "runindex/experiments.csv",
+  "runindex/index.csv",
+  "runindex/per_class.csv",
+  "runindex/verdicts.csv",
+  "tasks/T-2026-08-26-nondeterminism-audit-impact/EVIDENCE.md",
+  "tasks/T-2026-08-31-notion-repo-followup-and-retire/audit.md",
+  "tasks/todo.md"
+ ],
+ "stage2pilot_store_files": [
+  "/home/ubuntu/slocal2/stage2pilot_store/T-2026-11-01-grasp-pilot-g/b/audit_l0_hts_acceptance.orig.py"
+ ],
+ "s2_2026_05": {
+  "runs": {
+   "s2_001_hand_detection_seed42": {
+    "config_ann_file": "data/annotations/egosurgery_tool_hand/instances_train.json",
+    "log_dir": "20260523_073926",
+    "train_batches_of_4": 2407,
+    "train_images_from_batches": [
+     9625,
+     9628
+    ],
+    "val_images": 3745,
+    "git_commit": "d1bcc8a3ca3fa1b19ddfda986fe90105e70feefb"
+   },
+   "s2_002_hand_detection_seed123": {
+    "config_ann_file": "data/annotations/egosurgery_tool_hand/instances_train.json",
+    "log_dir": "20260523_073951",
+    "train_batches_of_4": 2407,
+    "train_images_from_batches": [
+     9625,
+     9628
+    ],
+    "val_images": 3745,
+    "git_commit": "d1bcc8a3ca3fa1b19ddfda986fe90105e70feefb"
+   },
+   "s2_003_hand_detection_seed456": {
+    "config_ann_file": "data/annotations/egosurgery_tool_hand/instances_train.json",
+    "log_dir": "20260523_132023",
+    "train_batches_of_4": 2407,
+    "train_images_from_batches": [
+     9625,
+     9628
+    ],
+    "val_images": 3745,
+    "git_commit": "d1bcc8a3ca3fa1b19ddfda986fe90105e70feefb"
+   }
+  },
+  "split_in_git_45eae0ad_2026-05-22": {
+   "train": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13"
+   ],
+   "val": [
+    "14",
+    "15"
+   ]
+  },
+  "reconstructed": {
+   "rule": "当時の分割の術具の側の画像と、手だけの注釈の画像を、番号で併合した（scripts/build_tool_hand_coco.py の最初の版と同じ規則）",
+   "train_images": 9627,
+   "val_images": 3745,
+   "train_tool_images": 7427,
+   "train_tool_images_with_hands_of_another_frame": 5832,
+   "train_images_only_from_hand_side": 2200,
+   "val_tool_images_without_hands": 2230,
+   "val_images_only_from_hand_side": 1515
+  },
+  "current_file": {
+   "train_images": 9657,
+   "val_images": 1515
+  },
+  "reconstruction_matches_logs": true,
+  "current_file_matches_logs": false
+ },
+ "controls": {
+  "build_oracle_handfeature.py が見つかる": true,
+  "存在しない名前 egosurgery_tool_hand9 の一致": 0
+ }
+}
