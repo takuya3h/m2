@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,8 @@ import hmm_eval as E  # noqa: E402
 TOWERS = {"C-1": "ght15_hmm_C1_seed42", "C-2": "ght15_hmm_C2_seed42", "C-3": "hmm_C3_seed42", "C-4": "hmm_C4_seed42", "C-5": "ght15_hmm_C5_seed42"}
 DETS = {f"{m} {k} クラス": f"det_{s}{k}_seed42" for s, m in (("rfdetr", "RF-DETR L"), ("dfine", "D-FINE X")) for k in (4, 1)}
 BASE = C.S / "grasp_hand_towers_tool15/checks/preds_H4x_all.json"
+NOTE = ("時間は仕事の始めから終わりまで（学習、epoch ごとの評価、終わりの評価）。手の検出は 1 枚の GPU で同じモデルの 2 本を同時に動かした。D1 と D2_infer は学習の無い推論で、見積もりを置いていない。"
+        "S1short は、S-1 を始めるのが遅れたときに 1 epoch に縮めて回すための予備で、S-1 が 2 epoch で回ったので要らなかった。C-5 の学習の間、同じ台で CPU の集計を何度か動かした。")
 
 
 def hist(run):
@@ -38,6 +41,9 @@ def cmd_runs():
         if not (run / "metrics.json").exists():
             continue
         m, h, c = C.load(run / "metrics.json"), hist(run), C.load(run / "config.json")
+        log = run / "out/logs/hands/log.txt"
+        if n.startswith("S-1") and log.exists():  # SAM 3 の公式の学習の道具の表示（max_memory_allocated を 1e9 で割って切り捨てた値）
+            m["peak_alloc_gb_floor_in_log"] = max(float(x) for x in re.findall(r"Mem \(GB\): [\d.]+ \([\d.]+/([\d.]+)\)", log.read_text()))
         a = ann.get(n.split("（")[0]) or f"det{4 if '4' in n.split()[-2] else 1}_train.json"
         if a not in sets:
             import hashlib
@@ -103,7 +109,7 @@ def cmd_time():
                 r[k] = e[k]
         if e["event"] == "end":
             r["hours"] = round(e["hours"], 2)
-    C.write_json(C.REC / "time.json", {"task_id": C.TASK, "t0": clock["t0"], "deadline": clock["deadline_24h"], "jobs": list(rows.values())})
+    C.write_json(C.REC / "time.json", {"task_id": C.TASK, "t0": clock["t0"], "deadline": clock["deadline_24h"], "note": NOTE, "jobs": list(rows.values())})
     for r in rows.values():
         print(r)
 

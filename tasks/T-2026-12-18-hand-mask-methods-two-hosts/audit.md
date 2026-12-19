@@ -62,3 +62,84 @@
 ## 学習の開始
 
 2026-12-19 01:06:46 JST に、4 枚の GPU で C-1・C-2（andrew）、C-3・C-4（bengio）を同時に始めた（`records/clock.json`）。24 時間の期限は 2026-12-20 01:06:46 JST。
+
+## 段 C〜E の進行（時刻は JST、2026-12-19）
+
+仕事ごとの開始・終了・終了コードは `records/time.json`（REPORT 5 章）。落ちた仕事は 無い。
+
+- 車線は `tools/hmm_queue.py` が割り当て表の順に動かした。どの学習も、途中で止めたり設定を変えたりしていない
+- 14:36 に利用者から「精度に影響が出ない範囲で、なるべく早く終わるように並列で」と指示を受けた。測ったことと、したこと:
+  - 4 枚とも学習中で使用率 89〜100%。残りの候補で動いていないのは S-1 だけで、14:38 に C-4 が終わった GPU（bengio 1）で自動で始まった
+  - C-5 を 2 枚に分ける、やり直す、停止規則を短くする、S-1 の batch を増やす、は値が変わるのでしていない（C-5 の保存物に optimizer の状態は無く、続きから始められない）
+  - bengio の GPU の電力の上限は 220 W（既定は 300 W。andrew は 300 W）。変えていない
+  - 学習の後の推論だけを、空いた GPU に分けた。C-5 の最後の epoch の評価を andrew 0（`$P/setup/par_c5.sh`）、S-1 の epoch ごとの推論を bengio 0（`$P/setup/par_s1.sh`）。車線も同じ評価をするので、2 つの結果を比べた: 一致した。S-1 は epoch 1・2 の予測のファイルの sha256 が同じ（552e677b…、4d589ec7…）。C-5 の最後の epoch も同じ（df48cb01…。mask の AP 0.6931684200506281）
+
+## G3（段 E の後、候補ごと）
+
+評価の対照は、全候補が同じ採点の道具（`tools/hmm_eval.py`）を通るので 1 度だけ取った（`records/controls.json`、REPORT 8 章）。
+
+| 候補 | 学習 | 判定 |
+|---|---|---|
+| C-1 | 終了コード 0。6 epoch、停止規則 | 通過 |
+| C-2 | 終了コード 0。9 epoch、停止規則 | 通過 |
+| C-3 | 終了コード 0。6 epoch、停止規則 | 通過 |
+| C-4 | 終了コード 0。8 epoch、停止規則 | 通過 |
+| C-5 | 終了コード 0。12 epoch、停止規則 | 通過 |
+| D-1 | 検出 4 本と P1・P2 は終了コード 0、検出はすべて停止規則。SAM 3 は学習なし | 通過 |
+| D-2 | 終了コード 0。5 epoch（上限）。選んだ epoch は最後の 5（人の bounding box を渡した val の平均 IoU が、学習の前 0.9368 → 0.9533） | 通過 |
+| S-1 | 終了コード 0。2 epoch（置いた長さ）。選んだ epoch は最後の 2（val の mask の AP 0.6040 → 0.6090） | 通過 |
+
+## 途中の検査で見つけて直したこと（2026-12-19 15:00 ごろ）
+
+- 終わりの検査を予行した。開始時の一覧との比較は、2 台の仮想環境・`data/`・`third_party`・`tools`・andrew の保存先で変わりなし
+- bengio の保存先で変わっていたのは 1 つだけ: `T-2026-11-06-grasp-pilot-d-rerun/logs/gpu_watch.csv`。別の契約の監視（`gpu_watch.sh`、pid 1505649、本契約の前から動いている）が書き足し続けている。本契約は触れていない
+- **SAM 3 の公式の学習の道具は、環境変数をすべて log に書く。** andrew の S-1 の試走の log 4 つ（`$P/trials/s1/` の下）に、この作業のセッションの通信用の token（`CLAUDE_CODE_MESSAGING_TOKEN`）が写り込んでいた。値を表示せずに、その行と `SSH_AUTH_SOCK` の行を `[伏せた]` に置き換えた。
+  保存先と repo の本契約のファイル 47,066 個（重みと cache を除く）に同じ値は残っていない。bengio の S-1 の log に秘匿の名前は無い（`WANDB_API_KEY` は文字列 offline）
+- 検査に残る 1 件（`trials/tower/preds_cnxl.json` の種類 hf）は、mask を圧縮した文字列の偶然の一致である
+
+## 段 F の記録（時刻は JST）
+
+### bengio の終了状態（2026-12-19 22:25。S-1 の推論が終わり、本契約のプロセスが無くなった後）
+
+- 開始時の一覧との比較（`hmm_final.py compare $P/start $P/end`）: `data/` 262,076・保存先 24,592・`experiments/` 48,449 の既存のファイルに、増えた・消えたものは無い。大きさか更新時刻が変わったのは、上に書いた別の契約の `gpu_watch.csv` の 1 つだけ
+- 中身の hash: `.venv`・`.venv-relation-detr`・`data/annotations`・`data/processed`・`data/splits`・`third_party`・`tools` は開始時と同じ
+- repo: 分岐 feat/grasp-hand-pipeline-a-bengio、HEAD 5ffeafd0、`git status` は空（開始時と同じ）。compute プロセス 0（`hold4.py` は再起動していない）。数え方の対照は、無い実行ファイル 0、zsh 9、bash 8
+- 対照（完了判定 j）: 保存先のファイルを数えて 79,340、1 つ足して 79,341、消して 79,340
+- S-1 の log に出る秘匿の名前は `WANDB_API_KEY`（値は文字列 offline）だけ
+
+### bengio に残したもの（消していない）
+
+| 場所 | 中身 | 大きさ |
+|---|---|---|
+| `~/slocal2/m2/.venv-d2` | C-3・C-4 の仮想環境（detectron2） | 7.4 GB |
+| `~/slocal2/m2/.venv-sam3tr` | S-1 の仮想環境（SAM 3 の学習） | 7.5 GB |
+| `$P/runs`、`$P/ckpt` | C-3・C-4・S-1 の学習の記録、重み、予測 | 30 GB、3.0 GB |
+| `$P/trials` | 試走の出力（成果に使っていない） | 21 GB |
+| `$P/weights`、`$P/cache`、`$P/inputs` | 公開の重み、取得の cache、前の契約の材料の写し（検出と SAM 3 の重み、コード、手の注釈） | 8.6 GB、7.6 GB、8.1 GB |
+| `$P/code/m2`、`$P/src`、`$P/build` | コードの写し（commit c6515daf）、公式のコード、拡張の build | 871 MB、189 MB、108 MB |
+| `$P/ann`、`$P/checks`、`$P/{start,mid,end}`、`$P/{logs,queue,setup,wandb}` | 注釈の写し、検査、状態の一覧、log | 計 約 0.6 GB |
+
+- `$P/weights/*.part` の 3 つ（計 2.3 GB）は、取得をやり直したときの残り物で、使っていない
+- 保存先の空きは 865,522,913,280 B → 764,269,998,080 B
+
+### andrew の終了状態（2026-12-20 05:43。C-5 が 05:37:48 に終わり、本契約のプロセスが無くなった後）
+
+- 開始時の一覧との比較（`hmm_final.py compare $P/start $P/end`）: `data/` 262,081・保存先 75,250・`experiments/` 49,857 の既存のファイルに、増えた・消えた・変わったものは無い。`experiments/` に増えたのは本契約の出力 39 個だけ
+- 中身の hash: `.venv`・`.venv-relation-detr`・`.venv-dfine`・`.venv-rfdetr`・`.venv-sam3`・`data/annotations`・`data/processed`・`data/splits`・`third_party`・`tools` の 10 個は開始時と同じ
+- compute プロセス 0。数え方の対照は、無い実行ファイル 0、zsh 5、bash 7。保存先の空きは 1,145,706,778,624 B → 1,049,041,485,824 B
+- 新しく作った仮想環境は `.venv-d2` と `.venv-sam3tr`（どちらも repo の直下。git と同期の対象外）
+
+### 終了時の試験（andrew）
+
+- 6 failed・1064 passed・5 skipped（50.68 秒、`$P/logs/tests_end.txt`）。失敗の 6 件の名前は開始時と同じ
+
+### 秘匿の検査
+
+- repo の本契約の出力 47 個（報告、記録、道具、README、実験の記録）: 検出 0 件。対照の偽の文字列 1 件は検出し、消した
+- 保存先の log・学習の記録・車線・設定・W&B の手元の記録・S-1 の試走の 250 個: 検出 2 件（S-1 の epoch 1 の予測のファイル 2 つ、種類 hf）。どちらも mask を圧縮した文字列（`counts` の値）の中の偶然の一致である
+- この作業の環境に在る秘匿の値そのものとの照合: 356 個のファイルで 0 件
+
+### 変更の範囲
+
+- `make forbidden-check`（task を渡す）: pass、違反 0。対照として task を渡さないと fail、違反 39 件（すべて `experiments/analysis/hand_mask_methods/` の下）
+- 変えたもの: `experiments/analysis/hand_mask_methods/`（新規）、`tasks/T-2026-12-18-hand-mask-methods-two-hosts/`、`tasks/inbox.d/T-2026-12-18-hand-mask-methods-two-hosts.md`、`README.md` と `docs/experiment_log.md` の末尾への追記

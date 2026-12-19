@@ -1,0 +1,99 @@
+result_version: 3
+task_id: "T-2026-12-18-hand-mask-methods-two-hosts"
+status: pass
+host: "andrew"
+branch: "feat/hand-mask-methods-two-hosts"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "保存された予測から、今の手の塔の val の mask の AP 0.6777540176968195 を差 0.0 で再現した。予測の mask を 1 個空にすると 0.6771361629186479。bengio は既に在る ssh の設定と鍵で届き、GPU 2 枚を使えた。"
+  - id: G2
+    verdict: pass
+    note: "候補ごとの試走の時間と GPU メモリ、4 枚の GPU への割り当て、残す候補（無し）を records/plan.json と settings.json に、最初の学習（01:06:46）の前に書いた。"
+  - id: G3
+    verdict: pass
+    note: "8 候補すべての学習が終了コード 0 で終わった（S-1 を 1 epoch に縮める予備の仕事は要らなかったので始めていない）。採点の対照は records/controls.json: 正解の mask で 1.0、左右の label を入れ替えると 0.7396 → 0.0824。C-5 は停止規則の 12 epoch まで回り、開始から 28.5 時間で終わった（24 時間の枠を 4.5 時間超えた。走っている学習は終わらせる、という SPEC 5 章に従った）。"
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1064
+
+deviations:
+  - type: spec_defect
+    note: "C-4 は、GPU 1 枚で学習できる最大の backbone の ViT-H ではなく ViT-L で回した。ViT-H は試走で 1 更新 5.89 秒、1 epoch 約 2.7 時間で、24 時間で 9 epoch に届かない。学習の前に決めて settings.json に書いた。"
+  - type: judgement
+    note: "D-2 は、SAM 3 の公式のコードに bounding box を渡す側の fine-tune の設定が無いので、学習率・weight decay・clip・揺らしを公式の検出側の設定から、loss を SAM 2 の公式の設定から取った。epoch 5 と cosine は実行者が置いた。"
+  - type: judgement
+    note: "S-1 は、公式の設定のコメントに在る mask の loss を有効にし、学習率の timescale・warmup・cooldown を更新の数に比例させた。2 epoch は時間に収まる長さとして置いた。"
+  - type: judgement
+    note: "D-FINE は公式の batch 32（GPU 4 枚）が 1 枚に載らないので batch 8 にし、学習率・EMA・warmup を公式の README の線形の換算で直した。"
+  - type: judgement
+    note: "利用者の追加の指示（2026-12-19 14:36、精度に影響しない範囲で早く終わるように並列で）を受け、学習の後の推論だけを空いた GPU に分けた。学習のコード・設定・停止規則・実行中の仕事には触れていない。"
+  - type: environment
+    note: "SAM 3 の保存先の写しを 1 行直した（tools/sam3_train.patch）。画像の encoder の中の推論専用の計算が、学習のときに勾配を切って止まるため。"
+  - type: environment
+    note: "SAM 3 の公式の学習の道具が環境変数をすべて log に書くため、andrew の試走の log 4 つに、この作業のセッションの通信用の token が写り込んだ。値を表示せずに伏せ、本契約のほかのファイルに残っていないことを確かめた。"
+  - type: environment
+    note: "bengio の GPU を占有していた hold4.py の 2 本を、利用者の指示で使う直前（01:03:29）に止めた。再起動していない。"
+
+issuer_defects:
+  - type: asserted_without_measuring
+    note: "SPEC 6 章は、C-1 が baseline 以上という予測のもとで、作り方の違いを C-1 との差で読むと決めた。実測の C-1 は baseline より 0.023 低い。指示どおり C-1 との差だけで読むと、baseline に届かない候補が C-1 と同じくらい良いように見える。baseline との差も並べた。"
+  - type: asserted_without_measuring
+    note: "SPEC 3 章は C-3 と C-4 に、GPU 1 枚で学習できる最大の backbone を使うよう求めるが、時間を確かめていない。指示どおり Mask R-CNN の ViT-H を使うと、GPU メモリには載るが 9 epoch に 24.6 時間かかり、この候補 1 つで 24 時間の枠を超える。"
+
+positive_controls:
+  - judgement: "a compute プロセスの数え方"
+    breaking_input: "存在しない実行ファイルで数える／実在する zsh で数える"
+    observed: "andrew 0 件／7 件、bengio 0 件／9 件"
+  - judgement: "b 今の手の塔の値の再現"
+    breaking_input: "予測の mask を 1 個空にする"
+    observed: "0.6777540176968195 → 0.6771361629186479"
+  - judgement: "e mask の AP の採点"
+    breaking_input: "正解の mask を予測として入れる／C-2 の予測の左右の label を入れ替える／mask を 1 個空にする"
+    observed: "1.0／0.7396 → 0.0824／0.739551 → 0.738783"
+  - judgement: "f 手の検出の正解が人の描いた側であること"
+    breaking_input: "正解の bounding box を予測として入れる／正解を HTS の bbox の欄に替える"
+    observed: "1.0／0.6388 → 0.6360"
+  - judgement: "g クラスを決める部分の採点"
+    breaking_input: "クラスをでたらめに付ける"
+    observed: "0.4929 → 0.0859"
+  - judgement: "h 学習のフレームが val と test の動画を含まない"
+    breaking_input: "動画の集合に 04 を足す"
+    observed: "共通が 0 → 1（04）"
+  - judgement: "j bengio に残したものの一覧"
+    breaking_input: "保存先の写しにファイルを 1 つ足す"
+    observed: "保存先のファイル 79,340 → 1 つ足して 79,341 → 消して 79,340"
+  - judgement: "k 既存のものを変えていない"
+    breaking_input: "秘匿の形をした偽の文字列を一時ファイルに置く／task を付けずに forbidden-check を回す"
+    observed: "偽の文字列を 1 件検出／forbidden-check は task を渡すと pass、渡さないと fail（違反 39 件）"
+  - judgement: "用意した部品（DINOv3 の重みの写し、変形注意の拡張）"
+    breaking_input: "倍率を 1 つ 1.5 倍にする／変形注意の位置を 0.05 ずらす"
+    observed: "相対差 2.0e-5 → 0.056 以上／andrew 1.8e-7 → 0.128、bengio 1.8e-7 → 0.403"
+  - judgement: "l PR が base phase0 で Draft でない"
+    breaking_input: "gh pr view の応答の baseRefName・headRefName・isDraft を読む"
+    observed: "UNKNOWN（PR を出す前の版）"
+
+followups:
+  - "C-2（Mask2Former ＋ DINOv3 ConvNeXt-L）と C-5（同 ViT-L）の seed を増やす契約。C-1 も同じ seed で並べ、最良の epoch と最後の epoch の両方で差が残るかを見る。andrew の GPU 1 枚で、C-2 は 1 epoch 約 0.84 時間・16.6 GiB、C-5 は 1 epoch 約 1.69 時間・26.6 GiB なので、1 つに絞るなら C-2 が速い"
+  - "手の塔を替えると、手の塔の予測を入力に使う把持塔の学習し直しが要る。値が確かまる前に替えない"
+  - "手の正解が無い train の 30 枚（手が写っている画像を含む）の注釈の漏れを直すか、学習から除くかは未決"
+  - "SAM 3 の公式の学習の道具は環境変数をすべて log に書く。次に使うときは、秘匿の値を持つ環境変数を外してから起動する"
+  - "bengio に残した試走の出力 21 GB と、取得の残り物（weights/*.part）2.3 GB は、利用者の了承が在れば消してよい。一覧は audit.md の段 F"
+
+unknowns:
+  - "seed を変えたときの値の揺れ（すべて seed 42 の 1 つ）と、val で epoch を選んだことによる値の高さの大きさ"
+  - "test の値（SPEC の指示で、test の動画のフレームはどのモデルにも通していない）"
+  - "手の正解が無い train の 30 枚のうち、実際に手が写っている枚数"
+  - "S-1 と D-2 を長く学習したときの値（S-1 は 2 epoch、D-2 は 5 epoch で、どちらも最良が最後の epoch）"
+
+commits:
+  - "c6515daf"
+  - "243c6788"
+  - "5fc06d6c"
+  - "6358595a"
+  - "a916be9e"

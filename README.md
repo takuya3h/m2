@@ -2197,3 +2197,14 @@ T→P の空・予測-noCF・入れ替えも andrew で W1〜W3 回し直して�
     - 常駐は埋まりに数えない
     - 記録の無いプロセスで待ちに入り、常駐の停止では止められない
     - 起動時刻を偽った記録では止めない
+
+### 手の mask の作り方の比較（2026-12-19、andrew と bengio）
+
+契約 `T-2026-12-18-hand-mask-methods-two-hosts`（analysis。Fold A の val の値だけ、seed 42 を 1 つ。test は通さない）。手の mask を出す 8 通りの作り方を、今の手の塔（H4x_all、mask AP 0.6778）と同じ採点で比べた。
+全部の表は `experiments/analysis/hand_mask_methods/REPORT.md`（`tools/hmm_report.py` が記録から作る）、記録は同じ場所の `records/` と `tasks/T-2026-12-18-hand-mask-methods-two-hosts/`、重み・予測・学習の記録は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/`（2 台とも同じ名前）。
+
+- 変更: 道具を `experiments/analysis/hand_mask_methods/tools/` に足した（`hmm_tower.py`・`hmm_backbones.py` DINOv3 を backbone にした Mask2Former、`hmm_d2.py` Mask DINO と Mask R-CNN、`hmm_det.py`・`hmm_cls.py` 手の検出と左右・自他を決める部分、
+  `hmm_sam.py`・`hmm_s1.py` SAM 3 の推論と fine-tune、`hmm_eval.py` 同じ採点、`hmm_queue.py`・`hmm_launch.sh` 2 台の GPU への割り当て、`hmm_finish.sh` 集計）。新しい仮想環境は `.venv-d2` と `.venv-sam3tr`（2 台。git と同期の対象外）。既存の道具と仮想環境は変えていない
+- 手の mask の AP: 今の手の塔 0.6778、C-1（同じ構成を extra 込みで学習し直し）0.6549、**C-2（DINOv3 ConvNeXt-L）0.7396**、C-3（Mask DINO）0.6887、C-4（Mask R-CNN）0.6295、C-5（DINOv3 ViT-L）0.7232、D-1（手の検出 → SAM 3、学習なし）最高 0.6472、D-2（同、fine-tune あり）最高 0.6829、S-1（SAM 3 を 4 クラスに fine-tune、2 epoch）0.6090
+- 手の検出の bounding box の AP（4 クラス）: D-FINE X 0.6388、RF-DETR L 0.6207。「手」の 1 クラスだけを検出して左右と自他を後から付けると 0.468〜0.493 に下がる
+- 読み方: 0.02 より小さい差は順位として読まない。DINOv3 の 2 つ（C-2・C-5）が今の塔を 0.02 以上超えたが、val で epoch を選んだ seed 1 つの値（C-2 は最良の epoch だけが前後より 0.04 高い）なので、seed を増やして確かめるまで使う塔を替えない。D と S-1 は、正解の mask も SAM で作られているので高めに出やすい可能性がある

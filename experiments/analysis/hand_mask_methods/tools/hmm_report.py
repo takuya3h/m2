@@ -171,7 +171,8 @@ def sec_time():
     rows = []
     for k, r in RUN.items():
         m = r["metrics"]
-        rows.append([k, r.get("host") or "—", m.get("best_epoch", "—"), m.get("early_stopped_epoch") or m.get("last_epoch", "—"), f"{m['elapsed_seconds'] / 3600:.2f}" if m.get("elapsed_seconds") else "—", f"{m['peak_alloc_bytes'] / GIB:.1f}" if m.get("peak_alloc_bytes") else "—"])
+        e = tuple(x.split("epoch")[-1] for x in s1_best() or ("—", "—")) if k == "S-1" else (m.get("best_epoch", "—"), m.get("early_stopped_epoch") or m.get("last_epoch", "—"))
+        rows.append([k, r.get("host") or "—", *e, f"{m['elapsed_seconds'] / 3600:.2f}" if m.get("elapsed_seconds") else "—", f"{m['peak_alloc_bytes'] / GIB:.1f}" if m.get("peak_alloc_bytes") else (f"{m['peak_alloc_gb_floor_in_log']:.0f} GB（公式の道具の表示。1e9 で割って切り捨て）" if m.get("peak_alloc_gb_floor_in_log") else "—")])
     table(["学習", "台", "選んだ epoch", "止まった epoch", "学習と評価の時間", "GPU メモリの最大（割り当て、GiB）"], rows)
 
 
