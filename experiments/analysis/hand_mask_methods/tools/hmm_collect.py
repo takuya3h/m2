@@ -47,6 +47,7 @@ def cmd_runs():
             sets[a] = {"frames": len(s), "videos": v, "stems_sha256": hashlib.sha256("\n".join(s).encode()).hexdigest(), "common_with_val_test": sorted(set(v) & vt), "control_add_04": sorted((set(v) | {"04"}) & vt), "ann_sha256": C.sha256(C.ANN / a)}
         out["runs"][n] = {"run": r, "host": c.get("host"), "git_commit": c.get("git_commit"), "ann": a, "ann_sha256_in_config": c.get("ann_sha256"), "metrics": {k: v for k, v in m.items() if not isinstance(v, dict)}, "history": [{k: v for k, v in x.items() if isinstance(v, (int, float, str, bool))} for x in h]}
     out["frame_sets"] = sets
+    out["cls"] = {r: {k: ({a: b for a, b in v.items() if a not in ("history", "structure")} | {"epochs": len(v["history"])} if isinstance(v, dict) and "history" in v else v) for k, v in C.load(C.P / "runs" / r / "cls.json").items()} for r in ("det_rfdetr1_seed42", "det_dfine1_seed42") if (C.P / "runs" / r / "cls.json").exists()}
     C.write_json(C.REC / "runs.json", out)
     print({k: v["metrics"] for k, v in out["runs"].items()})
     print(sets)
