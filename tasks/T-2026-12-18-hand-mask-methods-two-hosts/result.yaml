@@ -3,7 +3,7 @@ task_id: "T-2026-12-18-hand-mask-methods-two-hosts"
 status: pass
 host: "andrew"
 branch: "feat/hand-mask-methods-two-hosts"
-pr: null
+pr: 350
 merged: false
 
 gates:
@@ -76,7 +76,7 @@ positive_controls:
     observed: "相対差 2.0e-5 → 0.056 以上／andrew 1.8e-7 → 0.128、bengio 1.8e-7 → 0.403"
   - judgement: "l PR が base phase0 で Draft でない"
     breaking_input: "gh pr view の応答の baseRefName・headRefName・isDraft を読む"
-    observed: "UNKNOWN（PR を出す前の版）"
+    observed: "baseRefName phase0、headRefName feat/hand-mask-methods-two-hosts、isDraft false（#350）"
 
 followups:
   - "C-2（Mask2Former ＋ DINOv3 ConvNeXt-L）と C-5（同 ViT-L）の seed を増やす契約。C-1 も同じ seed で並べ、最良の epoch と最後の epoch の両方で差が残るかを見る。andrew の GPU 1 枚で、C-2 は 1 epoch 約 0.84 時間・16.6 GiB、C-5 は 1 epoch 約 1.69 時間・26.6 GiB なので、1 つに絞るなら C-2 が速い"
@@ -97,3 +97,4 @@ commits:
   - "5fc06d6c"
   - "6358595a"
   - "a916be9e"
+  - "7d54fa00"

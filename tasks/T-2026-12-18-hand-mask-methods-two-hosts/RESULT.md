@@ -115,5 +115,5 @@
 
 ## 7. 送出
 
-- PR: 起票の後に書く
-- make task-report: 送信の後に書く
+- PR: https://github.com/takuya3h/m2/pull/350（base phase0、head feat/hand-mask-methods-two-hosts、isDraft false）
+- make task-report: この版を送る。終了コードは、送った後に実行者が利用者へ伝える（送る本文には書けない）
