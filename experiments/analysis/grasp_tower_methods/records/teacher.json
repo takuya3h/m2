@@ -1,0 +1,131 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-20T19:41:52+09:00",
+ "r": 4,
+ "control_split_train": {
+  "n_mine": 15257,
+  "n_ref": 15257,
+  "only_mine": 0,
+  "only_ref": 0,
+  "mismatch": 0,
+  "mismatch_examples": [],
+  "control_one_changed_mismatch": 1
+ },
+ "extra": {
+  "frames": 2492,
+  "videos": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "per_video": {
+   "01": 69,
+   "02": 67,
+   "03": 319,
+   "06": 471,
+   "08": 197,
+   "11": 131,
+   "12": 243,
+   "13": 224,
+   "14": 134,
+   "15": 637
+  },
+  "tool_masks": 3012,
+  "by_stage": {
+   "tool_seg": 2584,
+   "master": 427,
+   "none": 1
+  },
+  "by_group": {
+   "BiClamp": 6,
+   "Bipolar Forceps": 3,
+   "Electric Cautery": 11,
+   "Forceps": 148,
+   "Gauze": 392,
+   "Hook": 1,
+   "Mouth Gag": 413,
+   "Needle Holders": 76,
+   "Raspatory": 27,
+   "Retractor": 385,
+   "Scalpel": 19,
+   "Scissors": 54,
+   "Suction Cannula": 220,
+   "Suture, Suture Needle": 14,
+   "Syringe": 3,
+   "Tweezers": 1027,
+   "other_not_in_15": 212,
+   "untyped": 1
+  },
+  "kept": 2779,
+  "removed": 233,
+  "kept_per_side": {
+   "右": 1068,
+   "左": 1284,
+   "両手": 427
+  },
+  "frames_in_detector_annotations": 0,
+  "frames_in_master": 2406,
+  "boundary_instances": 2572,
+  "tools_without_boundary": 207,
+  "tools_hand_absent": 0,
+  "frames_without_tool_after": 376,
+  "frames_emptied_by_filter": 86,
+  "grasp_frames_without_hand_mask_annotation": []
+ },
+ "split": {
+  "frames": 9356,
+  "annotations": 28847
+ },
+ "train_total": {
+  "frames": 11848,
+  "annotations": 34198,
+  "per_class": {
+   "1": 8209,
+   "2": 8026,
+   "3": 1252,
+   "4": 16711
+  },
+  "videos": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "08",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "common_with_val_test_videos": [],
+  "control_04_added_common": [
+   "04"
+  ],
+  "common_with_val_frames": 0
+ },
+ "files": {
+  "noextra/G3fb_train.json": {
+   "bytes": 55097035,
+   "sha256": "22629baaf48ee492c9313adea4741923031319facb39bd7b57dab3853ed8265d"
+  },
+  "noextra/G3fb_val.json": {
+   "bytes": 9338145,
+   "sha256": "6bca69da3b32a8f0f0e136b2b1c69863989af94fc94fef74b854f62027688cdd"
+  },
+  "withextra/G3fb_train.json": {
+   "bytes": 64762304,
+   "sha256": "7b2d8f661b8ab0a184b807c697ef525373e358ce0dd753a6c7d29e51285ef7d1"
+  },
+  "withextra/G3fb_val.json": {
+   "bytes": 9338145,
+   "sha256": "6bca69da3b32a8f0f0e136b2b1c69863989af94fc94fef74b854f62027688cdd"
+  }
+ }
+}

@@ -1,0 +1,454 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-20T20:38:25+09:00",
+ "epochs_assumed": {
+  "grasp": 14,
+  "hand": 9
+ },
+ "trials": {
+  "G0/andrew": {
+   "seconds_per_micro": 0.386,
+   "peak_train_gib": 17.141,
+   "peak_reserved_gib": 18.006,
+   "val_seconds_per_frame": 0.226,
+   "peak_val_gib": 8.75,
+   "micro_per_epoch": 5924
+  },
+  "G0/bengio": {
+   "seconds_per_micro": 0.444,
+   "peak_train_gib": 17.141,
+   "peak_reserved_gib": 18.006,
+   "val_seconds_per_frame": 0.28,
+   "peak_val_gib": 8.75,
+   "micro_per_epoch": 5924
+  },
+  "G1/andrew": {
+   "seconds_per_micro": 0.387,
+   "peak_train_gib": 17.118,
+   "peak_reserved_gib": 17.791,
+   "val_seconds_per_frame": 0.219,
+   "peak_val_gib": 8.72,
+   "micro_per_epoch": 5924
+  },
+  "G4/bengio": {
+   "seconds_per_micro": 0.449,
+   "peak_train_gib": 17.314,
+   "peak_reserved_gib": 18.068,
+   "val_seconds_per_frame": 0.268,
+   "peak_val_gib": 8.751,
+   "micro_per_epoch": 5924
+  },
+  "G5/bengio": {
+   "seconds_per_micro": 0.452,
+   "peak_train_gib": 17.415,
+   "peak_reserved_gib": 18.133,
+   "val_seconds_per_frame": 0.266,
+   "peak_val_gib": 8.82,
+   "micro_per_epoch": 5924
+  },
+  "G6/bengio": {
+   "seconds_per_micro": 0.441,
+   "peak_train_gib": 17.298,
+   "peak_reserved_gib": 18.074,
+   "val_seconds_per_frame": 0.268,
+   "peak_val_gib": 8.756,
+   "micro_per_epoch": 5924
+  },
+  "G7/bengio": {
+   "seconds_per_micro": 0.528,
+   "peak_train_gib": 18.965,
+   "peak_reserved_gib": 19.838,
+   "val_seconds_per_frame": 0.306,
+   "peak_val_gib": 8.754,
+   "micro_per_epoch": 5924
+  },
+  "G8/andrew": {
+   "seconds_per_micro": 0.397,
+   "peak_train_gib": 17.205,
+   "peak_reserved_gib": 17.973,
+   "val_seconds_per_frame": 0.233,
+   "peak_val_gib": 8.786,
+   "micro_per_epoch": 200
+  },
+  "G9/bengio": {
+   "seconds_per_micro": 0.501,
+   "peak_train_gib": 18.228,
+   "peak_reserved_gib": 19.16,
+   "val_seconds_per_frame": 0.28,
+   "peak_val_gib": 9.234,
+   "micro_per_epoch": 5924
+  },
+  "G10/andrew": {
+   "seconds_per_micro": 0.901,
+   "peak_train_gib": 34.233,
+   "peak_reserved_gib": 35.285,
+   "val_seconds_per_frame": 0.695,
+   "peak_val_gib": 12.41,
+   "micro_per_epoch": 5924
+  },
+  "G10/bengio": {
+   "seconds_per_micro": 1.034,
+   "peak_train_gib": 34.233,
+   "peak_reserved_gib": 35.285,
+   "val_seconds_per_frame": 0.866,
+   "peak_val_gib": 12.361,
+   "micro_per_epoch": 5924
+  },
+  "G11/andrew": {
+   "seconds_per_micro": 0.69,
+   "peak_train_gib": 31.45,
+   "peak_reserved_gib": 32.9,
+   "val_seconds_per_frame": 0.421,
+   "peak_val_gib": 13.433,
+   "micro_per_epoch": 5924
+  },
+  "G11/bengio": {
+   "seconds_per_micro": 0.781,
+   "peak_train_gib": 31.45,
+   "peak_reserved_gib": 32.9,
+   "val_seconds_per_frame": 0.48,
+   "peak_val_gib": 13.433,
+   "micro_per_epoch": 5924
+  },
+  "G12/bengio": {
+   "seconds_per_micro": 0.459,
+   "peak_train_gib": 17.235,
+   "peak_reserved_gib": 18.227,
+   "val_seconds_per_frame": 0.292,
+   "peak_val_gib": 8.75,
+   "micro_per_epoch": 5924
+  }
+ },
+ "jobs": {
+  "andrew": [
+   {
+    "id": "ght15_gtm_G2_seed42",
+    "est_hours": 10.377568783260076,
+    "needs": []
+   },
+   {
+    "id": "ght15_gtm_G1_seed42",
+    "est_hours": 10.350204130144377,
+    "needs": []
+   },
+   {
+    "id": "ght15_gtm_G0_seed42",
+    "est_hours": 10.377568783260076,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_hand_all_seed43",
+    "est_hours": 7.071105014257547
+   },
+   {
+    "id": "ght15_gtm_hand_all_seed44",
+    "est_hours": 7.071105014257547
+   },
+   {
+    "id": "ght15_gtm_G12_seed42",
+    "est_hours": 10.84695003556994,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G8_seed42",
+    "est_hours": 10.669710515143215,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G11_seed42",
+    "est_hours": 18.60266484949349,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G0_seed43",
+    "est_hours": 10.377568783260076,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G0_seed44",
+    "est_hours": 10.377568783260076,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G3_seed42",
+    "est_hours": 8.502642193995602,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   }
+  ],
+  "bengio": [
+   {
+    "id": "ght15_gtm_hand_H1_seed42",
+    "est_hours": 4.477057781005508
+   },
+   {
+    "id": "ght15_gtm_hand_H2_seed42",
+    "est_hours": 4.744099412302006
+   },
+   {
+    "id": "signals_H1_onH2",
+    "est_hours": 0.6320193238243385,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/runs/ght15_gtm_hand_H1_seed42/exit_code.txt"
+    ]
+   },
+   {
+    "id": "signals_H2_onH1",
+    "est_hours": 0.5856917872867726,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/runs/ght15_gtm_hand_H2_seed42/exit_code.txt"
+    ]
+   },
+   {
+    "id": "signals_check_bengio",
+    "est_hours": 0.05,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/H1_onH2_train_report.json",
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/H2_onH1_train_report.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G0_seed42_bengio",
+    "est_hours": 12.045591307087706,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G10_seed42_bengio",
+    "est_hours": 29.426927978881665,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G7_seed42_bengio",
+    "est_hours": 14.14580968133355,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G9_seed42_bengio",
+    "est_hours": 13.355210957889486,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G4_seed42_bengio",
+    "est_hours": 12.09270524946088,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G5_seed42_bengio",
+    "est_hours": 12.139198742549857,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   },
+   {
+    "id": "ght15_gtm_G6_seed42_bengio",
+    "est_hours": 11.889988619949555,
+    "needs": [
+     "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/TRAIN_READY.json"
+    ]
+   }
+  ]
+ },
+ "schedule": [
+  {
+   "host": "andrew",
+   "gpu": 0,
+   "id": "ght15_gtm_G2_seed42",
+   "start_h": 0.0,
+   "end_h": 10.38
+  },
+  {
+   "host": "andrew",
+   "gpu": 1,
+   "id": "ght15_gtm_G1_seed42",
+   "start_h": 0.0,
+   "end_h": 10.35
+  },
+  {
+   "host": "bengio",
+   "gpu": 0,
+   "id": "ght15_gtm_hand_H1_seed42",
+   "start_h": 0.0,
+   "end_h": 4.48
+  },
+  {
+   "host": "bengio",
+   "gpu": 1,
+   "id": "ght15_gtm_hand_H2_seed42",
+   "start_h": 0.0,
+   "end_h": 4.74
+  },
+  {
+   "host": "bengio",
+   "gpu": 0,
+   "id": "signals_H1_onH2",
+   "start_h": 4.48,
+   "end_h": 5.11
+  },
+  {
+   "host": "bengio",
+   "gpu": 1,
+   "id": "signals_H2_onH1",
+   "start_h": 4.74,
+   "end_h": 5.33
+  },
+  {
+   "host": "bengio",
+   "gpu": 1,
+   "id": "signals_check_bengio",
+   "start_h": 5.33,
+   "end_h": 5.38
+  },
+  {
+   "host": "bengio",
+   "gpu": 1,
+   "id": "ght15_gtm_G0_seed42_bengio",
+   "start_h": 5.38,
+   "end_h": 17.43
+  },
+  {
+   "host": "bengio",
+   "gpu": 0,
+   "id": "ght15_gtm_G10_seed42_bengio",
+   "start_h": 5.41,
+   "end_h": 34.84
+  },
+  {
+   "host": "andrew",
+   "gpu": 1,
+   "id": "ght15_gtm_G0_seed42",
+   "start_h": 10.35,
+   "end_h": 20.73
+  },
+  {
+   "host": "andrew",
+   "gpu": 0,
+   "id": "ght15_gtm_hand_all_seed43",
+   "start_h": 10.38,
+   "end_h": 17.45
+  },
+  {
+   "host": "bengio",
+   "gpu": 1,
+   "id": "ght15_gtm_G7_seed42_bengio",
+   "start_h": 17.43,
+   "end_h": 31.57
+  },
+  {
+   "host": "andrew",
+   "gpu": 0,
+   "id": "ght15_gtm_hand_all_seed44",
+   "start_h": 17.45,
+   "end_h": 24.52
+  },
+  {
+   "host": "andrew",
+   "gpu": 1,
+   "id": "ght15_gtm_G12_seed42",
+   "start_h": 20.73,
+   "end_h": 31.57
+  },
+  {
+   "host": "andrew",
+   "gpu": 0,
+   "id": "ght15_gtm_G8_seed42",
+   "start_h": 24.52,
+   "end_h": 35.19
+  },
+  {
+   "host": "bengio",
+   "gpu": 1,
+   "id": "ght15_gtm_G9_seed42_bengio",
+   "start_h": 31.57,
+   "end_h": 44.93
+  },
+  {
+   "host": "andrew",
+   "gpu": 1,
+   "id": "ght15_gtm_G11_seed42",
+   "start_h": 31.57,
+   "end_h": 50.18
+  },
+  {
+   "host": "bengio",
+   "gpu": 0,
+   "id": "ght15_gtm_G4_seed42_bengio",
+   "start_h": 34.84,
+   "end_h": 46.93
+  },
+  {
+   "host": "andrew",
+   "gpu": 0,
+   "id": "ght15_gtm_G0_seed43",
+   "start_h": 35.19,
+   "end_h": 45.57
+  },
+  {
+   "host": "bengio",
+   "gpu": 1,
+   "id": "ght15_gtm_G5_seed42_bengio",
+   "start_h": 44.93,
+   "end_h": 57.07
+  },
+  {
+   "host": "andrew",
+   "gpu": 0,
+   "id": "ght15_gtm_G0_seed44",
+   "start_h": 45.57,
+   "end_h": 55.94
+  },
+  {
+   "host": "bengio",
+   "gpu": 0,
+   "id": "ght15_gtm_G6_seed42_bengio",
+   "start_h": 46.93,
+   "end_h": 58.82
+  },
+  {
+   "host": "andrew",
+   "gpu": 1,
+   "id": "ght15_gtm_G3_seed42",
+   "start_h": 50.18,
+   "end_h": 58.68
+  }
+ ],
+ "gpu_hours_without_g13": 230.2,
+ "wall_hours_without_g13": 58.8,
+ "g13_hours": {
+  "crop を入れない（base の 1.4 倍）": 14.5,
+  "crop を入れる（G-10 の 1.2 倍）": 30.4
+ },
+ "wall_hours_total": {
+  "crop を入れない（base の 1.4 倍）": 73.3,
+  "crop を入れる（G-10 の 1.2 倍）": 89.2
+ },
+ "limit_hours": 80,
+ "sum_of_estimates_over_4_gpus": {
+  "crop を入れない（base の 1.4 倍）": 61.2,
+  "crop を入れる（G-10 の 1.2 倍）": 65.1
+ },
+ "rule": "SPEC 6 章の「見積もりの合計が、4 枚で 80 時間」を、仕事の時間の合計 ÷ 4 枚と読む（利用者に伝えた概算の約 65 時間と同じ量）。G-13 はほかがすべて終わってから 1 枚で回すので、経過の時間（wall_hours_total）はこれより長い。両方を記録する",
+ "G2": "超えない"
+}
