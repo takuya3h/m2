@@ -1,0 +1,173 @@
+{
+ "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+ "t0": "2026-12-19T01:06:46+09:00",
+ "deadline": "2026-12-20T01:06:46+09:00",
+ "note": "時間は仕事の始めから終わりまで（学習、epoch ごとの評価、終わりの評価）。手の検出は 1 枚の GPU で同じモデルの 2 本を同時に動かした。D1 と D2_infer は学習の無い推論で、見積もりを置いていない。S1short は、S-1 を始めるのが遅れたときに 1 epoch に縮めて回すための予備で、S-1 が 2 epoch で回ったので要らなかった。C-5 の学習の間、同じ台で CPU の集計を何度か動かした。",
+ "jobs": [
+  {
+   "lane": "andrew0",
+   "id": "C1",
+   "est_hours": 9.6,
+   "start": "2026-12-19T01:06:46+09:00",
+   "start_hours_from_t0": 0.0,
+   "end": "2026-12-19T07:49:57+09:00",
+   "end_hours_from_t0": 6.72,
+   "returncode": 0,
+   "hours": 6.72
+  },
+  {
+   "lane": "andrew0",
+   "id": "det_rfdetr4_seed42",
+   "est_hours": 3.0,
+   "start": "2026-12-19T07:50:02+09:00",
+   "start_hours_from_t0": 6.72,
+   "end": "2026-12-19T09:22:07+09:00",
+   "end_hours_from_t0": 8.26,
+   "returncode": 0,
+   "hours": 1.53
+  },
+  {
+   "lane": "andrew0",
+   "id": "det_rfdetr1_seed42",
+   "est_hours": 3.0,
+   "start": "2026-12-19T07:50:02+09:00",
+   "start_hours_from_t0": 6.72,
+   "end": "2026-12-19T09:28:42+09:00",
+   "end_hours_from_t0": 8.37,
+   "returncode": 0,
+   "hours": 1.64
+  },
+  {
+   "lane": "andrew0",
+   "id": "det_dfine4_seed42",
+   "est_hours": 4.6,
+   "start": "2026-12-19T09:28:47+09:00",
+   "start_hours_from_t0": 8.37,
+   "end": "2026-12-19T13:03:12+09:00",
+   "end_hours_from_t0": 11.94,
+   "returncode": 0,
+   "hours": 3.57
+  },
+  {
+   "lane": "andrew0",
+   "id": "det_dfine1_seed42",
+   "est_hours": 4.6,
+   "start": "2026-12-19T09:28:47+09:00",
+   "start_hours_from_t0": 8.37,
+   "end": "2026-12-19T11:58:17+09:00",
+   "end_hours_from_t0": 10.86,
+   "returncode": 0,
+   "hours": 2.49
+  },
+  {
+   "lane": "andrew0",
+   "id": "D1",
+   "est_hours": null,
+   "start": "2026-12-19T13:03:17+09:00",
+   "start_hours_from_t0": 11.94,
+   "end": "2026-12-19T13:12:22+09:00",
+   "end_hours_from_t0": 12.09,
+   "returncode": 0,
+   "hours": 0.15
+  },
+  {
+   "lane": "andrew0",
+   "id": "D2",
+   "est_hours": 2.4,
+   "start": "2026-12-19T13:12:27+09:00",
+   "start_hours_from_t0": 12.09,
+   "end": "2026-12-19T15:27:17+09:00",
+   "end_hours_from_t0": 14.34,
+   "returncode": 0,
+   "hours": 2.25
+  },
+  {
+   "lane": "andrew0",
+   "id": "D2_infer",
+   "est_hours": null,
+   "start": "2026-12-19T15:27:22+09:00",
+   "start_hours_from_t0": 14.34,
+   "end": "2026-12-19T15:45:17+09:00",
+   "end_hours_from_t0": 14.64,
+   "returncode": 0,
+   "hours": 0.3
+  },
+  {
+   "lane": "bengio0",
+   "id": "C3",
+   "est_hours": 17.6,
+   "start": "2026-12-19T01:06:46+09:00",
+   "start_hours_from_t0": 0.0,
+   "end": "2026-12-19T14:49:28+09:00",
+   "end_hours_from_t0": 13.71,
+   "returncode": 0,
+   "hours": 13.71
+  },
+  {
+   "lane": "bengio0",
+   "id": "S1",
+   "est_hours": 7.3,
+   "claimed_elsewhere": "2026-12-19T14:49:33+09:00",
+   "claimed_elsewhere_hours_from_t0": 13.71
+  },
+  {
+   "lane": "bengio0",
+   "id": "S1short",
+   "est_hours": 3.8,
+   "claimed_elsewhere": "2026-12-19T14:49:33+09:00",
+   "claimed_elsewhere_hours_from_t0": 13.71
+  },
+  {
+   "lane": "andrew1",
+   "id": "C2",
+   "est_hours": 6.8,
+   "start": "2026-12-19T01:06:46+09:00",
+   "start_hours_from_t0": 0.0,
+   "end": "2026-12-19T08:57:22+09:00",
+   "end_hours_from_t0": 7.84,
+   "returncode": 0,
+   "hours": 7.84
+  },
+  {
+   "lane": "andrew1",
+   "id": "C5",
+   "est_hours": 12.4,
+   "start": "2026-12-19T08:57:27+09:00",
+   "start_hours_from_t0": 7.84,
+   "end": "2026-12-20T05:37:48+09:00",
+   "end_hours_from_t0": 28.52,
+   "returncode": 0,
+   "hours": 20.67
+  },
+  {
+   "lane": "bengio1",
+   "id": "C4",
+   "est_hours": 14.8,
+   "start": "2026-12-19T01:06:46+09:00",
+   "start_hours_from_t0": 0.0,
+   "end": "2026-12-19T14:38:28+09:00",
+   "end_hours_from_t0": 13.53,
+   "returncode": 0,
+   "hours": 13.53
+  },
+  {
+   "lane": "bengio1",
+   "id": "S1",
+   "est_hours": 7.3,
+   "start": "2026-12-19T14:38:33+09:00",
+   "start_hours_from_t0": 13.53,
+   "end": "2026-12-19T22:19:43+09:00",
+   "end_hours_from_t0": 21.22,
+   "returncode": 0,
+   "hours": 7.69
+  },
+  {
+   "lane": "bengio1",
+   "id": "S1short",
+   "est_hours": 3.8,
+   "not_started": "2026-12-19T22:19:48+09:00",
+   "not_started_hours_from_t0": 21.22,
+   "reason": "見積もりを足すと 24 時間を超える"
+  }
+ ]
+}

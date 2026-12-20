@@ -1,0 +1,1551 @@
+{
+ "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+ "runs": {
+  "C-1": {
+   "run": "ght15_hmm_C1_seed42",
+   "host": "Andrew",
+   "git_commit": "c6515daf0280cb5c86762cbde2dcca1579a8f1c2",
+   "ann": "H4_train.json",
+   "ann_sha256_in_config": {
+    "train": "fb2e16c8b60ed0dd2ebad8f5a15deb577c25bb5130af4b39c8cae5176ef9c4ee",
+    "val": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "run": "ght15_hmm_C1_seed42",
+    "tower": "H4",
+    "videos": "all",
+    "arch": "swinl",
+    "in_channels": 3,
+    "aug": "lsj",
+    "best_epoch": 2,
+    "best_segm_mAP": 0.6548586489222087,
+    "best_aux_mAP": null,
+    "pre_segm_mAP": 0.00016554976419990995,
+    "pre_aux_mAP": null,
+    "epochs_completed": 6,
+    "early_stopped_epoch": 6,
+    "reached_epoch_cap": false,
+    "elapsed_seconds": 23117.041745319963,
+    "peak_alloc_bytes": 24050477056,
+    "coco_weights_loaded": 647,
+    "coco_weights_total": 649,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/ckpt/ght15_hmm_C1_seed42/best.pth",
+    "best_ckpt_sha256": "8dfb5ae661e56eb19c834fc5c09ed5af4f3427e8cd0f4eca91e1e60955a3da60",
+    "last_ckpt_sha256": "5658d953248f0db4997dffeab17a0fd4c01ae48b8723292cdd3e565f95a51cef"
+   },
+   "history": [
+    {
+     "epoch": 0,
+     "lr": 0.0001,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 343.1372606959194,
+     "main_mAP": 0.00016554976419990995,
+     "main_mAP50": 0.00040159428710829294,
+     "segm_mAP": 0.00016554976419990995,
+     "eval_seconds": 6.600233074277639
+    },
+    {
+     "epoch": 1,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 9.831606894354277,
+     "train_micro_steps": 6320,
+     "train_seconds": 3499.58957512863,
+     "improved": true,
+     "peak_alloc_bytes": 24050477056,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 342.3833707552403,
+     "main_mAP": 0.5965224663517241,
+     "main_mAP50": 0.784549427992841,
+     "segm_mAP": 0.5965224663517241,
+     "eval_seconds": 6.618349689990282,
+     "stale": 0
+    },
+    {
+     "epoch": 2,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.682925917887235,
+     "train_micro_steps": 6320,
+     "train_seconds": 3533.4033086299896,
+     "improved": true,
+     "peak_alloc_bytes": 24050477056,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 342.1367881093174,
+     "main_mAP": 0.6548586489222087,
+     "main_mAP50": 0.8057395253323212,
+     "segm_mAP": 0.6548586489222087,
+     "eval_seconds": 6.280103422701359,
+     "stale": 0
+    },
+    {
+     "epoch": 3,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.0981808545468725,
+     "train_micro_steps": 6320,
+     "train_seconds": 3490.8900885190815,
+     "improved": false,
+     "peak_alloc_bytes": 24050477056,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 343.30521990172565,
+     "main_mAP": 0.6151308212905519,
+     "main_mAP50": 0.7962929419482093,
+     "segm_mAP": 0.6151308212905519,
+     "eval_seconds": 6.6734718177467585,
+     "stale": 1
+    },
+    {
+     "epoch": 4,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.800250901743958,
+     "train_micro_steps": 6320,
+     "train_seconds": 3495.8869027215987,
+     "improved": false,
+     "peak_alloc_bytes": 24050477056,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 342.11971248686314,
+     "main_mAP": 0.646454727589006,
+     "main_mAP50": 0.7989135824429284,
+     "segm_mAP": 0.646454727589006,
+     "eval_seconds": 6.269689140841365,
+     "stale": 2
+    },
+    {
+     "epoch": 5,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.5259852859509895,
+     "train_micro_steps": 6320,
+     "train_seconds": 3484.7183850165457,
+     "improved": false,
+     "peak_alloc_bytes": 24050477056,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 342.66470472328365,
+     "main_mAP": 0.6290873928856829,
+     "main_mAP50": 0.7728937194091375,
+     "segm_mAP": 0.6290873928856829,
+     "eval_seconds": 6.522500975057483,
+     "stale": 3
+    },
+    {
+     "epoch": 6,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.3686491229866125,
+     "train_micro_steps": 6320,
+     "train_seconds": 3513.691044507548,
+     "improved": false,
+     "peak_alloc_bytes": 24050477056,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 342.858055151999,
+     "main_mAP": 0.6300299860857975,
+     "main_mAP50": 0.8275921948601107,
+     "segm_mAP": 0.6300299860857975,
+     "eval_seconds": 6.135386219248176,
+     "stale": 4
+    }
+   ]
+  },
+  "C-2": {
+   "run": "ght15_hmm_C2_seed42",
+   "host": "Andrew",
+   "git_commit": "c6515daf0280cb5c86762cbde2dcca1579a8f1c2",
+   "ann": "H4_train.json",
+   "ann_sha256_in_config": {
+    "train": "fb2e16c8b60ed0dd2ebad8f5a15deb577c25bb5130af4b39c8cae5176ef9c4ee",
+    "val": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "run": "ght15_hmm_C2_seed42",
+    "tower": "H4",
+    "videos": "all",
+    "arch": "cnxl",
+    "in_channels": 3,
+    "aug": "lsj",
+    "best_epoch": 5,
+    "best_segm_mAP": 0.7395508999578387,
+    "best_aux_mAP": null,
+    "pre_segm_mAP": 0.0,
+    "pre_aux_mAP": null,
+    "epochs_completed": 9,
+    "early_stopped_epoch": 9,
+    "reached_epoch_cap": false,
+    "elapsed_seconds": 27287.295361896977,
+    "peak_alloc_bytes": 17855593984,
+    "coco_weights_loaded": 290,
+    "coco_weights_total": 649,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/ckpt/ght15_hmm_C2_seed42/best.pth",
+    "best_ckpt_sha256": "101c9944b301f6e99fa02bd10eb40cbfa941bb3fae416c9fe165123c8bfe9898",
+    "last_ckpt_sha256": "8064f3ee6407fb7514f5a81acf159cccd5840494c1ebae788af594b5bc088d69"
+   },
+   "history": [
+    {
+     "epoch": 0,
+     "lr": 0.0001,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 295.80117255076766,
+     "main_mAP": 0.0,
+     "main_mAP50": 0.0,
+     "segm_mAP": 0.0,
+     "eval_seconds": 9.153626518324018
+    },
+    {
+     "epoch": 1,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 12.011363792758953,
+     "train_micro_steps": 6320,
+     "train_seconds": 2720.4685272425413,
+     "improved": true,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 294.36045685969293,
+     "main_mAP": 0.585198831843131,
+     "main_mAP50": 0.7280567776970435,
+     "segm_mAP": 0.585198831843131,
+     "eval_seconds": 6.432949291542172,
+     "stale": 0
+    },
+    {
+     "epoch": 2,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 8.416854219298951,
+     "train_micro_steps": 6320,
+     "train_seconds": 2739.0611833836883,
+     "improved": true,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 294.2020663693547,
+     "main_mAP": 0.6268877836256588,
+     "main_mAP50": 0.7912349740827987,
+     "segm_mAP": 0.6268877836256588,
+     "eval_seconds": 5.632378716021776,
+     "stale": 0
+    },
+    {
+     "epoch": 3,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.660898694971317,
+     "train_micro_steps": 6320,
+     "train_seconds": 2719.606095071882,
+     "improved": true,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 294.5988074056804,
+     "main_mAP": 0.6720959976947001,
+     "main_mAP50": 0.8437094819622308,
+     "segm_mAP": 0.6720959976947001,
+     "eval_seconds": 6.557825390249491,
+     "stale": 0
+    },
+    {
+     "epoch": 4,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.203673584485733,
+     "train_micro_steps": 6320,
+     "train_seconds": 2721.4546649511904,
+     "improved": true,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 295.84081579372287,
+     "main_mAP": 0.6993978634934099,
+     "main_mAP50": 0.8252372933435871,
+     "segm_mAP": 0.6993978634934099,
+     "eval_seconds": 6.623580992221832,
+     "stale": 0
+    },
+    {
+     "epoch": 5,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.854036881972718,
+     "train_micro_steps": 6320,
+     "train_seconds": 2724.396680675447,
+     "improved": true,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 295.0586111564189,
+     "main_mAP": 0.7395508999578387,
+     "main_mAP50": 0.8450081938689152,
+     "segm_mAP": 0.7395508999578387,
+     "eval_seconds": 6.498651031404734,
+     "stale": 0
+    },
+    {
+     "epoch": 6,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.718007486624808,
+     "train_micro_steps": 6320,
+     "train_seconds": 2731.085458636284,
+     "improved": false,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 294.99082084558904,
+     "main_mAP": 0.6994420969248556,
+     "main_mAP50": 0.8695970254346194,
+     "segm_mAP": 0.6994420969248556,
+     "eval_seconds": 6.0762389954179525,
+     "stale": 1
+    },
+    {
+     "epoch": 7,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.501462958281553,
+     "train_micro_steps": 6320,
+     "train_seconds": 2729.872618559748,
+     "improved": false,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 295.5623936764896,
+     "main_mAP": 0.7042559417917261,
+     "main_mAP50": 0.866191126514619,
+     "segm_mAP": 0.7042559417917261,
+     "eval_seconds": 6.744818847626448,
+     "stale": 2
+    },
+    {
+     "epoch": 8,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.316434766757714,
+     "train_micro_steps": 6320,
+     "train_seconds": 2707.060929633677,
+     "improved": false,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 295.4373569767922,
+     "main_mAP": 0.6782829764243615,
+     "main_mAP50": 0.8397542959690565,
+     "segm_mAP": 0.6782829764243615,
+     "eval_seconds": 6.522872494533658,
+     "stale": 3
+    },
+    {
+     "epoch": 9,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.177636487168979,
+     "train_micro_steps": 6320,
+     "train_seconds": 2767.54078999348,
+     "improved": false,
+     "peak_alloc_bytes": 17855593984,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 296.2071831263602,
+     "main_mAP": 0.6629376098857703,
+     "main_mAP50": 0.8196413914892606,
+     "segm_mAP": 0.6629376098857703,
+     "eval_seconds": 6.370623741298914,
+     "stale": 4
+    }
+   ]
+  },
+  "C-3": {
+   "run": "hmm_C3_seed42",
+   "host": "Bengio",
+   "git_commit": "c6515daf0280cb5c86762cbde2dcca1579a8f1c2",
+   "ann": "H4box_train.json",
+   "ann_sha256_in_config": {
+    "train": "8f90efaf0bf07b291af03c819d3c7960d2dced26ca5bf416647ea2cdde5cb7b7",
+    "val": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "run": "hmm_C3_seed42",
+    "arch": "maskdino",
+    "best_epoch": 2,
+    "best_segm_mAP": 0.6886705993907287,
+    "last_epoch": 6,
+    "last_segm_mAP": 0.6580646119983087,
+    "early_stopped_epoch": 6,
+    "elapsed_seconds": 49338.90087938309,
+    "peak_alloc_bytes": 24126811648,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/ckpt/hmm_C3_seed42/best.pth",
+    "best_ckpt_sha256": "4c57f8f7bbd1041b2a6dbfac3641499c1689fe01dd171e5db767e99d09974d83"
+   },
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 43.1301949458851,
+     "train_micro_steps": 12640,
+     "empty_images": 76,
+     "train_seconds": 7655.9004280027,
+     "peak_alloc_bytes": 24126811648,
+     "improved": true,
+     "stale": 0,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 449.3100876994431,
+     "segm_mAP": 0.6266611458314518,
+     "segm_mAP50": 0.8025721611928488,
+     "eval_seconds": 12.174302084371448
+    },
+    {
+     "epoch": 2,
+     "train_loss": 34.80802970256338,
+     "train_micro_steps": 12640,
+     "empty_images": 71,
+     "train_seconds": 7778.1069871950895,
+     "peak_alloc_bytes": 24126811648,
+     "improved": true,
+     "stale": 0,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 450.5920891892165,
+     "segm_mAP": 0.6886705993907287,
+     "segm_mAP50": 0.8650496726432924,
+     "eval_seconds": 11.709227051585913
+    },
+    {
+     "epoch": 3,
+     "train_loss": 32.636674670032164,
+     "train_micro_steps": 12640,
+     "empty_images": 66,
+     "train_seconds": 7796.453213332221,
+     "peak_alloc_bytes": 24126811648,
+     "improved": false,
+     "stale": 1,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 447.4721209295094,
+     "segm_mAP": 0.6443353258754868,
+     "segm_mAP50": 0.8242753227712969,
+     "eval_seconds": 11.920281544327736
+    },
+    {
+     "epoch": 4,
+     "train_loss": 31.421909449139427,
+     "train_micro_steps": 12640,
+     "empty_images": 69,
+     "train_seconds": 7741.42634489201,
+     "peak_alloc_bytes": 24126811648,
+     "improved": false,
+     "stale": 2,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 450.5026032011956,
+     "segm_mAP": 0.6634830958135512,
+     "segm_mAP50": 0.8424178821769532,
+     "eval_seconds": 12.898774363100529
+    },
+    {
+     "epoch": 5,
+     "train_loss": 30.624593955596033,
+     "train_micro_steps": 12640,
+     "empty_images": 74,
+     "train_seconds": 7838.104116026312,
+     "peak_alloc_bytes": 24126811648,
+     "improved": false,
+     "stale": 3,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 451.0152088999748,
+     "segm_mAP": 0.6845993153269364,
+     "segm_mAP50": 0.8508019218065701,
+     "eval_seconds": 12.781744483858347
+    },
+    {
+     "epoch": 6,
+     "train_loss": 29.682796551845453,
+     "train_micro_steps": 12640,
+     "empty_images": 75,
+     "train_seconds": 7747.718685656786,
+     "peak_alloc_bytes": 24126811648,
+     "improved": false,
+     "stale": 4,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 445.73312718980014,
+     "segm_mAP": 0.6580646119983087,
+     "segm_mAP50": 0.8118803849603599,
+     "eval_seconds": 12.723017962649465
+    }
+   ]
+  },
+  "C-4": {
+   "run": "hmm_C4_seed42",
+   "host": "Bengio",
+   "git_commit": "c6515daf0280cb5c86762cbde2dcca1579a8f1c2",
+   "ann": "H4box_train.json",
+   "ann_sha256_in_config": {
+    "train": "8f90efaf0bf07b291af03c819d3c7960d2dced26ca5bf416647ea2cdde5cb7b7",
+    "val": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "run": "hmm_C4_seed42",
+    "arch": "vitdet_l",
+    "best_epoch": 4,
+    "best_segm_mAP": 0.629471899051124,
+    "last_epoch": 8,
+    "last_segm_mAP": 0.6012206423504903,
+    "early_stopped_epoch": 8,
+    "elapsed_seconds": 48685.29023647308,
+    "peak_alloc_bytes": 36553963520,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/ckpt/hmm_C4_seed42/best.pth",
+    "best_ckpt_sha256": "b77374143c8e1fff5bd06ea8c5895555c816103cbad7e6daa5ac94620bc7c583"
+   },
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 0.4929498575863582,
+     "train_micro_steps": 6320,
+     "empty_images": 68,
+     "train_seconds": 5700.395625282079,
+     "peak_alloc_bytes": 36238225408,
+     "improved": true,
+     "stale": 0,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 350.8031638264656,
+     "segm_mAP": 0.5725529683601667,
+     "segm_mAP50": 0.803643984259628,
+     "eval_seconds": 10.356237813830376
+    },
+    {
+     "epoch": 2,
+     "train_loss": 0.4004263914508533,
+     "train_micro_steps": 6320,
+     "empty_images": 80,
+     "train_seconds": 5722.426344867796,
+     "peak_alloc_bytes": 36421283328,
+     "improved": true,
+     "stale": 0,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 351.4213598072529,
+     "segm_mAP": 0.6032466187488785,
+     "segm_mAP50": 0.8307913403574199,
+     "eval_seconds": 10.612390326336026
+    },
+    {
+     "epoch": 3,
+     "train_loss": 0.3809389073967556,
+     "train_micro_steps": 6320,
+     "empty_images": 76,
+     "train_seconds": 5726.494817972183,
+     "peak_alloc_bytes": 36381931008,
+     "improved": true,
+     "stale": 0,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 352.1037080101669,
+     "segm_mAP": 0.6212192647941884,
+     "segm_mAP50": 0.8729878940709159,
+     "eval_seconds": 10.414933489635587
+    },
+    {
+     "epoch": 4,
+     "train_loss": 0.36726748806990306,
+     "train_micro_steps": 6320,
+     "empty_images": 62,
+     "train_seconds": 5738.5389367081225,
+     "peak_alloc_bytes": 36411117568,
+     "improved": true,
+     "stale": 0,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 351.63406590372324,
+     "segm_mAP": 0.629471899051124,
+     "segm_mAP50": 0.8353522157949187,
+     "eval_seconds": 10.26744144037366
+    },
+    {
+     "epoch": 5,
+     "train_loss": 0.3564758088256975,
+     "train_micro_steps": 6320,
+     "empty_images": 74,
+     "train_seconds": 5725.267186855897,
+     "peak_alloc_bytes": 36553963520,
+     "improved": false,
+     "stale": 1,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 351.9349051453173,
+     "segm_mAP": 0.6212075689156239,
+     "segm_mAP50": 0.8611971518263151,
+     "eval_seconds": 10.350535273551941
+    },
+    {
+     "epoch": 6,
+     "train_loss": 0.35263280154359117,
+     "train_micro_steps": 6320,
+     "empty_images": 68,
+     "train_seconds": 5713.66905874759,
+     "peak_alloc_bytes": 36384369152,
+     "improved": false,
+     "stale": 2,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 351.8480030987412,
+     "segm_mAP": 0.5948498195933772,
+     "segm_mAP50": 0.8466675598168301,
+     "eval_seconds": 10.427866188809276
+    },
+    {
+     "epoch": 7,
+     "train_loss": 0.3416349374848312,
+     "train_micro_steps": 6320,
+     "empty_images": 70,
+     "train_seconds": 5722.207366082817,
+     "peak_alloc_bytes": 36436998144,
+     "improved": false,
+     "stale": 3,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 351.2118738722056,
+     "segm_mAP": 0.6288026977025689,
+     "segm_mAP50": 0.8665167694959943,
+     "eval_seconds": 10.316064417362213
+    },
+    {
+     "epoch": 8,
+     "train_loss": 0.3349092352992407,
+     "train_micro_steps": 6320,
+     "empty_images": 84,
+     "train_seconds": 5716.6476787664,
+     "peak_alloc_bytes": 36316235264,
+     "improved": false,
+     "stale": 4,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 351.22379443235695,
+     "segm_mAP": 0.6012206423504903,
+     "segm_mAP50": 0.8530859714758166,
+     "eval_seconds": 10.433341974392533
+    }
+   ]
+  },
+  "C-5": {
+   "run": "ght15_hmm_C5_seed42",
+   "host": "Andrew",
+   "git_commit": "5fc06d6c6a1f81e78adbcd1b02c7e56dc30e8530",
+   "ann": "H4_train.json",
+   "ann_sha256_in_config": {
+    "train": "fb2e16c8b60ed0dd2ebad8f5a15deb577c25bb5130af4b39c8cae5176ef9c4ee",
+    "val": "03b2b438ac747a25a97808f3fb3343d38bae39b8bd6db9c3e63f8c8982a31d6e"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "run": "ght15_hmm_C5_seed42",
+    "tower": "H4",
+    "videos": "all",
+    "arch": "vitl",
+    "in_channels": 3,
+    "aug": "lsj",
+    "best_epoch": 8,
+    "best_segm_mAP": 0.7232122688795383,
+    "best_aux_mAP": null,
+    "pre_segm_mAP": 2.1521664038770003e-07,
+    "pre_aux_mAP": null,
+    "epochs_completed": 12,
+    "early_stopped_epoch": 12,
+    "reached_epoch_cap": false,
+    "elapsed_seconds": 72029.07317213342,
+    "peak_alloc_bytes": 28611016192,
+    "coco_weights_loaded": 286,
+    "coco_weights_total": 649,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/ckpt/ght15_hmm_C5_seed42/best.pth",
+    "best_ckpt_sha256": "8131771aa45194ba42bd2f19b368849cebee01a5f39f64bfe20ff6d276d3c4bd",
+    "last_ckpt_sha256": "768b935c00251efa244dd7439e8e37739942764af76f7465ad929a5108696815"
+   },
+   "history": [
+    {
+     "epoch": 0,
+     "lr": 0.0001,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 775.3833796586841,
+     "main_mAP": 2.1521664038770003e-07,
+     "main_mAP50": 1.5866540610046048e-06,
+     "segm_mAP": 2.1521664038770003e-07,
+     "eval_seconds": 4.628909939900041
+    },
+    {
+     "epoch": 1,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 13.394225400874886,
+     "train_micro_steps": 6320,
+     "train_seconds": 5257.810990836471,
+     "improved": true,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 781.6273609381169,
+     "main_mAP": 0.5519393632776223,
+     "main_mAP50": 0.750905774674587,
+     "segm_mAP": 0.5519393632776223,
+     "eval_seconds": 6.68681906722486,
+     "stale": 0
+    },
+    {
+     "epoch": 2,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 9.378645942407319,
+     "train_micro_steps": 6320,
+     "train_seconds": 5335.058321049437,
+     "improved": true,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 782.2904549706727,
+     "main_mAP": 0.6228422172363401,
+     "main_mAP50": 0.79537212683468,
+     "segm_mAP": 0.6228422172363401,
+     "eval_seconds": 6.785611292347312,
+     "stale": 0
+    },
+    {
+     "epoch": 3,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 8.415479294154085,
+     "train_micro_steps": 6320,
+     "train_seconds": 5206.382785147056,
+     "improved": true,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 779.0553557593375,
+     "main_mAP": 0.6657496232271788,
+     "main_mAP50": 0.8284710323245355,
+     "segm_mAP": 0.6657496232271788,
+     "eval_seconds": 6.5887233559042215,
+     "stale": 0
+    },
+    {
+     "epoch": 4,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.9928387465450585,
+     "train_micro_steps": 6320,
+     "train_seconds": 5211.80060371384,
+     "improved": true,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 779.0618454366922,
+     "main_mAP": 0.676948097881081,
+     "main_mAP50": 0.819022687425143,
+     "segm_mAP": 0.676948097881081,
+     "eval_seconds": 6.051732895895839,
+     "stale": 0
+    },
+    {
+     "epoch": 5,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.553440738356189,
+     "train_micro_steps": 6320,
+     "train_seconds": 5164.2038957607,
+     "improved": true,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 778.9318329710513,
+     "main_mAP": 0.6970182368347554,
+     "main_mAP50": 0.8465195972722827,
+     "segm_mAP": 0.6970182368347554,
+     "eval_seconds": 6.362169988453388,
+     "stale": 0
+    },
+    {
+     "epoch": 6,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.2387610380974,
+     "train_micro_steps": 6320,
+     "train_seconds": 5206.364905675873,
+     "improved": false,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 778.7066975105554,
+     "main_mAP": 0.6905507941724287,
+     "main_mAP50": 0.8532019693182769,
+     "segm_mAP": 0.6905507941724287,
+     "eval_seconds": 6.101561311632395,
+     "stale": 1
+    },
+    {
+     "epoch": 7,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 7.01649070853674,
+     "train_micro_steps": 6320,
+     "train_seconds": 5209.542188167572,
+     "improved": false,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 778.0447949860245,
+     "main_mAP": 0.6651604656648231,
+     "main_mAP50": 0.8234375284494894,
+     "segm_mAP": 0.6651604656648231,
+     "eval_seconds": 5.576100993901491,
+     "stale": 2
+    },
+    {
+     "epoch": 8,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.8446626267195505,
+     "train_micro_steps": 6320,
+     "train_seconds": 5185.480768900365,
+     "improved": true,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 779.1146541275084,
+     "main_mAP": 0.7232122688795383,
+     "main_mAP50": 0.8869715106147898,
+     "segm_mAP": 0.7232122688795383,
+     "eval_seconds": 6.3929126765578985,
+     "stale": 0
+    },
+    {
+     "epoch": 9,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.665689029959561,
+     "train_micro_steps": 6320,
+     "train_seconds": 5192.022915776819,
+     "improved": false,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 778.6410253830254,
+     "main_mAP": 0.6946785971004921,
+     "main_mAP50": 0.8489066009921651,
+     "segm_mAP": 0.6946785971004921,
+     "eval_seconds": 5.845424825325608,
+     "stale": 1
+    },
+    {
+     "epoch": 10,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.554464053183417,
+     "train_micro_steps": 6320,
+     "train_seconds": 5195.002246746793,
+     "improved": false,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 777.9668304286897,
+     "main_mAP": 0.6910851725736094,
+     "main_mAP50": 0.8542141301957041,
+     "segm_mAP": 0.6910851725736094,
+     "eval_seconds": 5.888969315215945,
+     "stale": 2
+    },
+    {
+     "epoch": 11,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.334160392250442,
+     "train_micro_steps": 6320,
+     "train_seconds": 5251.405919507146,
+     "improved": false,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 779.4836629219353,
+     "main_mAP": 0.6618691928624987,
+     "main_mAP50": 0.8339721982488217,
+     "segm_mAP": 0.6618691928624987,
+     "eval_seconds": 6.498765453696251,
+     "stale": 3
+    },
+    {
+     "epoch": 12,
+     "lr": 0.0001,
+     "lr_backbone": 1e-05,
+     "train_loss": 6.285951333973981,
+     "train_micro_steps": 6320,
+     "train_seconds": 5161.343058643863,
+     "improved": false,
+     "peak_alloc_bytes": 28611016192,
+     "n_images": 1515,
+     "n_pred": 151500,
+     "infer_seconds": 780.4773085676134,
+     "main_mAP": 0.6931684200506281,
+     "main_mAP50": 0.8632478056675731,
+     "segm_mAP": 0.6931684200506281,
+     "eval_seconds": 7.023618191480637,
+     "stale": 4
+    }
+   ]
+  },
+  "D-2": {
+   "run": "hmm_D2_seed42",
+   "host": "Andrew",
+   "git_commit": "5fc06d6c6a1f81e78adbcd1b02c7e56dc30e8530",
+   "ann": "sam_train.json",
+   "ann_sha256_in_config": "33be74c7ce59ab4e7eee970222389559baf56a585b02e96570ba1116ef290c2e",
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "best_epoch": 5,
+    "best_val_mean_iou": 0.9532548184720288,
+    "last_epoch": 5,
+    "last_val_mean_iou": 0.9532548184720288,
+    "untrained_val_mean_iou": 0.9367639407775383,
+    "elapsed_seconds": 8072.2898371219635,
+    "peak_alloc_bytes": 9850035712,
+    "best_sha256": "a7e265deee0c09757486ba964136115215723a0025f7106b43045ba0ee79ed43",
+    "last_sha256": "5d2f2414ce31827998c6373f0afebf0e46c368a16c6fa716aea68b84c6a8e722"
+   },
+   "history": [
+    {
+     "epoch": 0,
+     "val_mean_iou": 0.9367639407775383,
+     "val_boxes": 4918
+    },
+    {
+     "epoch": 1,
+     "loss": 0.33282162593015785,
+     "train_iou": 0.9123897387026833,
+     "val_mean_iou": 0.9503244959336294,
+     "train_seconds": 1401.7737324237823,
+     "val_seconds": 177.25772166252136,
+     "time": "2026-12-19 04:41:57 +0000"
+    },
+    {
+     "epoch": 2,
+     "loss": 0.2933328445944084,
+     "train_iou": 0.9197462277326185,
+     "val_mean_iou": 0.950103112728129,
+     "train_seconds": 1400.2065162658691,
+     "val_seconds": 175.75756335258484,
+     "time": "2026-12-19 05:08:13 +0000"
+    },
+    {
+     "epoch": 3,
+     "loss": 0.27051667894619674,
+     "train_iou": 0.924470582381269,
+     "val_mean_iou": 0.9517082859505511,
+     "train_seconds": 1401.0789699554443,
+     "val_seconds": 177.60438871383667,
+     "time": "2026-12-19 05:34:31 +0000"
+    },
+    {
+     "epoch": 4,
+     "loss": 0.25475600178396035,
+     "train_iou": 0.9276490623348861,
+     "val_mean_iou": 0.9524456266538116,
+     "train_seconds": 1403.2719399929047,
+     "val_seconds": 177.6941339969635,
+     "time": "2026-12-19 06:00:52 +0000"
+    },
+    {
+     "epoch": 5,
+     "loss": 0.2401502221080517,
+     "train_iou": 0.9302562453457849,
+     "val_mean_iou": 0.9532548184720288,
+     "train_seconds": 1401.5690550804138,
+     "val_seconds": 177.25792741775513,
+     "time": "2026-12-19 06:27:11 +0000"
+    }
+   ]
+  },
+  "S-1": {
+   "run": "hmm_S1_seed42",
+   "host": "Bengio",
+   "git_commit": "c6515daf0280cb5c86762cbde2dcca1579a8f1c2",
+   "ann": "s1_train.json",
+   "ann_sha256_in_config": "b2715b1114a8c669893933867e9d69cfc5a34480d0381b30272a6340d6743057",
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "returncode": 0,
+    "elapsed_seconds": 26657.504920244217,
+    "checkpoints": [
+     "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/hmm_S1_seed42/out/checkpoints/checkpoint.pt",
+     "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/hmm_S1_seed42/out/checkpoints/checkpoint_1.pt",
+     "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/hmm_S1_seed42/out/checkpoints/checkpoint_2.pt"
+    ],
+    "peak_alloc_gb_floor_in_log": 18.0
+   },
+   "history": []
+  },
+  "RF-DETR L 4 クラス": {
+   "run": "det_rfdetr4_seed42",
+   "host": "Andrew",
+   "git_commit": "5fc06d6c6a1f81e78adbcd1b02c7e56dc30e8530",
+   "ann": "det4_train.json",
+   "ann_sha256_in_config": {
+    "train": "222a3d50de51a262ff1676fafc33f4dc55147271e6a088c3c9394b5315587dcd",
+    "val": "df92a9e4a8edd51104e6222199200ff80cbfc63a63b67e63a0f0c619e3669077"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "model": "rfdetr",
+    "classes": 4,
+    "best_epoch": 6,
+    "best_val_bbox_AP_trainer": 0.6204700469970703,
+    "last_epoch": 7,
+    "last_val_bbox_AP_trainer": 0.615104079246521,
+    "stopped_by_rule": true,
+    "elapsed_seconds": 5485.731309175491,
+    "peak_alloc_bytes": 5313241600,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_rfdetr4_seed42/out/checkpoint_best_total.pth",
+    "best_ckpt_sha256": "057fced4b10cf16937eed465b365b222a0b104a1d162186fcfc6617389f9727e"
+   },
+   "history": [
+    {
+     "epoch": 1,
+     "val_bbox_AP": 0.6021273732185364,
+     "seconds": 824.7270483970642,
+     "peak_alloc_bytes": 5299350016,
+     "time": "2026-12-18 23:03:48 +0000"
+    },
+    {
+     "epoch": 2,
+     "val_bbox_AP": 0.6162391901016235,
+     "seconds": 819.6434576511383,
+     "peak_alloc_bytes": 5313241600,
+     "time": "2026-12-18 23:17:28 +0000"
+    },
+    {
+     "epoch": 3,
+     "val_bbox_AP": 0.6118403077125549,
+     "seconds": 814.2109401226044,
+     "peak_alloc_bytes": 5313241600,
+     "time": "2026-12-18 23:31:02 +0000"
+    },
+    {
+     "epoch": 4,
+     "val_bbox_AP": 0.6117760539054871,
+     "seconds": 815.0642158985138,
+     "peak_alloc_bytes": 5313241600,
+     "time": "2026-12-18 23:44:37 +0000"
+    },
+    {
+     "epoch": 5,
+     "val_bbox_AP": 0.6056543588638306,
+     "seconds": 803.3690211772919,
+     "peak_alloc_bytes": 5313241600,
+     "time": "2026-12-18 23:58:00 +0000"
+    },
+    {
+     "epoch": 6,
+     "val_bbox_AP": 0.6204700469970703,
+     "seconds": 807.5687835216522,
+     "peak_alloc_bytes": 5313241600,
+     "time": "2026-12-19 00:11:28 +0000"
+    },
+    {
+     "epoch": 7,
+     "val_bbox_AP": 0.615104079246521,
+     "seconds": 597.0390346050262,
+     "peak_alloc_bytes": 5313241600,
+     "time": "2026-12-19 00:21:25 +0000"
+    }
+   ]
+  },
+  "RF-DETR L 1 クラス": {
+   "run": "det_rfdetr1_seed42",
+   "host": "Andrew",
+   "git_commit": "5fc06d6c6a1f81e78adbcd1b02c7e56dc30e8530",
+   "ann": "det1_train.json",
+   "ann_sha256_in_config": {
+    "train": "ad140286704b131ef8038f3bad8112d12bf31d42293681c04dc9903c98314307",
+    "val": "dcf0239c8fbc628d7001400ad69c1f9df53b2d3409ecbc052f867663e8230367"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "model": "rfdetr",
+    "classes": 1,
+    "best_epoch": 1,
+    "best_val_bbox_AP_trainer": 0.6887207627296448,
+    "last_epoch": 6,
+    "last_val_bbox_AP_trainer": 0.6621818542480469,
+    "stopped_by_rule": true,
+    "elapsed_seconds": 4887.097836732864,
+    "peak_alloc_bytes": 5311627264,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_rfdetr1_seed42/out/checkpoint_best_total.pth",
+    "best_ckpt_sha256": "747a8d878f840a5ee82fc6527b2d6a3183e67059ffe004a05e9c18d2e6fae18a"
+   },
+   "history": [
+    {
+     "epoch": 1,
+     "val_bbox_AP": 0.6887207627296448,
+     "seconds": 824.5442590713501,
+     "peak_alloc_bytes": 5297735680,
+     "time": "2026-12-18 23:03:48 +0000"
+    },
+    {
+     "epoch": 2,
+     "val_bbox_AP": 0.6722292900085449,
+     "seconds": 818.6571969985962,
+     "peak_alloc_bytes": 5311627264,
+     "time": "2026-12-18 23:17:27 +0000"
+    },
+    {
+     "epoch": 3,
+     "val_bbox_AP": 0.6816514134407043,
+     "seconds": 813.6521673202515,
+     "peak_alloc_bytes": 5311627264,
+     "time": "2026-12-18 23:31:00 +0000"
+    },
+    {
+     "epoch": 4,
+     "val_bbox_AP": 0.6612056493759155,
+     "seconds": 815.7298865318298,
+     "peak_alloc_bytes": 5311627264,
+     "time": "2026-12-18 23:44:36 +0000"
+    },
+    {
+     "epoch": 5,
+     "val_bbox_AP": 0.6708601713180542,
+     "seconds": 803.5055139064789,
+     "peak_alloc_bytes": 5311627264,
+     "time": "2026-12-18 23:57:59 +0000"
+    },
+    {
+     "epoch": 6,
+     "val_bbox_AP": 0.6621818542480469,
+     "seconds": 806.4338674545288,
+     "peak_alloc_bytes": 5311627264,
+     "time": "2026-12-19 00:11:26 +0000"
+    }
+   ]
+  },
+  "D-FINE X 4 クラス": {
+   "run": "det_dfine4_seed42",
+   "host": "Andrew",
+   "git_commit": "5fc06d6c6a1f81e78adbcd1b02c7e56dc30e8530",
+   "ann": "det4_train.json",
+   "ann_sha256_in_config": {
+    "train": "222a3d50de51a262ff1676fafc33f4dc55147271e6a088c3c9394b5315587dcd",
+    "val": "df92a9e4a8edd51104e6222199200ff80cbfc63a63b67e63a0f0c619e3669077"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "model": "dfine",
+    "classes": 4,
+    "best_epoch": 9,
+    "best_val_bbox_AP_trainer": 0.6387062800493547,
+    "last_epoch": 14,
+    "last_val_bbox_AP_trainer": 0.6156030360527558,
+    "stopped_by_rule": true,
+    "elapsed_seconds": 12802.406803131104,
+    "peak_alloc_bytes": 14245225472,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_dfine4_seed42/out/best_stg1.pth",
+    "best_ckpt_sha256": "4c14092bdd4cda85f6f1f65046ad9d7c4f31f561e025864418f71dd192b0e4f3"
+   },
+   "history": [
+    {
+     "epoch": 1,
+     "val_bbox_AP": 0.5775047838790226,
+     "seconds": 1241.4146897792816,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 00:49:30 +0000"
+    },
+    {
+     "epoch": 2,
+     "val_bbox_AP": 0.5716611944814215,
+     "seconds": 1218.1877782344818,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 01:09:48 +0000"
+    },
+    {
+     "epoch": 3,
+     "val_bbox_AP": 0.5979191500904956,
+     "seconds": 1209.110403060913,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 01:29:57 +0000"
+    },
+    {
+     "epoch": 4,
+     "val_bbox_AP": 0.5922398602765069,
+     "seconds": 1216.6757667064667,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 01:50:14 +0000"
+    },
+    {
+     "epoch": 5,
+     "val_bbox_AP": 0.6070769658675325,
+     "seconds": 1223.6177909374237,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 02:10:38 +0000"
+    },
+    {
+     "epoch": 6,
+     "val_bbox_AP": 0.5902000527904164,
+     "seconds": 1223.468356370926,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 02:31:01 +0000"
+    },
+    {
+     "epoch": 7,
+     "val_bbox_AP": 0.6199317263350035,
+     "seconds": 913.3122756481171,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 02:46:14 +0000"
+    },
+    {
+     "epoch": 8,
+     "val_bbox_AP": 0.6229267898939937,
+     "seconds": 711.4542918205261,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 02:58:06 +0000"
+    },
+    {
+     "epoch": 9,
+     "val_bbox_AP": 0.6387062800493547,
+     "seconds": 645.3093428611755,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 03:08:51 +0000"
+    },
+    {
+     "epoch": 10,
+     "val_bbox_AP": 0.6092197329897238,
+     "seconds": 649.571742773056,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 03:19:41 +0000"
+    },
+    {
+     "epoch": 11,
+     "val_bbox_AP": 0.6145735527985531,
+     "seconds": 628.6220138072968,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 03:30:09 +0000"
+    },
+    {
+     "epoch": 12,
+     "val_bbox_AP": 0.6221323911424972,
+     "seconds": 636.1724071502686,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 03:40:45 +0000"
+    },
+    {
+     "epoch": 13,
+     "val_bbox_AP": 0.6219375042960014,
+     "seconds": 644.4061434268951,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 03:51:30 +0000"
+    },
+    {
+     "epoch": 14,
+     "val_bbox_AP": 0.6156030360527558,
+     "seconds": 641.0346069335938,
+     "peak_alloc_bytes": 14245225472,
+     "time": "2026-12-19 04:02:11 +0000"
+    }
+   ]
+  },
+  "D-FINE X 1 クラス": {
+   "run": "det_dfine1_seed42",
+   "host": "Andrew",
+   "git_commit": "5fc06d6c6a1f81e78adbcd1b02c7e56dc30e8530",
+   "ann": "det1_train.json",
+   "ann_sha256_in_config": {
+    "train": "ad140286704b131ef8038f3bad8112d12bf31d42293681c04dc9903c98314307",
+    "val": "dcf0239c8fbc628d7001400ad69c1f9df53b2d3409ecbc052f867663e8230367"
+   },
+   "metrics": {
+    "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+    "model": "dfine",
+    "classes": 1,
+    "best_epoch": 1,
+    "best_val_bbox_AP_trainer": 0.7341764950490631,
+    "last_epoch": 6,
+    "last_val_bbox_AP_trainer": 0.701642853687777,
+    "stopped_by_rule": true,
+    "elapsed_seconds": 7326.731734752655,
+    "peak_alloc_bytes": 14229317632,
+    "best_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_dfine1_seed42/out/best_stg1.pth",
+    "best_ckpt_sha256": "7b81eefe06088aef964d49fc23778d794caa54faa3a0153416813511c6e9f2d9"
+   },
+   "history": [
+    {
+     "epoch": 1,
+     "val_bbox_AP": 0.7341764950490631,
+     "seconds": 1242.096215248108,
+     "peak_alloc_bytes": 14229317632,
+     "time": "2026-12-19 00:49:31 +0000"
+    },
+    {
+     "epoch": 2,
+     "val_bbox_AP": 0.7141721372072289,
+     "seconds": 1219.1790399551392,
+     "peak_alloc_bytes": 14229317632,
+     "time": "2026-12-19 01:09:50 +0000"
+    },
+    {
+     "epoch": 3,
+     "val_bbox_AP": 0.6929240794048439,
+     "seconds": 1211.4017269611359,
+     "peak_alloc_bytes": 14229317632,
+     "time": "2026-12-19 01:30:01 +0000"
+    },
+    {
+     "epoch": 4,
+     "val_bbox_AP": 0.6920821991446561,
+     "seconds": 1212.780343055725,
+     "peak_alloc_bytes": 14229317632,
+     "time": "2026-12-19 01:50:14 +0000"
+    },
+    {
+     "epoch": 5,
+     "val_bbox_AP": 0.7326281773592352,
+     "seconds": 1223.9554755687714,
+     "peak_alloc_bytes": 14229317632,
+     "time": "2026-12-19 02:10:38 +0000"
+    },
+    {
+     "epoch": 6,
+     "val_bbox_AP": 0.701642853687777,
+     "seconds": 1217.2791724205017,
+     "peak_alloc_bytes": 14229317632,
+     "time": "2026-12-19 02:30:55 +0000"
+    }
+   ]
+  }
+ },
+ "frame_sets": {
+  "H4_train.json": {
+   "frames": 12643,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "stems_sha256": "8ba99d49a5dc6e981f43b884db1de27e3d889a9fb7b31ac68960c648a1c17998",
+   "common_with_val_test": [],
+   "control_add_04": [
+    "04"
+   ],
+   "ann_sha256": "fb2e16c8b60ed0dd2ebad8f5a15deb577c25bb5130af4b39c8cae5176ef9c4ee"
+  },
+  "H4box_train.json": {
+   "frames": 12643,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "stems_sha256": "8ba99d49a5dc6e981f43b884db1de27e3d889a9fb7b31ac68960c648a1c17998",
+   "common_with_val_test": [],
+   "control_add_04": [
+    "04"
+   ],
+   "ann_sha256": "8f90efaf0bf07b291af03c819d3c7960d2dced26ca5bf416647ea2cdde5cb7b7"
+  },
+  "sam_train.json": {
+   "frames": 12609,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "stems_sha256": "d55c81c6a8d3685d13e8ec94f52e48b60e3f7b0da23a0e7933d31f682fce62f4",
+   "common_with_val_test": [],
+   "control_add_04": [
+    "04"
+   ],
+   "ann_sha256": "33be74c7ce59ab4e7eee970222389559baf56a585b02e96570ba1116ef290c2e"
+  },
+  "s1_train.json": {
+   "frames": 12643,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "stems_sha256": "8ba99d49a5dc6e981f43b884db1de27e3d889a9fb7b31ac68960c648a1c17998",
+   "common_with_val_test": [],
+   "control_add_04": [
+    "04"
+   ],
+   "ann_sha256": "b2715b1114a8c669893933867e9d69cfc5a34480d0381b30272a6340d6743057"
+  },
+  "det4_train.json": {
+   "frames": 12643,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "stems_sha256": "8ba99d49a5dc6e981f43b884db1de27e3d889a9fb7b31ac68960c648a1c17998",
+   "common_with_val_test": [],
+   "control_add_04": [
+    "04"
+   ],
+   "ann_sha256": "222a3d50de51a262ff1676fafc33f4dc55147271e6a088c3c9394b5315587dcd"
+  },
+  "det1_train.json": {
+   "frames": 12643,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "stems_sha256": "8ba99d49a5dc6e981f43b884db1de27e3d889a9fb7b31ac68960c648a1c17998",
+   "common_with_val_test": [],
+   "control_add_04": [
+    "04"
+   ],
+   "ann_sha256": "ad140286704b131ef8038f3bad8112d12bf31d42293681c04dc9903c98314307"
+  }
+ },
+ "cls": {
+  "det_rfdetr1_seed42": {
+   "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+   "run": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_rfdetr1_seed42",
+   "train_videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "train_boxes": 114119,
+   "train_boxes_matched": 50396,
+   "per_class": {
+    "own_left": 14591,
+    "own_right": 15028,
+    "other_left": 12074,
+    "other_right": 8703
+   },
+   "input_dim": 262,
+   "optimizer": "AdamW lr 1e-3 wd 1e-2、cosine、batch 32 フレーム",
+   "epochs": 30,
+   "seed": 42,
+   "P1": {
+    "parameters": 134158,
+    "best_epoch": 19,
+    "best_val_bbox_AP_4class": 0.4885743579105411,
+    "last_val_bbox_AP_4class": 0.47848729244595045,
+    "seconds": 325.494402885437,
+    "epochs": 30
+   },
+   "P2": {
+    "parameters": 1123086,
+    "best_epoch": 15,
+    "best_val_bbox_AP_4class": 0.4923931495781518,
+    "last_val_bbox_AP_4class": 0.48242589321303014,
+    "seconds": 301.96491503715515,
+    "epochs": 30
+   }
+  },
+  "det_dfine1_seed42": {
+   "task_id": "T-2026-12-18-hand-mask-methods-two-hosts",
+   "run": "/home/ubuntu/slocal2/stage2pilot_store/hand_mask_methods/runs/det_dfine1_seed42",
+   "train_videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "train_boxes": 267573,
+   "train_boxes_matched": 65598,
+   "per_class": {
+    "own_left": 19700,
+    "own_right": 21848,
+    "other_left": 14434,
+    "other_right": 9616
+   },
+   "input_dim": 262,
+   "optimizer": "AdamW lr 1e-3 wd 1e-2、cosine、batch 32 フレーム",
+   "epochs": 30,
+   "seed": 42,
+   "P1": {
+    "parameters": 134158,
+    "best_epoch": 7,
+    "best_val_bbox_AP_4class": 0.46789204288271946,
+    "last_val_bbox_AP_4class": 0.4592480206363796,
+    "seconds": 377.1645221710205,
+    "epochs": 30
+   },
+   "P2": {
+    "parameters": 1123086,
+    "best_epoch": 15,
+    "best_val_bbox_AP_4class": 0.49288829031289794,
+    "last_val_bbox_AP_4class": 0.47912788837785514,
+    "seconds": 472.0953607559204,
+    "epochs": 30
+   }
+  }
+ }
+}
