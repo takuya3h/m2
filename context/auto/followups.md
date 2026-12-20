@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（837 件）
+## 申し送り（842 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1372,6 +1372,14 @@
 - 手の正解の mask が、手ではなく持っている術具を覆っている例が在る（術具の正解と持つ手の正解の IoU が 0.5 以上の術具が val で 38 個）。手の塔の正解にも同じ mask が入る。train の数は測っていない
 - 手を検出するモデルの正解（hand_seg か hand4 か）と、bounding box を SAM 3 に渡す構成を次の実験に採るかは利用者が決める（SPEC 0 章）。材料は RESULT の 3 章
 
+### T-2026-12-18-hand-mask-methods-two-hosts
+
+- C-2（Mask2Former ＋ DINOv3 ConvNeXt-L）と C-5（同 ViT-L）の seed を増やす契約。C-1 も同じ seed で並べ、最良の epoch と最後の epoch の両方で差が残るかを見る。andrew の GPU 1 枚で、C-2 は 1 epoch 約 0.84 時間・16.6 GiB、C-5 は 1 epoch 約 1.69 時間・26.6 GiB なので、1 つに絞るなら C-2 が速い
+- 手の塔を替えると、手の塔の予測を入力に使う把持塔の学習し直しが要る。値が確かまる前に替えない
+- 手の正解が無い train の 30 枚（手が写っている画像を含む）の注釈の漏れを直すか、学習から除くかは未決
+- SAM 3 の公式の学習の道具は環境変数をすべて log に書く。次に使うときは、秘匿の値を持つ環境変数を外してから起動する
+- bengio に残した試走の出力 21 GB と、取得の残り物（weights/*.part）2.3 GB は、利用者の了承が在れば消してよい。一覧は audit.md の段 F
+
 ### T-2026-12-18-hand-merge-fix-and-detector-prep
 
 - 動画 17〜21 の手と把持の注釈は andrew の data・保存先・repo に見つからない。利用者の記憶にある注釈が別の台か外部に在るなら、場所を確かめてから学習のフレームを決める
@@ -1379,7 +1387,7 @@
 - 4 つのモデルとも、標準の左右反転は左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）を使うか反転を切る
 - 術具と手の 19 クラスを使う契約は instances_{train,val,test}_handfix.json を読む。s2_hand.yaml などの既定の読み先は今も前のファイルのままである
 
-## 断定できなかった事項（551 件）
+## 断定できなかった事項（555 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2429,6 +2437,13 @@
 - seed 間の標準偏差。SAM 3 の測定は 1 回で、P-H と T-G の AP の差（−0.0213、−0.0311）の揺れは測っていない
 - SAM 3 の mask と塔の mask の差のうち、HTS の正解の mask が SAM で作られたことに由来する分
 
+### T-2026-12-18-hand-mask-methods-two-hosts
+
+- seed を変えたときの値の揺れ（すべて seed 42 の 1 つ）と、val で epoch を選んだことによる値の高さの大きさ
+- test の値（SPEC の指示で、test の動画のフレームはどのモデルにも通していない）
+- 手の正解が無い train の 30 枚のうち、実際に手が写っている枚数
+- S-1 と D-2 を長く学習したときの値（S-1 は 2 epoch、D-2 は 5 epoch で、どちらも最良が最後の epoch）
+
 ### T-2026-12-18-hand-merge-fix-and-detector-prep
 
 - ずれた手が過去の成果（手の特徴の 18 run、2026-05 の 19 クラスの 3 run、注釈の集計、工程塔の帰属の train 側）の値に与えた影響。やり直さない決定による
@@ -2436,18 +2451,18 @@
 - 公式の表に parameter の数が無い構成のうち、試走していないもの。D-FINE の backbone と、RF-DETR の COCO の前の段の事前学習のデータ
 - 複数の GPU での学習が andrew で動くか（手段を文書で確かめただけ）
 
-## 起票者の誤りの型（515 件）
+## 起票者の誤りの型（517 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
 | `check_does_not_check` | 125 |
-| `asserted_without_measuring` | 232 |
+| `asserted_without_measuring` | 234 |
 | `self_contradiction` | 131 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 6 |
 | `rule_read_narrowly` | 2 |
 
-合計 515 件（対を持つ契約 180 件から）
+合計 517 件（対を持つ契約 181 件から）
 

@@ -13,7 +13,7 @@
 このファイルが併合で衝突した場合は、`make inbox` で再生成すれば解消する。
 書式と面の一覧は `tasks/README.md` の「判断の受け皿」を参照。
 
-## 未処理（872 件）
+## 未処理（878 件）
 
 - [ ] 2026-08-08 [human] inbox を開設した（T-2026-08-08-session-durability）
 - [ ] 2026-08-08 [cc] 検査コマンドが対象を検査できない誤りが 4 task 連続で出ている。陽性と陰性の両方を投げる作法を tasks/README.md へ記した。次の起票からは SPEC 側でも対を要求したい（T-2026-08-08-session-durability）
@@ -887,6 +887,12 @@
 - [ ] 2026-12-18 [cc] extra のフレームの人が描いた手の bounding box は data/raw/OpenSurgery_Dataset/ の 00_master_annotations/annotations_raw/*/annotations.json に在る（train の動画 2,986 フレーム・7,897 個）。次の契約で学習に足すかは未決
 - [ ] 2026-12-18 [cc] RF-DETR・D-FINE・Relation-DETR・DINO は、どれも標準の左右反転で左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換を足すか、反転を切る（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）
 - [ ] 2026-12-18 [cc] Relation-DETR の最大の公開構成 Focal-L（1200×2000）は、A6000 1 枚では batch 1・fp16 でも学習が載らない。試走は Focal-L（800×1333、Objects365 の重み、batch 1）で行った。batch 2 は載らない
+- [ ] 2026-12-19 [cc] 手の mask の作り方 8 種類のうち、今の手の塔（val の mask の AP 0.6778）を 0.02 以上超えたのは、Mask2Former の backbone を DINOv3 に替えた 2 つ（ConvNeXt-L 0.7396、ViT-L 0.7232）だけ。seed 1 つで、val で epoch を選んだ値なので、seed を増やすまで塔を替えない
+- [ ] 2026-12-19 [cc] 次の契約の候補: C-2 と C-5 を、C-1 と同じ seed で並べて増やし、差が残るかを確かめる。1 つに絞るなら、学習が半分の時間で済む C-2。決めるのは利用者
+- [ ] 2026-12-19 [cc] extra のフレームを足しても、今の構成の手の塔は良くならなかった（0.6549。seed 1 つ）。起票者の予測（baseline 以上）は外れ
+- [ ] 2026-12-19 [cc] SAM 3 の公式の学習の道具は環境変数をすべて log に書く。秘匿の値を持つ環境変数を外して（env -u）起動する
+- [ ] 2026-12-19 [cc] bengio の GPU を占有していた hold4.py の 2 本は、利用者の指示で止めたまま再起動していない。要るなら利用者が起動する
+- [ ] 2026-12-19 [cc] bengio に残した試走の出力 21 GB と取得の残り物 2.3 GB を消してよいかは未決（一覧は audit.md の段 F）
 
 ## 処理済み（21 件）
 
