@@ -90,8 +90,7 @@ def remaining(i, j, n, now):
     """動いている仕事の残りの時間。"""
     if not j["training"] or "epochs" not in j:
         return max(0.05, (j["est_hours"] or 0.1) - (now - j["start"]) / 3600)
-    least = j["best_epoch"] + 4
-    total = max(least, min(n, j["epochs"] + (4 - j["stale"]) + 2))
+    total = max(j["best_epoch"] + 4, n)                         # 早くても最良の 4 epoch 後に止まる。それより先は、まだ始まっていない仕事と同じ見込みを使う
     return max(0.05, (total - j["epochs"]) * j["epoch_hours"] - (now - j["last_epoch_at"]) / 3600)
 
 
