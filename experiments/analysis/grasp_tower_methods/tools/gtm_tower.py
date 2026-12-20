@@ -259,7 +259,7 @@ def score(res, ids, gt_path, sets):
     from pycocotools.cocoeval import COCOeval as Evaluator
     gt, out, per = COCO(str(gt_path)), {}, {}
     for name, keep in sets.items():
-        ev = Evaluator(gt, gt.loadRes([dict(r) for r in res[name]]), "segm")
+        ev = Evaluator(gt, gt.loadRes([{q: r[q] for q in ("image_id", "category_id", "segmentation", "score")} for r in res[name]]), "segm")
         ev.params.imgIds, ev.params.catIds = ids, [c + 1 for c in keep]
         ev.evaluate()
         ev.accumulate()

@@ -54,7 +54,8 @@ def jobs(host, order=None):
             out.append({"id": f"signals_{h}_on{o}", "needs": [str(C.RUNS / n / "exit_code.txt")], "est_hours": 0.37 * n_hand[o] * 11848 / 12643 / 3600,
                         "cmd": f"$PY $T/gtm_hand.py signals --ckpt $P/ckpt/{n}/best.pth --frames $P/ann/withextra/G3fb_train.json --part train --videos {','.join(C.HALVES[o])} --flip --eval-ann {HMM}/ann/H4_train.json --out $P/signals/{h}_on{o}_train"})
         elif j == "check":
-            out.append({"id": f"signals_check_{host}", "needs": [str(C.SIG / f"{a}_on{b}_train_report.json") for a, b in (("H1", "H2"), ("H2", "H1"))], "cmd": "$PY $T/gtm_signals.py check --mark", "est_hours": 0.05})
+            out.append({"id": f"signals_check_{host}", "needs": [str(C.SIG / f"{a}_on{b}_train_report.json") for a, b in (("H1", "H2"), ("H2", "H1"))], "est_hours": 0.12,          # 検査の後、2 枚とも空いている間に、1 本を 2 枚に分けた学習の速さも測る
+                        "cmd": "$PY $T/gtm_signals.py check && { for c in G0 G10; do $PY $T/gtm_ddp.py launch bench --cond $c --out $P/ddp/bench_${c}_bengio.json > $P/logs/ddp_bench_$c.log 2>&1 || true; done; $PY $T/gtm_signals.py check --mark; }"})
         else:
             c, _, s = j.partition("_s")
             s = s or "42"

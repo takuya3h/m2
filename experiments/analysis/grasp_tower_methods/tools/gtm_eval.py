@@ -4,6 +4,7 @@ pycocotools の segm、元の解像度、1 フレームあたり上位 100、術
     ap <予測>                     AP・AP50・AP75・クラス別
     reproduce                     記録の値の再現（G1、完了判定 b）と対照
     relabel <予測>                M-3: 正解と IoU 0.5 以上で対応した予測のクラスを、正解のクラスに付け替える
+    measure                       M-1・M-2・M-3 と対照を records/measure.json にまとめる
     gtcontrol                     正解を予測として入れる（1.0）、左右を入れ替える"""
 from __future__ import annotations
 
@@ -116,6 +117,18 @@ def reproduce():
     return res
 
 
+def measure():
+    """3 章の M-1・M-2・M-3 と対照を records/measure.json にまとめる。"""
+    m = C.GT / "measure"
+    v = {k: C.load(m / f"eval_{k}.json") for k in ("M1", "M2", "M1swap", "handzero")}
+    res = {"task_id": C.TASK, "written_at": C.now(), "frames": v["M1"]["n_images"], "now": C.REF["grasp_now"], "now_handzero_record": C.REF["grasp_now_handzero"],
+           **{k: {"AP": d["segm_mAP"], "diff_from_now": d["segm_mAP"] - C.REF["grasp_now"], "per_class": d["per_class_ap"], "hand": d["hand_val"], "hand_zero": d["hand_zero"], "ckpt_sha256": d["ckpt_sha256"]} for k, d in v.items()},
+           "M3": m3(C.OLD / "checks/preds_G3x_all.json")}
+    res["handzero"]["diff_from_record"] = v["handzero"]["segm_mAP"] - C.REF["grasp_now_handzero"]
+    C.write_json(C.REC / "measure.json", res)
+    return {k: (res[k]["AP"] if "AP" in res[k] else res[k]["after"]["AP"]) for k in ("M1", "M2", "M1swap", "handzero", "M3")}
+
+
 if __name__ == "__main__":
     cmd, *rest = sys.argv[1:]
-    print({"ap": lambda: ap(read(rest[0])), "reproduce": reproduce, "relabel": lambda: m3(rest[0]), "gtcontrol": lambda: controls(rest[0])}[cmd]())
+    print({"ap": lambda: ap(read(rest[0])), "reproduce": reproduce, "measure": measure, "relabel": lambda: m3(rest[0]), "gtcontrol": lambda: controls(rest[0])}[cmd]())

@@ -1,0 +1,98 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-20T21:13:25+09:00",
+ "frames": 1514,
+ "now": 0.6372107065351752,
+ "now_handzero_record": 0.6228188933989277,
+ "M1": {
+  "AP": 0.6433247937241531,
+  "diff_from_now": 0.006114087188977879,
+  "per_class": {
+   "Left Hand Tool": 0.613036742202269,
+   "Right Hand Tool": 0.6899477804234343,
+   "Two Hands Tool": 0.626989858546756,
+   "Boundary": 0.18816594167815745
+  },
+  "hand": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/gt_val",
+  "hand_zero": false,
+  "ckpt_sha256": "740353cc3a7c19855212d33310bc809658751d9946bc7ea281afb0764ac06724"
+ },
+ "M2": {
+  "AP": 0.6344703314751309,
+  "diff_from_now": -0.00274037506004432,
+  "per_class": {
+   "Left Hand Tool": 0.5960921561220499,
+   "Right Hand Tool": 0.6811475568824855,
+   "Two Hands Tool": 0.6261712814208572,
+   "Boundary": 0.12013421173546554
+  },
+  "hand": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/all_val",
+  "hand_zero": false,
+  "ckpt_sha256": "740353cc3a7c19855212d33310bc809658751d9946bc7ea281afb0764ac06724"
+ },
+ "M1swap": {
+  "AP": 0.6424773755125629,
+  "diff_from_now": 0.005266668977387701,
+  "per_class": {
+   "Left Hand Tool": 0.61180873030948,
+   "Right Hand Tool": 0.6911075034985159,
+   "Two Hands Tool": 0.6245158927296924,
+   "Boundary": 0.18864049685727496
+  },
+  "hand": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/gt_val_swap",
+  "hand_zero": false,
+  "ckpt_sha256": "740353cc3a7c19855212d33310bc809658751d9946bc7ea281afb0764ac06724"
+ },
+ "handzero": {
+  "AP": 0.6228188933989277,
+  "diff_from_now": -0.014391813136247489,
+  "per_class": {
+   "Left Hand Tool": 0.5898279810535734,
+   "Right Hand Tool": 0.6680102828907726,
+   "Two Hands Tool": 0.6106184162524375,
+   "Boundary": 0.07674067233159369
+  },
+  "hand": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/signals/H4x_all_val",
+  "hand_zero": true,
+  "ckpt_sha256": "740353cc3a7c19855212d33310bc809658751d9946bc7ea281afb0764ac06724",
+  "diff_from_record": 0.0
+ },
+ "M3": {
+  "pred": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/checks/preds_G3x_all.json",
+  "before": {
+   "AP": 0.6372107065351752,
+   "AP50": 0.8019217782707609,
+   "AP75": 0.7056685505050727,
+   "per_class": {
+    "左手": 0.6020825805370827,
+    "右手": 0.6813608592656252,
+    "両手": 0.6281886798028178
+   }
+  },
+  "after": {
+   "AP": 0.6973457234350742,
+   "AP50": 0.8755459197711832,
+   "AP75": 0.7730034981441034,
+   "per_class": {
+    "左手": 0.6065876482705576,
+    "右手": 0.7044075710267202,
+    "両手": 0.7810419510079447
+   }
+  },
+  "matched": 2578,
+  "class_changed": 157,
+  "variant_many_to_one": {
+   "AP": 0.6982299586882781,
+   "AP50": 0.8747989634662464,
+   "AP75": 0.7740270688862112,
+   "per_class": {
+    "左手": 0.6064756089496252,
+    "右手": 0.7033190248539523,
+    "両手": 0.7848952422612566
+   },
+   "matched": 38927,
+   "class_changed": 19691
+  },
+  "control_gt_as_prediction": 1.0
+ }
+}
