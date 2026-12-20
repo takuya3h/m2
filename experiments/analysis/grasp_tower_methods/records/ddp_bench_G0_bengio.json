@@ -1,0 +1,48 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "cond": "G0",
+ "condition": {
+  "hand": "channel",
+  "hand_src": "pred",
+  "extra": true,
+  "handattn": false,
+  "handtoken": false,
+  "bndquery": false,
+  "coco": false,
+  "res": "base"
+ },
+ "values": {
+  "zoom_expand": null,
+  "coco_tau": null
+ },
+ "host": "Bengio",
+ "cuda_visible_devices": "0",
+ "pid": 3478585,
+ "hand_train_used": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/H2_onH1_train,/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/H1_onH2_train",
+ "frames_per_epoch": 11848,
+ "micro_per_epoch": 5924,
+ "n_params": 216540421,
+ "written_at": "2026-12-21T02:57:14+09:00",
+ "new_parts_lr": {
+  "backbone.net.stem.0.weight": [
+   1e-05,
+   0.05
+  ]
+ },
+ "ok": true,
+ "seconds_per_micro": 0.32537064906209706,
+ "seconds_per_micro_median": 0.31972454534843564,
+ "loss_first": 97.07241821289062,
+ "loss_last": 36.4728889465332,
+ "n_losses": 1,
+ "losses_sample": {
+  "loss": 36.4728889465332
+ },
+ "peak_train_gib": 17.141117095947266,
+ "peak_reserved_gib": 17.810546875,
+ "new_parts_changed": {},
+ "n_new_params": 1,
+ "val_frames": 60,
+ "val_seconds_per_frame": 0.15089802214254935,
+ "peak_val_gib": 8.713788509368896
+}
