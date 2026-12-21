@@ -1,0 +1,427 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "what": "hinton（RTX A5000 24 GB ×3）で base（G-0、seed 42）を回すための確かめと、台の差の測定。利用者の指示（2026-12-21）",
+ "written_at": "2026-12-21T21:02:16+09:00",
+ "sent": {
+  "to": "hinton:/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods と、同じ保存先の下の重み 2 種",
+  "not_sent": "test の動画、.env、.env.gpg、鍵、token",
+  "frames": 13362,
+  "hinton_repo_changed": false
+ },
+ "sha256_match": 19,
+ "one_update": {
+  "bengio_vs_andrew": {
+   "hosts": [
+    "Bengio",
+    "Andrew"
+   ],
+   "gpus": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+   ],
+   "same_init": true,
+   "same_inputs": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "loss": [
+    [
+     96.8775405883789,
+     106.739501953125,
+     119.97451782226562,
+     104.47903442382812
+    ],
+    [
+     96.8775405883789,
+     106.739501953125,
+     119.97451782226562,
+     104.47903442382812
+    ]
+   ],
+   "loss_rel_max": 0.0,
+   "grad_between_hosts": 0.0027362750843167305,
+   "grad_same_host_again": [
+    0.0030524765606969595,
+    0.002985604340210557
+   ],
+   "forward": {},
+   "control_half_zero": 0.56734699010849
+  },
+  "hinton_vs_andrew": {
+   "hosts": [
+    "Hinton",
+    "Andrew"
+   ],
+   "gpus": [
+    "NVIDIA RTX A5000",
+    "NVIDIA RTX A6000"
+   ],
+   "same_init": true,
+   "same_inputs": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "loss": [
+    [
+     96.91114044189453,
+     105.05573272705078,
+     120.84466552734375,
+     104.3236083984375
+    ],
+    [
+     96.8775405883789,
+     106.739501953125,
+     119.97451782226562,
+     104.47903442382812
+    ]
+   ],
+   "loss_rel_max": 0.015774565135348362,
+   "grad_between_hosts": 0.18940049409866333,
+   "grad_same_host_again": [
+    0.003301361808553338,
+    0.002985604340210557
+   ],
+   "control_half_zero": 0.56734699010849
+  },
+  "hinton_vs_andrew_same_random": {
+   "hosts": [
+    "Hinton",
+    "Andrew"
+   ],
+   "gpus": [
+    "NVIDIA RTX A5000",
+    "NVIDIA RTX A6000"
+   ],
+   "same_init": true,
+   "same_inputs": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "loss": [
+    [
+     96.70685577392578,
+     106.39558410644531,
+     121.79815673828125,
+     105.11668395996094
+    ],
+    [
+     96.82660675048828,
+     106.61239624023438,
+     120.69546508789062,
+     104.70684051513672
+    ]
+   ],
+   "loss_rel_max": 0.009136148152605772,
+   "grad_between_hosts": 0.6551685333251953,
+   "grad_same_host_again": [
+    0.00315171480178833,
+    0.004513517487794161
+   ],
+   "forward": {
+    "feat_bf16": 0.0,
+    "cls_bf16": 0.06749485433101654,
+    "mask_bf16": 0.04857698455452919,
+    "feat_fp32": 1.4133460354059935e-05,
+    "cls_fp32": 3.9835471397964284e-05,
+    "mask_fp32": 0.000130365981021896
+   },
+   "control_half_zero": 0.7548336982727051
+  },
+  "andrew_eps1e-5_vs_andrew": {
+   "hosts": [
+    "Andrew",
+    "Andrew"
+   ],
+   "gpus": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+   ],
+   "same_init": true,
+   "same_inputs": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "loss": [
+    [
+     97.2414321899414,
+     106.40928649902344,
+     120.48231506347656,
+     104.68387603759766
+    ],
+    [
+     96.82660675048828,
+     106.61239624023438,
+     120.69546508789062,
+     104.70684051513672
+    ]
+   ],
+   "loss_rel_max": 0.004284209200081657,
+   "grad_between_hosts": 0.22448284924030304,
+   "grad_same_host_again": [
+    0.2632409632205963,
+    0.004513517487794161
+   ],
+   "forward": {
+    "feat_bf16": 0.0,
+    "cls_bf16": 0.0,
+    "mask_bf16": 0.0,
+    "feat_fp32": 0.0,
+    "cls_fp32": 0.0,
+    "mask_fp32": 0.0
+   },
+   "control_half_zero": 0.7548336982727051
+  },
+  "trained_hinton_vs_andrew_same_random": {
+   "hosts": [
+    "Hinton",
+    "Andrew"
+   ],
+   "gpus": [
+    "NVIDIA RTX A5000",
+    "NVIDIA RTX A6000"
+   ],
+   "same_init": true,
+   "same_inputs": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "loss": [
+    [
+     32.948795318603516,
+     12.407233238220215,
+     10.159767150878906,
+     16.521793365478516
+    ],
+    [
+     32.91095733642578,
+     12.409248352050781,
+     10.186590194702148,
+     16.554494857788086
+    ]
+   ],
+   "loss_rel_max": 0.0026331719751711002,
+   "grad_between_hosts": 0.06226697936654091,
+   "grad_same_host_again": [
+    0.00476455595344305,
+    0.005173631943762302
+   ],
+   "forward": {
+    "feat_bf16": 0.0,
+    "cls_bf16": 0.02858041785657406,
+    "mask_bf16": 0.040553461760282516,
+    "feat_fp32": 7.137143256841227e-06,
+    "cls_fp32": 2.432354449410923e-06,
+    "mask_fp32": 2.7696574761648662e-05
+   },
+   "control_half_zero": 0.4830414056777954
+  },
+  "trained_andrew_eps1e-5_vs_andrew": {
+   "hosts": [
+    "Andrew",
+    "Andrew"
+   ],
+   "gpus": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+   ],
+   "same_init": true,
+   "same_inputs": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "loss": [
+    [
+     32.927734375,
+     12.408211708068848,
+     10.192818641662598,
+     16.517196655273438
+    ],
+    [
+     32.91095733642578,
+     12.409248352050781,
+     10.186590194702148,
+     16.554494857788086
+    ]
+   ],
+   "loss_rel_max": 0.0022530559123101757,
+   "grad_between_hosts": 0.12985658645629883,
+   "grad_same_host_again": [
+    0.06066795065999031,
+    0.005173631943762302
+   ],
+   "forward": {
+    "feat_bf16": 0.0,
+    "cls_bf16": 0.0,
+    "mask_bf16": 0.0,
+    "feat_fp32": 0.0,
+    "cls_fp32": 0.0,
+    "mask_fp32": 0.0
+   },
+   "control_half_zero": 0.4830414056777954
+  }
+ },
+ "forward_rounding": {
+  "init": {
+   "feat": {
+    "andrew_bf16_vs_fp32": 0.018448051065206528,
+    "hinton_vs_andrew_bf16": 0.0,
+    "hinton_vs_andrew_fp32": 1.4133460354059935e-05
+   },
+   "cls": {
+    "andrew_bf16_vs_fp32": 0.12326925247907639,
+    "hinton_vs_andrew_bf16": 0.06749485433101654,
+    "hinton_vs_andrew_fp32": 3.9835471397964284e-05
+   },
+   "mask": {
+    "andrew_bf16_vs_fp32": 0.1032252088189125,
+    "hinton_vs_andrew_bf16": 0.04857698455452919,
+    "hinton_vs_andrew_fp32": 0.000130365981021896
+   }
+  },
+  "ck": {
+   "feat": {
+    "andrew_bf16_vs_fp32": 0.004548384342342615,
+    "hinton_vs_andrew_bf16": 0.0,
+    "hinton_vs_andrew_fp32": 7.137143256841227e-06
+   },
+   "cls": {
+    "andrew_bf16_vs_fp32": 0.07958792895078659,
+    "hinton_vs_andrew_bf16": 0.02858041785657406,
+    "hinton_vs_andrew_fp32": 2.432354449410923e-06
+   },
+   "mask": {
+    "andrew_bf16_vs_fp32": 0.10500863194465637,
+    "hinton_vs_andrew_bf16": 0.040553461760282516,
+    "hinton_vs_andrew_fp32": 2.7696574761648662e-05
+   }
+  }
+ },
+ "gpu_random_same_seed": {
+  "same": [
+   25088,
+   75264
+  ],
+  "different": [
+   262144,
+   262145,
+   344064,
+   344065,
+   400000
+  ],
+  "note": "torch.rand を GPU で作るとき、個数が多いと A5000（SM 64）と A6000（SM 84）で並びが違う。境目は調べていない"
+ },
+ "same_ckpt_val": {
+  "andrew_epoch8_during_training": 0.6128142891351744,
+  "hinton": {
+   "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+   "tower": "G3B",
+   "arch": "cnxl",
+   "val_json": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ann/withextra/G3fb_val.json",
+   "val_sha256": "6bca69da3b32a8f0f0e136b2b1c69863989af94fc94fef74b854f62027688cdd",
+   "hand_val": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/all_val",
+   "hand_zero": false,
+   "ckpt": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ckpt/ref/G0_seed42_andrew_best.pth",
+   "ckpt_sha256": "0c96c2e9a44b64823900f0d473a250d69a9740413ba9caec643c91e4bf243972",
+   "epoch": 8,
+   "videos": "all",
+   "n_images": 1514,
+   "n_pred": 302800,
+   "infer_seconds": 439.43011114001274,
+   "main_mAP": 0.6127748641661775,
+   "main_mAP50": 0.7753339323713523,
+   "aux_mAP": 0.136642911013304,
+   "aux_mAP50": 0.46325489229316974,
+   "segm_mAP": 0.6127748641661775,
+   "per_class_ap": {
+    "Left Hand Tool": 0.5544294528741606,
+    "Right Hand Tool": 0.6646519321818368,
+    "Two Hands Tool": 0.6192432074425355,
+    "Boundary": 0.136642911013304
+   },
+   "eval_seconds": 23.77125558257103
+  }
+ },
+ "last_log": {
+  "hinton0": [],
+  "hinton1": [],
+  "hinton2": []
+ },
+ "same_seed_runs": {
+  "runs": {
+   "andrew": {
+    "host": "andrew",
+    "epochs": 11,
+    "best": 0.6128142891351744,
+    "best_epoch": 8,
+    "last": 0.606736295386417,
+    "segm_mAP": [
+     6.43966835707961e-07,
+     0.5469065825231687,
+     0.5669148110119836,
+     0.542399968266713,
+     0.5917531691507761,
+     0.6077685426937396,
+     0.5865677164807259,
+     0.6115345917193209,
+     0.6128142891351744,
+     0.6075107582094622,
+     0.606736295386417
+    ]
+   },
+   "bengio": {
+    "host": "bengio",
+    "epochs": 19,
+    "best": 0.6273380452485586,
+    "best_epoch": 14,
+    "last": 0.6080448135064639,
+    "segm_mAP": [
+     6.43966835707961e-07,
+     0.5407803450682739,
+     0.5564625208352949,
+     0.5697758945045664,
+     0.5810883267437833,
+     0.5986217767368476,
+     0.6002919655848507,
+     0.5963537414035982,
+     0.6104962092938043,
+     0.5979375547177184,
+     0.6250126807108504,
+     0.6114826091697035,
+     0.5871655176598807,
+     0.5817046901626446,
+     0.6273380452485586,
+     0.5792387810195907,
+     0.5948302718902755,
+     0.5963706971473771,
+     0.6080448135064639
+    ]
+   }
+  },
+  "pairs": [
+   {
+    "pair": [
+     "andrew",
+     "bengio"
+    ],
+    "same_host": false,
+    "epochs": 10,
+    "mean_diff": 0.00040857089778935097,
+    "mean_abs_diff": 0.012283883031071651,
+    "max_abs_diff": 0.027375926237853454,
+    "best_diff": -0.01452375611338419
+   }
+  ]
+ }
+}
