@@ -1,0 +1,138 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-21T10:43:47+0000",
+ "what": "GPU 1 で base（G-0 seed 42）の学習が走っているところへ、試走を 1 本載せた約 25 分の実測（setup/coloc_probe.sh、coloc_summary.py）。走っている学習の設定・計算は変えていない",
+ "measurements": {
+  "andrew": {
+   "host": "Andrew",
+   "trial_cond": "G4",
+   "trial_pid": "2280057",
+   "running_pid": "2232242",
+   "coloc_window_local": [
+    "10:17:24",
+    "10:42:57"
+   ],
+   "running_alone_s_per_update_intervals": [
+    1.771,
+    1.769,
+    1.776,
+    1.73,
+    1.759,
+    1.761,
+    1.768,
+    1.76,
+    1.739
+   ],
+   "running_alone_s_per_update": 1.7610000000000001,
+   "running_coloc_intervals": [
+    {
+     "epoch": 10,
+     "steps": [
+      800,
+      1600
+     ],
+     "s_per_update": 3.53
+    }
+   ],
+   "running_coloc_s_per_update": 3.53,
+   "trial_alone_s_per_micro": 0.39,
+   "trial_coloc_s_per_micro": 0.8436671780846599,
+   "trial_coloc_s_per_micro_median": 0.8491280449088663,
+   "trial_peak_reserved_gib": 18.291015625,
+   "trial_ok": true,
+   "sm_mean_running": 46.33757062146893,
+   "sm_mean_trial": 50.63841807909605,
+   "power_w_mean": 289.568894952251,
+   "sm_clock_mhz_mean": 1711.4017735334244,
+   "running_speed_fraction": 0.4988668555240794,
+   "trial_speed_fraction": 0.4622675980893315,
+   "total_throughput_vs_one_alone": 0.9611344536134109,
+   "total_if_symmetric": 0.9977337110481588
+  },
+  "bengio": {
+   "host": "Bengio",
+   "trial_cond": "G12",
+   "trial_pid": "3566427",
+   "running_pid": "3482547",
+   "coloc_window_local": [
+    "10:10:57",
+    "10:37:55"
+   ],
+   "running_alone_s_per_update_intervals": [
+    1.958,
+    1.935,
+    2.0,
+    1.954,
+    1.953,
+    1.985,
+    1.979,
+    1.964,
+    1.924
+   ],
+   "running_alone_s_per_update": 1.9578973717146435,
+   "running_coloc_intervals": [
+    {
+     "epoch": 18,
+     "steps": [
+      2400,
+      3200
+     ],
+     "s_per_update": 3.725
+    }
+   ],
+   "running_coloc_s_per_update": 3.725000000000001,
+   "trial_alone_s_per_micro": 0.459,
+   "trial_coloc_s_per_micro": 0.8851958660626164,
+   "trial_coloc_s_per_micro_median": 0.8903702883981168,
+   "trial_peak_reserved_gib": 18.27734375,
+   "trial_ok": true,
+   "sm_mean_running": 46.56634746922025,
+   "sm_mean_trial": 49.515731874145004,
+   "power_w_mean": 216.51806451612904,
+   "sm_clock_mhz_mean": 1581.6290322580646,
+   "running_speed_fraction": 0.5256100326750719,
+   "trial_speed_fraction": 0.518529308142444,
+   "total_throughput_vs_one_alone": 1.044139340817516,
+   "total_if_symmetric": 1.0512200653501438
+  }
+ },
+ "totals": {
+  "andrew": {
+   "trial_baseline_as_measured": 0.9611344536134109,
+   "symmetric": 0.9977337110481588,
+   "trial_baseline_scaled": 1.026103410080629
+  },
+  "bengio": {
+   "trial_baseline_as_measured": 1.044139340817516,
+   "symmetric": 1.0512200653501438,
+   "trial_baseline_scaled": 1.0972469524774953
+  }
+ },
+ "trial_baseline_scale": {
+  "andrew": 1.1405440414507773,
+  "bengio": 1.1024196912807678,
+  "why": "G-0 の学習の 1 本だけの速さは、試走の値より 1 割ほど遅い（理由は確かめていない。試走は別の時点の値で、GPU の温度やもう 1 枚の負荷が違いうる）。試走の 1 本だけの値を、G-0 の学習と試走の比で直した場合も出す"
+ },
+ "decision": "相乗りは入れない。andrew は合計 0.96〜1.03 倍で速くなったと言えず、bengio は 1.04〜1.10 倍だが、4 枚の仕事がほぼ同時に終わる割り当てになっているので、全体の終わりは早くならない",
+ "finish_estimate_hours_from_19_45": {
+  "把持塔の条件が揃うまで": {
+   "1 枚に 1 本（今のまま）": 34.98,
+   "bengio だけ 2 本（合計 1.05 倍）": 35.33,
+   "bengio だけ 2 本（合計 1.10 倍と置く）": 34.92,
+   "2 台とも 2 本（andrew 合計 1.00 倍、bengio 1.05 倍）": 36.41
+  },
+  "全体（手の塔の seed まで）": {
+   "1 枚に 1 本（今のまま）": 42.75,
+   "bengio だけ 2 本（合計 1.05 倍）": 42.75,
+   "bengio だけ 2 本（合計 1.10 倍と置く）": 42.7,
+   "2 台とも 2 本（andrew 合計 1.00 倍、bengio 1.05 倍）": 46.21
+  },
+  "把持塔の残りの仕事量の合計 ÷ 4 枚": 33.7,
+  "how": "gtm_balance の割り当ての探索に、1 枚に 2 本まで載せる場合を足して計算した（足した変更は使わないので戻した。bench/coloc_tools_unused.patch）"
+ },
+ "cost": "測定のあいだ（約 25 分）、2 台の base（G-0 seed 42）の学習が約半分の速さになった（遅れは 1 本あたり十数分）。計算は変わらない",
+ "scripts_sha256": {
+  "coloc_probe.sh": "83d158d8e8c3568404113b09bd92349fd28e100a867a61310e50e21ce641c3e1",
+  "coloc_summary.py": "c007ea8f8febfe887cd7fab55854fc7c2728e80854e15e4421448ed3d714a32b"
+ }
+}
