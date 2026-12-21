@@ -7,7 +7,10 @@
 - フレームの並びも、取り出しの乱数（反転・切り取り・色）も 1 枚のときと同じ（同じ worker が同じ回を受け持つ）。loss の正規化も、1 枚のときと同じ 2 枚ごと（GPU をまたいで平均しない）
 - 違うのは、drop path と、loss を測る点の抽選の乱数の列だけ（GPU ごとに別の列になる。1 枚の学習を別の seed で回すのと同じ種類の違い）
 - val は、フレームを半分ずつ通し、予測を 1 つに集めてから、同じ計算で 1 度だけ採点する
-学習の loop・停止規則・記録は、1 枚のときと同じ関数（ght15_tower.cmd_train）をそのまま使う。"""
+学習の loop・停止規則・記録は、1 枚のときと同じ関数（ght15_tower.cmd_train）をそのまま使う。
+
+3 枚に分ける（環境変数 GTM_WORLD=3。hinton 用、利用者の指示、2026-12-21）: 0〜2 回目を GPU 0〜2 に 1 つずつ、3 回目の 2 枚は GPU 0 と 1 に 1 枚ずつ分ける。
+分けた 1 枚ずつの loss は、2 枚まとめて計算したときの分母（正解の数、クラスの重みの和）に直してから足すので、勾配は 2 枚まとめたときと同じ式になる。"""
 from __future__ import annotations
 
 import os
@@ -19,11 +22,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-WORLD = 2
+WORLD = int(os.environ.get("GTM_WORLD", "2"))
+ACCUM = 4                                                             # 1 回の更新 = 2 枚ずつ 4 回
 
 
 def launch(argv):
-    """同じ引数で 2 つ起こす。片方が落ちたら、もう片方も止める。"""
+    """同じ引数で GPU の数だけ起こす。1 つが落ちたら、残りも止める。"""
     env = {**os.environ, "MASTER_ADDR": "127.0.0.1", "MASTER_PORT": os.environ.get("GTM_PORT", "29617"), "WORLD_SIZE": str(WORLD), "NCCL_P2P_DISABLE": os.environ.get("NCCL_P2P_DISABLE", "1")}
     ps = [subprocess.Popen([sys.executable, __file__, *argv], env={**env, "RANK": str(r), "CUDA_VISIBLE_DEVICES": str(r)}) for r in range(WORLD)]
     while True:
@@ -35,6 +39,28 @@ def launch(argv):
                 if p.poll() is None:
                     p.terminate()
         time.sleep(2)
+
+
+def mine(k, rank, train):
+    """k 回目の組を受け持つか。3 枚のときは、学習の 4 回に 1 回を GPU 0 と 1 で分け合う。"""
+    if WORLD == 3 and train:
+        return k % ACCUM == rank or (k % ACCUM == 3 and rank < 2)
+    return k % WORLD == rank
+
+
+def halve(model, x, s, i):
+    """2 枚の組から i 枚目だけを取り出し、loss に掛ける値（自分の分母 ÷ 2 枚まとめたときの分母）を返す。"""
+    head = model.panoptic_head
+    gts = head.preprocess_gt([q.gt_instances for q in s], [q.gt_sem_seg if "gt_sem_seg" in q else None for q in s])
+    w = x.new_tensor(head.class_weight, dtype=x.dtype)
+    n = [len(g.labels) for g in gts]
+    c = [float(w[g.labels].sum()) + (head.num_queries - len(g.labels)) * float(w[-1]) for g in gts]
+    m = max(n[i], 1) / max(sum(n), 1)
+    return x[i:i + 1], s[i:i + 1], {"loss_cls": c[i] / sum(c), "loss_mask": m, "loss_dice": m}
+
+
+def weighted(d, w):
+    return {k: v * w[k.split(".")[-1]] for k, v in d.items()}
 
 
 def setup_ranks():
@@ -59,7 +85,7 @@ def setup_ranks():
 
         def __iter__(self):
             for k, b in enumerate(self.base):
-                if k % WORLD == rank:
+                if mine(k, rank, self.keep):
                     yield b
                 elif self.keep:
                     yield []
@@ -74,7 +100,7 @@ def setup_ranks():
             super().__init__(ds, batch_sampler=Mine(S.BatchSampler(sm, batch_size, drop_last), shuffle), generator=generator, **k)
     torch.utils.data.DataLoader = Split
     build, opt, one = T.build, MO.build_optim_wrapper, T.one_input
-    state = {"last": 0.0}
+    state = {"last": 0.0, "k": 0, "w": None}
     dummy = torch.zeros((), device="cuda", requires_grad=True)
 
     def new_build(*a, **k):
@@ -87,10 +113,14 @@ def setup_ranks():
         inner, parse = model.loss, model.parse_losses
 
         def loss(x, s):
-            return {"loss": dummy * 0 + state["last"]} if x is None else inner(x, s)
+            if x is None:
+                return {"loss": dummy * 0 + state["last"]}
+            return weighted(inner(x, s), state["w"]) if state["w"] else inner(x, s)
 
         def parse_losses(d):
             v, logs = parse(d)
+            if state["w"]:                                            # 半分の組は、勾配だけを使い、記録の loss は自分の 1 つ前の組の値にする
+                return v + (state["last"] - v).detach(), logs
             state["last"] = float(v)
             return v, logs
         model.loss, model.parse_losses = loss, parse_losses
@@ -101,7 +131,13 @@ def setup_ranks():
     T.one_input = lambda model, batch, training: one(model, batch, training) if batch else (None, None)
 
     def to_inputs(model, batch, training):
-        return T_to(model, batch, training) if batch else (None, None)
+        x, s = T_to(model, batch, training) if batch else (None, None)
+        if training and WORLD == 3:
+            k, state["w"] = state["k"], None
+            state["k"] += 1
+            if batch and k % ACCUM == 3:
+                x, s, state["w"] = halve(model, x, s, rank)
+        return x, s
     T_to = T.to_inputs
     T.to_inputs = T.G.to_inputs = to_inputs
 
@@ -156,7 +192,8 @@ def setup_ranks():
         return g
     T._evaluate, T.evaluate_zoom = gathered(inner_eval), gathered(zoom)
     if rank:                                                          # GPU 1 の process の記録と重みは、仮の置き場に書く
-        T.C.RUNS, T.C.CKPT = T.C.GT / "ddp_tmp/runs", T.C.GT / "ddp_tmp/ckpt"
+        d = T.C.GT / ("ddp_tmp" if rank == 1 else f"ddp_tmp/rank{rank}")
+        T.C.RUNS, T.C.CKPT = d / "runs", d / "ckpt"
     return T, rank
 
 
@@ -202,6 +239,56 @@ def check(T, rank, a, cond):
     del MO
 
 
+def check3(T, rank, a, cond):
+    """3 枚に分けた勾配を、1 枚で 2 枚ずつ計算したものと比べる。点の抽選をどの mask でも同じ点に、drop path を無しに固定し、fp32・640 px で計算する（分け方の式だけを見るため）。"""
+    import torch
+    import torch.distributed as D
+    T.G.LSJ.update(scale=(640, 640), crop_size=(640, 640))
+    model, _, _ = T.build()
+    model.train()
+    for m in model.modules():
+        if hasattr(m, "drop_prob"):
+            m.drop_prob = 0.0
+    one = torch.rand
+
+    def fixed(*size, device=None, **k):
+        size = tuple(size[0]) if isinstance(size[0], (tuple, list, torch.Size)) else size
+        return one(size[-2:], generator=torch.Generator().manual_seed(3)).to(device or "cpu").expand(size).clone()
+    torch.rand = fixed
+    ds = T.loader(cond, True, 2, 0, limit=400)[0].dataset
+    g = torch.Generator()
+    g.manual_seed(7)
+    items = [[ds[i] for i in b] for _, b in zip(range(ACCUM), torch.utils.data.BatchSampler(torch.utils.data.RandomSampler(ds, generator=g), 2, True))] if rank == 0 else None
+    box = [items]
+    D.broadcast_object_list(box, 0)
+    items = box[0]
+    ps = [p for p in model.parameters() if p.requires_grad]
+    T_to, inner = T._to_inputs, model.loss
+
+    def grads(split, plain=False):
+        model.zero_grad(set_to_none=True)
+        for k in range(ACCUM):
+            if split and not mine(k, rank, True):
+                continue
+            x, s = T_to(model, items[k], True)
+            w = None
+            if split and k == 3:
+                x, s, w = halve(model, x, s, rank)
+                w = dict.fromkeys(w, 0.5) if plain else w
+            d = inner(x, s)
+            (sum((weighted(d, w) if w else d).values()) / ACCUM).backward()
+        return torch.cat([(p.grad if p.grad is not None else torch.zeros_like(p)).flatten() for p in ps])
+    ref, again, part, naive = grads(False), grads(False), grads(True), grads(True, True)
+    for t in (part, naive):
+        D.all_reduce(t)
+    rel = lambda x, y: float((x - y).norm() / y.norm())  # noqa: E731
+    r = {"task_id": T.C.TASK, "cond": a.cond, "written_at": T.C.now(), "host": os.uname().nodename, "world": WORLD, "n_gt": [[len(q[2][1]) for q in b] for b in items], "grad_norm": float(ref.norm()),
+         "three_gpus_vs_one": rel(part, ref), "one_vs_one_again": rel(again, ref), "control_plain_half_vs_one": rel(naive, ref), "note": "fp32、640 px、点の抽選は固定、drop path なし"}
+    if rank == 0:
+        T.C.write_json(a.out, r)
+        print("[ddp check3]", r, flush=True)
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
@@ -220,11 +307,13 @@ def main():
     T, rank = setup_ranks()
     extra = T.C.load(T.C.REC / "g13.json")["conds"] if a.cond not in T.K.CONDS else None
     cond = T.K.resolve(a.cond, extra)
+    if WORLD == 3 and cond["res"] == "zoom":
+        raise SystemExit("3 枚に分けるのは、拡大の条件（crop も 1 組に入る）には対応していない")
     T.setup(cond)
     if a.cmd == "check":
-        check(T, rank, a, cond)
+        (check3 if WORLD == 3 else check)(T, rank, a, cond)
     elif a.cmd == "bench":
-        a.out = a.out if rank == 0 else a.out + ".rank1"
+        a.out = a.out if rank == 0 else a.out + f".rank{rank}"
         T.cmd_trial(a, cond)
     else:
         T.cmd_train(a, cond)
