@@ -58,7 +58,7 @@ def main():
             time.sleep(30)
             continue
         log = P / f"logs/{j['id']}.log"
-        env = {**os.environ, "CUDA_VISIBLE_DEVICES": a.gpu, "R": a.root, "P": str(P), "PYTHONPATH": "src", "PYTHONDONTWRITEBYTECODE": "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PY": "/home/ubuntu/slocal2/m2/.venv/bin/python",
+        env = {**os.environ, "CUDA_VISIBLE_DEVICES": a.gpu, "R": a.root, "P": str(P), "PYTHONPATH": "src", "PYTHONDONTWRITEBYTECODE": "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PY": os.environ.get("GTM_PY", "/home/ubuntu/slocal2/m2/.venv/bin/python"),
                "T": "experiments/analysis/grasp_tower_methods/tools"}
         t0 = time.time()
         with log.open("a") as f:

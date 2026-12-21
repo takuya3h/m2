@@ -1,0 +1,10 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-21T22:46:01+09:00",
+ "instruction": "利用者（2026-12-21 22 時台）: もしhintonでも余り誤差無かったら、残りはhintonも使って並行でやる",
+ "known_when_written": "hinton の base の 1 epoch 目（0.5388）と、書く直前に見えた 2 epoch 目（0.5539）。平均の差を 2 標準誤差と比べる形は、1 epoch 目が出る前（21:40 ごろ）に決めて利用者に伝えていた",
+ "rule": "hinton の base（seed 42）の、同じ epoch の andrew・bengio の平均との差を、済んだ epoch すべてで平均する。その絶対値が 2 標準誤差（andrew と bengio の epoch ごとの差の標準偏差 × sqrt(0.75 ÷ epoch 数) × 2）以下なら「余り誤差が無い」とする。5 epoch 目で判定し、base が終わった時に全 epoch でもう一度確かめる",
+ "if_yes": "まだ始まっていない条件（G-3〜G-9）を、hinton の GPU 3 枚でも 1 枚 1 本で回す。base の seed 43・44 と手の塔の seed は andrew のまま（SPEC 4 章・5.5 節）。G-10・G-11 は 24 GB に載らないので回さない",
+ "compare_with": "hinton で回した条件は、hinton の base の seed 42 と比べる（SPEC 5.5 節と同じ考え方）。hinton の base は 3 枚に分けて学習した（勾配の式は 1 枚と同じ）",
+ "if_no": "hinton は使わず、andrew と bengio だけで続ける。利用者に値を示して伝える"
+}

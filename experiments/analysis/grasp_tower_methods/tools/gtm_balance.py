@@ -1,10 +1,11 @@
 """学習の進みを見て、まだ始まっていない仕事を 2 台の 4 枚の GPU へ割り当て直す（利用者の指示、2026-12-20。30 分ごとに動かす）。標準ライブラリだけに依存する。
-    gtm_balance.py state <台>      その台の進みを JSON で出す（bengio の分は ssh で動かす）
+queue/USE_HINTON が在れば hinton の 3 枚も使う（利用者の指示、2026-12-21。hinton の base の seed 42 が andrew・bengio と大きく違わないとき）。
+    gtm_balance.py state <台>      その台の進みを JSON で出す（andrew 以外の分は ssh で動かす）
     gtm_balance.py show            2 台の進みと、今の割り当てでの終わりの見込み
     gtm_balance.py apply           最も早く終わる割り当てを探し、15 分以上早くなるときだけ仕事の表を書き換える
 
 変えるのは、どの台で・どの順に動かすかだけ。学習の設定、評価、止める規則、比べる相手（同じ台の base の seed 42）は変えない。
-台を動かせない仕事: base（andrew の seed 42・43・44、bengio の seed 42）と、手の塔の seed 43・44（andrew。SPEC 4 章・5.5 節）。
+台を動かせない仕事: base（andrew の seed 42・43・44、bengio の seed 42）と、手の塔の seed 43・44（andrew。SPEC 4 章・5.5 節）。解像度を上げる G-10・G-11 は 24 GB に載らないので hinton では回さない。
 手の塔の seed 43・44 は G-13 の材料ではないので、把持塔の条件の後ろに置く（G-13 を早く始めるため。SPEC 6 章の順からの変更）。"""
 from __future__ import annotations
 
@@ -22,7 +23,9 @@ import gtm_common as C  # noqa: E402
 import gtm_plan as P  # noqa: E402
 
 Q = C.GT / "queue"
-BSSH = str(C.GT / "setup/bssh")
+SSH = {"bengio": str(C.GT / "setup/bssh"), "hinton": str(C.GT / "setup/hssh")}
+GPUS = {"andrew": "01", "bengio": "01", "hinton": "012"}
+BIG = {"G10", "G11"}
 ROOT_B = str(C.GT / "code/m2")
 RANK = {"G0": 2, "G1": 2, "G2": 2, "G10": 3, "G12": 3, "G8": 3, "G7": 3, "G9": 3, "G4": 4, "G6": 4, "G5": 4, "G11": 5, "G3": 5}
 FREE = [c for c in RANK if c != "G0"]
@@ -32,13 +35,13 @@ GAIN_H = 0.25
 def state(host):
     """この台の仕事ごとの状態。時刻は epoch 秒。"""
     ev = {}
-    for f in sorted(Q.glob(f"{host}[01].jsonl")):
+    for f in sorted(Q.glob(f"{host}*.jsonl")):
         for x in map(json.loads, f.read_text().splitlines()):
             if x["event"] in ("start", "end"):
                 ev.setdefault(x["id"], {"gpu": x["gpu"]})[x["event"]] = {**x, "t": C.dt.datetime.fromisoformat(x["time"]).timestamp()}
     jobs = {}
     for i, e in ev.items():
-        d = {"gpu": e["gpu"], "start": e["start"]["t"], "end": e.get("end", {}).get("t"), "returncode": e.get("end", {}).get("returncode"), "training": e["start"]["training"], "est_hours": e["start"]["est_hours"]}
+        d = {"gpu": e["gpu"], "start": e["start"]["t"], "end": e.get("end", {}).get("t"), "returncode": e.get("end", {}).get("returncode"), "training": e["start"]["training"], "est_hours": e["start"].get("est_hours")}
         h = C.RUNS / i / "logs/history.json"
         if h.exists():
             r = [x for x in C.load(h) if x["epoch"] >= 1]
@@ -55,10 +58,13 @@ def state(host):
 
 
 def states():
-    r = subprocess.run([BSSH, "bengio", f"cd {ROOT_B} && python3 experiments/analysis/grasp_tower_methods/tools/gtm_balance.py state bengio"], capture_output=True, text=True, timeout=120)
-    if r.returncode:
-        raise SystemExit(f"bengio の状態が読めない: {r.stderr[-400:]}")
-    return {"andrew": state("andrew"), "bengio": json.loads(r.stdout)}
+    out = {"andrew": state("andrew")}
+    for h in ("bengio", "hinton") if (Q / "USE_HINTON").exists() else ("bengio",):
+        r = subprocess.run([SSH[h], h, f"cd {ROOT_B} && python3 experiments/analysis/grasp_tower_methods/tools/gtm_balance.py state {h}"], capture_output=True, text=True, timeout=120)
+        if r.returncode:
+            raise SystemExit(f"{h} の状態が読めない: {r.stderr[-400:]}")
+        out[h] = json.loads(r.stdout)
+    return out
 
 
 def kind(i):
@@ -98,7 +104,7 @@ def scale(st):
     """台ごとの、実際の 1 epoch の時間 ÷ 試走からの見積もり（把持塔の学習が 1 epoch でも済んでいれば）。"""
     out = {}
     for h, s in st.items():
-        r = [j["epoch_hours"] / (j["est_hours"] / P.EPOCHS[kind(i)]) for i, j in s["jobs"].items() if j["training"] and "epochs" in j]
+        r = [j["epoch_hours"] / (j["est_hours"] / P.EPOCHS[kind(i)]) for i, j in s["jobs"].items() if j["training"] and "epochs" in j and j["est_hours"]]
         out[h] = sum(r) / len(r) if r else 1.0
     return out
 
@@ -114,8 +120,8 @@ def simulate(st, order, n, sc):
     log, sig = [], {}
     free = {}
     for h, s in st.items():
-        for g in ("0", "1"):
-            run = [(i, j) for i, j in s["jobs"].items() if j["gpu"] == g and not j["end"]]
+        for g in GPUS[h]:
+            run = [(i, j) for i, j in s["jobs"].items() if g in j["gpu"].split(",") and not j["end"]]
             t = remaining(*run[0], n[kind(run[0][0])], now[h]) if run else 0.0
             free[h, g] = t
             if run:
@@ -190,9 +196,10 @@ def search(st, n, sc):
     cond = [c for h in pe for c in pe[h] if c in FREE]
     fixed = {h: [c for c in pe[h] if c not in FREE] for h in pe}
     best = None
-    for asg in itertools.product(("andrew", "bengio"), repeat=len(cond)):
-        for first in ((), ("G11",), ("G10",), ("G10", "G11")):
-            od = {h: arrange(h, fixed[h] + [c for c, a in zip(cond, asg) if a == h], [c for c in first if c in cond]) for h in pe}
+    late = {tuple(c for c in f if c in cond) for f in ((), ("G11",), ("G10",), ("G10", "G11"))}
+    for asg in itertools.product(*([h for h in pe if h != "hinton" or c not in BIG] for c in cond)):
+        for first in late:
+            od = {h: arrange(h, fixed[h] + [c for c, a in zip(cond, asg) if a == h], first) for h in pe}
             log = simulate(st, {h: [JOB[h, c] for c in od[h]] for h in od}, n, sc)
             g, a = ends(log)
             moved = sum(c not in pe[h] for h in od for c in od[h])
@@ -213,7 +220,7 @@ def prepare(st):
 
 def put(host, codes):
     """仕事の表を書き換える（別名で書いてから名前を替える）。始まった仕事の行は残す。"""
-    cur = C.load(Q / f"plan_{host}.json") if host == "andrew" else json.loads(subprocess.run([BSSH, "bengio", f"cat {Q}/plan_bengio.json"], capture_output=True, text=True, check=True).stdout)
+    cur = C.load(Q / f"plan_{host}.json") if host == "andrew" else json.loads(subprocess.run([SSH[host], host, f"cat {Q}/plan_{host}.json"], capture_output=True, text=True, check=True).stdout)
     keep = {code(j["id"]): j for j in cur["jobs"]}
     cur["jobs"] = [j for j in cur["jobs"] if j["id"] in CLAIMED[host]] + [keep.get(c) or JOB[host, c] for c in codes]
     tmp = Q / f"plan_{host}.json.new"
@@ -221,8 +228,8 @@ def put(host, codes):
     if host == "andrew":
         os.replace(tmp, Q / "plan_andrew.json")
     else:
-        subprocess.run(["rsync", "-a", "-e", BSSH, str(tmp), f"bengio:{Q}/"], check=True)
-        subprocess.run([BSSH, "bengio", f"mv {Q}/plan_bengio.json.new {Q}/plan_bengio.json"], check=True)
+        subprocess.run(["rsync", "-a", "-e", SSH[host], str(tmp), f"{host}:{Q}/"], check=True)
+        subprocess.run([SSH[host], host, f"mv {Q}/plan_{host}.json.new {Q}/plan_{host}.json"], check=True)
 
 
 CLAIMED = {}

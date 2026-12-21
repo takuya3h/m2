@@ -11,6 +11,8 @@ import gtm_conds as K  # noqa: E402
 
 TR = C.GT / "trial"
 HOST = {"andrew": "Andrew", "bengio": "Bengio"}
+HINTON_S = 2.27                              # hinton（A5000）で base を 1 枚で回したときの 1 回の更新の秒（3 枚同時に回して測った。records/hinton.json）
+HINTON_FREE = str(C.GT / "queue/hinton_free")  # hinton の base が終わった印。hinton の仕事はこの後に始める
 EPOCHS = {"grasp": 14, "hand": 9}           # 見積もりに使う epoch の数。今の把持塔（G3x_all）は 14、手の塔 C-2 は 9 で止まった
 COCO_EVAL_S = 12                             # 採点（1 回）。zoom は 3 回ぶん
 HMM = C.HMM
@@ -32,6 +34,8 @@ def trial(c, host):
 
 
 def hours(c, host, frames=11848, epochs=EPOCHS["grasp"]):
+    if host == "hinton":                      # 試走の記録は無いので、bengio の見積もりに、base の実際の速さの比を掛ける
+        return hours(c, "bengio", frames, epochs) * HINTON_S / 4 / trial("G0", "bengio")[0]["seconds_per_micro"]
     d, same = trial(c, host)
     r = 1.0 if same else trial("G0", host)[0]["seconds_per_micro"] / trial("G0", [h for h in HOST if h != host][0])[0]["seconds_per_micro"]
     ev = d["val_seconds_per_frame"] * 1514 + COCO_EVAL_S * (3 if c == "G10" else 1)
@@ -61,7 +65,7 @@ def jobs(host, order=None):
             s = s or "42"
             cond = K.resolve(c)
             tag = "" if host == "andrew" else f" --host-tag {host}"
-            need = [] if cond["hand"] == "none" or cond["hand_src"] == "gt" else [READY]
+            need = ([] if cond["hand"] == "none" or cond["hand_src"] == "gt" else [READY]) + ([HINTON_FREE] if host == "hinton" else [])
             out.append({"id": f"ght15_gtm_{c}_seed{s}" + ("" if host == "andrew" else f"_{host}"), "cond": c, "seed": int(s), "needs": need, "training": True, "est_hours": hours(c, host, 9356 if not cond["extra"] else 11848),
                         "cmd": f"$PY $T/gtm_tower.py train --cond {c} --seed {s}{tag}"})
     return out
