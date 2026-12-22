@@ -14,17 +14,18 @@
  },
  "what_stays": "モデル、手の channel（交差適合の信号）、extra、LSJ、batch 8、micro 2、bf16、学習率、patience 4、上限 36、seed の扱い",
  "runs": {
+  "rewritten_at": "2026-12-22T15:13:41+09:00",
+  "instruction": "利用者（2026-12-22）: 2クラスのbase、何よりも最速で終わらせるようにして。andrewのGPU２つでseed42を並列で。条件はこの後考える",
   "andrew": [
-   "G0 seed 42",
-   "G0 seed 43"
-  ],
-  "bengio": [
-   "G0 seed 42",
-   "G0 seed 44"
+   "G0 seed 42（GPU 2 枚に分けた 1 本、ght15_gtmlr_G0_seed42_andrew2g）"
   ],
   "hinton": [
-   "G0 seed 42（GPU 0・1 の 2 枚に分けた 1 本）"
-  ]
+   "G0 seed 43（GPU 3 枚に分けた 1 本、ght15_gtmlr_G0_seed43_hinton3g）"
+  ],
+  "bengio": [
+   "G0 seed 44（GPU 2 枚に分けた 1 本、ght15_gtmlr_G0_seed44_bengio2g）"
+  ],
+  "note": "1 回の更新は、どれも 1 枚のときと同じ 8 枚。seed と台が重なるので、seed 間の散らばりには台の差も入る"
  },
  "teacher": {
   "withextra train": {
@@ -83,5 +84,19 @@
    },
    "sha256": "5e20f554dffe17f9d8558a5c003298f642e26b7fc10f64c5792b761452ae1b60"
   }
+ },
+ "runs_first_plan": {
+  "note": "15:03 に始め、15:13 に止めた（1 epoch 目の途中）",
+  "andrew": [
+   "G0 seed 42",
+   "G0 seed 43"
+  ],
+  "bengio": [
+   "G0 seed 42",
+   "G0 seed 44"
+  ],
+  "hinton": [
+   "G0 seed 42（GPU 0・1 の 2 枚に分けた 1 本）"
+  ]
  }
 }
