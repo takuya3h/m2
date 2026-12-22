@@ -196,5 +196,29 @@
    }
   },
   "compare_with": "bengio の 2 クラスの base の seed 43（ght15_gtmlr_G0_seed43_bengio2g、最良 0.6561）。台と seed を揃えるため、seed は 43 にした（bengio に 2 クラスの base の seed 42 が無い）。base は GPU 2 枚に分けた 1 本、G-7・G-8 は 1 枚に 1 本（1 回の更新の 8 枚は同じ）"
+ },
+ "added_2026_12_23_b": {
+  "written_at": "2026-12-23T06:05:55+09:00",
+  "instruction": "利用者（2026-12-23）: 2クラスでのG1,G11もやってほしい。bengioで",
+  "runs": {
+   "G11": "ght15_gtmlr_G11_seed43_bengio",
+   "G1": "ght15_gtmlr_G1_seed43_bengio"
+  },
+  "order": "G-7・G-8 の後、先に空いた GPU から G-11、次に G-1（長いものを先にすると、全体が早く終わる）",
+  "diff_from_base": {
+   "G11": {
+    "res": [
+     "base",
+     "full"
+    ]
+   },
+   "G1": {
+    "hand": [
+     "channel",
+     "none"
+    ]
+   }
+  },
+  "compare_with": "bengio の 2 クラスの base の seed 43（最良 0.6561）。G-11 は andrew でも seed 42 が動いている"
  }
 }
