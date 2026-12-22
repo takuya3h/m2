@@ -34,7 +34,7 @@ import gtm_model as M  # noqa: E402
 
 G = M.G
 G.TASK, G.O = C.TASK, C.GT
-SETTINGS = {"tower": "G3B", "aug": "lsj", "batch": 8, "micro": 2, "amp": "bf16", "max_epochs": 36, "patience": 4, "workers": 8}
+SETTINGS = {"tower": C.TOWER, "aug": "lsj", "batch": 8, "micro": 2, "amp": "bf16", "max_epochs": 36, "patience": 4, "workers": 8}
 PRED = [str(C.SIG / "H2_onH1_train"), str(C.SIG / "H1_onH2_train")], [str(C.SIG / "all_val")]
 TRUE = [str(C.SIG / "gt_train")], [str(C.SIG / "gt_val")]
 NMS_IOU, NMS_IOS, EDGE = 0.5, 0.5, 2
@@ -297,7 +297,7 @@ def hands(cond):
 
 
 def run_name(a):
-    return f"ght15_gtm_{a.cond}_seed{a.seed}" + (f"_{a.host_tag}" if a.host_tag else "")
+    return f"{C.RUN}_{a.cond}_seed{a.seed}" + (f"_{a.host_tag}" if a.host_tag else "")
 
 
 def cmd_train(a, cond):
@@ -307,17 +307,17 @@ def cmd_train(a, cond):
         raise SystemExit(f"同じ名前の学習が在る: {run}")
     AUX.update(seed=a.seed, pred_dir=str(ck), n_eval=-1)
     tr, va = hands({**cond, "hand_src": "gt"} if a.smoke and cond["hand"] != "none" else cond)          # 動作の確認は、交差適合の信号ができる前に行う
-    n = argparse.Namespace(**SETTINGS, arch="cnxl", ann_dir=str(C.ANN / ("withextra" if cond["extra"] else "noextra")), hand_train=tr, hand_val=va, run_dir=str(run), ckpt_dir=str(ck), videos="all", seed=a.seed, smoke=a.smoke,
+    n = argparse.Namespace(**SETTINGS, arch="cnxl", ann_dir=str(C.ann_of(cond["extra"], "train").parent), hand_train=tr, hand_val=va, run_dir=str(run), ckpt_dir=str(ck), videos="all", seed=a.seed, smoke=a.smoke,
                            smoke_steps=a.smoke_steps, smoke_val=a.smoke_val)
     run.mkdir(parents=True, exist_ok=True)
     C.write_json(run / "condition.json", {"task_id": C.TASK, "cond": a.cond, "condition": cond, "diff_from_base": K.diff(K.BASE, cond), "settings": SETTINGS, "hand_train": tr, "hand_val": va, "started_at": C.now()})
-    ims = C.load(Path(n.ann_dir) / "G3fb_train.json")["images"]
+    ims = C.load(C.ann_of(cond["extra"], "train"))["images"]
     (run / "train_frames.txt").write_text("\n".join(sorted(i["stem"] for i in ims)) + "\n")
     G.cmd_train(n)
 
 
 def loader(cond, train, bs, workers, limit=None, override=""):
-    d = C.load(C.ANN / ("withextra" if cond["extra"] else "noextra") / f"G3fb_{'train' if train else 'val'}.json")
+    d = C.load(C.ann_of(cond["extra"], "train" if train else "val"))
     if limit or override:
         have = set(C.load(override + "_hand_index.json")["frames"]) if override else None
         ims = [i for i in d["images"] if i["stem"] in have] if override else d["images"][:: max(1, len(d["images"]) // limit)][:limit]
@@ -326,7 +326,7 @@ def loader(cond, train, bs, workers, limit=None, override=""):
     h = hands(cond)[0 if train else 1]
     if h and not all(Path(p + "_hand_index.json").exists() for p in h.split(",")):          # 試走は、交差適合の信号ができる前に行う。正解の手の channel で代える
         h = override or ",".join(TRUE[0 if train else 1])
-    ds = DS(d, train, G.tower_of("G3B")["swap0"], aug="lsj" if train else "none", hand=G.hand_store(h))
+    ds = DS(d, train, G.tower_of(C.TOWER)["swap0"], aug="lsj" if train else "none", hand=G.hand_store(h))
     g = torch.Generator()
     g.manual_seed(42)
     return torch.utils.data.DataLoader(ds, batch_size=bs, shuffle=train, num_workers=workers, collate_fn=G.T.collate, generator=g, drop_last=train), h  # nosemgrep
@@ -379,7 +379,7 @@ def cmd_trial(a, cond):
         res["n_new_params"] = len(new)
         vl, _ = loader(cond, False, 2, SETTINGS["workers"], limit=a.val_frames)
         torch.cuda.reset_peak_memory_stats()
-        r = evaluate(model, vl, C.ANN / "withextra/G3fb_val.json", G.tower_of("G3B"))
+        r = evaluate(model, vl, C.ann_of(True, "val"), G.tower_of(C.TOWER))
         res.update(val_frames=r["n_images"], val_seconds_per_frame=(r["infer_seconds"] + 0) / r["n_images"], peak_val_gib=torch.cuda.max_memory_allocated() / 2**30)
     except torch.cuda.OutOfMemoryError as e:
         res.update(ok=False, error="OutOfMemoryError", detail=str(e)[:300])
@@ -435,8 +435,8 @@ def cmd_zeroinit(a, cond):
 
 
 def cmd_evalckpt(a, cond):
-    va = C.ANN / "withextra/G3fb_val.json"
-    n = argparse.Namespace(tower="G3B", val_json=str(va), ann_dir="", ckpt=a.ckpt, arch="cnxl", hand_val=hands(cond)[1], hand_zero=False, save_preds="", out=a.out)
+    va = C.ann_of(True, "val")
+    n = argparse.Namespace(tower=C.TOWER, val_json=str(va), ann_dir="", ckpt=a.ckpt, arch="cnxl", hand_val=hands(cond)[1], hand_zero=False, save_preds="", out=a.out)
     AUX["pred_dir"] = a.pred_dir
     G.cmd_evalckpt(n)
 

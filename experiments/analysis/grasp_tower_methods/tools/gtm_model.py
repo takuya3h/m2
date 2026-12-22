@@ -36,8 +36,9 @@ from mmdet.models.dense_heads import Mask2FormerHead  # noqa: E402
 from mmdet.registry import MODELS  # noqa: E402
 
 G = HT.G
-BOUNDARY = 3                                # 境界のクラスの番号（0 始まり）
-FORBID = {0: (0, 2), 1: (1, 2)}             # 左手が無いとき罰するクラス、右手が無いとき罰するクラス（0 左手・1 右手・2 両手の術具）
+G.TOWERS["G2B"] = {"n": 3, "swap0": [1, 0, 2], "main": [1, 2], "aux": [3], "ann": "G2b"}          # 1 左手・2 右手・3 境界
+BOUNDARY = C.N_CLS - 1                      # 境界のクラスの番号（0 始まり）
+FORBID = {0: (0,), 1: (1,)} if C.LR else {0: (0, 2), 1: (1, 2)}             # 左手が無いとき罰するクラス、右手が無いとき罰するクラス（0 左手・1 右手・2 両手の術具）
 TOK_MIN = 0.05
 
 
@@ -281,7 +282,7 @@ class GtmHead(Mask2FormerHead):
 
 
 def build_cfg(cond):
-    cfg = HT._cfg("cnxl", 4, 3)
+    cfg = HT._cfg("cnxl", C.N_CLS, 3)
     m = cfg.model
     m.backbone = dict(type="GtmConvNeXt", drop_path_rate=0.3, in_channels=5 if cond["hand"] == "channel" else 3, hand=cond["hand"])
     m.panoptic_head.type = "GtmHead"
@@ -300,7 +301,7 @@ def build_model(cond, seed=42, load=True):
     """構造 → COCO の head の重みの形の合う所 → DINOv3 の backbone。元の部分の乱数の初期値（クラスの層）は、条件によらず同じ。"""
     G.build_cfg = lambda *_: build_cfg(cond)
     torch.manual_seed(seed)
-    model, cfg, rep = HT._model("cnxl", 4, 3, load)
+    model, cfg, rep = HT._model("cnxl", C.N_CLS, 3, load)
     h = model.panoptic_head
     with torch.random.fork_rng(devices=[0]):
         torch.manual_seed(seed)
