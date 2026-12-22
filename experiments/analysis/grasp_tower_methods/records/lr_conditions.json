@@ -173,5 +173,28 @@
   "G-3": "3 クラスで回していない"
  },
  "compare_with": "andrew の 2 クラスの base の seed 42（ght15_gtmlr_G0_seed42_andrew2g）",
- "caution": "どちらの差も、2 クラスの base の seed 間の散らばりより小さい見込み。1 本ずつでは効果とは言えない"
+ "caution": "どちらの差も、2 クラスの base の seed 間の散らばりより小さい見込み。1 本ずつでは効果とは言えない",
+ "added_2026_12_23": {
+  "written_at": "2026-12-23T05:54:57+09:00",
+  "instruction": "利用者（2026-12-23）: 現状で G7 と G8 試してほしい。2クラスで。bengio",
+  "runs": {
+   "G7": "ght15_gtmlr_G7_seed43_bengio（GPU 0）",
+   "G8": "ght15_gtmlr_G8_seed43_bengio（GPU 1）"
+  },
+  "diff_from_base": {
+   "G7": {
+    "handattn": [
+     false,
+     true
+    ]
+   },
+   "G8": {
+    "handtoken": [
+     false,
+     true
+    ]
+   }
+  },
+  "compare_with": "bengio の 2 クラスの base の seed 43（ght15_gtmlr_G0_seed43_bengio2g、最良 0.6561）。台と seed を揃えるため、seed は 43 にした（bengio に 2 クラスの base の seed 42 が無い）。base は GPU 2 枚に分けた 1 本、G-7・G-8 は 1 枚に 1 本（1 回の更新の 8 枚は同じ）"
+ }
 }
