@@ -1,0 +1,177 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-22T23:41:42+09:00",
+ "instruction": "利用者（2026-12-22、音声入力）: アンドリューでやってるやつが終わったら、3クラス版でやってた把持塔の工夫の中で見込みがあるやつをこの2クラス版としてやってほしい",
+ "evidence": "3 クラスで学習した塔を左右だけで採点した値（lr_rescore.json）",
+ "values": [
+  {
+   "run": "ght15_gtm_G0_seed43",
+   "epochs": 4,
+   "done": false,
+   "best": 0.6284504347698211,
+   "diff": -0.043675204213818986,
+   "diff_same_epochs": 0.019600207740686826
+  },
+  {
+   "run": "ght15_gtm_G0_seed42",
+   "epochs": 18,
+   "done": true,
+   "best": 0.6721256389836401,
+   "diff": 0.0,
+   "diff_same_epochs": 0.0
+  },
+  {
+   "run": "ght15_gtm_G0_seed42_bengio",
+   "epochs": 18,
+   "done": true,
+   "best": 0.6673790248408161,
+   "diff": 0.0,
+   "diff_same_epochs": 0.0
+  },
+  {
+   "run": "ght15_gtm_G0_seed42_hinton3g",
+   "epochs": 15,
+   "done": true,
+   "best": 0.670380010585475,
+   "diff": 0.0,
+   "diff_same_epochs": 0.0
+  },
+  {
+   "run": "ght15_gtm_G1_seed42",
+   "epochs": 18,
+   "done": true,
+   "best": 0.6715614844904514,
+   "diff": -0.0005641544931886955,
+   "diff_same_epochs": -0.0005641544931886955
+  },
+  {
+   "run": "ght15_gtm_G2_seed42",
+   "epochs": 8,
+   "done": true,
+   "best": 0.6482269917149748,
+   "diff": -0.023898647268665307,
+   "diff_same_epochs": 0.011272004249476164
+  },
+  {
+   "run": "ght15_gtm_G4_seed42_bengio",
+   "epochs": 7,
+   "done": false,
+   "best": 0.6317928040239869,
+   "diff": -0.03558622081682927,
+   "diff_same_epochs": -0.016633112663493543
+  },
+  {
+   "run": "ght15_gtm_G5_seed42_bengio",
+   "epochs": 5,
+   "done": false,
+   "best": 0.632887466512883,
+   "diff": -0.03449155832793316,
+   "diff_same_epochs": -0.0033285790551246253
+  },
+  {
+   "run": "ght15_gtm_G6_seed42",
+   "epochs": 14,
+   "done": false,
+   "best": 0.6628473151379854,
+   "diff": -0.009278323845654635,
+   "diff_same_epochs": -0.004799073438725543
+  },
+  {
+   "run": "ght15_gtm_G7_seed42_hinton",
+   "epochs": 7,
+   "done": false,
+   "best": 0.6281689435338802,
+   "diff": -0.04221106705159483,
+   "diff_same_epochs": -0.022614070264644237
+  },
+  {
+   "run": "ght15_gtm_G8_seed42_hinton",
+   "epochs": 6,
+   "done": false,
+   "best": 0.6282849990088926,
+   "diff": -0.042095011576582464,
+   "diff_same_epochs": -0.02249801478963187
+  },
+  {
+   "run": "ght15_gtm_G9_seed42_hinton",
+   "epochs": 7,
+   "done": false,
+   "best": 0.6211201812957959,
+   "diff": -0.04925982928967909,
+   "diff_same_epochs": -0.029662832502728498
+  },
+  {
+   "run": "ght15_gtm_G10_seed42",
+   "epochs": 16,
+   "done": true,
+   "best": 0.6743745025329849,
+   "diff": 0.0022488635493448372,
+   "diff_same_epochs": 0.006728113956273929
+  },
+  {
+   "run": "ght15_gtm_G11_seed42_bengio",
+   "epochs": 17,
+   "done": true,
+   "best": 0.6782534323909053,
+   "diff": 0.010874407550089171,
+   "diff_same_epochs": 0.010874407550089171
+  },
+  {
+   "run": "ght15_gtm_G12_seed42_bengio",
+   "epochs": 12,
+   "done": true,
+   "best": 0.6561870960307364,
+   "diff": -0.011191928810079688,
+   "diff_same_epochs": 0.0007337640123366018
+  }
+ ],
+ "rule": "同じ台の base（seed 42）を上回ったものを選ぶ。上回ったのは G-11（+0.0109）と G-10（+0.0022）の 2 つだけ",
+ "chosen": {
+  "G11": {
+   "condition": {
+    "hand": "channel",
+    "hand_src": "pred",
+    "extra": true,
+    "handattn": false,
+    "handtoken": false,
+    "bndquery": false,
+    "coco": false,
+    "res": "full"
+   },
+   "diff_from_base": {
+    "res": [
+     "base",
+     "full"
+    ]
+   }
+  },
+  "G10": {
+   "condition": {
+    "hand": "channel",
+    "hand_src": "pred",
+    "extra": true,
+    "handattn": false,
+    "handtoken": false,
+    "bndquery": false,
+    "coco": false,
+    "res": "zoom"
+   },
+   "diff_from_base": {
+    "res": [
+     "base",
+     "zoom"
+    ]
+   }
+  }
+ },
+ "not_chosen": {
+  "G-1": "−0.0006。手の情報を渡さない対照で、足す工夫ではない",
+  "G-2": "−0.024。正解の手を渡す上限の測定で、実際には使えない",
+  "G-12": "−0.011",
+  "G-6": "途中で停止（14 epoch、−0.009）",
+  "G-4・G-5・G-7・G-8・G-9": "途中で停止（5〜7 epoch）。同じ epoch までの base より 0.003〜0.030 低い",
+  "G-3": "3 クラスで回していない"
+ },
+ "compare_with": "andrew の 2 クラスの base の seed 42（ght15_gtmlr_G0_seed42_andrew2g）",
+ "caution": "どちらの差も、2 クラスの base の seed 間の散らばりより小さい見込み。1 本ずつでは効果とは言えない"
+}
