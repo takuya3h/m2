@@ -39,6 +39,9 @@ PRED = [str(C.SIG / "H2_onH1_train"), str(C.SIG / "H1_onH2_train")], [str(C.SIG 
 TRUE = [str(C.SIG / "gt_train")], [str(C.SIG / "gt_val")]
 NMS_IOU, NMS_IOS, EDGE = 0.5, 0.5, 2
 COND, AUX = {}, {}
+# 続きから、学習率を下げて学習する（利用者の了承、2026-12-23）。GTM_INIT = 始めの重み、GTM_LR_SCALE = 学習率の倍率、GTM_MAX_EPOCHS = epoch の上限。どれも無ければ今までと同じ
+INIT, LR_SCALE = os.environ.get("GTM_INIT", ""), float(os.environ.get("GTM_LR_SCALE", 1))
+SETTINGS["max_epochs"] = int(os.environ.get("GTM_MAX_EPOCHS", SETTINGS["max_epochs"]))
 
 
 def setup(cond):
@@ -59,6 +62,10 @@ def build(load=True, seed=None):
     rep["gtm_condition"] = dict(COND)
     rep["gtm_values"] = {"zoom_expand": AUX["expand"] if COND["res"] == "zoom" else None, "coco_tau": AUX["tau"] if COND["coco"] else None}
     rep["gtm_code_sha256"] = {p.name: C.sha256(p) for p in sorted(Path(__file__).parent.glob("gtm_*.py"))}
+    if INIT and load:
+        model.load_state_dict(torch.load(INIT, map_location="cpu")["state_dict"])
+        cfg.optim_wrapper.optimizer.lr *= LR_SCALE
+        rep["gtm_init"] = {"path": INIT, "sha256": C.sha256(INIT), "lr_scale": LR_SCALE, "lr": cfg.optim_wrapper.optimizer.lr}
     one = model.loss
 
     def loss(inputs, samples):
@@ -310,7 +317,7 @@ def cmd_train(a, cond):
     n = argparse.Namespace(**SETTINGS, arch="cnxl", ann_dir=str(C.ann_of(cond["extra"], "train").parent), hand_train=tr, hand_val=va, run_dir=str(run), ckpt_dir=str(ck), videos="all", seed=a.seed, smoke=a.smoke,
                            smoke_steps=a.smoke_steps, smoke_val=a.smoke_val)
     run.mkdir(parents=True, exist_ok=True)
-    C.write_json(run / "condition.json", {"task_id": C.TASK, "cond": a.cond, "condition": cond, "diff_from_base": K.diff(K.BASE, cond), "settings": SETTINGS, "hand_train": tr, "hand_val": va, "started_at": C.now()})
+    C.write_json(run / "condition.json", {"task_id": C.TASK, "cond": a.cond, "condition": cond, "diff_from_base": K.diff(K.BASE, cond), "settings": SETTINGS, "hand_train": tr, "hand_val": va, "init": INIT, "lr_scale": LR_SCALE, "started_at": C.now()})
     ims = C.load(C.ann_of(cond["extra"], "train"))["images"]
     (run / "train_frames.txt").write_text("\n".join(sorted(i["stem"] for i in ims)) + "\n")
     G.cmd_train(n)

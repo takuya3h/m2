@@ -1,0 +1,25 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-23T15:00:54+09:00",
+ "instruction": "利用者（2026-12-23）: 「試す」（学習率を下げる仕上げの学習を、andrew の GPU が空いたら試すか、への返事）",
+ "what": "2 クラスの base の最良の epoch の重みから、学習率だけを 10 分の 1（1e-4 → 1e-5、backbone は 1e-5 → 1e-6）にして続ける。上限 6 epoch、patience 4。ほか（モデル、教師、augmentation、batch、採点）は base と同じ。optimizer の状態は引き継がない（保存していないため）",
+ "init": {
+  "seed42": {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ckpt/init_lr/G0_seed42_best.pth",
+   "sha256": "b639277c46ade6b4ddf3a877844afefa48fce865d289a70a494b27eb0723d92d",
+   "start": 0.6713
+  },
+  "seed43": {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ckpt/init_lr/G0_seed43_best.pth",
+   "sha256": "b473911b447c9e8fbad922a976198dc6a064d6e929769e9ef09cd2a1fc98f253",
+   "start": 0.6561
+  },
+  "seed44": {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ckpt/init_lr/G0_seed44_best.pth",
+   "sha256": "06085fac2d842a0d44546ff40ef76f3bb9d39f43552a999c2007e9e5a90f98bb",
+   "start": 0.6387
+  }
+ },
+ "control": "学習率を下げずに続けたときの値は、base の最良より後の epoch（seed 42: 0.656 0.661 0.652 0.654、43: 0.647 0.647 0.642 0.655、44: 0.630 0.617 0.626 0.635）",
+ "read": "始めの値（学習前の採点）・重みの平均（0.6815・0.6717・0.6578）と、seed ごとに比べる。最後の epoch の値も並べる（最良は val で選ぶので高めに出る）"
+}
