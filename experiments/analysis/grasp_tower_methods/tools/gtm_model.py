@@ -37,6 +37,7 @@ from mmdet.registry import MODELS  # noqa: E402
 
 G = HT.G
 G.TOWERS["G2B"] = {"n": 3, "swap0": [1, 0, 2], "main": [1, 2], "aux": [3], "ann": "G2b"}          # 1 左手・2 右手・3 境界
+G.TOWERS["T1B"] = {"n": 2, "swap0": [0, 1], "main": [1], "aux": [2], "ann": "T1b"}                # 1 術具・2 境界（事前学習）
 BOUNDARY = C.N_CLS - 1                      # 境界のクラスの番号（0 始まり）
 FORBID = {0: (0,), 1: (1,)} if C.LR else {0: (0, 2), 1: (1, 2)}             # 左手が無いとき罰するクラス、右手が無いとき罰するクラス（0 左手・1 右手・2 両手の術具）
 TOK_MIN = 0.05

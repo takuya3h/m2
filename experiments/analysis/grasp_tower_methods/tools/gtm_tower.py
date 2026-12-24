@@ -63,9 +63,13 @@ def build(load=True, seed=None):
     rep["gtm_values"] = {"zoom_expand": AUX["expand"] if COND["res"] == "zoom" else None, "coco_tau": AUX["tau"] if COND["coco"] else None}
     rep["gtm_code_sha256"] = {p.name: C.sha256(p) for p in sorted(Path(__file__).parent.glob("gtm_*.py"))}
     if INIT and load:
-        model.load_state_dict(torch.load(INIT, map_location="cpu")["state_dict"])
+        st, own = torch.load(INIT, map_location="cpu")["state_dict"], model.state_dict()
+        new = sorted(k for k in own if k not in st or st[k].shape != own[k].shape)               # クラスの数が違うときのクラスの層だけは、base と同じ初期値のまま
+        assert set(st) == set(own) and all(k.startswith("panoptic_head.cls_embed.") for k in new), new[:5]
+        model.load_state_dict({k: own[k] if k in new else v for k, v in st.items()})
         cfg.optim_wrapper.optimizer.lr *= LR_SCALE
-        rep["gtm_init"] = {"path": INIT, "sha256": C.sha256(INIT), "lr_scale": LR_SCALE, "lr": cfg.optim_wrapper.optimizer.lr}
+        rep["gtm_init"] = {"path": INIT, "sha256": C.sha256(INIT), "lr_scale": LR_SCALE, "lr": cfg.optim_wrapper.optimizer.lr, "tensors_loaded": len(own) - len(new), "tensors_kept_random": new}
+        print("GTM_INIT", rep["gtm_init"], flush=True)
     one = model.loss
 
     def loss(inputs, samples):

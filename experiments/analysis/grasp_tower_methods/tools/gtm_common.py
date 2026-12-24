@@ -21,14 +21,16 @@ PART_OF = {v: p for p, vs in FOLD_A.items() for v in vs}
 HALVES = {"H1": ["01", "06", "11", "12", "15"], "H2": ["02", "03", "08", "13", "14"]}
 HALF_OF = {v: h for h, vs in HALVES.items() for v in vs}
 H, W = 1080, 1920
-LR = os.environ.get("GTM_LABELS") == "lr"       # 利用者の方針（2026-12-22）: 両手のフレームを外し、左手・右手の 2 クラスで学習する（教師は gtm_lr.py ann）。無ければ今までの 3 クラス
-TOWER, N_CLS, RUN = ("G2B", 3, "ght15_gtmlr") if LR else ("G3B", 4, "ght15_gtm")
+LABELS = os.environ.get("GTM_LABELS", "")        # "pre" = 見えている術具すべてを 1 つのクラスにした、mask の形の事前学習（利用者の了承、2026-12-24。教師は gtm_pre.py ann）
+LR = LABELS == "lr"                              # 利用者の方針（2026-12-22）: 両手のフレームを外し、左手・右手の 2 クラスで学習する（教師は gtm_lr.py ann）。無ければ今までの 3 クラス
+TOWER, N_CLS, RUN = {"lr": ("G2B", 3, "ght15_gtmlr"), "pre": ("T1B", 2, "ght15_gtmpre")}.get(LABELS, ("G3B", 4, "ght15_gtm"))
 JST = dt.timezone(dt.timedelta(hours=9))
 REF = {"hand_seed42": 0.7395508999578387, "grasp_now": 0.6372107065351752, "grasp_now_handzero": 0.6228188933989277}
 
 
 def ann_of(extra, part):
-    return ANN / f"{'lr_' if LR else ''}{'withextra' if extra else 'noextra'}/{'G2b' if LR else 'G3fb'}_{part}.json"
+    d, n = {"lr": ("lr_", "G2b"), "pre": ("pre_", "T1b")}.get(LABELS, ("", "G3fb"))
+    return ANN / f"{d}{'withextra' if extra else 'noextra'}/{n}_{part}.json"
 
 
 def now():
