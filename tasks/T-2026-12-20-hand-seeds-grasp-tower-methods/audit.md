@@ -81,3 +81,32 @@
 - 事前学習ありの仕上げの seed 43 が終わった（2026-12-25、6 epoch で上限）。最良 0.6924 @ 6、最後 0.6924、重みの平均 0.6924。base の仕上げ（seed 43）の重みの平均 0.6807 との差は +0.0117（records/lr_results.json）。
 - 事前学習ありの仕上げの seed 42 が終わった（2026-12-25、6 epoch で上限）。最良 0.6898 @ 2、最後 0.6869、重みの平均 0.6887。
 - 見えている術具すべての事前学習の判定（学習の前に決めた読み方。tools/gtm_pre_judge.py、records/pre_judge.json）: 仕上げの重みの平均どうしの差は seed 42 が +0.0020、seed 43 が +0.0117、平均 +0.0068。2 つとも上がったが、平均が 0.010 に届かないので「効いた」とは読まない。IoU 0.75 の AP は左手 0.677 → 0.692・右手 0.827 → 0.821、IoU 0.90 は左手 0.405 → 0.415・右手 0.495 → 0.504。andrew で動いている学習は無い。30 分ごとの見直しは止めた。
+
+### 段 A〜D の開始時の記録（2026-12-20。保存先の控え `start/`・`records/`・当時の命令の出力から、2026-12-25 に書き起こした）
+
+- task-start（`AUTO=1`、2026-12-20 19:34 JST）: 分類は「通す」。追跡下の変更 0、未追跡 0。自動で足した無視の行と退避は無い。分岐 feat/hand-seeds-grasp-tower-methods を origin/phase0（48363230）から作り、`.sync-pause` を**作成**した（この契約の目印）。
+- validate: OK、WARN なし。restamp: 「変更なし（書き換えない）」。注入する節のうち変わったもの: なし。preflight: 7 PASS・0 WARN・0 FAIL・7 SKIP（P2・P3・P4・P5・P12・P13・P14）。
+- andrew の開始状態（19:35:44 JST、`start/`）: HEAD 48363230、未追跡は `tasks/<本契約>/` の 3 つだけ、compute プロセス 0、空き 1,048,979,136,512 byte、仮想環境 7 つ・`data/` の 3 つの場所・`third_party`・`tools` の中身の hash（`tree_*.json`）、`data/` 262,081・保存先 153,474・`experiments/` 49,896 ファイルの大きさと時刻の一覧。試験（CPU だけ）は 6 failed・1064 passed・5 skipped。失敗の名前は `test_engines.py::test_mmdet_trainer_eval_recipe_in_metrics`、`test_fetch_task.py::test_rejects_unknown_file_name`、`test_research_logger.py` の 4 件。
+- bengio の開始状態（19:36:00 JST、bengio の `start/`）: ssh は既に在る設定と鍵で届いた。HEAD 48363230、分岐 feat/grasp-hand-pipeline-a-bengio、未追跡・変更 0、compute プロセス 0、空き 764,227,084,288 byte、仮想環境 4 つ・`data/`・`third_party`・`tools` の hash、`data/` 262,076・保存先 103,922 ファイルの一覧。
+- プロセスの数え方の対照（`/proc/PID/exe`）: 存在しない実行ファイル 0 件、`/usr/bin/zsh` は andrew 4 件・bengio 9 件。
+- G1（19:43:01 JST、records/reproduce.json）: 手の塔 0.7395508999578387（記録との差 0.0。mask を 1 個空にすると 0.7387832160633068）、今の把持塔 0.6372107065351752（差 0.0。1 個空にすると 0.6359566402393888、左右を入れ替えると 0.2129379650730999）。**通過**。
+- G2（20:38:25 JST、records/plan.json。最初の学習は 20:43:19）: 見積もりの合計 ÷ 4 枚は、G-13 に crop を入れないとき 61.2 時間、入れるとき 65.1 時間で、目安の 80 時間に収まる。経過の時間（G-13 はほかの後に 1 枚で回す）で読むと 73.3・89.2 時間で、crop を入れるときは超える。SPEC 6 章の「見積もりの合計が、4 枚で 80 時間」を前者と読み、**通過**とした（読み替えは逸脱に書く）。割り当てを直した記録は records/balance.jsonl（6 回）。
+- G3（2026-12-21 03:02:46 JST、records/signals_check.json）: 交差適合の違反 0、学習のフレーム 11,848 と信号の集合が一致、val は 1,514 フレームを含む。対照（全体の塔の信号を 5 フレーム混ぜた写し）は違反 5。**通過**。
+- 訂正: 3 クラスの G-4（bengio）は 2026-12-22 15 時に止めたとき 7 epoch と書いたが、止める直前に 8 epoch 目の採点が終わっていた。学習の記録では 8 epoch、最良 0.6191 @ 8。上の「G-4（7）」と records/report.json（2026-12-22 14:34 の途中の表）の 0.5993 @ 7 は、この前の値である。正しい表は records/final.json（tools/gtm_final.py）。
+
+### 段 G の検査（2026-12-25 11:16〜 JST）
+
+- 表と検査 c・i・k・l: `.venv/bin/python experiments/analysis/grasp_tower_methods/tools/gtm_final.py` → records/final.json・records/final_tables.md。bengio と hinton の学習の小さい記録（history.json・config.json など 3.5 MB）を `report/end_configs/` に写して読んだ。
+  - c: 設定の記録 6 つの時刻は、どれもその最初の学習より前（final_tables.md の c）。いちばん短いのは 2 クラスの G-7・G-8 と事前学習の 4 秒。
+  - i: 学習が実際に使った設定（config.json）を base と比べた差は、決めた 1 点と、そこから決まって動くもの（入力の channel の数、信号のファイル、足した部品の学習率の倍率、評価の大きさ）だけ。2 クラスの G-7・G-8 は base（seed 42）と seed も違うが、同じ seed 43 の base と比べている。コードの版と、GPU 何枚に分けたかは config.json の比べる欄に無く、この差には出ない（分けた run は `andrew2g`・`bengio2g`・`hinton3g` と名前に在る）。2 点を変えた写しでは差が 2 つ出る。
+  - k: 学習した 32 本（把持 29・事前学習 1・手の塔の H-2 が 2）すべてで、学習の動画（把持と事前学習は 10 本、手の塔は 5 本ずつ）と val・test の動画の共通 0。04 を足すと 1。手の塔の 2 本はフレームの一覧を書かない道具なので、設定に記録された動画で見た。
+  - l: 4 章と 5 章の学習は全部で 21 本。終わりまで回した 9 ＋ 途中で止めた 7 ＋ 回していない 5 ＝ 21。
+- n（andrew、11:16:58 JST、`end/`）: 仮想環境 7 つ・`data/annotations`・`data/processed`・`data/splits`・`third_party`・`tools` の hash は 12 件とも開始時と同じ。一覧の差は `data/` 0 行、保存先（本契約の場所を除く）0 行、`experiments/`（本契約の場所を除く）0 行。試験は 6 failed・1064 passed・5 skipped で、失敗の名前は開始時と同じ 6 つ。
+- m・n（bengio、11:17〜11:25 JST）: HEAD 48363230、分岐 feat/grasp-hand-pipeline-a-bengio、未追跡・変更 0 で、開始時と同じ。仮想環境 4 つは、ファイルの数が同じで、開始より後に変わったもの（pyc を除く）は 0。`data/` の一覧の差 0 行。保存先（本契約の場所を除く）の差は 1 ファイルで、別の契約の監視が書き足し続けている `T-2026-11-06-grasp-pilot-d-rerun/logs/gpu_watch.csv`。中身の hash の取り直しは、利用者が bengio をもう使わないと決めたので行っていない。
+  - 本契約が残したもの: `/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/` に約 91 GB（ckpt 56 GB、signals 28 GB、ddp_tmp 4.3 GB、report 2.2 GB、code 0.9 GB、ann 0.3 GB、ほか）。新しい仮想環境は作っていない。本契約のプロセス 0。
+  - 行った操作: コードの写しを保存先の下に置く、学習（手の塔の H1・H2、3 クラスの G-0・G-4・G-5・G-11・G-12、2 クラスの G-0 seed 43・44、G-7、G-8）、信号の作成と検査、試走、採点、自分が始めたプロセスだけの停止、andrew への写し。
+  - 一覧の対照: ファイルの数 45,268 → 空のファイルを 1 つ足して 45,269 → 外して 45,268。この確かめで一時 `/tmp` へ外したので、保存先の `setup/count_probe` へ戻した。上の一覧 2 つ（`end_data.stat`・`end_store.stat`）も保存先に書いたので、今は 45,271。
+  - 11:17 の時点で、bengio の GPU 2 枚は約 44 GB・使用率 100% で使われていた。本契約のプロセスではなく（0 件）、bengio の中の compute プロセスの一覧にも出ない。止めていない。
+- hinton（11:18 JST）: 自分のプロセス 0、`~/slocal2/m2` は 6569337e・exp/hinton・変更 0 のまま。`~/slocal2/stage2pilot_store` に 46 GB を置いたまま（ckpt 19 GB、signals 14 GB、env 6.3 GB ほか）。3 クラスの base（hinton）・G-7・G-8・G-9 の重みは hinton だけに在る。
+- 秘匿の検査（`tools/report_task.py` の scan_secrets。環境に読み込んだ秘匿の値そのものとも照合する。値は出力していない）: 変更した repo のファイル 67 件で検出 0、保存先の log・設定など 778 件で検出 0。対照（偽の文字列を 1 つ足した写し）は 1 件検出。
+- forbidden-check: `TASK=` を渡すと違反 0（67 ファイル）、渡さないと違反で失敗する（make の Error 1）。validate は OK。
