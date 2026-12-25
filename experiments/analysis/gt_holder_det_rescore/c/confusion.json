@@ -1,0 +1,2934 @@
+{
+ "task_id": "T-2026-12-25-gt-holder-det-rescore",
+ "towers": {
+  "D-now": {
+   "before": {
+    "predictions_ge_0.05": 26830,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 33,
+      "confusion": 22,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 99,
+      "confusion": 2,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 83,
+      "confusion": 50,
+      "localization": 17,
+      "missed": 4
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 385,
+      "confusion": 14,
+      "localization": 50,
+      "missed": 6
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 101,
+      "confusion": 33,
+      "localization": 5,
+      "missed": 8
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 977,
+      "confusion": 1,
+      "localization": 12,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 490,
+      "confusion": 17,
+      "localization": 5,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 65,
+      "confusion": 11,
+      "localization": 0,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 162,
+      "confusion": 6,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 316,
+      "confusion": 58,
+      "localization": 7,
+      "missed": 10
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 85,
+      "confusion": 17,
+      "localization": 1,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 490,
+      "confusion": 8,
+      "localization": 7,
+      "missed": 4
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 93,
+      "confusion": 1,
+      "localization": 2,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 893,
+      "confusion": 21,
+      "localization": 28,
+      "missed": 8
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       8
+      ],
+      [
+       "Raspatory",
+       5
+      ],
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Needle Holders",
+       2
+      ],
+      [
+       "Suction Cannula",
+       2
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Scalpel",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Scissors",
+       28
+      ],
+      [
+       "Tweezers",
+       13
+      ],
+      [
+       "Needle Holders",
+       3
+      ],
+      [
+       "Hook",
+       2
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Retractor",
+       1
+      ],
+      [
+       "Scalpel",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Tweezers",
+       7
+      ],
+      [
+       "Forceps",
+       4
+      ],
+      [
+       "Mouth Gag",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ]
+     ],
+     "Hook": [
+      [
+       "Suction Cannula",
+       10
+      ],
+      [
+       "Tweezers",
+       8
+      ],
+      [
+       "Retractor",
+       6
+      ],
+      [
+       "Forceps",
+       5
+      ],
+      [
+       "Scissors",
+       3
+      ],
+      [
+       "Scalpel",
+       1
+      ]
+     ],
+     "Mouth Gag": [
+      [
+       "Syringe",
+       1
+      ]
+     ],
+     "Needle Holders": [
+      [
+       "Scissors",
+       13
+      ],
+      [
+       "Tweezers",
+       3
+      ],
+      [
+       "Mouth Gag",
+       1
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Hook",
+       7
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Retractor",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Raspatory",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Tweezers",
+       23
+      ],
+      [
+       "Needle Holders",
+       16
+      ],
+      [
+       "Forceps",
+       14
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Gauze",
+       1
+      ],
+      [
+       "Scalpel",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Scalpel",
+       17
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Needle Holders",
+       5
+      ],
+      [
+       "Scissors",
+       5
+      ],
+      [
+       "Scalpel",
+       4
+      ],
+      [
+       "Raspatory",
+       3
+      ],
+      [
+       "Suction Cannula",
+       3
+      ],
+      [
+       "Hook",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4272,
+     "confusion": 261,
+     "localization": 134,
+     "missed": 40
+    }
+   },
+   "after": {
+    "predictions_ge_0.05": 25674,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 35,
+      "confusion": 20,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 99,
+      "confusion": 2,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 80,
+      "confusion": 54,
+      "localization": 16,
+      "missed": 4
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 385,
+      "confusion": 15,
+      "localization": 50,
+      "missed": 5
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 100,
+      "confusion": 34,
+      "localization": 5,
+      "missed": 8
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 977,
+      "confusion": 1,
+      "localization": 12,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 492,
+      "confusion": 15,
+      "localization": 5,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 72,
+      "confusion": 4,
+      "localization": 0,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 163,
+      "confusion": 5,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 325,
+      "confusion": 52,
+      "localization": 5,
+      "missed": 9
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 85,
+      "confusion": 17,
+      "localization": 1,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 490,
+      "confusion": 8,
+      "localization": 7,
+      "missed": 4
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 93,
+      "confusion": 1,
+      "localization": 2,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 899,
+      "confusion": 17,
+      "localization": 26,
+      "missed": 8
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       9
+      ],
+      [
+       "Raspatory",
+       5
+      ],
+      [
+       "Needle Holders",
+       2
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Tweezers",
+       2
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Scalpel",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Scissors",
+       27
+      ],
+      [
+       "Tweezers",
+       20
+      ],
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Hook",
+       2
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Tweezers",
+       6
+      ],
+      [
+       "Forceps",
+       4
+      ],
+      [
+       "Mouth Gag",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Scalpel",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Hook": [
+      [
+       "Suction Cannula",
+       10
+      ],
+      [
+       "Tweezers",
+       9
+      ],
+      [
+       "Retractor",
+       6
+      ],
+      [
+       "Forceps",
+       5
+      ],
+      [
+       "Scissors",
+       3
+      ],
+      [
+       "Scalpel",
+       1
+      ]
+     ],
+     "Mouth Gag": [
+      [
+       "Syringe",
+       1
+      ]
+     ],
+     "Needle Holders": [
+      [
+       "Scissors",
+       13
+      ],
+      [
+       "Tweezers",
+       2
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Hook",
+       1
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Tweezers",
+       4
+      ],
+      [
+       "Raspatory",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Needle Holders",
+       21
+      ],
+      [
+       "Tweezers",
+       20
+      ],
+      [
+       "Forceps",
+       7
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Scalpel",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Scalpel",
+       17
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Scissors",
+       4
+      ],
+      [
+       "Scalpel",
+       3
+      ],
+      [
+       "Suction Cannula",
+       3
+      ],
+      [
+       "Raspatory",
+       2
+      ],
+      [
+       "Hook",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4295,
+     "confusion": 245,
+     "localization": 129,
+     "missed": 38
+    }
+   }
+  },
+  "D-42": {
+   "before": {
+    "predictions_ge_0.05": 21676,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 35,
+      "confusion": 20,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 99,
+      "confusion": 2,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 92,
+      "confusion": 41,
+      "localization": 18,
+      "missed": 3
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 381,
+      "confusion": 7,
+      "localization": 51,
+      "missed": 16
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 92,
+      "confusion": 43,
+      "localization": 5,
+      "missed": 7
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 979,
+      "confusion": 0,
+      "localization": 11,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 498,
+      "confusion": 14,
+      "localization": 0,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 67,
+      "confusion": 9,
+      "localization": 0,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 156,
+      "confusion": 12,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 323,
+      "confusion": 50,
+      "localization": 6,
+      "missed": 12
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 89,
+      "confusion": 14,
+      "localization": 0,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 490,
+      "confusion": 10,
+      "localization": 5,
+      "missed": 4
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 93,
+      "confusion": 1,
+      "localization": 2,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 889,
+      "confusion": 25,
+      "localization": 28,
+      "missed": 8
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       10
+      ],
+      [
+       "Suction Cannula",
+       3
+      ],
+      [
+       "Tweezers",
+       3
+      ],
+      [
+       "Needle Holders",
+       2
+      ],
+      [
+       "Raspatory",
+       2
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Scalpel",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Scissors",
+       24
+      ],
+      [
+       "Tweezers",
+       8
+      ],
+      [
+       "Needle Holders",
+       6
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Gauze",
+       1
+      ],
+      [
+       "Hook",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Tweezers",
+       6
+      ],
+      [
+       "Forceps",
+       1
+      ]
+     ],
+     "Hook": [
+      [
+       "Tweezers",
+       17
+      ],
+      [
+       "Scissors",
+       9
+      ],
+      [
+       "Retractor",
+       7
+      ],
+      [
+       "Suction Cannula",
+       6
+      ],
+      [
+       "Forceps",
+       4
+      ]
+     ],
+     "Mouth Gag": [],
+     "Needle Holders": [
+      [
+       "Scissors",
+       11
+      ],
+      [
+       "Tweezers",
+       2
+      ],
+      [
+       "Mouth Gag",
+       1
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Hook",
+       5
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Tweezers",
+       11
+      ],
+      [
+       "Syringe",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Tweezers",
+       17
+      ],
+      [
+       "Forceps",
+       15
+      ],
+      [
+       "Needle Holders",
+       15
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Scalpel",
+       8
+      ],
+      [
+       "Tweezers",
+       4
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Syringe",
+       1
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Scissors",
+       10
+      ],
+      [
+       "Needle Holders",
+       6
+      ],
+      [
+       "Scalpel",
+       4
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Gauze",
+       1
+      ],
+      [
+       "Mouth Gag",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4283,
+     "confusion": 248,
+     "localization": 126,
+     "missed": 50
+    }
+   },
+   "after": {
+    "predictions_ge_0.05": 20353,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 38,
+      "confusion": 17,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 99,
+      "confusion": 2,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 88,
+      "confusion": 45,
+      "localization": 18,
+      "missed": 3
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 381,
+      "confusion": 7,
+      "localization": 52,
+      "missed": 15
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 91,
+      "confusion": 44,
+      "localization": 5,
+      "missed": 7
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 978,
+      "confusion": 0,
+      "localization": 12,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 498,
+      "confusion": 14,
+      "localization": 0,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 72,
+      "confusion": 4,
+      "localization": 0,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 162,
+      "confusion": 6,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 327,
+      "confusion": 46,
+      "localization": 6,
+      "missed": 12
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 91,
+      "confusion": 12,
+      "localization": 0,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 489,
+      "confusion": 10,
+      "localization": 6,
+      "missed": 4
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 93,
+      "confusion": 1,
+      "localization": 2,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 893,
+      "confusion": 22,
+      "localization": 27,
+      "missed": 8
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       9
+      ],
+      [
+       "Needle Holders",
+       2
+      ],
+      [
+       "Raspatory",
+       2
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Tweezers",
+       2
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Scalpel",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Scissors",
+       25
+      ],
+      [
+       "Tweezers",
+       11
+      ],
+      [
+       "Needle Holders",
+       5
+      ],
+      [
+       "Gauze",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Hook",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Tweezers",
+       6
+      ],
+      [
+       "Forceps",
+       1
+      ]
+     ],
+     "Hook": [
+      [
+       "Tweezers",
+       18
+      ],
+      [
+       "Retractor",
+       8
+      ],
+      [
+       "Scissors",
+       8
+      ],
+      [
+       "Suction Cannula",
+       6
+      ],
+      [
+       "Forceps",
+       4
+      ]
+     ],
+     "Mouth Gag": [],
+     "Needle Holders": [
+      [
+       "Scissors",
+       11
+      ],
+      [
+       "Tweezers",
+       2
+      ],
+      [
+       "Mouth Gag",
+       1
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Hook",
+       1
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Syringe",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Needle Holders",
+       18
+      ],
+      [
+       "Tweezers",
+       15
+      ],
+      [
+       "Forceps",
+       10
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Scalpel",
+       9
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Syringe",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       6
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Scissors",
+       10
+      ],
+      [
+       "Needle Holders",
+       5
+      ],
+      [
+       "Scalpel",
+       3
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Gauze",
+       1
+      ],
+      [
+       "Mouth Gag",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4300,
+     "confusion": 230,
+     "localization": 128,
+     "missed": 49
+    }
+   }
+  },
+  "D-123": {
+   "before": {
+    "predictions_ge_0.05": 25598,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 47,
+      "confusion": 8,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 98,
+      "confusion": 3,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 85,
+      "confusion": 51,
+      "localization": 14,
+      "missed": 4
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 404,
+      "confusion": 6,
+      "localization": 38,
+      "missed": 7
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 87,
+      "confusion": 47,
+      "localization": 6,
+      "missed": 7
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 972,
+      "confusion": 4,
+      "localization": 14,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 491,
+      "confusion": 20,
+      "localization": 1,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 66,
+      "confusion": 9,
+      "localization": 1,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 165,
+      "confusion": 3,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 333,
+      "confusion": 43,
+      "localization": 4,
+      "missed": 11
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 89,
+      "confusion": 14,
+      "localization": 0,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 481,
+      "confusion": 20,
+      "localization": 3,
+      "missed": 5
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 95,
+      "confusion": 1,
+      "localization": 0,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 889,
+      "confusion": 24,
+      "localization": 28,
+      "missed": 9
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       6
+      ],
+      [
+       "Suction Cannula",
+       2
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Scissors",
+       27
+      ],
+      [
+       "Tweezers",
+       12
+      ],
+      [
+       "Hook",
+       3
+      ],
+      [
+       "Needle Holders",
+       3
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Gauze",
+       2
+      ],
+      [
+       "Retractor",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Forceps",
+       3
+      ],
+      [
+       "Scissors",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Hook": [
+      [
+       "Suction Cannula",
+       16
+      ],
+      [
+       "Scissors",
+       11
+      ],
+      [
+       "Retractor",
+       6
+      ],
+      [
+       "Tweezers",
+       6
+      ],
+      [
+       "Forceps",
+       4
+      ],
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Electric Cautery",
+       1
+      ]
+     ],
+     "Mouth Gag": [
+      [
+       "Gauze",
+       4
+      ]
+     ],
+     "Needle Holders": [
+      [
+       "Scissors",
+       15
+      ],
+      [
+       "Tweezers",
+       3
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Mouth Gag",
+       1
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Scissors",
+       3
+      ],
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Skewer",
+       2
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Hook",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Gauze",
+       2
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Forceps",
+       16
+      ],
+      [
+       "Tweezers",
+       13
+      ],
+      [
+       "Needle Holders",
+       11
+      ],
+      [
+       "Raspatory",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Tweezers",
+       8
+      ],
+      [
+       "Scalpel",
+       5
+      ],
+      [
+       "Raspatory",
+       1
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       12
+      ],
+      [
+       "Scissors",
+       3
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Needle Holders",
+       2
+      ],
+      [
+       "Skewer",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Scissors",
+       8
+      ],
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Suction Cannula",
+       3
+      ],
+      [
+       "Gauze",
+       2
+      ],
+      [
+       "Retractor",
+       2
+      ],
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Forceps",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Syringe",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4302,
+     "confusion": 253,
+     "localization": 109,
+     "missed": 43
+    }
+   },
+   "after": {
+    "predictions_ge_0.05": 24439,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 47,
+      "confusion": 8,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 98,
+      "confusion": 3,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 82,
+      "confusion": 54,
+      "localization": 14,
+      "missed": 4
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 404,
+      "confusion": 7,
+      "localization": 38,
+      "missed": 6
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 86,
+      "confusion": 48,
+      "localization": 6,
+      "missed": 7
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 972,
+      "confusion": 4,
+      "localization": 14,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 492,
+      "confusion": 19,
+      "localization": 1,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 67,
+      "confusion": 8,
+      "localization": 1,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 165,
+      "confusion": 3,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 338,
+      "confusion": 38,
+      "localization": 4,
+      "missed": 11
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 90,
+      "confusion": 13,
+      "localization": 0,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 480,
+      "confusion": 21,
+      "localization": 3,
+      "missed": 5
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 95,
+      "confusion": 1,
+      "localization": 0,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 891,
+      "confusion": 22,
+      "localization": 28,
+      "missed": 9
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       6
+      ],
+      [
+       "Suction Cannula",
+       2
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Scissors",
+       23
+      ],
+      [
+       "Tweezers",
+       17
+      ],
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Bipolar Forceps",
+       3
+      ],
+      [
+       "Hook",
+       3
+      ],
+      [
+       "Gauze",
+       2
+      ],
+      [
+       "Retractor",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Forceps",
+       3
+      ],
+      [
+       "Tweezers",
+       2
+      ],
+      [
+       "Scissors",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Hook": [
+      [
+       "Suction Cannula",
+       16
+      ],
+      [
+       "Scissors",
+       10
+      ],
+      [
+       "Tweezers",
+       10
+      ],
+      [
+       "Retractor",
+       6
+      ],
+      [
+       "Forceps",
+       4
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Electric Cautery",
+       1
+      ]
+     ],
+     "Mouth Gag": [
+      [
+       "Gauze",
+       4
+      ]
+     ],
+     "Needle Holders": [
+      [
+       "Scissors",
+       15
+      ],
+      [
+       "Tweezers",
+       2
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ],
+      [
+       "Mouth Gag",
+       1
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Scissors",
+       3
+      ],
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Skewer",
+       2
+      ],
+      [
+       "Bipolar Forceps",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Tweezers",
+       2
+      ],
+      [
+       "Gauze",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Tweezers",
+       13
+      ],
+      [
+       "Needle Holders",
+       11
+      ],
+      [
+       "Forceps",
+       9
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Raspatory",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Scalpel",
+       6
+      ],
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Syringe",
+       1
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       13
+      ],
+      [
+       "Scissors",
+       3
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Needle Holders",
+       2
+      ],
+      [
+       "Skewer",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Scissors",
+       7
+      ],
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Suction Cannula",
+       3
+      ],
+      [
+       "Gauze",
+       2
+      ],
+      [
+       "Retractor",
+       2
+      ],
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Forceps",
+       1
+      ],
+      [
+       "Syringe",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4307,
+     "confusion": 249,
+     "localization": 109,
+     "missed": 42
+    }
+   }
+  },
+  "D-456": {
+   "before": {
+    "predictions_ge_0.05": 23967,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 35,
+      "confusion": 20,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 100,
+      "confusion": 1,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 98,
+      "confusion": 32,
+      "localization": 19,
+      "missed": 5
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 408,
+      "confusion": 2,
+      "localization": 41,
+      "missed": 4
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 90,
+      "confusion": 43,
+      "localization": 6,
+      "missed": 8
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 976,
+      "confusion": 2,
+      "localization": 12,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 490,
+      "confusion": 20,
+      "localization": 2,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 64,
+      "confusion": 12,
+      "localization": 0,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 151,
+      "confusion": 17,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 320,
+      "confusion": 55,
+      "localization": 5,
+      "missed": 11
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 99,
+      "confusion": 4,
+      "localization": 0,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 484,
+      "confusion": 14,
+      "localization": 4,
+      "missed": 7
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 93,
+      "confusion": 1,
+      "localization": 2,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 888,
+      "confusion": 34,
+      "localization": 19,
+      "missed": 9
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       12
+      ],
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Tweezers",
+       2
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Tweezers",
+       12
+      ],
+      [
+       "Scissors",
+       11
+      ],
+      [
+       "Gauze",
+       3
+      ],
+      [
+       "Hook",
+       3
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Scalpel",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Forceps",
+       2
+      ]
+     ],
+     "Hook": [
+      [
+       "Suction Cannula",
+       23
+      ],
+      [
+       "Forceps",
+       9
+      ],
+      [
+       "Scissors",
+       6
+      ],
+      [
+       "Retractor",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ],
+      [
+       "Scalpel",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Mouth Gag": [
+      [
+       "Gauze",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Needle Holders": [
+      [
+       "Scissors",
+       18
+      ],
+      [
+       "Tweezers",
+       2
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Hook",
+       6
+      ],
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Scissors",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Tweezers",
+       11
+      ],
+      [
+       "Gauze",
+       3
+      ],
+      [
+       "Raspatory",
+       2
+      ],
+      [
+       "Retractor",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Forceps",
+       23
+      ],
+      [
+       "Tweezers",
+       16
+      ],
+      [
+       "Needle Holders",
+       11
+      ],
+      [
+       "Suction Cannula",
+       4
+      ],
+      [
+       "Electric Cautery",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Scalpel",
+       3
+      ],
+      [
+       "Raspatory",
+       1
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       9
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Raspatory",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Suction Cannula",
+       8
+      ],
+      [
+       "Forceps",
+       7
+      ],
+      [
+       "Scissors",
+       5
+      ],
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Raspatory",
+       3
+      ],
+      [
+       "Gauze",
+       2
+      ],
+      [
+       "Retractor",
+       2
+      ],
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Syringe",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4296,
+     "confusion": 257,
+     "localization": 110,
+     "missed": 44
+    }
+   },
+   "after": {
+    "predictions_ge_0.05": 22710,
+    "classes": {
+     "Bipolar Forceps": {
+      "n_gt": 55,
+      "correct": 36,
+      "confusion": 19,
+      "localization": 0,
+      "missed": 0
+     },
+     "Electric Cautery": {
+      "n_gt": 101,
+      "correct": 100,
+      "confusion": 1,
+      "localization": 0,
+      "missed": 0
+     },
+     "Forceps": {
+      "n_gt": 154,
+      "correct": 98,
+      "confusion": 33,
+      "localization": 18,
+      "missed": 5
+     },
+     "Gauze": {
+      "n_gt": 455,
+      "correct": 408,
+      "confusion": 2,
+      "localization": 41,
+      "missed": 4
+     },
+     "Hook": {
+      "n_gt": 147,
+      "correct": 88,
+      "confusion": 45,
+      "localization": 6,
+      "missed": 8
+     },
+     "Mouth Gag": {
+      "n_gt": 990,
+      "correct": 977,
+      "confusion": 2,
+      "localization": 11,
+      "missed": 0
+     },
+     "Needle Holders": {
+      "n_gt": 512,
+      "correct": 491,
+      "confusion": 20,
+      "localization": 1,
+      "missed": 0
+     },
+     "Raspatory": {
+      "n_gt": 76,
+      "correct": 69,
+      "confusion": 7,
+      "localization": 0,
+      "missed": 0
+     },
+     "Retractor": {
+      "n_gt": 0,
+      "correct": 0,
+      "confusion": 0,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scalpel": {
+      "n_gt": 168,
+      "correct": 157,
+      "confusion": 11,
+      "localization": 0,
+      "missed": 0
+     },
+     "Scissors": {
+      "n_gt": 391,
+      "correct": 325,
+      "confusion": 50,
+      "localization": 5,
+      "missed": 11
+     },
+     "Skewer": {
+      "n_gt": 103,
+      "correct": 99,
+      "confusion": 4,
+      "localization": 0,
+      "missed": 0
+     },
+     "Suction Cannula": {
+      "n_gt": 509,
+      "correct": 485,
+      "confusion": 13,
+      "localization": 4,
+      "missed": 7
+     },
+     "Syringe": {
+      "n_gt": 96,
+      "correct": 93,
+      "confusion": 1,
+      "localization": 2,
+      "missed": 0
+     },
+     "Tweezers": {
+      "n_gt": 950,
+      "correct": 892,
+      "confusion": 30,
+      "localization": 19,
+      "missed": 9
+     }
+    },
+    "partners": {
+     "Bipolar Forceps": [
+      [
+       "Scissors",
+       11
+      ],
+      [
+       "Needle Holders",
+       5
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Electric Cautery": [
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Forceps": [
+      [
+       "Tweezers",
+       16
+      ],
+      [
+       "Scissors",
+       8
+      ],
+      [
+       "Gauze",
+       4
+      ],
+      [
+       "Hook",
+       3
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Suction Cannula",
+       1
+      ]
+     ],
+     "Gauze": [
+      [
+       "Forceps",
+       2
+      ]
+     ],
+     "Hook": [
+      [
+       "Suction Cannula",
+       23
+      ],
+      [
+       "Forceps",
+       9
+      ],
+      [
+       "Scissors",
+       6
+      ],
+      [
+       "Tweezers",
+       4
+      ],
+      [
+       "Retractor",
+       2
+      ],
+      [
+       "Electric Cautery",
+       1
+      ]
+     ],
+     "Mouth Gag": [
+      [
+       "Gauze",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Needle Holders": [
+      [
+       "Scissors",
+       18
+      ],
+      [
+       "Tweezers",
+       2
+      ]
+     ],
+     "Raspatory": [
+      [
+       "Scalpel",
+       2
+      ],
+      [
+       "Suction Cannula",
+       2
+      ],
+      [
+       "Hook",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ],
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Retractor": [],
+     "Scalpel": [
+      [
+       "Tweezers",
+       5
+      ],
+      [
+       "Gauze",
+       3
+      ],
+      [
+       "Raspatory",
+       2
+      ],
+      [
+       "Retractor",
+       1
+      ]
+     ],
+     "Scissors": [
+      [
+       "Needle Holders",
+       17
+      ],
+      [
+       "Forceps",
+       14
+      ],
+      [
+       "Tweezers",
+       13
+      ],
+      [
+       "Suction Cannula",
+       3
+      ],
+      [
+       "Electric Cautery",
+       2
+      ],
+      [
+       "Scalpel",
+       1
+      ]
+     ],
+     "Skewer": [
+      [
+       "Scalpel",
+       3
+      ],
+      [
+       "Raspatory",
+       1
+      ]
+     ],
+     "Suction Cannula": [
+      [
+       "Tweezers",
+       9
+      ],
+      [
+       "Bipolar Forceps",
+       2
+      ],
+      [
+       "Needle Holders",
+       1
+      ],
+      [
+       "Scissors",
+       1
+      ]
+     ],
+     "Syringe": [
+      [
+       "Tweezers",
+       1
+      ]
+     ],
+     "Tweezers": [
+      [
+       "Suction Cannula",
+       9
+      ],
+      [
+       "Forceps",
+       7
+      ],
+      [
+       "Needle Holders",
+       4
+      ],
+      [
+       "Scissors",
+       4
+      ],
+      [
+       "Raspatory",
+       2
+      ],
+      [
+       "Retractor",
+       2
+      ],
+      [
+       "Gauze",
+       1
+      ],
+      [
+       "Scalpel",
+       1
+      ]
+     ]
+    },
+    "totals": {
+     "correct": 4318,
+     "confusion": 238,
+     "localization": 107,
+     "missed": 44
+    }
+   }
+  }
+ },
+ "D-now_before_equals_previous": true,
+ "control_synthetic": {
+  "identical": {
+   "correct": 5,
+   "confusion": 0,
+   "localization": 0,
+   "missed": 0
+  },
+  "class_changed": {
+   "correct": 4,
+   "confusion": 1,
+   "localization": 0,
+   "missed": 0
+  }
+ }
+}

@@ -1,0 +1,47 @@
+result_version: 3
+task_id: "T-2026-12-25-gt-holder-det-rescore"
+status: pass
+host: "andrew"
+branch: "feat/gt-holder-det-rescore"
+pr: null
+merged: false
+
+gates:
+  - {id: G1, verdict: pass, note: "材料 11 件が在り、記録の在る 10 件の hash が一致した。補正なしの val の mAP は D-now 0.7273450、D-42 0.7302939、D-123 0.7291778、D-456 0.7216587 で、4 本とも記録と小数第 4 位まで一致した"}
+  - {id: G2, verdict: pass, note: "数え表は train・val とも記録の件数と全部一致した。K-zero は 4 本とも 0、K-swap は −0.0403 から −0.0321、K-perm の平均は −0.0203 から −0.0167、K-class は +0.0331 から +0.0358 で、SPEC 4 章の向きどおりだった"}
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1064
+
+deviations:
+  - {type: judgement, note: "「mask を囲む長方形」に、mask から計算した長方形と、注釈の bbox の欄（最大 1 画素違う）の 2 つが在る。前者を主とし、後者の値も出した。4 本の平均は 0.0035092 と 0.0035390 で、どちらも「届かない」"}
+  - {type: judgement, note: "R-near で把持の正解の mask と術具の注釈を結ぶ規則が SPEC に無いので、IoU が最大（0.5 以上）の注釈に結んだ。同じクラスに限る版も出し、4 本の平均の差は 0.0001 未満だった"}
+  - {type: judgement, note: "採点を画像の束に分けて並列に走らせ、最後に 1 回まとめた。前の契約の道具との mAP の差は 4 本とも 0"}
+  - {type: judgement, note: "data・保存先・仮想環境などの開始時の一覧は、Task A の再現の後に取った。材料の hash は Task A の始めに取った"}
+  - {type: judgement, note: "README と docs/experiment_log.md は、SPEC 6 章が出力先を限るので更新していない"}
+
+issuer_defects: []
+
+positive_controls:
+  - {judgement: "a 材料の hash の照合", breaking_input: "1 バイト変えた写し", observed: "記録の在る 10 件とも不一致になった"}
+  - {judgement: "b 補正なしの再現", breaking_input: "1 つの画像の score の並びを逆にした写し", observed: "D-now の mAP が 0.7273450 から 0.7271100 に変わった"}
+  - {judgement: "c 数え表の件数", breaking_input: "mask を 1 個除いた写し", observed: "そのクラスと手の件数が 1 減り、記録との不一致が 0 件から 1 件になった"}
+  - {judgement: "d 対応づけ", breaking_input: "把持の正解の長方形を横に半分ずらして予測に入れる（持たれた術具が 1 つだけのフレーム）", observed: "374 個すべてが「なし」になった。ずらさないと 2,628 個すべてに正しい手が付いた。全フレームでずらすと、17 個は別の術具に対応した"}
+  - {judgement: "e 対照", breaking_input: "正解のクラスの score を 2 倍にする（K-class）と、強さを 0 にする（K-zero）", observed: "K-class は 4 本とも正（平均 +0.0347）、K-zero は 4 本とも 0"}
+  - {judgement: "g 基準を当てる道具", breaking_input: "0.0059、0.006、1 本だけ負の作り物", observed: "順に「届かない」「基準に届いた」「届かない」になった"}
+  - {judgement: "h 数えた動画と評価した動画の分離", breaking_input: "評価する動画を 1 本、数え表の動画に混ぜる", observed: "共通が 0 から 1 になった"}
+  - {judgement: "i 混同の件数", breaking_input: "予測のクラスを 1 つ変えた作り物", observed: "混同が 0 から 1 に増えた"}
+  - {judgement: "j test を読んでいない", breaking_input: "読んだファイルの一覧に instances_test.json を混ぜる", observed: "検査が 0 件から 1 件を返した"}
+  - {judgement: "k 秘匿の検査", breaking_input: "偽の文字列を 1 つ入れる", observed: "1 件検出した。本物の出力では 0 件"}
+
+followups:
+  - "基準には届かなかった（4 本の平均 +0.0035092、基準は 0.006）。検出に把持の情報を使い続けるかどうかは利用者が決める"
+
+unknowns:
+  - "train の 301 フレームには把持の正解の注釈が無く、その中の術具の bounding box 751 個を「なし」に数えた。これが値に与える影響は測っていない"
+  - "検出塔 3 本（seed 42、123、456）の学習設定が D-now とすべて同じかどうか"
+
+commits:
+  - "a4dbfc84"
