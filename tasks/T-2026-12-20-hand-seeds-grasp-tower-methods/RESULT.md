@@ -33,7 +33,7 @@
 | l | 回さなかった条件 | 満たす。終わり 9 ＋ 途中で停止 7 ＋ 回していない 5 ＝ 21（REPORT 10 章） | 4 章と 5 章の全部の数 21 と一致 |
 | m | bengio | 満たす。操作と残したもの（約 91 GB）の一覧は audit L105〜L109。分岐と未追跡は開始時と同じ | ファイル 45,268 → 1 つ足して 45,269 |
 | n | 変えていない | 満たす。andrew は仮想環境・`data/`・保存先・`third_party`・`tools`・`experiments/` が開始時と同じ、試験は 6 failed・1064 passed で失敗の名前も同じ（audit L104）。bengio は一覧と時刻で確かめた。秘匿の検出 0（audit L111） | 偽の文字列は検出。forbidden-check は task なしで違反 |
-| o | PR | 7 章 | 応答の base・head・Draft の欄 |
+| o | PR | 満たす。7 章 | 応答の base・head・Draft の欄 |
 
 ## 3. 実測
 
@@ -107,4 +107,5 @@
 
 ## 7. 送出
 
-@@PR@@
+- PR: https://github.com/takuya3h/m2/pull/352（base phase0、head feat/hand-seeds-grasp-tower-methods、isDraft false）
+- make task-report: この版を送る。終了コードは、送った後に実行者が利用者へ伝える（送る本文には書けない）

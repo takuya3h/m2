@@ -110,3 +110,5 @@
 - hinton（11:18 JST）: 自分のプロセス 0、`~/slocal2/m2` は 6569337e・exp/hinton・変更 0 のまま。`~/slocal2/stage2pilot_store` に 46 GB を置いたまま（ckpt 19 GB、signals 14 GB、env 6.3 GB ほか）。3 クラスの base（hinton）・G-7・G-8・G-9 の重みは hinton だけに在る。
 - 秘匿の検査（`tools/report_task.py` の scan_secrets。環境に読み込んだ秘匿の値そのものとも照合する。値は出力していない）: 変更した repo のファイル 67 件で検出 0、保存先の log・設定など 778 件で検出 0。対照（偽の文字列を 1 つ足した写し）は 1 件検出。
 - forbidden-check: `TASK=` を渡すと違反 0（67 ファイル）、渡さないと違反で失敗する（make の Error 1）。validate は OK。
+- docs-check は 22 件の「実在しない経路」で失敗するが、どれも README の以前からの行（2,204 行目まで）で、本契約の追記（2,212 行目から）には無い。agent-check は違反 0。
+- 送出: 分岐を push し（force なし）、PR takuya3h/m2#352 を作った。応答は baseRefName phase0、headRefName feat/hand-seeds-grasp-tower-methods、isDraft false、state OPEN。
