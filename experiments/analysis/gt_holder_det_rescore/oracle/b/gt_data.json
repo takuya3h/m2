@@ -1,0 +1,38 @@
+{
+  "task_id": "T-2026-12-25-gt-holder-det-rescore",
+  "rule": "SPEC 2.2 節（box と、把持の正解の mask を囲む長方形の IoU が最大で 0.5 以上）。左 (1,0,0)・右 (0,1,0)・両手 (0,0,1)・なし (0,0,0)",
+  "parts": {
+    "train": {
+      "boxes": 96570,
+      "gt_label": {
+        "なし": 77192,
+        "左": 8086,
+        "右": 10202,
+        "両手": 1090
+      },
+      "ties_with_different_label": 0,
+      "boxes_value_differs_from_R-Ha": 94841,
+      "boxes_state_differs_from_R-Ha": 77329,
+      "multiset_hash": "d72ff9f4283dd31adca93bbde1be34658b25f960bcc4ed40d3f7203c9c95b04f",
+      "multiset_hash_shuffled": "d72ff9f4283dd31adca93bbde1be34658b25f960bcc4ed40d3f7203c9c95b04f",
+      "multiset_equal": true,
+      "boxes_changed_by_shuffle": 33147
+    },
+    "val": {
+      "boxes": 15150,
+      "gt_label": {
+        "なし": 10960,
+        "左": 1505,
+        "右": 2293,
+        "両手": 392
+      },
+      "ties_with_different_label": 0,
+      "boxes_value_differs_from_R-Ha": 14289,
+      "boxes_state_differs_from_R-Ha": 10511,
+      "multiset_hash": "fbfeb58c950b7708a7e920f7d9a429a762d4f124371c310e9fcaafb065f3243d",
+      "multiset_hash_shuffled": "fbfeb58c950b7708a7e920f7d9a429a762d4f124371c310e9fcaafb065f3243d",
+      "multiset_equal": true,
+      "boxes_changed_by_shuffle": 6749
+    }
+  }
+}

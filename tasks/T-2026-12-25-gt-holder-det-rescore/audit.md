@@ -432,3 +432,11 @@ FAILED tests/test_research_logger.py::test_run_logging_swallows_exception_in_use
 
 - 測定の道具と基準の道具（`criterion.py`）は、測る前に書き終えていた。ただし、測る前に commit するつもりだった操作が lint の指摘で止まり、最初の commit は Task B の測定の後になった。その後に直したのは、使っていない import の 1 行だけである
 - 一覧（snapshot）は Task A の再現の後に取った。材料の hash は Task A の始めに取った
+
+### gpu-acquire（2026-12-25 15:20:49 JST、道具が追記）
+
+```
+[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-25 15:20:48 JST 〜 2026-12-25 15:20:49 JST、判定 2 回）
+[gpu-acquire] 埋めていたもの: なし
+[gpu-acquire] 止めた常駐: GPU0 pid 2864914（解放を確かめた（GPU0 の memory.used 16 MiB）） / GPU1 pid 2864950（解放を確かめた（GPU1 の memory.used 16 MiB））
+```

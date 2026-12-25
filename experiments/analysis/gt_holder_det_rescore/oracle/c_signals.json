@@ -1,0 +1,835 @@
+{
+ "task_id": "T-2026-12-25-gt-holder-det-rescore",
+ "parts": {
+  "train": {
+   "frames": 9657,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "det_check": {
+    "dets": 2897100,
+    "dets_per_image": [
+     300
+    ],
+    "tokens_without_dets": 0,
+    "max_abs_box_diff_token_vs_det": 9.139378864819747e-08,
+    "max_abs_score_diff_token_vs_det": 0.0,
+    "dets_in_top10_slots": 779051
+   },
+   "C3": {
+    "boxes": 96570,
+    "label": {
+     "なし": 69151,
+     "左": 9622,
+     "右": 17067,
+     "両手": 730
+    },
+    "ties_with_different_label": 90,
+    "shuffle": {
+     "multiset_equal": true,
+     "changed": 42972
+    }
+   },
+   "D0r_equals_D0": true,
+   "C4": {
+    "boxes": 96570,
+    "label": {
+     "なし": 73750,
+     "左": 8214,
+     "右": 13120,
+     "両手": 1486
+    },
+    "ties_with_different_label": 0,
+    "shuffle": {
+     "multiset_equal": true,
+     "changed": 37589
+    }
+   },
+   "C3_vs_C4_table": {
+    "rows": "正解",
+    "cols": "予測",
+    "order": [
+     "なし",
+     "左",
+     "右",
+     "両手"
+    ],
+    "counts": [
+     [
+      65205,
+      3078,
+      5385,
+      82
+     ],
+     [
+      1782,
+      6337,
+      81,
+      14
+     ],
+     [
+      1865,
+      67,
+      10974,
+      214
+     ],
+     [
+      299,
+      140,
+      627,
+      420
+     ]
+    ],
+    "agree": 82936,
+    "n": 96570,
+    "held_n": 22820,
+    "held_agree": 17731
+   },
+   "C5": {
+    "tools": 32272,
+    "label": {
+     "なし": 17727,
+     "左": 6860,
+     "右": 6860,
+     "両手": 825
+    },
+    "ties_with_different_label": 0,
+    "shuffle": {
+     "multiset_equal": true,
+     "changed": 19582
+    }
+   },
+   "frames_without_grasp_annotation": {
+    "frames": 301,
+    "top10_boxes": 3010,
+    "tools": 751
+   },
+   "frame_shuffle": {
+    "source_frame_changed": 9657,
+    "saved_D0_shuffle_reproduced": true
+   },
+   "files": {
+    "C1-vec": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "d26ac5d92f13aa7cac5599167ad973305278da5cb755996de310279bbb4646ff",
+     "frames_nonzero": 9617
+    },
+    "C1-rt": {
+     "shape": [
+      9657,
+      3840
+     ],
+     "sha256": "67b15ab44fa5e9156cb5999d7ea3bff37eb7d166c832af8e30691296d9dff53c",
+     "frames_nonzero": 9617
+    },
+    "C1-tok": {
+     "shape": [
+      9657,
+      10,
+      275
+     ],
+     "sha256": "b449bde51c270ec7f9ef153726550fdb89a037c2a649fce56832db1d9ff2dde0",
+     "frames_nonzero": 9657
+    },
+    "C2-vec": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "058a9a82d3edfb89ca14819f07928707eb7ca94b82f62738fc4f20d8edfe7ab7",
+     "frames_nonzero": 9618
+    },
+    "C2-tok": {
+     "shape": [
+      9657,
+      11,
+      275
+     ],
+     "sha256": "59bdadf56ebec122b8ac37d8d90bef8b0524320dbe64baa7a0054c5c7083e340",
+     "frames_nonzero": 9618
+    },
+    "C2e-tok": {
+     "shape": [
+      9657,
+      10,
+      275
+     ],
+     "sha256": "7f252463fc62ea1bd86caa7909f5306bea3492abb376a996855012ca2aa29448",
+     "frames_nonzero": 9657
+    },
+    "C3-HELD": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "ad7f8fe052dad4a4ca841387ccfb34178df36421f5e176ef21a8153c635a40b2",
+     "frames_nonzero": 9143
+    },
+    "C3-SPLIT": {
+     "shape": [
+      9657,
+      30
+     ],
+     "sha256": "409cb623eab9342485137e3b941181d648eb67eb34a10382dd4bde48a8a2f737",
+     "frames_nonzero": 9657
+    },
+    "C3-HS": {
+     "shape": [
+      9657,
+      45
+     ],
+     "sha256": "a53bed95c7f17e8c2207863da3acb721593928ae58b7e1fa97bb21c498e47988",
+     "frames_nonzero": 9657
+    },
+    "C3-tokH": {
+     "shape": [
+      9657,
+      10,
+      278
+     ],
+     "sha256": "8b256077714dacc022079f8c6db239400db5e2b904b7a23919e0469471a2d3ac",
+     "frames_nonzero": 9657
+    },
+    "C3-HELD-sh": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "37bb6e3e19dfa67c6a87d29e52adf35e871b62237425820a8250af60dcce74d8",
+     "frames_nonzero": 9314
+    },
+    "C3-SPLIT-sh": {
+     "shape": [
+      9657,
+      30
+     ],
+     "sha256": "e102988935a749c45e9f95e01b2f26d3167da0a48a55c1afb3576b99cdf6fe62",
+     "frames_nonzero": 9657
+    },
+    "C3-HS-sh": {
+     "shape": [
+      9657,
+      45
+     ],
+     "sha256": "d2ae82d1248fe83a8e32aa16f371a4b5e6c0b80c41a80e1aa6a0107eeb74c10c",
+     "frames_nonzero": 9657
+    },
+    "C3-tokH-sh": {
+     "shape": [
+      9657,
+      10,
+      278
+     ],
+     "sha256": "71fb6c4d36ec6d283d7e03cf2eb005ea99edf0f6fa8d83526c2fa3f3712132ac",
+     "frames_nonzero": 9657
+    },
+    "C4-HELD": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "51b452df4f5dc898bb86776e253f9f8e312a106999b4443119b5dff0fc00315f",
+     "frames_nonzero": 8933
+    },
+    "C4-SPLIT": {
+     "shape": [
+      9657,
+      30
+     ],
+     "sha256": "7e79c1dbad6078727df2ab96f39950c033e8545195b9569f572fcca1dac56b1e",
+     "frames_nonzero": 9657
+    },
+    "C4-HS": {
+     "shape": [
+      9657,
+      45
+     ],
+     "sha256": "3b1006c25909c961f266a029846d9bfaa93da8d21bb996db2ed3182ebd89cce8",
+     "frames_nonzero": 9657
+    },
+    "C4-tokH": {
+     "shape": [
+      9657,
+      10,
+      278
+     ],
+     "sha256": "23f65b64f93b5e9ddd5fe00326060fedfb694d0fd7063eef8aa566e4d729f488",
+     "frames_nonzero": 9657
+    },
+    "C4-HELD-sh": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "9a4446284ab16be3234b71fd576478c3b42b678ceac4abbd63cd6dd8259c226b",
+     "frames_nonzero": 8971
+    },
+    "C4-SPLIT-sh": {
+     "shape": [
+      9657,
+      30
+     ],
+     "sha256": "9d617389f3bd60932f3c46f673b9b8d0b653cf3019e4f5f003c19c5daa6c5bf4",
+     "frames_nonzero": 9657
+    },
+    "C4-HS-sh": {
+     "shape": [
+      9657,
+      45
+     ],
+     "sha256": "2b42853de5b10dd1e4c9ab83c9dfaab3a60d7b8188922e31879eca2eb62e15b6",
+     "frames_nonzero": 9657
+    },
+    "C4-tokH-sh": {
+     "shape": [
+      9657,
+      10,
+      278
+     ],
+     "sha256": "baf00212da1cc7d5b871ee966b3832a57d0a8188cd2934a0f548322b115e4450",
+     "frames_nonzero": 9657
+    },
+    "C5-HELD": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "82daafb09890f6fbac1476f80ded6cb22fb2ec8866598695df8b74d8c56ee7ea",
+     "frames_nonzero": 8914
+    },
+    "C5-SPLIT": {
+     "shape": [
+      9657,
+      30
+     ],
+     "sha256": "f9bde9fabc5ec8955dde0de2dabe16ffc21c6a44c6d2170806d9c8498a3232f9",
+     "frames_nonzero": 9618
+    },
+    "C5-HS": {
+     "shape": [
+      9657,
+      45
+     ],
+     "sha256": "3b9c856a561c7029f9b0c69891e077874cfe0b397412706a49c0ae69e1ffe5e9",
+     "frames_nonzero": 9618
+    },
+    "C5-tokH": {
+     "shape": [
+      9657,
+      11,
+      278
+     ],
+     "sha256": "56e11f7ada8eb4d24eb35c6a118c1456deeca9500ab0eef6aed8c28a9b221f8d",
+     "frames_nonzero": 9618
+    },
+    "C5-HELD-sh": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "9bb8e99ac9d24e7ee868dccd353d62c2d299d2f2e61d9702a822ebf91ec5a3c7",
+     "frames_nonzero": 7854
+    },
+    "C5-SPLIT-sh": {
+     "shape": [
+      9657,
+      30
+     ],
+     "sha256": "1d6e00e3bce822888a00e7d8bb4968ca26504e6b8faf741fd123188b34a0d368",
+     "frames_nonzero": 9618
+    },
+    "C5-HS-sh": {
+     "shape": [
+      9657,
+      45
+     ],
+     "sha256": "cd82692ffbc641270385b8342ae87f99f690f3e161be11f0ed107660d0b35b07",
+     "frames_nonzero": 9618
+    },
+    "C5-tokH-sh": {
+     "shape": [
+      9657,
+      11,
+      278
+     ],
+     "sha256": "2df5aa70624cf86a5cd0af793a82380069f329091925d2364a5b1c86f4d9546f",
+     "frames_nonzero": 9618
+    },
+    "PGT": {
+     "shape": [
+      9657,
+      9
+     ],
+     "sha256": "6cb729a9724efdf51aa8d92e239d7755aa6d564fe4edd2ce1ba76b7e3cf79699",
+     "frames_nonzero": 9657
+    },
+    "C1-vec-sh": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "0f9bc35f94d0a5f6d0c0222e5a1f5373e9cff41f7f2c87478104fd53fc636ff7",
+     "frames_nonzero": 9617
+    },
+    "C1-rt-sh": {
+     "shape": [
+      9657,
+      3840
+     ],
+     "sha256": "b203dc74dbdbb2e4974edf31a84a61145cdfce040f95d9862f80df51156484da",
+     "frames_nonzero": 9617
+    },
+    "C1-tok-sh": {
+     "shape": [
+      9657,
+      10,
+      275
+     ],
+     "sha256": "0d5ef9994ea565512311cc99baed6eda1fdefb45a62f86788d606464633939b0",
+     "frames_nonzero": 9657
+    },
+    "C2-vec-sh": {
+     "shape": [
+      9657,
+      15
+     ],
+     "sha256": "786b51dc5c22e31217d2c160b7c37cc392f5cb723d86bdc1361a446fa27b4d77",
+     "frames_nonzero": 9618
+    },
+    "C2-tok-sh": {
+     "shape": [
+      9657,
+      11,
+      275
+     ],
+     "sha256": "129b2a4d0ed4dea8c0343b192c03cfd15d74cf38a8e3f8b86c764f65d85dd1fb",
+     "frames_nonzero": 9618
+    }
+   },
+   "seconds": 55
+  },
+  "val": {
+   "frames": 1515,
+   "videos": [
+    "09",
+    "10"
+   ],
+   "det_check": {
+    "dets": 454500,
+    "dets_per_image": [
+     300
+    ],
+    "tokens_without_dets": 0,
+    "max_abs_box_diff_token_vs_det": 8.521256622540108e-08,
+    "max_abs_score_diff_token_vs_det": 0.0,
+    "dets_in_top10_slots": 123985
+   },
+   "C3": {
+    "boxes": 15150,
+    "label": {
+     "なし": 10296,
+     "左": 2032,
+     "右": 2524,
+     "両手": 298
+    },
+    "ties_with_different_label": 256,
+    "shuffle": {
+     "multiset_equal": true,
+     "changed": 7497
+    }
+   },
+   "D0r_equals_D0": true,
+   "C4": {
+    "boxes": 15150,
+    "label": {
+     "なし": 10960,
+     "左": 1505,
+     "右": 2293,
+     "両手": 392
+    },
+    "ties_with_different_label": 0,
+    "shuffle": {
+     "multiset_equal": true,
+     "changed": 6749
+    }
+   },
+   "C3_vs_C4_table": {
+    "rows": "正解",
+    "cols": "予測",
+    "order": [
+     "なし",
+     "左",
+     "右",
+     "両手"
+    ],
+    "counts": [
+     [
+      9951,
+      696,
+      294,
+      19
+     ],
+     [
+      196,
+      1294,
+      9,
+      6
+     ],
+     [
+      132,
+      8,
+      2056,
+      97
+     ],
+     [
+      17,
+      34,
+      165,
+      176
+     ]
+    ],
+    "agree": 13477,
+    "n": 15150,
+    "held_n": 4190,
+    "held_agree": 3526
+   },
+   "C5": {
+    "tools": 4707,
+    "label": {
+     "なし": 2103,
+     "左": 1165,
+     "右": 1263,
+     "両手": 176
+    },
+    "ties_with_different_label": 0,
+    "shuffle": {
+     "multiset_equal": true,
+     "changed": 3107
+    }
+   },
+   "frames_without_grasp_annotation": {
+    "frames": 1,
+    "top10_boxes": 10,
+    "tools": 4
+   },
+   "frame_shuffle": {
+    "source_frame_changed": 1513,
+    "saved_D0_shuffle_reproduced": true
+   },
+   "files": {
+    "C1-vec": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "869e56e3c2322dcdc4199ebf474f2ee87f9803bd2eb9d2d14353c6cc3b2c359d",
+     "frames_nonzero": 1515
+    },
+    "C1-rt": {
+     "shape": [
+      1515,
+      3840
+     ],
+     "sha256": "74ab143be6de90e65f77fc0acf850af7de5bc7e1a04785a1567ef9f6aa8555df",
+     "frames_nonzero": 1515
+    },
+    "C1-tok": {
+     "shape": [
+      1515,
+      10,
+      275
+     ],
+     "sha256": "3e23bfcb590ff9b5b25d414266cc5b8a2bfc279a0c0506296e821d9dafdf7daa",
+     "frames_nonzero": 1515
+    },
+    "C2-vec": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "3e81cb221c074c7d6bf45c6c70cc8284a2d13724f15a1407986f8c47ef0570f0",
+     "frames_nonzero": 1515
+    },
+    "C2-tok": {
+     "shape": [
+      1515,
+      11,
+      275
+     ],
+     "sha256": "6a7a62f7525717ce6a6d741de22281c28ae4786bcd7c8c638a44c234c3b6337a",
+     "frames_nonzero": 1515
+    },
+    "C2e-tok": {
+     "shape": [
+      1515,
+      10,
+      275
+     ],
+     "sha256": "f4c72d63ddfb0cf5184b6d5f08302155e76791b166784b470d7e352556950dd9",
+     "frames_nonzero": 1515
+    },
+    "C3-HELD": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "f2a4bad32f375c3c1f0a91fc9bbbad8114117a4c5f1d2d5152e55c5005909843",
+     "frames_nonzero": 1513
+    },
+    "C3-SPLIT": {
+     "shape": [
+      1515,
+      30
+     ],
+     "sha256": "dbe5d7ed3dcf32c3c929a498d9da9ed527838ba39f3776b300fb62474a5f42d6",
+     "frames_nonzero": 1515
+    },
+    "C3-HS": {
+     "shape": [
+      1515,
+      45
+     ],
+     "sha256": "264d4c985b0eb5844b9aeff2923e9b267d0bd01e8fd6619fc6d258eca1e90c7a",
+     "frames_nonzero": 1515
+    },
+    "C3-tokH": {
+     "shape": [
+      1515,
+      10,
+      278
+     ],
+     "sha256": "1222cd64b3c4f27b9ebbd88d65eb72fbba27ae95fa10785cba3ea248d7bd14c7",
+     "frames_nonzero": 1515
+    },
+    "C3-HELD-sh": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "d1019f106e5691a94217d359a4a359e39183379e8e1d37e30f68651a9b702be5",
+     "frames_nonzero": 1481
+    },
+    "C3-SPLIT-sh": {
+     "shape": [
+      1515,
+      30
+     ],
+     "sha256": "6098178f08550d77906a61dbe31c6cb04b4a3749e5b7f4557a547e1fc4a9c87f",
+     "frames_nonzero": 1515
+    },
+    "C3-HS-sh": {
+     "shape": [
+      1515,
+      45
+     ],
+     "sha256": "0b0a8614c038c27265340312076ff674b59590b785c7f3d55702508fc3331c4f",
+     "frames_nonzero": 1515
+    },
+    "C3-tokH-sh": {
+     "shape": [
+      1515,
+      10,
+      278
+     ],
+     "sha256": "a5fd8dd17918a30d60de7d2e7503ab31462cbef5d4737f74fad8d2d535231594",
+     "frames_nonzero": 1515
+    },
+    "C4-HELD": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "55ae2a5dbf4ed5426b716f2283c4092c8b6365288b3decf16977146ebddca303",
+     "frames_nonzero": 1494
+    },
+    "C4-SPLIT": {
+     "shape": [
+      1515,
+      30
+     ],
+     "sha256": "27e155431494b1c758c19833b726e6d711fa7f074b178acfa87563b668293d73",
+     "frames_nonzero": 1515
+    },
+    "C4-HS": {
+     "shape": [
+      1515,
+      45
+     ],
+     "sha256": "7271cb09f09fa8b2adbda89d11dc4089c442385378be98ea0451f10b9609c9ac",
+     "frames_nonzero": 1515
+    },
+    "C4-tokH": {
+     "shape": [
+      1515,
+      10,
+      278
+     ],
+     "sha256": "b722e9cee5ff42a67a65dc154640f34d164e14401373105ac31bcd5f30e8272f",
+     "frames_nonzero": 1515
+    },
+    "C4-HELD-sh": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "2e2704f0bfbdf5aa5151b20d06a4a4ad6216921b6c8497fcd9c5fd983d8e8085",
+     "frames_nonzero": 1455
+    },
+    "C4-SPLIT-sh": {
+     "shape": [
+      1515,
+      30
+     ],
+     "sha256": "9ac5ef5bb92862a5fdabbf3f578c091a8426f0801384b68798811941d3ebf1e3",
+     "frames_nonzero": 1515
+    },
+    "C4-HS-sh": {
+     "shape": [
+      1515,
+      45
+     ],
+     "sha256": "eb259bd87d92aed2d58591db622b445e5a3e50e6a12de23967172ba8d3a0ebb1",
+     "frames_nonzero": 1515
+    },
+    "C4-tokH-sh": {
+     "shape": [
+      1515,
+      10,
+      278
+     ],
+     "sha256": "3e013863af35b12195673ed97317611baec8c76ee1ccab3f390a2f3e492cb098",
+     "frames_nonzero": 1515
+    },
+    "C5-HELD": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "ec18d24c1021d0ff92faa2bcc20aa69a3774e4bd580eea71008bc020ece9a698",
+     "frames_nonzero": 1500
+    },
+    "C5-SPLIT": {
+     "shape": [
+      1515,
+      30
+     ],
+     "sha256": "5219c62f856b4a2395a32218b489b7c557038eaeae62abff1c1b3a1534ea7d6c",
+     "frames_nonzero": 1515
+    },
+    "C5-HS": {
+     "shape": [
+      1515,
+      45
+     ],
+     "sha256": "7c85d343ebce582fb0c7f3f8b7689ca8bf4390b6f2a042485f80e07190ac641c",
+     "frames_nonzero": 1515
+    },
+    "C5-tokH": {
+     "shape": [
+      1515,
+      11,
+      278
+     ],
+     "sha256": "fdbb02074315fcc9a04d8f38a28a6e1491c8e490d66ebc1498ec867218519f07",
+     "frames_nonzero": 1515
+    },
+    "C5-HELD-sh": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "52ce741f9b4621fe5b7cc24136c06f658175b82846b70025ad386725ffda9026",
+     "frames_nonzero": 1325
+    },
+    "C5-SPLIT-sh": {
+     "shape": [
+      1515,
+      30
+     ],
+     "sha256": "81db7b45be0dde8e232f8b881ea7f0b3616e75d3f8adc1a633322d148bf885c4",
+     "frames_nonzero": 1515
+    },
+    "C5-HS-sh": {
+     "shape": [
+      1515,
+      45
+     ],
+     "sha256": "14b2e2a6e1789f795c013e55c87c4c81f3d40347c792b2f00e617881ce83dabe",
+     "frames_nonzero": 1515
+    },
+    "C5-tokH-sh": {
+     "shape": [
+      1515,
+      11,
+      278
+     ],
+     "sha256": "db8ce6df3847299a920956a934079c385006158f581b9e865cc445d2d8fef51d",
+     "frames_nonzero": 1515
+    },
+    "PGT": {
+     "shape": [
+      1515,
+      9
+     ],
+     "sha256": "d21a3cf09246aece268a208ee6fe19ac40bbf561af202143ab3de2e196ccfd2a",
+     "frames_nonzero": 1515
+    },
+    "C1-vec-sh": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "72d01cec932022cfb9c8c86896b394c528bb2cd6c02c9b69011520f82545ffa5",
+     "frames_nonzero": 1515
+    },
+    "C1-rt-sh": {
+     "shape": [
+      1515,
+      3840
+     ],
+     "sha256": "43f4a3363932a251cd386a1575e56dad4275d3eee23b8a2752368812cfb64043",
+     "frames_nonzero": 1515
+    },
+    "C1-tok-sh": {
+     "shape": [
+      1515,
+      10,
+      275
+     ],
+     "sha256": "83983cea30623e0a7012993ab0f75296722a387e4a70483e41a3ec4a5beb2d4f",
+     "frames_nonzero": 1515
+    },
+    "C2-vec-sh": {
+     "shape": [
+      1515,
+      15
+     ],
+     "sha256": "5bdef48c62d5bef6657648ccdaf02e6bdbfbbdeceed069ce455dbcc9f52c4b23",
+     "frames_nonzero": 1515
+    },
+    "C2-tok-sh": {
+     "shape": [
+      1515,
+      11,
+      275
+     ],
+     "sha256": "c8cc05cafa08c5ede38242d5468359d0ab26464ffc516cb5e204b9239cc36faa",
+     "frames_nonzero": 1515
+    }
+   },
+   "seconds": 5
+  }
+ }
+}

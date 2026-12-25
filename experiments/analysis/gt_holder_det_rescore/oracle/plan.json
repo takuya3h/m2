@@ -1,0 +1,233 @@
+{
+  "task_id": "T-2026-12-25-gt-holder-det-rescore",
+  "written_at": "2026-12-25 06:28:37 UTC",
+  "configs": [
+    {
+      "part": "C-5",
+      "type": "D1-L1",
+      "arm": "C5-HELD"
+    },
+    {
+      "part": "C-5",
+      "type": "D1-L1",
+      "arm": "C5-SPLIT"
+    },
+    {
+      "part": "C-5",
+      "type": "D1-L1",
+      "arm": "C5-HS"
+    },
+    {
+      "part": "C-5",
+      "type": "D3-L2",
+      "arm": "C5-tokH"
+    },
+    {
+      "part": "C-5",
+      "type": "D1-L1",
+      "arm": "C5-HELD-sh"
+    },
+    {
+      "part": "C-5",
+      "type": "D1-L1",
+      "arm": "C5-SPLIT-sh"
+    },
+    {
+      "part": "C-5",
+      "type": "D1-L1",
+      "arm": "C5-HS-sh"
+    },
+    {
+      "part": "C-5",
+      "type": "D3-L2",
+      "arm": "C5-tokH-sh"
+    },
+    {
+      "part": "C-4",
+      "type": "D1-L1",
+      "arm": "C4-HELD"
+    },
+    {
+      "part": "C-4",
+      "type": "D1-L1",
+      "arm": "C4-SPLIT"
+    },
+    {
+      "part": "C-4",
+      "type": "D1-L1",
+      "arm": "C4-HS"
+    },
+    {
+      "part": "C-4",
+      "type": "D3-L2",
+      "arm": "C4-tokH"
+    },
+    {
+      "part": "C-4",
+      "type": "D1-L1",
+      "arm": "C4-HELD-sh"
+    },
+    {
+      "part": "C-4",
+      "type": "D1-L1",
+      "arm": "C4-SPLIT-sh"
+    },
+    {
+      "part": "C-4",
+      "type": "D1-L1",
+      "arm": "C4-HS-sh"
+    },
+    {
+      "part": "C-4",
+      "type": "D3-L2",
+      "arm": "C4-tokH-sh"
+    },
+    {
+      "part": "C-1",
+      "type": "D1-L1",
+      "arm": "C1-vec"
+    },
+    {
+      "part": "C-1",
+      "type": "D1-L2",
+      "arm": "C1-rt"
+    },
+    {
+      "part": "C-1",
+      "type": "D2",
+      "arm": "C1-vec"
+    },
+    {
+      "part": "C-1",
+      "type": "D3-L2",
+      "arm": "C1-tok"
+    },
+    {
+      "part": "C-1",
+      "type": "D1-L1",
+      "arm": "C1-vec-sh"
+    },
+    {
+      "part": "C-1",
+      "type": "D1-L2",
+      "arm": "C1-rt-sh"
+    },
+    {
+      "part": "C-1",
+      "type": "D2",
+      "arm": "C1-vec-sh"
+    },
+    {
+      "part": "C-1",
+      "type": "D3-L2",
+      "arm": "C1-tok-sh"
+    },
+    {
+      "part": "C-2",
+      "type": "D1-L1",
+      "arm": "C2-vec"
+    },
+    {
+      "part": "C-2",
+      "type": "D2",
+      "arm": "C2-vec"
+    },
+    {
+      "part": "C-2",
+      "type": "D3-L2",
+      "arm": "C2-tok"
+    },
+    {
+      "part": "C-2",
+      "type": "D1-L1",
+      "arm": "C2-vec-sh"
+    },
+    {
+      "part": "C-2",
+      "type": "D2",
+      "arm": "C2-vec-sh"
+    },
+    {
+      "part": "C-2",
+      "type": "D3-L2",
+      "arm": "C2-tok-sh"
+    },
+    {
+      "part": "C-2e",
+      "type": "D3-L2",
+      "arm": "C2e-tok"
+    },
+    {
+      "part": "C-3",
+      "type": "D1-L1",
+      "arm": "C3-HELD"
+    },
+    {
+      "part": "C-3",
+      "type": "D1-L1",
+      "arm": "C3-SPLIT"
+    },
+    {
+      "part": "C-3",
+      "type": "D1-L1",
+      "arm": "C3-HS"
+    },
+    {
+      "part": "C-3",
+      "type": "D3-L2",
+      "arm": "C3-tokH"
+    },
+    {
+      "part": "C-3",
+      "type": "D1-L1",
+      "arm": "C3-HELD-sh"
+    },
+    {
+      "part": "C-3",
+      "type": "D1-L1",
+      "arm": "C3-SPLIT-sh"
+    },
+    {
+      "part": "C-3",
+      "type": "D1-L1",
+      "arm": "C3-HS-sh"
+    },
+    {
+      "part": "C-3",
+      "type": "D3-L2",
+      "arm": "C3-tokH-sh"
+    }
+  ],
+  "n_configs": 39,
+  "levels": [
+    "1/3",
+    "1",
+    "3",
+    "10",
+    "30"
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "epochs": 50,
+  "extra": {
+    "tower": 3,
+    "tower_mult": "3",
+    "D2_now_seed42": 1,
+    "control_phase_onehot_seed42": "5 水準（端なら 1 本足す）"
+  },
+  "runs": {
+    "per_config": "5 水準 × seed 42 ＋ 採った水準の seed 123・456 = 7。端が採られたら 1 本足す",
+    "min": 282,
+    "max": 322
+  },
+  "time_estimate": {
+    "reference": "12-09 の契約: 234 本で GPU 2 枚 89.9 分（1 本あたり 23.1 秒、同時に 12 本）",
+    "minutes": [
+      107,
+      122
+    ]
+  }
+}
