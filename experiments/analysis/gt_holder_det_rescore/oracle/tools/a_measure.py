@@ -37,6 +37,7 @@ def cache():
         rows = [r for r in (d["results"]["main"] if isinstance(d, dict) else d) if r["score"] >= O.SCORE_MIN and r["category_id"] <= 3]
         out = [{"stem": im[r["image_id"]], "video": G.video_of(im[r["image_id"]]), "side": G.SIDES[r["category_id"] - 1], "score": r["score"],
                 "maskbox": [float(v) for v in MK.toBbox({"size": r["segmentation"]["size"], "counts": r["segmentation"]["counts"].encode()})]} for r in rows]
+        out.sort(key=lambda r: (r["stem"], -r["score"]))         # IoU が同じ（同じ mask に 2 つの label）なら score の高い方。塔の npz の並び（score の降順）と揃える
         G.write_json(CACHE / f"{name}.json", {"source": str(p), "frames": sorted(im.values()), "rows": [r for r in out if r["maskbox"][2] > 0]})
         print(name, len(rows), len(out))
 
@@ -91,12 +92,12 @@ def holder():
         tab[t] = {"boxes": len(grp), "正解を予測として入れる": table44(gt, ctl, grp)}
         chk[t] = {}
         for c, pool in pools.items():
-            lab, _, _ = G.match(T.gimg, T.gbox, pool)
+            lab, _, tie = G.match(T.gimg, T.gbox, pool)
             s = G.rescore(T.P, T.inv, lab, r, M.POWER)
             jobs[f"{t}|{c}"] = (va, T.P, s)
-            chk[t][c] = M.rescore_check(T, s, lab)
+            chk[t][c] = {**M.rescore_check(T, s, lab), "ties_with_different_label": tie}
             tab[t][c] = table44(gt, lab, grp)
-    ev = G.evaluate_all(jobs, {j: SCOPES for j in jobs}, workers=28)
+    ev = G.evaluate_all(jobs, {j: SCOPES for j in jobs}, workers=16)
     G.write_json(OUT / "holder_eval.json", {"task_id": G.TASK, "grasp": info, "link": links, "rescore_check": chk, "eval": ev})
     G.write_json(OUT / "holder_table.json", {"task_id": G.TASK, "towers": tab})
     for t in G.TOWERS:

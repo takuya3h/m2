@@ -9,8 +9,9 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "oracle/tools")]
 import ghd_common as G  # noqa: E402
+import o_report as OR  # noqa: E402  (追加の測定の表)
 
 OUT = G.OUT
 J = lambda p: json.loads((OUT / p).read_text())  # noqa: E731
@@ -143,7 +144,34 @@ def t_mat():
     return md(["経路", "大きさ", "sha256（先頭 16）", "記録と一致"], [[f"`{r['path'].replace(str(G.ROOT) + '/', '')}`", r["bytes"], f"`{r['sha256'][:16]}`", "記録なし" if r["match"] is None else r["match"]] for r in MAT["materials"]])
 
 
-TABLES = {"cond": t_cond, "video": t_video, "class": t_class, "conf": lambda: t_conf("D-now"), "partner": lambda: t_partner("D-now"), "ref": t_ref, "ref_video": t_ref_video,
+GUESS = {"R-main": "0.0055 から 0.0086", "K-swap": "−0.042 から −0.033", "K-perm": "−0.022 から −0.015", "K-class": "0.034 から 0.036"}
+
+
+def t_cond_guess():
+    """条件の表に、起票者の予測の列を足したもの（RESULT 用）。"""
+    L = t_cond().split("\n")
+    out = [L[0] + " 起票者の予測 |", L[1] + "---|", L[2] + " |"]
+    return "\n".join(out + [r + f" {GUESS.get(c, '')} |" for r, (c, _) in zip(L[3:], CONDS)])
+
+
+def t_class_conf():
+    """クラスごとの AP の差（4 本）と、D-now の混同の件数を並べたもの（RESULT 用）。"""
+    a, b = t_class().split("\n"), t_conf("D-now").split("\n")
+    out = [a[0] + b[0].split("|", 3)[3], a[1] + b[1].split("|", 3)[3]]
+    for x, y in zip(a[2:], b[2:]):
+        assert x.split("|")[1] == y.split("|")[1]
+        out.append(x + y.split("|", 3)[3])
+    return "\n".join([*out, "| 計 |" + " |" * (a[0].count("|") - 2) + b[-1].split("|", 3)[3]])
+
+
+def t_ref_all():
+    return t_ref_video() + "\n" + "\n".join("| " + " | ".join([r[1] if "本" in r[1] else "、".join(G.HALVES[r[0]]["eval"]), r[0], *r[2:]]) + " |" for r in
+                                             ([c.strip() for c in x.split("|")[1:-1]] for x in t_ref().split("\n")[2:]))
+
+
+ORC = OR.load() if (OUT / "oracle/c_selection.json").exists() else None
+TABLES = {"cond_guess": t_cond_guess, "class_conf": t_class_conf, "ref_all": t_ref_all, "o_summary": lambda: OR.t_summary(ORC), "o_a": lambda: OR.t_a(ORC), "o_teach": lambda: OR.t_teach(ORC),
+          "o_44": lambda: OR.t_44(ORC), "o_b": lambda: OR.t_b(ORC), "o_c": lambda: OR.t_c(ORC), "o_hand": lambda: OR.t_hand(ORC), "cond": t_cond, "video": t_video, "class": t_class, "conf": lambda: t_conf("D-now"), "partner": lambda: t_partner("D-now"), "ref": t_ref, "ref_video": t_ref_video,
           "table": lambda: t_table(TAB["train"]), "match": t_match, "guess": t_guess, "crit": t_crit, "SEND": lambda: (OUT / "send.md").read_text().strip()}
 
 
@@ -170,6 +198,8 @@ def report():
     sec("7. 混同の件数（score 0.05 以上、IoU 0.5。前の契約の読み 1）", *[x for t in T for x in (f"{t}（補正の前 → 後）", t_conf(t), t_partner(t))])
     sec("8. 参考の測定（train の動画。基準の判定に使わない）", t_ref(), t_ref_video())
     sec("9. 起票者の予測との違い", t_guess())
+    for t, body in OR.sections(ORC) if ORC else []:
+        sec(t, *body)
     (OUT / "REPORT.md").write_text("\n".join(L).rstrip() + "\n")
 
 

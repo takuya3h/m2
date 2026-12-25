@@ -1,0 +1,38 @@
+{
+  "task_id": "T-2026-12-25-gt-holder-det-rescore",
+  "runs": {
+    "R-E|3|42": {
+      "exp_dir": "ghp_rc1_001_R-E_lr3_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals/rc1/data_train.npz",
+          "sha256": "7749a3011ac244d8314f0b2620df9ecc27cde5d04cf0acb1867114203eef0249"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals/rc1/data_val.npz",
+          "sha256": "ef20ff2b74042b5984cdaf60f37ea15b7fe2948b1e608f4a58c2ceb6207c829a"
+        }
+      },
+      "L50": {
+        "mAP": 0.7284576067554439,
+        "epoch": 33,
+        "a": 0.125,
+        "target_AP": 0.7994155568021158,
+        "negctl_AP": 0.671708964190703
+      },
+      "L100": {
+        "mAP": 0.7297988534840257,
+        "epoch": 100,
+        "a": 0.125,
+        "target_AP": 0.8012044776212649,
+        "negctl_AP": 0.6732448732484662
+      },
+      "a0_mAP_check": null
+    }
+  },
+  "selection": {
+    "R-Ha-GT": {},
+    "R-Ha-GT-shuffle": {}
+  },
+  "todo": []
+}

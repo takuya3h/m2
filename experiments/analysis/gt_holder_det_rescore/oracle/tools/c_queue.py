@@ -66,6 +66,39 @@ def todo_of(runs, key):
     return s
 
 
+class Adopted:
+    """前の順番待ちが起動して、まだ動いている run（順番待ちだけを替えるとき）。終わったかは pid の有無、終了コードは記録の有無で見る。"""
+
+    def __init__(self, pid, key, mult, seed):
+        self.pid, self.key, self.mult, self.seed, self.returncode = pid, key, mult, seed, None
+
+    def poll(self):
+        if self.returncode is None and not os.path.exists(f"/proc/{self.pid}/stat"):
+            done = any(r["key"] == self.key and SR.same(r["mult"], self.mult) and r["seed"] == self.seed for r in SR.collect())
+            self.returncode = 0 if done else 1
+        return self.returncode
+
+
+def adopt():
+    out = {}
+    for d in CR.Path("/proc").iterdir():
+        if not d.name.isdigit():
+            continue
+        try:
+            v = (d / "cmdline").read_bytes().split(b"\0")
+            env = dict(x.split(b"=", 1) for x in (d / "environ").read_bytes().split(b"\0") if b"=" in x)
+        except (PermissionError, FileNotFoundError, ProcessLookupError):
+            continue
+        v = [x.decode() for x in v if x]
+        if len(v) > 2 and v[1].endswith("oracle/tools/c_run.py") and v[2] == "arm":
+            o = dict(zip(v[3::2], v[4::2]))
+            k = ("arm", o["--type"], o["--scope"], o["--arm"])
+            m, s = float(o["--mult"]), int(o["--seed"])
+            p = Adopted(int(d.name), k, m, s)
+            out[p.pid] = (k, m, s, p, env[b"CUDA_VISIBLE_DEVICES"].decode(), open(os.devnull), (d / "stat").stat().st_mtime)
+    return out
+
+
 def run(a):
     cs = D.read_json(PLAN)["configs"]
     keys = all_keys(cs)
@@ -73,7 +106,10 @@ def run(a):
     logs.mkdir(parents=True, exist_ok=True)
     env0 = {**os.environ, "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1", "CUDA_DEVICE_ORDER": "PCI_BUS_ID"}
     free = [g for _ in range(a.slots) for g in a.gpus.split(",")]
-    runs, active, failed = SR.collect(), {}, set()
+    runs, active, failed = SR.collect(), adopt(), set()
+    for v in active.values():
+        free.remove(v[4])
+    print(f"[queue] 引き継いだ run {len(active)} 本、空き {len(free)}", flush=True)
     t0, n_end = time.time(), 0
     q = open(CR.STORE / "logs/queue.jsonl", "a", buffering=1)
     while True:
