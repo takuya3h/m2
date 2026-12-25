@@ -3,6 +3,7 @@
     o_checks.py frames      p: C-1・C-2・C-4・C-5 の信号のフレームの集合、test の動画が 0、注釈から作り直した値との一致。
                             対照: 1 フレームの正解を書き換えた写しで違いが出る。動画 04 のフレームを混ぜた写しで検査が落ちる
     o_checks.py infer       A-1: 当て直した把持の予測が、保存済みの予測（両手のフレームを外した 1,338 フレーム、同じ epoch）と一致するか
+    o_checks.py rt          C-1 の D1-L2: 同じ作り方に、教師の代わりに今の score を入れると、既存の D0-RT になるか（クラスの score の最大が上位 10 個に在る所）
 """
 from __future__ import annotations
 
@@ -175,6 +176,21 @@ def infer_one(a):
                "frames_label_or_count_differ": bad, "max_abs_score_diff": worst_s, "max_abs_box_diff_px": worst_b}
 
 
+def rt():
+    out = {}
+    for part in ("train", "val"):
+        z = {n: np.load(O.log_read(O.F18 / f"final/{n}_{part}.npz", f"{n}（{part}）"))["x"] for n in ("D0-INST-UQ", "D0-RT", "D0")}
+        t = z["D0-INST-UQ"][:, :10]
+        p, e = t[..., :15], t[..., 19:]
+        mine = p.max(1)[..., None] * np.take_along_axis(e, p.argmax(1)[..., None], 1)
+        old = z["D0-RT"].reshape(mine.shape)
+        d = np.abs(mine - old).max(-1)
+        m = np.abs(p.max(1) - z["D0"]) < 1e-7                # そのクラスの最大の score が上位 10 個に在る（フレーム, クラス）
+        out[part] = {"pairs": int(m.size), "max_in_top10": int(m.sum()), "equal_1e-5": int((d[m] < 1e-5).sum()), "max_abs_diff_in_top10": float(d[m].max()), "max_score_where_not_in_top10": float(z["D0"][~m].max())}
+    G.write_json(O.ORACLE / "check_rt.json", {"task_id": G.TASK, "parts": out})
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+
+
 def infer():
     with ProcessPoolExecutor(3) as ex:
         r = dict(ex.map(infer_one, (("seed42", 5), ("seed43", 6), ("seed44", 6))))
@@ -183,8 +199,8 @@ def infer():
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "infer":
-        infer()
+    if sys.argv[1] in ("infer", "rt"):
+        {"infer": infer, "rt": rt}[sys.argv[1]]()
         sys.exit(0)
     with ProcessPoolExecutor(2) as ex:
         r = dict(ex.map(one, ("train", "val")))

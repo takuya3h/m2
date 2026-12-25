@@ -165,13 +165,25 @@ def t_class_conf():
 
 
 def t_ref_all():
-    return t_ref_video() + "\n" + "\n".join("| " + " | ".join([r[1] if "本" in r[1] else "、".join(G.HALVES[r[0]]["eval"]), r[0], *r[2:]]) + " |" for r in
-                                             ([c.strip() for c in x.split("|")[1:-1]] for x in t_ref().split("\n")[2:]))
+    """参考の測定を、H1 と H2 を左右に並べて 1 つの表にしたもの（RESULT 用）。"""
+    g = lambda h, sc: [f(EV[f"{h}|base"][sc]["AP"], False), f(diff(h, "R-main", sc)), f(diff(h, "K-swap", sc))]  # noqa: E731
+    rows = [[a, *g("H1", a), b, *g("H2", b)] for a, b in zip(G.HALVES["H1"]["eval"], G.HALVES["H2"]["eval"])]
+    rows += [["5 本", *g("H1", "all"), "5 本", *g("H2", "all")], ["H1 と H2 を合わせた 10 本", *g("H1+H2", "all"), "", "", "", ""]]
+    h = ["補正なし", "R-main の差", "K-swap の差"]
+    return md(["H1 の動画", *h, "H2 の動画", *h], rows)
+
+
+def t_table2():
+    """数え表と倍率を、2 クラスずつ 1 行に並べたもの（RESULT 用）。"""
+    tab = TAB["train"]
+    c = lambda n: [n, tab[n]["注釈"], " / ".join(str(tab[n][k]) for k in ("左", "右", "両手", "なし")), " / ".join(f"{tab[n][k]:.3f}" for k in ("r_左", "r_右", "r_なし"))] if n else [""] * 4  # noqa: E731
+    o = [*ORDER, None]
+    return md(["クラス", "注釈", "左 / 右 / 両手 / なし", "r（左 / 右 / なし）"] * 2, [c(x) + c(y) for x, y in zip(o[:8], o[8:])])
 
 
 ORC = OR.load() if (OUT / "oracle/c_selection.json").exists() else None
-TABLES = {"cond_guess": t_cond_guess, "class_conf": t_class_conf, "ref_all": t_ref_all, "o_summary": lambda: OR.t_summary(ORC), "o_a": lambda: OR.t_a(ORC), "o_teach": lambda: OR.t_teach(ORC),
-          "o_44": lambda: OR.t_44(ORC), "o_b": lambda: OR.t_b(ORC), "o_c": lambda: OR.t_c(ORC), "o_hand": lambda: OR.t_hand(ORC), "cond": t_cond, "video": t_video, "class": t_class, "conf": lambda: t_conf("D-now"), "partner": lambda: t_partner("D-now"), "ref": t_ref, "ref_video": t_ref_video,
+TABLES = {"cond_guess": t_cond_guess, "class_conf": t_class_conf, "ref_all": t_ref_all, "table2": t_table2, "o_summary": lambda: OR.t_summary(ORC), "o_a": lambda: OR.t_a(ORC), "o_teach": lambda: OR.t_teach(ORC),
+          "o_44": lambda: OR.t_44(ORC), "o_b": lambda: OR.t_b2(ORC), "o_c": lambda: OR.t_c(ORC), "o_hand": lambda: OR.t_hand(ORC), "cond": t_cond, "video": t_video, "class": t_class, "conf": lambda: t_conf("D-now"), "partner": lambda: t_partner("D-now"), "ref": t_ref, "ref_video": t_ref_video,
           "table": lambda: t_table(TAB["train"]), "match": t_match, "guess": t_guess, "crit": t_crit, "SEND": lambda: (OUT / "send.md").read_text().strip()}
 
 
