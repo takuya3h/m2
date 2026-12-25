@@ -6,7 +6,7 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 本文は要約せずに転記している。編集は各契約の `result.yaml` で行う。
 
-## 申し送り（842 件）
+## 申し送り（848 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -1387,7 +1387,16 @@
 - 4 つのモデルとも、標準の左右反転は左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）を使うか反転を切る
 - 術具と手の 19 クラスを使う契約は instances_{train,val,test}_handfix.json を読む。s2_hand.yaml などの既定の読み先は今も前のファイルのままである
 
-## 断定できなかった事項（555 件）
+### T-2026-12-20-hand-seeds-grasp-tower-methods
+
+- 2 クラスの G-7（手の特徴を query にした cross attention）を、seed 42 でもう 1 本回して確かめる。seed 43 では base より重みの平均で +0.0111（標準偏差の 1.14 倍）
+- 手の塔の seed 43・44 を回して、0.7396 が seed を替えても保たれるかを確かめる
+- 2 クラスの G-1（手の情報を渡さない）を回して、手の情報が 2 クラスで効いているかを確かめる
+- 下流に渡す把持塔を決める。候補は、base の仕上げ（3 seed の平均 0.6805）と、事前学習ありの仕上げの seed 43（0.6924、最も高いが事前学習は効いたと読めない）
+- bengio に残した約 91 GB と、hinton に残した約 46 GB の片付け。3 クラスの G-0・G-4・G-5・G-11・G-12 の重みは bengio だけ、G-0（hinton）・G-7・G-8・G-9 の重みは hinton だけに在る
+- 正解の付け忘れ（val で左手 約 122 個・右手 約 56 個の見積もり）を、注釈の作成者に確かめるかどうか
+
+## 断定できなかった事項（561 件）
 
 ### T-2026-08-11-artifact-merge-and-pause
 
@@ -2451,18 +2460,27 @@
 - 公式の表に parameter の数が無い構成のうち、試走していないもの。D-FINE の backbone と、RF-DETR の COCO の前の段の事前学習のデータ
 - 複数の GPU での学習が andrew で動くか（手段を文書で確かめただけ）
 
-## 起票者の誤りの型（517 件）
+### T-2026-12-20-hand-seeds-grasp-tower-methods
+
+- status が partial の理由: 利用者の方針変更（両手を使わない）で 3 クラスの学習を止めたので、完了判定 f（手の塔の seed 3 つ）・h の一部（3 クラスの base の seed 3 つ）・j（G-13）が未達である
+- 手の塔の seed 間の標準偏差（seed 42 しか無い）
+- 3 クラスの条件と base の差が、seed 間の標準偏差の何倍か（3 クラスの base は seed 42 だけ）
+- test の動画での値（どのモデルにも通していない）
+- 今の把持塔に重みの平均や仕上げを当てたときの値。このため、新しい把持塔との差のうち backbone の分と学習の終わり方の分は分けられない
+- bengio の仮想環境の中身の hash は、終わりに取り直していない。ファイルの数と、開始より後に変わったファイルが 0 であることだけを確かめた
+
+## 起票者の誤りの型（519 件）
 
 **これは起票者の改善のための記録である。件数を隠さない。**
 
 | 型 | 件数 |
 |---|---:|
-| `check_does_not_check` | 125 |
-| `asserted_without_measuring` | 234 |
+| `check_does_not_check` | 126 |
+| `asserted_without_measuring` | 235 |
 | `self_contradiction` | 131 |
 | `shell_assumption` | 19 |
 | `asymmetric_comparison` | 6 |
 | `rule_read_narrowly` | 2 |
 
-合計 517 件（対を持つ契約 181 件から）
+合計 519 件（対を持つ契約 182 件から）
 
