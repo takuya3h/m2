@@ -2208,3 +2208,14 @@ T→P の空・予測-noCF・入れ替えも andrew で W1〜W3 回し直して�
 - 手の mask の AP: 今の手の塔 0.6778、C-1（同じ構成を extra 込みで学習し直し）0.6549、**C-2（DINOv3 ConvNeXt-L）0.7396**、C-3（Mask DINO）0.6887、C-4（Mask R-CNN）0.6295、C-5（DINOv3 ViT-L）0.7232、D-1（手の検出 → SAM 3、学習なし）最高 0.6472、D-2（同、fine-tune あり）最高 0.6829、S-1（SAM 3 を 4 クラスに fine-tune、2 epoch）0.6090
 - 手の検出の bounding box の AP（4 クラス）: D-FINE X 0.6388、RF-DETR L 0.6207。「手」の 1 クラスだけを検出して左右と自他を後から付けると 0.468〜0.493 に下がる
 - 読み方: 0.02 より小さい差は順位として読まない。DINOv3 の 2 つ（C-2・C-5）が今の塔を 0.02 以上超えたが、val で epoch を選んだ seed 1 つの値（C-2 は最良の epoch だけが前後より 0.04 高い）なので、seed を増やして確かめるまで使う塔を替えない。D と S-1 は、正解の mask も SAM で作られているので高めに出やすい可能性がある
+
+### 把持塔を良くする方法の比較（2026-12-25、andrew・bengio・hinton）
+
+契約 `T-2026-12-20-hand-seeds-grasp-tower-methods`（analysis。Fold A の val の値だけ。test は通さない）。把持塔（自分の手が持つ術具の mask）を DINOv3 ConvNeXt-L の Mask2Former で作り直し、手の情報の渡し方と足す部品を比べた。
+途中で利用者が方針を変え、「両手」のクラスを使わない左手・右手の 2 クラスにした。status は partial（手の塔の seed 43・44、3 クラスの base の seed、G-3・G-13 は回していない）。
+全部の表は `experiments/analysis/grasp_tower_methods/REPORT.md`、記録は同じ場所の `records/` と `tasks/T-2026-12-20-hand-seeds-grasp-tower-methods/`、重み・予測は版管理の外 `/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/`。
+
+- 変更: 道具を `experiments/analysis/grasp_tower_methods/tools/` に足した（`gtm_model.py`・`gtm_tower.py` 部品と学習、`gtm_ddp.py` 1 本を GPU 2〜3 枚に分ける、`gtm_lr.py`・`gtm_pre.py` 2 クラスと事前学習の教師、`avg_ckpt.py` 重みの平均、`gtm_final.py` 報告の表と検査）。
+  切り替えは環境変数 `GTM_LABELS=lr`（2 クラス）・`pre`（見えている術具すべて）、`GTM_INIT`・`GTM_LR_SCALE`・`GTM_MAX_EPOCHS`（続きからの学習）。既存の道具・仮想環境・データは変えていない
+- 2 クラスの値（seed 42・43・44）: base 0.6713・0.6561・0.6387、重みの平均 0.6815・0.6717・0.6578、学習率を下げる仕上げまで 0.6867・0.6807・0.6742（平均 0.6805）。同じ採点の今の把持塔は 0.6622（seed 1 つ、重みの平均も仕上げもなし）
+- 読み方: 部品と入力の変更（G-1・G-2・G-7・G-8・G-10・G-11・G-12）に、効果と読めたものは無い。正解の手の mask を渡しても上がらない。重みの平均と仕上げは 3 つの seed すべてで上がったが、上がり幅は seed 間の標準偏差の約 1 倍

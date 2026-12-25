@@ -1,0 +1,59 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-24T15:38:44+09:00",
+ "instruction": "利用者（2026-12-24）: 「試す」（見えている術具すべてで mask の形を先に学習する案を試すか、への返事）",
+ "stages": {
+  "1 事前学習": {
+   "run": "ght15_gtmpre_G0_seed42_all",
+   "teacher": "records/pre_teacher.json（1 術具・2 境界。train 10,301 フレーム・術具 33,194 個。両手のフレームは入れない）",
+   "same_as_base": "モデル、手の channel、LSJ、batch 8、bf16、学習率 1e-4、patience 4",
+   "differs": "クラス（術具は種類も持ち手も分けない）、epoch の上限 12、GPU 2 枚で 1 本",
+   "select": "val の術具の mask AP が最良の epoch"
+  },
+  "2 把持の学習": {
+   "runs": [
+    "ght15_gtmlr_G0_seed42_pre",
+    "ght15_gtmlr_G0_seed43_pre"
+   ],
+   "init": "1 の最良の重み。クラスの層（cls_embed の 2 つの tensor）だけは base と同じ乱数の初期値",
+   "same_as_base": "教師・設定・止める規則（patience 4、上限 36）はすべて 2 クラスの base と同じ"
+  },
+  "3 仕上げ": {
+   "runs": [
+    "ght15_gtmlr_G0_seed42_prelowlr",
+    "ght15_gtmlr_G0_seed43_prelowlr"
+   ],
+   "what": "2 の最良の重みから、学習率 1/10、上限 6 epoch、patience 4（base の仕上げと同じ）"
+  }
+ },
+ "compare_with": {
+  "seed 42": {
+   "最良": 0.6713,
+   "重みの平均": 0.6815,
+   "仕上げの最良": 0.6893,
+   "仕上げの重みの平均": 0.6867
+  },
+  "seed 43": {
+   "最良": 0.6561,
+   "重みの平均": 0.6717,
+   "仕上げの最良": 0.6807,
+   "仕上げの重みの平均": 0.6807
+  }
+ },
+ "read": "主に見るのは、仕上げの重みの平均どうしの、同じ seed の差。base の仕上げの 3 seed の pstd は 0.0051 なので、2 つの seed とも上がり、差の平均が 0.010 以上なら「効いた」と読む。IoU 0.75・0.90 の AP と、種類ごとの形の合い方も並べる",
+ "cautions": [
+  "事前学習は 1 本だけで、2 つの seed が同じ重みから始まる",
+  "開口器は tool_seg に mask が無い。bbox が在る 3,488 フレームのうち、持っている mask が在るのは 1,116",
+  "base の seed 43 の 2 の段は bengio で学習した（台の差は最大 0.005）",
+  "学習の総量は base より事前学習の分だけ多い"
+ ],
+ "checks_before": {
+  "正解を予測に入れると AP": 1.0,
+  "事前学習の重みで読めた tensor": 638,
+  "乱数のままの tensor": [
+   "panoptic_head.cls_embed.bias",
+   "panoptic_head.cls_embed.weight"
+  ],
+  "始めの 1 回の loss（base 95.2）": 48.1
+ }
+}

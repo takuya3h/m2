@@ -1,0 +1,47 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-22T03:12:07+09:00",
+ "what": "SPEC 3 章 M-3 を、base（G-0）の seed 42（andrew）の最良の epoch 14 の予測で行った値",
+ "preds": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ckpt/ght15_gtm_G0_seed42/preds_ep14.json",
+ "preds_sha256": "61524386f6b73ae1f1f505657b43903ea54270a1bfbe6adc0a50529ab1a887f8",
+ "run_best_segm_mAP": 0.639392546085192,
+ "base": {
+  "pred": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ckpt/ght15_gtm_G0_seed42/preds_ep14.json",
+  "before": {
+   "AP": 0.639392546085192,
+   "AP50": 0.801971560964507,
+   "AP75": 0.7068891713472168,
+   "per_class": {
+    "左手": 0.6085602192623493,
+    "右手": 0.6873017371088822,
+    "両手": 0.6223156818843449
+   }
+  },
+  "after": {
+   "AP": 0.6984536417275584,
+   "AP50": 0.8693667633983169,
+   "AP75": 0.7716678417474175,
+   "per_class": {
+    "左手": 0.6138553357009894,
+    "右手": 0.7053722674178784,
+    "両手": 0.7761333220638078
+   }
+  },
+  "matched": 2571,
+  "class_changed": 137,
+  "variant_many_to_one": {
+   "AP": 0.6974058274767527,
+   "AP50": 0.8664210748664172,
+   "AP75": 0.771408023295886,
+   "per_class": {
+    "左手": 0.6131906484947293,
+    "右手": 0.7037175224192712,
+    "両手": 0.7753093115162577
+   },
+   "matched": 35311,
+   "class_changed": 19655
+  },
+  "control_gt_as_prediction": 1.0
+ },
+ "now_tower_after_AP": 0.6973457234350742
+}

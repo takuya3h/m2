@@ -1,0 +1,314 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-20T20:32:09+09:00",
+ "base": {
+  "条件": {
+   "hand": "channel",
+   "hand_src": "pred",
+   "extra": true,
+   "handattn": false,
+   "handtoken": false,
+   "bndquery": false,
+   "coco": false,
+   "res": "base"
+  },
+  "学習": {
+   "tower": "G3B",
+   "aug": "lsj",
+   "batch": 8,
+   "micro": 2,
+   "amp": "bf16",
+   "max_epochs": 36,
+   "patience": 4,
+   "workers": 8
+  },
+  "optimizer": {
+   "種類": "AdamW",
+   "lr": 0.0001,
+   "weight_decay": 0.05,
+   "backbone の lr の倍率": 0.1,
+   "足した部品の lr の倍率": 1.0,
+   "clip": 0.01,
+   "学習率を下げる": "しない"
+  },
+  "LSJ": {
+   "scale": [
+    1024,
+    1024
+   ],
+   "ratio_range": [
+    0.1,
+    2.0
+   ],
+   "crop_size": [
+    1024,
+    1024
+   ],
+   "crop_type": "absolute",
+   "allow_negative_crop": true,
+   "flip_prob": 0.5
+  },
+  "評価の入力": {
+   "短辺": 800,
+   "長辺": 1333
+  },
+  "drop_path": 0.3,
+  "教師": {
+   "規則": "gtm_teacher.py（今の把持塔と同じ規則）",
+   "境界の半径": 4
+  },
+  "部品の値": {
+   "crop の広げ方": 1.5,
+   "手が無いの閾値": 3380.2000000000003,
+   "crop の端": 2,
+   "重なりの IoU": 0.5,
+   "重なりの、小さい側の面積に対する割合": 0.5
+  },
+  "重み": {
+   "backbone": "DINOv3 ConvNeXt-L 8bab82eaa133954d0557bebf70416e0b667fa417a19ea47b697683b34190633d",
+   "head": "COCO の Mask2Former Swin-L 82f8d28d3d096dec27d0a476c30a849c95d2832b0092c72f83f34523ab5e1c0d"
+  }
+ },
+ "conditions": {
+  "G0": {
+   "変える点": "base。手の 2 channel を入力に足す（足した分の重みは 0 から）",
+   "seed": [
+    42,
+    43,
+    44
+   ],
+   "base との差": {},
+   "差の数": 0
+  },
+  "G1": {
+   "変える点": "手の情報を渡さない",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.hand": [
+     "channel",
+     "none"
+    ]
+   },
+   "差の数": 1
+  },
+  "G2": {
+   "変える点": "渡す手の mask を正解にする（学習も評価も）",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.hand_src": [
+     "pred",
+     "gt"
+    ]
+   },
+   "差の数": 1
+  },
+  "G3": {
+   "変える点": "extra を足さない",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.extra": [
+     true,
+     false
+    ]
+   },
+   "差の数": 1
+  },
+  "G4": {
+   "変える点": "手の channel を別の conv に通して backbone の最初の層の出力に足す（入力の channel の代わり）",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.hand": [
+     "channel",
+     "conv1s"
+    ]
+   },
+   "差の数": 1
+  },
+  "G5": {
+   "変える点": "手の mask を縮めて特徴に掛け、元の特徴に足す（入力の channel の代わり）",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.hand": [
+     "channel",
+     "mul"
+    ]
+   },
+   "差の数": 1
+  },
+  "G6": {
+   "変える点": "手の mask の下の特徴をまとめたものを decoder の query に足す（入力の channel の代わり）",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.hand": [
+     "channel",
+     "query"
+    ]
+   },
+   "差の数": 1
+  },
+  "G7": {
+   "変える点": "手の特徴を query にした cross attention を足す",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.handattn": [
+     false,
+     true
+    ]
+   },
+   "差の数": 1
+  },
+  "G8": {
+   "変える点": "手の塔の query embedding と bounding box を decoder が参照する",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.handtoken": [
+     false,
+     true
+    ]
+   },
+   "差の数": 1
+  },
+  "G9": {
+   "変える点": "境界の予測の下の特徴から query の最初の値を作る",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.bndquery": [
+     false,
+     true
+    ]
+   },
+   "差の数": 1
+  },
+  "G10": {
+   "変える点": "手の近くの crop を拡大したものも把持塔に通す",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.res": [
+     "base",
+     "zoom"
+    ]
+   },
+   "差の数": 1
+  },
+  "G11": {
+   "変える点": "フレーム全体を 1080×1920 で通す（学習の LSJ は 1472）",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.res": [
+     "base",
+     "full"
+    ]
+   },
+   "差の数": 1
+  },
+  "G12": {
+   "変える点": "手が無い側の持たれた術具を罰する loss を足す",
+   "seed": [
+    42
+   ],
+   "base との差": {
+    "条件.coco": [
+     false,
+     true
+    ]
+   },
+   "差の数": 1
+  }
+ },
+ "control_two_changes": {
+  "差": {
+   "条件.coco": [
+    false,
+    true
+   ],
+   "条件.hand": [
+    "channel",
+    "none"
+   ]
+  },
+  "差の数": 2
+ },
+ "derived": "表の外で、変える点から決まって動くもの: G-1 は入力が 3 channel、G-2 は信号のファイル、G-3 は注釈のファイルと 1 epoch の更新の数、G-10 は 1 更新に通す画像（全体 8 枚 ＋ crop 8 枚）と評価の予測の集め方、G-11 は学習の LSJ（1024 → 1472）と評価の大きさ",
+ "parts": "把持塔のモデル: Mask2Former ＋ DINOv3 ConvNeXt-L に、手の情報の渡し方と部品を足したもの（SPEC 5.1〜5.3）。本体の .venv。\n\n前の契約の手の塔の組み立て（`hmm_tower.py`・`hmm_backbones.py`）を変えずに読む。足した部品はどれも、出力の最後の層を 0 から始める（学習の前は、足さないモデルと同じ出力。\nG-4 だけは元の文献のとおり、倍率 0.05 から始める）。足した部品の学習率は head と同じ（×1.0）。部品の乱数は、元の部分の初期値に影響しない。\n\nG-4（RITM の Conv1S）: 手の channel → 1×1 conv（2→16）→ LeakyReLU 0.2 → 4×4 conv・stride 4（16→192）→ 倍率（0.05 から）を、backbone の最初の層（conv と norm）の出力に足す。\n    元の実装は、最初の層（conv・bn・relu）の後に足し、2 つ目の conv は最初の層と同じ縮め方（3×3、stride 2）。ここでは ConvNeXt の最初の層に合わせて 4×4、stride 4\nG-5（ACANet）: F + Σ_{左,右} conv1×1_h(F) ⊙ m_h。元の実装は decoder の 1/4 の特徴の 1 か所。ここでは backbone の 4 段の出力すべて（pixel decoder の入力）。m は手の channel を面積の平均で縮めたもの（確率のまま）\nG-6（Cutie の object memory）: pixel decoder の 1/8 の特徴 ＋ 位置の符号 → Linear → 値 U と重み W（どちらも 2 層の MLP、W は sigmoid × 手の mask）→ S_h = ΣUW / (ΣW + 1e-4)。\n    左手・右手の S をそれぞれ別の Linear に通し、100 個の query すべての中身（query_feat）と位置（query_embed）に足す（元の実装も両方に足す）\nG-7（CaRe-Ego の HOFE）: Q = 手の領域の特徴（1/4 の mask_features × 手の mask）、K・V = mask_features。どちらも norm → 1×1 conv → 3×3 depthwise conv。元の実装と同じ channel の間の attention（C×C）。\n    (attention の出力 ＋ 手の領域の特徴) を 1×1 conv に通して mask_features に足す。左手と右手に 1 回ずつ。元の実装に無い学習する温度（1 から）を足した\nG-8（PViC）: 手の塔の予測ごとの embedding（自分の左手・右手、score 0.05 以上、それぞれ上位 4 個まで）を、decoder の 9 層それぞれの前に置いた cross attention の K・V にする。\n    bounding box は、中心と幅・高さの sine の符号（各 256 次元）→ Linear を K に足す。左右の別と score も足す。手が 1 つも無いときのために、学習する「手なし」を 1 つ常に置く\nG-9（InterFormer の DQG）: decoder の最初の 3 層を 1 度通して境界のクラスの予測を出し、境界の確率の地図 B = max_q p(境界)・sigmoid(mask) を作る。query の最初の値 = 学習した値 ＋ cross attention（query → 1/8 の特徴、重みに B を掛ける）。\n    その query で 9 層を初めから通す。1 度目の 3 層の出力にも base と同じ loss を掛ける（境界の予測を学ばせるため）\nG-12（InterFormer の CoCo loss）: 手が無い側の、その手が持つ術具と両手の術具について、L = Σ_c 画素の平均 [Σ_q p_q(c)・sigmoid(mask_q)]、重み 1。decoder の 10 個の出力すべてに掛ける。\n    文献の式は (1 − 1{N_手 > τ})・N_術具（N は予測の mask の画素の数、重み 1）。公開のコードでは N が argmax から作られて勾配が流れないので、微分できる画素の数（画像の大きさで割る）に替えた",
+ "crop_and_merge": "把持塔（base と条件）の学習・試走・検査（SPEC 5 章）。本体の .venv。\n\n前々の契約の道具 `ght15_tower.py` の学習の loop・augmentation・停止規則・採点を変えずに呼ぶ。差し替えるのは、モデルの組み立て（gtm_model）、取り出し（下の DS）、\nval の評価（epoch ごとの予測を保存する。採点の計算は同じ）だけ。\n    gtm_tower.py train --cond G0 --seed 42 [--host-tag bengio] [--smoke]      学習\n    gtm_tower.py trial --cond G0 --updates 20 --out <json>                    試走（1 update の時間、GPU メモリ、val 1 フレームの時間）\n    gtm_tower.py zeroinit --cond G0 --out <json>                               足した部品が 0 から始まることの検査\n    gtm_tower.py evalckpt --cond G0 --ckpt <重み> --out <json>                  val の評価\n\nG-10（res=zoom）: 学習では、base と同じ全体の 1 枚に、手の crop の 1 枚を足す（loss は 2 枚ずつの平均の平均）。crop は、自分の左手・右手のうち手の channel に在るものから 1 つを無作為に選ぶ。どちらも無ければ base と同じ取り出しをもう 1 枚。\n    crop にも base と同じ色の変換と左右反転（0.5）を掛ける。広げ方は records/crop_threshold.json の値。拡大率は gtm_crop.scale_of。\n    評価では、全体と、在る手の crop を別々に通し、全体と crop の予測（クラスの組ごとに上位 100 ずつ）を 1 つに集める。crop の端（画像の端を除く）から 2 画素以内に掛かる crop の予測は捨てる（crop の外へ続く術具は全体の予測に任せる。SAM の自動の mask の規則と同じ考え方）。\n    同じクラスどうしで、mask の IoU が 0.5 より大きいか、score の低い方の面積の半分より多くが高い方と重なるものは、score の高い方だけを残し（SAHI の既定の閾値 0.5 と、その 2 つの重なりの測り方）、score の上位 100 を採点に使う。\n    後の条件は、途中が手で隠れて 2 つに分かれた術具の、crop に入った片方だけの mask を除くためのもの。\nG-11（res=full）: 評価は 1080×1920 のまま。学習の LSJ は 1024 → 1472（1920 / 1333 × 1024 = 1475 を 32 の倍数に丸めた）。",
+ "base_vs_current_tower": {
+  "同じ": {
+   "tower": "G3B",
+   "aug": "lsj",
+   "batch": 8,
+   "micro_batch": 2,
+   "amp": "bf16",
+   "max_epochs": 36,
+   "patience": 4,
+   "input_eval": "短辺 800・長辺 1333 まで（双線形）、32 の倍数へ詰める、batch_augments なし",
+   "seed": 42,
+   "val_frames": 1514
+  },
+  "違う": {
+   "backbone": [
+    "Swin-L（COCO の Mask2Former の重み）",
+    "DINOv3 ConvNeXt-L（手の塔 C-2 と同じ。4 段の出力に LayerNorm）"
+   ],
+   "渡す手の信号": [
+    "今の手の塔 H4x（交差適合）",
+    "新しい手の塔 C-2 の構成（交差適合）"
+   ],
+   "学習のフレーム": [
+    9356,
+    11848
+   ],
+   "backbone の学習率の倍率の書き方": [
+    "Swin の層の名前ごと（×0.1、norm は減衰 0）",
+    "C-2 と同じ（×0.1、norm と層の倍率は減衰 0、足した LayerNorm は ×1.0）"
+   ]
+  }
+ },
+ "hand_towers": {
+  "H-1": {
+   "seed": [
+    43,
+    44
+   ],
+   "videos": "all",
+   "台": "andrew",
+   "C-2 との差": [
+    "seed"
+   ]
+  },
+  "H-2": {
+   "seed": [
+    42
+   ],
+   "videos": [
+    "H1",
+    "H2"
+   ],
+   "C-2 との差": [
+    "学習の動画"
+   ]
+  },
+  "共通": "前の契約の C-2 と同じ道具（hmm_tower.py）・同じ引数（--tower H4 --arch cnxl --aug lsj --micro 2 --workers 8）・同じ注釈（H4_train.json・H4_val.json）"
+ }
+}

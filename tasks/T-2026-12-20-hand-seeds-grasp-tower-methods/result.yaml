@@ -1,0 +1,123 @@
+result_version: 3
+task_id: "T-2026-12-20-hand-seeds-grasp-tower-methods"
+status: partial
+host: "andrew"
+branch: "feat/hand-seeds-grasp-tower-methods"
+pr: 352
+merged: false
+
+gates:
+  - {id: G1, verdict: pass, note: "手の塔 0.7395508999578387 と今の把持塔 0.6372107065351752 を、どちらも記録との差 0.0 で再現した。bengio は既に在る ssh の設定と鍵で届いた（2026-12-20 19:43 JST）"}
+  - {id: G2, verdict: pass, note: "見積もりの合計は 230.2 GPU 時間。G-13 を足して 4 枚で割ると 61.2 時間（crop を入れる G-13 なら 65.1 時間）で、目安の 80 時間に収まる。経過の時間で読むと 73.3・89.2 時間。記録は最初の学習の 5 分前"}
+  - {id: G3, verdict: pass, note: "交差適合の違反 0。学習の 11,848 フレームと信号の集合が一致した。全体の塔の信号を 5 フレーム混ぜた写しでは違反が 5 出た"}
+  - {id: G4, verdict: skip, note: "段 F（G-13）を回していない。3 クラスの学習を利用者の指示で止め、選ぶための条件が揃わなかった。段 E で回した条件に、落ちた学習は無い"}
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1064
+
+deviations:
+  - {type: judgement, note: "利用者の指示（2026-12-22）で、両手のフレームを学習と評価から外し、左手・右手の 2 クラスにした。主指標が 3 クラスの平均から 2 クラスの平均に、val が 1,514 フレームから 1,338 フレームに変わった。3 クラスの学習 7 本（G-0 seed 43、G-4〜G-9）を途中で止めた"}
+  - {type: judgement, note: "利用者の指示で、契約に無い hinton（RTX A5000 3 枚）を足し、ssh の鍵を新しく作り、base・G-7・G-8・G-9 を回した。2026-12-22 に利用者の指示で使用をやめた。bengio も 2026-12-23 に使用をやめ、順番待ちの 2 クラスの G-11・G-1（seed 43）を外した"}
+  - {type: judgement, note: "利用者の了承で、契約に無い 3 つを試した。最良と最後の epoch の重みの平均、学習率を 1/10 にする仕上げの学習（6 epoch）、見えている術具すべての事前学習"}
+  - {type: judgement, note: "G2 の「見積もりの合計が、4 枚で 80 時間」を、仕事の時間の合計 ÷ 4 枚と読んだ。経過の時間で読むと、crop を入れる G-13 では 89.2 時間で目安を超える"}
+  - {type: judgement, note: "H-1（手の塔の seed 43・44）を最後へ回し、結局回していない。割り当てを 6 回直したので、条件の台と順が SPEC 6 章の表から入れ替わった"}
+  - {type: judgement, note: "1 本の学習を GPU 2 枚か 3 枚に分けて速くした。勾配は 1 枚で計算したものと相対差 0.0033・0.0007。2 クラスの base は台ごとに 1 本なので、seed（42・43・44）と台（andrew・bengio・bengio）が重なる"}
+  - {type: judgement, note: "採点に渡す項目から bbox を除いた。同じ予測を前後の道具で採点して AP が一致することを確かめた（records/rescore_check.json）"}
+  - {type: judgement, note: "GPU の相乗りの速さを測るため、走っている学習に試走を約 25 分載せた。その間、走っている学習は半分の速さになった。計算の中身は変えていない"}
+  - {type: environment, note: "hinton の GPU 2 に本契約の外の使用（約 3.4 GB）が現れ、G-8 の学習が遅くなった。止めていない。値への影響は無いと見ているが測っていない"}
+
+issuer_defects:
+  - type: asserted_without_measuring
+    note: "「両手」の正解の質を確かめずに、左手・右手・両手の 3 クラスの平均を主指標にした。val の両手 176 個のうち 101 個は片方か両方の手に触れておらず、数も左手・右手の約 1/7 しかない。指示どおり測ると、主指標の 1/3 がこのクラスの揺れで動き、条件どうしの差が読めない"
+  - type: check_does_not_check
+    note: "完了判定 e の対照「正解の手の channel の左右を入れ替えると M-1 の値が下がる」は、今の把持塔が手の channel の左右をほとんど使わないため、0.6433 から 0.6425 へしか動かなかった。指示どおりだと、左右を取り違えて渡す誤りが在っても、この対照では見つけられない"
+
+positive_controls:
+  - {judgement: "b 再現（採点の道具）", breaking_input: "予測の mask を 1 個空にする", observed: "手の塔 0.73955 → 0.73878、把持塔 0.63721 → 0.63596"}
+  - {judgement: "e 学習なしの測定（手の channel が使われている）", breaking_input: "手の channel を 0 にする", observed: "0.6372 → 0.6228 で、前の契約の記録と一致した"}
+  - {judgement: "g 信号の交差適合", breaking_input: "全体の塔の信号を train に 5 フレーム混ぜた写し", observed: "違反が 0 から 5 になった"}
+  - {judgement: "h 把持塔の採点", breaking_input: "正解を予測に入れる。左右のクラスを入れ替えた正解を入れる", observed: "正解のままで 1.0。入れ替えると 3 クラスで 0.3334、2 クラスで 0.00004"}
+  - {judgement: "i 1 点だけ違う", breaking_input: "手の渡し方と loss の 2 点を変えた設定の写し", observed: "差が 2 つ出た"}
+  - {judgement: "j G-13 の選び方の道具", breaking_input: "比が 0.99 の条件と 1.0 の条件", observed: "0.99 は選ばれず、1.0 は選ばれた。7 件の確かめはすべて規則どおり"}
+  - {judgement: "k 学習のフレーム", breaking_input: "学習の動画の集合に 04 を足す", observed: "val・test の動画との共通が 0 から 1 になった（32 本すべて）"}
+  - {judgement: "m bengio に残したものの一覧", breaking_input: "保存先にファイルを 1 つ足す", observed: "45,268 から 45,269 になった"}
+  - {judgement: "n 秘匿の検査", breaking_input: "偽の文字列を 1 つ足した写し", observed: "1 件検出した。本物の出力（repo 67 件、保存先 778 件）では 0"}
+  - {judgement: "n forbidden-check", breaking_input: "task を渡さずに検査する", observed: "違反で失敗した。task を渡すと違反 0"}
+
+followups:
+  - "2 クラスの G-7（手の特徴を query にした cross attention）を、seed 42 でもう 1 本回して確かめる。seed 43 では base より重みの平均で +0.0111（標準偏差の 1.14 倍）"
+  - "手の塔の seed 43・44 を回して、0.7396 が seed を替えても保たれるかを確かめる"
+  - "2 クラスの G-1（手の情報を渡さない）を回して、手の情報が 2 クラスで効いているかを確かめる"
+  - "下流に渡す把持塔を決める。候補は、base の仕上げ（3 seed の平均 0.6805）と、事前学習ありの仕上げの seed 43（0.6924、最も高いが事前学習は効いたと読めない）"
+  - "bengio に残した約 91 GB と、hinton に残した約 46 GB の片付け。3 クラスの G-0・G-4・G-5・G-11・G-12 の重みは bengio だけ、G-0（hinton）・G-7・G-8・G-9 の重みは hinton だけに在る"
+  - "正解の付け忘れ（val で左手 約 122 個・右手 約 56 個の見積もり）を、注釈の作成者に確かめるかどうか"
+
+unknowns:
+  - "status が partial の理由: 利用者の方針変更（両手を使わない）で 3 クラスの学習を止めたので、完了判定 f（手の塔の seed 3 つ）・h の一部（3 クラスの base の seed 3 つ）・j（G-13）が未達である"
+  - "手の塔の seed 間の標準偏差（seed 42 しか無い）"
+  - "3 クラスの条件と base の差が、seed 間の標準偏差の何倍か（3 クラスの base は seed 42 だけ）"
+  - "test の動画での値（どのモデルにも通していない）"
+  - "今の把持塔に重みの平均や仕上げを当てたときの値。このため、新しい把持塔との差のうち backbone の分と学習の終わり方の分は分けられない"
+  - "bengio の仮想環境の中身の hash は、終わりに取り直していない。ファイルの数と、開始より後に変わったファイルが 0 であることだけを確かめた"
+
+commits:
+  - "961f4c366aca8deebf22344888f857c0a7a717ab"
+  - "0b9e853a0187bf3f2abaa3c557d61fac50c872b6"
+  - "7d7d65731f1962bf582d5d0667d3f767d6439a0c"
+  - "45b4b5498afe295b188906975a6d794cd378b67d"
+  - "0a8005b6e5dd2a62bc928f0b9ee47515f19b2cda"
+  - "871c11578419bd84df507b1502f934efbd477bd3"
+  - "552e92c11885d49b5275623f31a9bda9efd62760"
+  - "7d897e3411ef4a080cb86982b218aa8ecdf807ce"
+  - "5712c1691bdc43f08cf4781cf53adaea35985ec3"
+  - "64d0d3c78e8586706417db5030ca705e2aef4b26"
+  - "a8c073249b55dfbda88d4aa9bf7998c8c9442267"
+  - "3e96768fe938b0dc82f1a2c321f432b83415552f"
+  - "da59b45c6814afb7f4b40cfe489022c061479a07"
+  - "d8831fc387438e50d90010b27eb5c9852b4a114d"
+  - "00e5df88243393ad08c3728695214f136985678c"
+  - "37d85bef33f2446da34ccabd4123015912b1b719"
+  - "b09c0304c2ab292dc62141f9b2000835e47b3c1c"
+  - "45b49674599f9812072418199e1924545bb7aeb7"
+  - "5c06d6ce6c427882fcf77c9cc4196ddf59c6e3d8"
+  - "625cf7d385c8d91fa12f3c043ca177e382afb768"
+  - "c3023bdcea393982245d416480e6da1fd9dee2b7"
+  - "39b651d0cc12ec927698807af4939085173cca29"
+  - "0fcc0d4fc85f151030edb27f2412eee80ffb7946"
+  - "c23d2997ee89642d566c16ae0714404c56095336"
+  - "d4074a33d2d9b03cccc02aae33450d40de23f7b1"
+  - "3119b5f6720214422b999e2beb78d59e8ddc6477"
+  - "964c5935c41ab65c5207f5300e470cf2aef9e22d"
+  - "7ae75c9bb0300ac7efcd60da6139f775721d77c3"
+  - "cbdd4df7542e142e743bddc77a8c3f93a2835772"
+  - "0cd1232a64a37705a510172f70500e34a15c7641"
+  - "dcb3e6a350b90204a03d9f63d7b22df85a3fcfe6"
+  - "11b07518d0ab91f079637926ad413696e3a7e54a"
+  - "f760cdf5830be1ed573e443eca059286aa47564a"
+  - "665b7a148c870df3202d9059183fe7fb0ca97bd6"
+  - "75fa891fcd3ceafbbb068f5636428fe6d43d963f"
+  - "8582d34609a8d9b81b876fc43a1e6b2f616323d0"
+  - "8472a51648d4b39e06333ce62437a9e4c340f4ea"
+  - "b6bf7ac94c5fd2f9a22ed2bb700214c1fe998ee5"
+  - "e49be0df8fd517b7be50f872beab1ffa574eba8e"
+  - "11f51b73f6859adede96846c8d13fe5688606efb"
+  - "d9f461e996be6720cd9bff69f4ea609d1f5d4826"
+  - "7152079984bcec1758b67a752ed13379bec0f89b"
+  - "b980e5fd0cf80580e8171ec0eacd46add07259ee"
+  - "022d2e6cd34882f71054031c74965c8810978bac"
+  - "975b37a357a571c7f7a944431087cf18b9bafb1e"
+  - "f682a328d1289b96782c1aa1f65a06a528f9a4a7"
+  - "c82717d78768a8fdb8e2dce90831dcf901aed5e7"
+  - "a57653ce3dfaef588de769caae34ed0c93c77acf"
+  - "0e066d75fa0a196334a50dcf15f6c10b9537796e"
+  - "2258e3b3410b04a2713c62d3f7495c6ddf51d2db"
+  - "5d54ecaa43426fae5d20263fb0c12aaea23264b0"
+  - "9fe602161520c6b35099f3a9386e335acc5a6ba4"
+  - "ba72f95099077686972a913c4670b3528062724f"
+  - "37a490556b4418836b518625c9852d15a1c87c61"
+  - "1a9908cbbf9c401ab5fbba6ffb35fe68d28843ca"
+  - "3d9657fd218b2189dacbfe7a20486c8327e1fa08"
+  - "90eeeaaffe61d15d995e6ca5d7328bbdfe4e7c5c"
+  - "f1fe7b6b84020d914033f476ad9d8fbf6826c855"

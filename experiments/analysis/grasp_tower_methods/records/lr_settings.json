@@ -1,0 +1,107 @@
+{
+ "task_id": "T-2026-12-20-hand-seeds-grasp-tower-methods",
+ "written_at": "2026-12-22T15:01:58+09:00",
+ "instruction": [
+  "利用者（2026-12-22）: 両手のラベルの精度が悪すぎるので、把持塔の学習において両手のラベルが含まれるmaskは学習に一切使わないことにしたい。つまり推論時も左/右の二値分類になる",
+  "利用者（2026-12-22）: 3クラスの学習を止めてよい。すぐにbaseを2クラスで回して"
+ ],
+ "switch": "環境変数 GTM_LABELS=lr（gtm_common.py）。無ければ今までの 3 クラスと同じ",
+ "what_changes": {
+  "学習のフレーム": "両手の mask が在るフレームを外す（11,848 → 10,596）。外すフレームに左手・右手の mask は 1 つも無い。mask だけを消すと、手に持たれた術具を何も無いと教えることになるため",
+  "クラス": "左手・右手・両手・境界 → 左手・右手・境界",
+  "val": "両手の mask が在る 176 フレームを外した 1,338 フレーム",
+  "epoch を選ぶ値": "左手と右手の mask AP の平均"
+ },
+ "what_stays": "モデル、手の channel（交差適合の信号）、extra、LSJ、batch 8、micro 2、bf16、学習率、patience 4、上限 36、seed の扱い",
+ "runs": {
+  "rewritten_at": "2026-12-22T15:13:41+09:00",
+  "instruction": "利用者（2026-12-22）: 2クラスのbase、何よりも最速で終わらせるようにして。andrewのGPU２つでseed42を並列で。条件はこの後考える",
+  "andrew": [
+   "G0 seed 42（GPU 2 枚に分けた 1 本、ght15_gtmlr_G0_seed42_andrew2g）"
+  ],
+  "hinton": [
+   "G0 seed 43（GPU 3 枚に分けた 1 本、ght15_gtmlr_G0_seed43_hinton3g）"
+  ],
+  "bengio": [
+   "G0 seed 44（GPU 2 枚に分けた 1 本、ght15_gtmlr_G0_seed44_bengio2g）"
+  ],
+  "note": "1 回の更新は、どれも 1 枚のときと同じ 8 枚。seed と台が重なるので、seed 間の散らばりには台の差も入る",
+  "hinton_stopped": {
+   "at": "2026-12-22T15:35+09:00",
+   "instruction": "利用者: hinton中止して良い　おれだけserver使いすぎてるから",
+   "run": "ght15_gtmlr_G0_seed43_hinton3g（1 epoch 目の途中）"
+  }
+ },
+ "teacher": {
+  "withextra train": {
+   "frames": 10596,
+   "frames_dropped": 1252,
+   "per_class": {
+    "1": 8209,
+    "2": 8026,
+    "3": 15471
+   },
+   "dropped_per_class_old_id": {
+    "3": 1252,
+    "4": 1240
+   },
+   "sha256": "7302cee96c409c325b78347585b4a57ee18bf6437ebd449774b38b4129bfd6f0"
+  },
+  "withextra val": {
+   "frames": 1338,
+   "frames_dropped": 176,
+   "per_class": {
+    "1": 1181,
+    "2": 1271,
+    "3": 2394
+   },
+   "dropped_per_class_old_id": {
+    "3": 176,
+    "4": 176
+   },
+   "sha256": "5e20f554dffe17f9d8558a5c003298f642e26b7fc10f64c5792b761452ae1b60"
+  },
+  "noextra train": {
+   "frames": 8531,
+   "frames_dropped": 825,
+   "per_class": {
+    "1": 6925,
+    "2": 6958,
+    "3": 13319
+   },
+   "dropped_per_class_old_id": {
+    "3": 825,
+    "4": 820
+   },
+   "sha256": "514f1957172df5f08627b809b801faf310d037e8d2a588fbe7fe3d1e427a2889"
+  },
+  "noextra val": {
+   "frames": 1338,
+   "frames_dropped": 176,
+   "per_class": {
+    "1": 1181,
+    "2": 1271,
+    "3": 2394
+   },
+   "dropped_per_class_old_id": {
+    "3": 176,
+    "4": 176
+   },
+   "sha256": "5e20f554dffe17f9d8558a5c003298f642e26b7fc10f64c5792b761452ae1b60"
+  }
+ },
+ "runs_first_plan": {
+  "note": "15:03 に始め、15:13 に止めた（1 epoch 目の途中）",
+  "andrew": [
+   "G0 seed 42",
+   "G0 seed 43"
+  ],
+  "bengio": [
+   "G0 seed 42",
+   "G0 seed 44"
+  ],
+  "hinton": [
+   "G0 seed 42（GPU 0・1 の 2 枚に分けた 1 本）"
+  ]
+ }
+}
