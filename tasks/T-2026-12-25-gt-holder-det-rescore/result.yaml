@@ -20,6 +20,8 @@ deviations:
   - {type: judgement, note: "R-near で把持の正解の mask と術具の注釈を結ぶ規則が SPEC に無いので、IoU が最大（0.5 以上）の注釈に結んだ。同じクラスに限る版も出し、4 本の平均の差は 0.0001 未満だった"}
   - {type: judgement, note: "採点を画像の束に分けて並列に走らせ、最後に 1 回まとめた。前の契約の道具との mAP の差は 4 本とも 0"}
   - {type: judgement, note: "data・保存先・仮想環境などの開始時の一覧は、Task A の再現の後に取った。材料の hash は Task A の始めに取った"}
+  - {type: judgement, note: "基準を当てる道具と測定の道具は測る前に書き終えていたが、lint の指摘で commit が止まり、最初の commit（a4dbfc84）は Task B の測定の後になった。その後に直したのは、使っていない import の 1 行だけ。基準そのものは SPEC 5 章のまま変えていない"}
+  - {type: judgement, note: "SPEC 9 章が「3 実測」に置くと決めた表をすべて載せたので、RESULT.md は目安の 150 行を超えた"}
   - {type: judgement, note: "README と docs/experiment_log.md は、SPEC 6 章が出力先を限るので更新していない"}
 
 issuer_defects: []
