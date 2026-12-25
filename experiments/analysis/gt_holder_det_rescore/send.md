@@ -1,3 +1,2 @@
 - PR: [takuya3h/m2#354](https://github.com/takuya3h/m2/pull/354)（base `phase0`、head `feat/gt-holder-det-rescore`、Draft でない）
-- `make task-validate` 0、`make forbidden-check` 0（違反 0）、`git push` 0
-- 台帳への報告は、この版を push した後に送る。終了コードはこのファイルに残らない
+- `make task-validate` 0、`make forbidden-check` 0（違反 0）、`git push` 0。台帳への報告は、この版を push した後に送り直す。終了コードはこのファイルに残らない

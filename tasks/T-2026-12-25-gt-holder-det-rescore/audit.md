@@ -440,3 +440,68 @@ FAILED tests/test_research_logger.py::test_run_logging_swallows_exception_in_use
 [gpu-acquire] 埋めていたもの: なし
 [gpu-acquire] 止めた常駐: GPU0 pid 2864914（解放を確かめた（GPU0 の memory.used 16 MiB）） / GPU1 pid 2864950（解放を確かめた（GPU1 の memory.used 16 MiB））
 ```
+
+## 7. 追加の測定（ADDENDUM.md）
+
+道具は `experiments/analysis/gt_holder_det_rescore/oracle/tools/`（以下 `T/`）、記録は `oracle/`、run・信号・log は `/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/`（以下 `ST/`）。W&B は offline。GPU の仕事は `setsid nohup` で切り離して回した。
+
+### 7.0 始める前
+
+- `ADDENDUM.md` は受け取った全文の写し（`cmp` で一致、sha256 `18dd9501…`）。`spec.yaml` の `meta.amendments` に 1 件。`make task-validate`: OK。`make task-preflight`: 6 PASS / 0 WARN / 8 SKIP / 0 FAIL
+- PR takuya3h/m2#354 は OPEN（未統合）、base は phase0。GPU 2 枚に居たのは、記録と一致する排他確保の常駐だけ（上の gpu-acquire の行）
+- 見積もり（`oracle/plan.json`、始める前に置いた）: 39 条件、282 から 322 本、107 から 122 分（参考の 1 本 23.1 秒から）
+
+### 7.1 命令
+
+```
+GTM_LABELS=lr … T/a_infer.py --name seed{42,43,44} --ckpt ST/../grasp_tower_methods/ckpt/ght15_gtmlr_G0_seed*_lowlr/best.pth   # A-1 の val の推論（seed42avg は重みの平均）
+T/a_measure.py cache | holder | teacher                                  # A
+T/b_run.py data --check-rc12 | gt | check、T/b_job.sh <名前> <GPU> …      # B（R-E ×3 seed 42、R-Ha-GT と入れ替え × 3 水準 seed 42、採った水準の seed 123。100 epoch）
+T/b_select.py
+T/c_run.py tower --mult 3 --seed {42,123,456}、T/c_select.py towers      # C: 工程塔
+T/c_signals.py、T/c_signals.py now                                        # C: 信号
+T/c_queue.py plan | run --slots 8（18 分後に 11 に替えた）| check [--drop-one]
+T/c_select.py arms、T/o_report.py control、tools/make_report.py
+T/o_checks.py frames | infer | rt
+```
+
+### 7.2 再現と対照
+
+- 当て直した把持塔の予測（`oracle/a/check_infer.json`）: 保存済みの 1,338 フレームの予測（同じ epoch）と、3 本とも label と個数が全部同じ。score の差は最大 6.5e-06、box の差は最大 0.00015 画素
+- 工程塔（`oracle/c_towers.json`）: 3 本とも記録と差 0.0。D2 の予測 seed 42 ×10: 0.9329284310769947（epoch 49）
+- B の入力（`oracle/b/rc1data.json`）: 12-07 の保存と train・val の全部の配列が一致。採点を面積の範囲 all だけにした版は、元の採点と mAP・クラス別とも同じ（`oracle/b/eval_check.json`）
+- R-E ×3 seed 42: 先頭 50 epoch 0.7284576（epoch 33）、100 epoch 0.7297989（epoch 100）。記録（`grasp_hand_pipeline_a/aggregate.json` の `detection_1x_reference` と `detection`）と同じ
+- 正解の信号（`oracle/check_frames.json`）: 27 種のフレームの集合が一致。別の書き方で作り直した 11 種と違うフレームは train 0 / 9,657、val 0 / 1,515。1 フレームの正解を書き換えた写しで 11 種とも違いが出た。動画 04 を混ぜた写し: `落ちた: test の動画がある: ['04']`
+- C-1 の D1-L2（`oracle/check_rt.json`）: 同じ作り方に今の score を入れると、クラスの最大の score が上位 10 個に在る 140,534 組（train）と 21,958 組（val）の全部で、既存の D0-RT と差 0.0
+- 本数: `{"planned": 297, "done": 297, "missing": [], "extra": [], "now_runs": 1}`。1 つ外すと `"done": 296, "missing": ["(('arm', 'D1-L1', 'W1', 'C5-HS'), '1', 42)"]`
+- まとめの表（`oracle/check_summary.json`）: C5-HS の平均に 0.01、A-3 の seed 43 の 1 つに 0.012 を足した写しで、変わった欄は「6 全部・工程 正解」と「3 対応づけ・検出 正解」の 2 つだけ
+- 終わりの順番待ち: `[queue] 終わり 完了 251、失敗 0、92.0 分`（前の順番待ちで終わった 42 本を足して 293 本。別に回した D2 の再現 1 本と工程塔 3 本を足して 297 本）
+
+### 7.3 one-hot の対照（完了判定 q）が期待どおりでなかったときに調べたこと
+
+D1-L1 の one-hot の seed 42 は、×1/3 から ×100 で 0.8760、0.8949、0.9177、0.9243、0.9347、0.9443。C-1 の D1-L2 の 0.9692 より低い。道具の間違いを先に疑い、次を確かめた。
+
+1. one-hot の番号と学習の label の対応: train 9,657、val 1,515 フレームとも 1 対 1（disinfection の 11 フレームは学習から外す label）
+2. 同じ one-hot をほかの条件で回した（名前に `_ctl`。計画の本数に数えない）:
+
+```
+D2 PGT x30 L50: 0.995719 (epoch 13, accuracy 0.9947)
+D1-L1 PGT x1000 L50: 0.989739 (epoch 17, accuracy 0.9908)
+D1-L1 PGT-sh x10 L50: 0.864242 (epoch 1, accuracy 0.9333)
+D1-L1 PGT x300 L50: 0.968800 (epoch 2, accuracy 0.9881)
+D1-L1 PGT x30 L300: 0.940211 (epoch 263, accuracy 0.9723)
+D1-L1 PGT x100 L300: 0.949016 (epoch 101, accuracy 0.9762)
+D1-L1 PGT-sh x100 L50: 0.859648 (epoch 0, accuracy 0.9347)
+D2 PGT x10 L50: 0.994601 (epoch 9, accuracy 0.9941)
+```
+
+one-hot を D2 で渡すか、D1-L1 の学習率を決められた水準の外まで上げると、どの条件よりも高くなる。対応を入れ替えると工程塔だけの値の近くに戻る。信号の経路と採点は働いていて、D1-L1（9 次元を足すだけで時間ヘッドは凍結）が、決められた学習率と 50 epoch では正解の工程を使い切れないことが理由と判断した。C の run は既に全部終わっていたので、止めた部分は無い。
+
+### 7.4 終わりの検査（21:59 JST）
+
+- 試験（4 組に分けて並列。開始時と同じ引数）: `5 failed, 200 passed`、`301 passed`、`1 failed, 303 passed, 1 skipped`、`260 passed, 4 skipped`。失敗の名前は開始時・元の測定の終わりと同じ 6 件（`diff` が空）
+- 一覧（`tools/snapshot_end.sh`。新しい出力の置き場 `ST/` だけを除く）は、開始時の一覧と `diff` が空
+- 読んだファイル（`d_checks.py reads`。`oracle/reads.jsonl` も足した）: 169 行、47 ファイル。test は 0 件、`instances_test.json` を混ぜると 1 件。フレームの動画は train 10 本と 09・10 だけ。学習の道具（12-09 と 12-07 の契約のもの）が中で読むファイルはこの一覧に載らない。そちらは、渡したフレームの集合（`oracle/check_frames.json`、`oracle/b/rc1data.json`）で確かめた
+- 読んだ後に hash が変わったファイルは 2 つ（`ST/grasp_val/G3x_{pred,gt}_hand.json`）。この契約が作った中間の出力で、A-2 の予測を score の降順に並べ直して作り直したため（同じ mask に 2 つの label が付くときの決まり方を、保存済みの形と揃えた）。最後に読んだ hash は、42 ファイルとも今の中身と同じ
+- `ruff check`: All checks passed
+- 秘匿の検査: 75 ファイル、0 件（偽の文字列は 1 件検出）。`make task-validate`: OK。`make forbidden-check`: pass、違反 0

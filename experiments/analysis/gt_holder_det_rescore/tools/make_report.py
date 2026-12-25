@@ -182,8 +182,9 @@ def t_table2():
 
 
 ORC = OR.load() if (OUT / "oracle/c_selection.json").exists() else None
-TABLES = {"cond_guess": t_cond_guess, "class_conf": t_class_conf, "ref_all": t_ref_all, "table2": t_table2, "o_summary": lambda: OR.t_summary(ORC), "o_a": lambda: OR.t_a(ORC), "o_teach": lambda: OR.t_teach(ORC),
-          "o_44": lambda: OR.t_44(ORC), "o_b": lambda: OR.t_b2(ORC), "o_c": lambda: OR.t_c(ORC), "o_hand": lambda: OR.t_hand(ORC), "cond": t_cond, "video": t_video, "class": t_class, "conf": lambda: t_conf("D-now"), "partner": lambda: t_partner("D-now"), "ref": t_ref, "ref_video": t_ref_video,
+AUDIT = (G.ROOT / "tasks" / G.TASK / "audit.md").read_text().split("\n")
+TABLES = {"AUDIT": lambda: str(next(i for i, x in enumerate(AUDIT, 1) if x.startswith("## 7. 追加の測定"))), "cond_guess": t_cond_guess, "class_conf": t_class_conf, "ref_all": t_ref_all, "table2": t_table2, "o_summary": lambda: OR.t_summary(ORC), "o_a": lambda: OR.t_a(ORC, short=True), "o_teach": lambda: OR.t_teach(ORC),
+          "o_44": lambda: OR.t_44(ORC), "o_b": lambda: OR.t_b2(ORC), "o_c": lambda: OR.t_c(ORC), "o_hand": lambda: OR.t_hand(ORC), "cond": t_cond, "video": lambda: t_video().rsplit("\n", 1)[0], "class": t_class, "conf": lambda: t_conf("D-now"), "partner": lambda: t_partner("D-now"), "ref": t_ref, "ref_video": t_ref_video,
           "table": lambda: t_table(TAB["train"]), "match": t_match, "guess": t_guess, "crit": t_crit, "SEND": lambda: (OUT / "send.md").read_text().strip()}
 
 

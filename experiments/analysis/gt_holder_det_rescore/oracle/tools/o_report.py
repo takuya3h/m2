@@ -106,10 +106,12 @@ def a_rows(R):
     return names
 
 
-def t_a(R, sc="all"):
+def t_a(R, sc="all", short=False):
     d = lambda c, t, s: ap(R, t, c, s) - ap(R, t, "base", s)  # noqa: E731
     rows = []
     for c, n in a_rows(R):
+        if short and "除く" in c:
+            continue
         v = [d(c, t, sc) for t in T]
         rows.append([n] + [f(x, True) for x in v] + [f(mean(v), True)] + ([f(mean(d(c, t, s) for t in T), True) for s in ("09", "10")] if sc == "all" else []))
     return md(["条件"] + T + ["平均"] + (["動画 09", "動画 10"] if sc == "all" else []), rows)
@@ -130,6 +132,25 @@ def t_teach(R, full=False, sc="all"):
         for t in (T if full else []) + ["D-now", "mean"][0 if not full else 1:]:
             rows.append([n, "4 本の平均" if t == "mean" else t] + [f(mean(ap(R, x, f"teach:{q}:{a}", sc) for x in T) if t == "mean" else ap(R, t, f"teach:{q}:{a}", sc)) for a in A5])
     return md(["教師", "検出塔"] + [f"a = {a}" for a in A5], rows)
+
+
+def pc(R, t, c):
+    if c.startswith("teach:"):
+        _, q, a = c.split(":")
+        return R["teach"]["eval"][f"{t}|{R['teach']['used'][t]}|{q}|{a}"]["all"]["per_class"]
+    if c in ("A-1", "A-3"):
+        v = [R["hold"]["eval"][f"{t}|{c}/{s}"]["all"]["per_class"] for s in LR]
+        return {k: None if v[0][k] is None else mean(x[k] for x in v) for k in v[0]}
+    return (R["hold"]["eval"] if c.startswith("A-") else R["base"])[f"{t}|{c}"]["all"]["per_class"]
+
+
+def t_a_class(R):
+    cs = [(c, n.split(" ")[0] + ("" if not c.startswith("A-2") else (" 予測の手" if "pred" in c else " 正解の手"))) for c, n in a_rows(R) if "除く" not in c] + [("teach:T1:0.125", "A-4 a = 0.125"), ("teach:T1:0.75", "A-4 a = 0.75")]
+    rows = []
+    for k in pc(R, "D-now", "base"):
+        b = {t: pc(R, t, "base")[k] for t in T}
+        rows.append([k] + ["—" if b["D-now"] is None else f(mean(pc(R, t, c)[k] - b[t] for t in T), True) for c, _ in cs])
+    return md(["クラス"] + [n for _, n in cs], rows)
 
 
 def cell(tab):
@@ -159,7 +180,7 @@ def t_b(R):
             r = s[k][L]
             m = r["mean"]
             rows.append([L[1:], k, f(r["seed42"]["mAP"]), f(r["seed123"]["mAP"]), f(m), f(m - e, True), f(m - ha, True), "—" if "shuffle" in k else f(m - sh, True),
-                         f"{r['chosen']}、epoch {r['seed42']['epoch']}・{r['seed123']['epoch']}、a {r['seed42']['a']:g}・{r['seed123']['a']:g}"])
+                         f"×{r['chosen'][:5]}、epoch {r['seed42']['epoch']}・{r['seed123']['epoch']}、a {r['seed42']['a']:g}・{r['seed123']['a']:g}"])
     return md(["epoch", "条件", "seed 42", "seed 123", "平均", "R-E との差", "R-Ha との差", "入れ替えとの差", "学習率の倍率、選んだ epoch と a"], rows)
 
 
@@ -171,7 +192,7 @@ def t_b2(R):
     for k in ("R-Ha-GT", "R-Ha-GT-shuffle"):
         m = {L: s[k][L]["mean"] for L in LS}
         rows.append([k, p(lambda L: f(s[k][L]["seed42"]["mAP"])), p(lambda L: f(s[k][L]["seed123"]["mAP"])), p(lambda L: f(m[L])), p(lambda L: f(m[L] - o[L]["R-E"]["mAP"]["mean"], True)), p(lambda L: f(m[L] - o[L]["R-Ha"]["mAP"]["mean"], True)),
-                     "—" if "shuffle" in k else p(lambda L: f(m[L] - s["R-Ha-GT-shuffle"][L]["mean"], True)), p(lambda L: f"×{s[k][L]['chosen']}（{s[k][L]['seed42']['epoch']}・{s[k][L]['seed123']['epoch']}）")])
+                     "—" if "shuffle" in k else p(lambda L: f(m[L] - s["R-Ha-GT-shuffle"][L]["mean"], True)), p(lambda L: f"×{s[k][L]['chosen'][:5]}（{s[k][L]['seed42']['epoch']}・{s[k][L]['seed123']['epoch']}）")])
     return md(["条件", "seed 42", "seed 123", "平均", "R-E との差", "R-Ha との差", "入れ替えとの差", "学習率の倍率（epoch）"], rows)
 
 
@@ -201,7 +222,7 @@ def t_c(R):
         s = d.get((r["type"], r["arm"] + "-sh"))
         rows.append([r["part"], way(r), " / ".join(f(v) for v in r["vals"]), f(r["mean"]), f(s["mean"]) if s else "—", mk(x, "tower"), mk(x, "now"), mk(x, "shuffle"), {True: "上がった", False: "—", None: "—"}[x["raised"]],
                      (lambda v: "—" if v is None else f"{v[0]} と {r['mean'] - v[1]:+.4f}{'（外）' if abs(r['mean'] - v[1]) > w0 else '（中）'}")(ref[r["part"]](r["type"], r["arm"].split("-", 1)[1]) if r["part"] in ref else None),
-                     f"{r['chosen']}（{'・'.join(map(str, r['epochs']))}）"])
+                     f"×{r['chosen']}（{'・'.join(map(str, r['epochs']))}）"])
     return md(["記号", "渡し方", "seed 42 / 123 / 456", "平均", "入れ替えの平均", "工程塔だけとの差", "今の値との差", "入れ替えとの差", "5 章の読み", "持つ手の分", "学習率の倍率（epoch）"], rows)
 
 
@@ -249,7 +270,7 @@ def sections(R):
     return [
         ("10. 追加の測定のまとめ（ADDENDUM 1 章）", ["検出は val の mAP、工程は val の macro Jaccard（8 工程、W1、seed 3 つの平均）。工程塔だけは " + f(mean(c["tower"])) + "。部分 2 と 6 の工程の「今」は C-3（予測の持つ手）。持つ手を渡さない今の値は D1-L1 "
          + f(mean(c["now"]["D1-L1|pred_noCF"]["vals"])) + "、D3-L2 " + f(mean(c["now"]["D3-L2|pred_noCF"]["vals"])) + "。「正解」は上限ではない（ADDENDUM 5 章）。", t_summary(R)]),
-        ("11. 追加 A: 検出、学習なし", ["補正なしとの mAP の差", t_a(R), "動画 09", t_a(R, "09"), "動画 10", t_a(R, "10"), "把持塔の seed ごと", t_a_seed(R), "A-4: 上位 10 個の box の score に教師を混ぜたときの mAP（D-now は保存済みの token の score、ほかの 3 本は上位 300 件の score から）", t_teach(R, True),
+        ("11. 追加 A: 検出、学習なし", ["補正なしとの mAP の差", t_a(R), "動画 09", t_a(R, "09"), "動画 10", t_a(R, "10"), "把持塔の seed ごと", t_a_seed(R), "クラスごとの AP の差（補正なしとの差。検出塔 4 本の平均。A-4 は、重なる box が全部 1 の教師）", t_a_class(R), "A-4: 上位 10 個の box の score に教師を混ぜたときの mAP（D-now は保存済みの token の score、ほかの 3 本は上位 300 件の score から）", t_teach(R, True),
          "A-4 の動画 09", t_teach(R, True, "09"), "A-4 の動画 10", t_teach(R, True, "10"), "a = 0 と補正なしの差: " + "、".join(f"{t} {v:g}" for t, v in R["teach"]["a0_minus_base"].items()),
          *[x for t in T for x in (f"持つ手の正しさ（{t}、上位 10 個の box。セルは、予測がなし / 左 / 右 / 両手の件数）", t_44(R, t, True))],
          "正解の持つ手を予測として入れたときの表（対角だけ）: " + "、".join(f"{t} {R['table'][t]['正解を予測として入れる']['counts']}" for t in T)]),
@@ -260,7 +281,11 @@ def sections(R):
          md(["工程塔", "andrew", "記録", "epoch（andrew / 記録）", "1 つ前の epoch"], [[k, f(v["val"], n=7), f(v["recorded_val"], n=7), f"{v['best_epoch']} / {v['recorded_epoch']}", f(v["previous_epoch_val"])] for k, v in sorted(R["towers"]["seeds"].items(), key=lambda x: int(x[0]))]),
          "D2 の予測（seed 42）の回し直し: " + "、".join(f"×{r['mult']} {f(r['val'], n=7)}（記録 {f(c['now']['D2|pred_noCF']['vals'][0], n=7)}）" for r in c["now_rerun"]),
          "全条件", t_c_full(R), "持つ手を足した分", t_hand(R), "工程ごとの Jaccard（seed 3 つの平均）", t_class(R),
-         "対照: 正解の工程の one-hot を D1-L1 で渡したとき（seed 42）: " + "、".join(f"×{k} {f(v)}" for k, v in oh["levels_seed42"].items()) + f"。ほかの条件の最大（seed 42、全水準）は {f(c['max_level_seed42_other'])}",
+         "対照: 正解の工程の one-hot を D1-L1 で渡したとき（seed 42）: " + "、".join(f"×{k} {f(v)}" for k, v in oh["levels_seed42"].items()) + f"。ほかの条件の最大（seed 42、全水準）は {f(c['max_level_seed42_other'])}（D1-L2 の C-1）。D1-L1 の条件どうしでは {f(max(max(r['levels_seed42'].values()) for r in c['rows'] if r['type'] == 'D1-L1'))}",
+         "上の対照の値がすべての条件より高くならなかったので、道具の間違いかを調べた run（seed 42。計画の本数に数えない。PGT-sh は同じ one-hot のフレームとの対応を入れ替えたもの）",
+         md(["渡し方", "信号", "学習率の倍率", "epoch 数", "macro Jaccard", "選んだ epoch", "frame accuracy"], [[x["type"], x["arm"], f"{float(x['mult']):g}", x["epochs"], f(x["val"]), x["best_epoch"], f(x["frame_accuracy"])] for x in sorted(oh["diagnostic_runs"], key=lambda x: (x["type"], x["arm"], x["epochs"], float(x["mult"])))]),
+         "epoch ごとの val の値の幅（採った水準の 3 本。学習前を除く最小と最大）",
+         md(["記号", "渡し方", "seed 42", "seed 123", "seed 456"], [[r["part"], way(r) + ("、入れ替え" if r["arm"].endswith("-sh") else "")] + [f"{f(a, n=3)} から {f(b, n=3)}" for a, b in r["val_range_over_epochs"]] for r in c["rows"]]),
          f"学習前の出力と工程塔だけの出力の差の最大（全 run）: {c['init_diff_max_all_runs']:g}。",
          "把持の注釈が無いフレーム（持つ手は「なし」）: " + "、".join(f"{p} {s[p]['frames_without_grasp_annotation']['frames']} フレーム（上位 10 個の box {s[p]['frames_without_grasp_annotation']['top10_boxes']} 個、正解の術具 {s[p]['frames_without_grasp_annotation']['tools']} 個）" for p in ("train", "val"))])]
 

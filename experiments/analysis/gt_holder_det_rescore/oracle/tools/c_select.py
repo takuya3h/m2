@@ -62,7 +62,25 @@ def row(runs, c):
     return {**c, "levels_seed42": s["levels_seed42"], "chosen": s["chosen_tag"], "marks": s["marks"], "n_runs": s["n_runs"], "done": ok, "vals": [x["val"] for x in g],
             "epochs": [x["best_epoch"] for x in g], "last_tenth": [x["last_tenth"] for x in g], "init_diff": [x["init_diff"] for x in g], "init_val": [x["init_val"] for x in g],
             "outside_unchanged": [x["outside_unchanged"] for x in g], "mean": st.mean(x["val"] for x in g) if ok else None,
-            "frame_accuracy": [a["frame_accuracy"] for a in acc], "per_class": [{p: v["jaccard"] for p, v in a["per_class"].items()} for a in acc], "exp_dirs": [CR.Path(x["exp_dir"]).name for x in g]}
+            "frame_accuracy": [a["frame_accuracy"] for a in acc], "per_class": [{p: v["jaccard"] for p, v in a["per_class"].items()} for a in acc], "val_range_over_epochs": [epoch_range(x) for x in g], "exp_dirs": [CR.Path(x["exp_dir"]).name for x in g]}
+
+
+def epoch_range(x):
+    """1 本の中で、epoch ごとの val の値の最小（学習前を除く）と最大。"""
+    v = [h["macro_jaccard"] for h in D.read_json(CR.Path(x["exp_dir"]) / "logs/history.json")][1:]
+    return [min(v), max(v)]
+
+
+def controls():
+    """対照: 正解の工程の one-hot（名前に _ctl の印がある run。本数に数えない）。"""
+    out = []
+    for d in sorted((D.O / "runs/phase1").glob("dt_arm_*_ctl_seed*")):
+        m = D.read_json(d / "metrics.json")
+        if "phase_jaccard" in m:
+            n = d.name.split("_")
+            out.append({"name": d.name, "type": n[3], "arm": n[5], "mult": n[6][1:], "epochs": m["epochs"], "val": m["phase_jaccard"], "best_epoch": m["best_epoch"], "frame_accuracy": m["val"]["frame_accuracy"],
+                        "last_train_loss": m["last"]["train_loss"]})
+    return out
 
 
 def judge(d, w):
@@ -101,7 +119,7 @@ def arms():
     allarm = [r for r in runs if r["key"][0] == "arm"]
     res = {"task_id": CR.TASK, "tower": tower, "tower_reproduced": tw["reproduced"], "now": now, "rows": rows, "now_rerun": re_now, "n_arm_runs": len(allarm),
            "init_diff_max_all_runs": max(r["init_diff"] for r in allarm), "outside_unchanged_all_runs": all(r["outside_unchanged"] for r in allarm),
-           "phase_onehot_control": {"levels_seed42": pgt["levels_seed42"], "chosen": pgt["chosen_tag"], "seed42": pgt["seeds"].get("42")},
+           "phase_onehot_control": {"levels_seed42": pgt["levels_seed42"], "chosen": pgt["chosen_tag"], "seed42": pgt["seeds"].get("42"), "diagnostic_runs": controls()},
            "undone": [f"{r['type']}|{r['arm']}" for r in rows if not r["done"]]}
     if not res["undone"]:
         w, n, rd = reading(rows, tower, now, "pred_noCF")

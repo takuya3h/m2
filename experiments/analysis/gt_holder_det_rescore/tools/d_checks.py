@@ -80,7 +80,7 @@ def reads(rows):
 
 
 def main_reads():
-    rows = [json.loads(x) for x in G.READS.read_text().splitlines()]
+    rows = [json.loads(x) for f in (G.READS, G.OUT / "oracle/reads.jsonl") if f.exists() for x in f.read_text().splitlines()]
     first = {}
     for r in rows:
         first.setdefault(r["path"], r["sha256"])
