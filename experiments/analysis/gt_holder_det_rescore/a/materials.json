@@ -1,0 +1,176 @@
+{
+ "task_id": "T-2026-12-25-gt-holder-det-rescore",
+ "materials": [
+  {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-19-stage2-pilot-fix-epoch4-shuffle/identity/plain_val_preds.json.gz",
+   "bytes": 26929542,
+   "sha256": "323805234ad09bb35c6fd4518d9dc83a2eaf059c2abaf0d885dc53f31404ba3c",
+   "record": "323805234ad09bb3",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/step0_recipe/pred_val_seed42.json",
+   "bytes": 69827986,
+   "sha256": "f0e10398f15e884e29382b3fcb9d49e93512d8ed973ad37e42bf0e57ad24000a",
+   "record": "f0e10398f15e884e",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/step0_recipe/pred_val_seed123.json",
+   "bytes": 69731746,
+   "sha256": "57763b21b53fec60c4fe53a4305d965f6d0d8e8f886bf94a00c75dd0c04d926a",
+   "record": "57763b21b53fec60",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/step0_recipe/pred_val_seed456.json",
+   "bytes": 69751493,
+   "sha256": "ae0bac83fe53318dfa54e68a6eb91b1237cd1c73be4ff694b61811e0af4b191d",
+   "record": "ae0bac83fe53318d",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool/instances_train.json",
+   "bytes": 14801507,
+   "sha256": "fc63621ea496ccdc7f49099b1f0b58763d3302e13611f40d6812e258f829db2f",
+   "record": "fc63621ea496ccdc",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool/instances_val.json",
+   "bytes": 2184273,
+   "sha256": "db605c06626ff82407f88d9342af339914bda1c24c2ee291fc860cd46542c615",
+   "record": "db605c06626ff824",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann/G3f_train.json",
+   "bytes": 32550263,
+   "sha256": "89d9844f3a345378bc403d88621dc53871791e4fea4bfeae0c5b85daecf697c8",
+   "record": "89d9844f3a345378bc403d88621dc53871791e4fea4bfeae0c5b85daecf697c8",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann/G3f_val.json",
+   "bytes": 5213842,
+   "sha256": "4f0550801651332e1409a93ec3e2ac16f94f2d5ec7c48997545f1fb9c898423b",
+   "record": "4f0550801651332e1409a93ec3e2ac16f94f2d5ec7c48997545f1fb9c898423b",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann/G3f_records.json",
+   "bytes": 4124167,
+   "sha256": "091e747eb72c72991b130e00d326077a14471997d0f7895b54dab18b9a0ac41d",
+   "record": null,
+   "match": null,
+   "control_one_byte_changed_match": null
+  },
+  {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf_det_from_H1/pred_train_top300.json",
+   "bytes": 638816639,
+   "sha256": "9f4795c597e1d5bbb26e907ab035bf234d06d11db8ba8a8de19598dfc02ea779",
+   "record": "9f4795c597e1d5bbb26e907ab035bf234d06d11db8ba8a8de19598dfc02ea779",
+   "match": true,
+   "control_one_byte_changed_match": false
+  },
+  {
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/signals/cf_det_from_H2/pred_train_top300.json",
+   "bytes": 466795637,
+   "sha256": "ad69465f400809ed83622a10e1a1965dc846d5c1170281cc4845e707f92816c0",
+   "record": "ad69465f400809ed83622a10e1a1965dc846d5c1170281cc4845e707f92816c0",
+   "match": true,
+   "control_one_byte_changed_match": false
+  }
+ ],
+ "counts": {
+  "val": {
+   "images": 1515,
+   "annotations": 4707,
+   "id0": 1,
+   "held": 2628,
+   "held_frames_not_in_ann": 0,
+   "image_sizes_ann": [
+    [
+     1920,
+     1080
+    ]
+   ],
+   "image_sizes_held": [
+    [
+     1920,
+     1080
+    ]
+   ],
+   "bbox_field_differs_from_mask_rect": 2628,
+   "bbox_field_vs_mask_rect_max_px": 1.0,
+   "videos": [
+    "09",
+    "10"
+   ]
+  },
+  "train": {
+   "images": 9657,
+   "annotations": 32272,
+   "id0": 1,
+   "held": 14708,
+   "held_frames_not_in_ann": 0,
+   "image_sizes_ann": [
+    [
+     1920,
+     1080
+    ]
+   ],
+   "image_sizes_held": [
+    [
+     1920,
+     1080
+    ]
+   ],
+   "bbox_field_differs_from_mask_rect": 14708,
+   "bbox_field_vs_mask_rect_max_px": 1.0,
+   "videos": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15"
+   ]
+  }
+ },
+ "class_names": [
+  "Bipolar Forceps",
+  "Electric Cautery",
+  "Forceps",
+  "Gauze",
+  "Hook",
+  "Mouth Gag",
+  "Needle Holders",
+  "Raspatory",
+  "Retractor",
+  "Scalpel",
+  "Scissors",
+  "Skewer",
+  "Suction Cannula",
+  "Syringe",
+  "Tweezers"
+ ],
+ "env": {
+  "python": "3.11.16",
+  "prefix": "/home/ubuntu/slocal2/m2/.venv",
+  "numpy": "1.26.4",
+  "pycocotools": "2.0.11"
+ }
+}

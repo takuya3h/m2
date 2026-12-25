@@ -1,0 +1,89 @@
+{"train": {"mismatch": [], "none_min": 34, "none_ge_0": true, "control_one_mask_removed": {"key": "Skewer|右", "mismatch": ["Skewer|右"], "change": -1}}, "val": {"mismatch": [], "none_min": 0, "none_ge_0": true, "control_one_mask_removed": {"key": "Skewer|右", "mismatch": ["Skewer|右"], "change": -1}}, "train_frames_without_grasp_annotation": {"frames": 301, "tool_boxes_counted_as_none": 751, "frames_with_held": 8964}}
+{"identity": {"n": 2628, "label_correct": 2628, "same_mask": 2628}, "shifted_half_width_frames_with_one_held": {"n": 374, "none": 374}, "shifted_half_width_all": {"n": 2628, "none": 2611}}
+D-now {"groups_exact": 228991, "groups_round3": 228991, "boxes": 228991, "boxes_by_hand": {"なし": 207978, "左": 5205, "右": 13409, "両手": 2399}, "boxes_by_hand_top_score_ge_0.05": {"なし": 11028, "左": 1567, "右": 1967, "両手": 282}, "predictions_by_hand": {"なし": 372493, "左": 24919, "右": 49649, "両手": 7439}, "held_masks": 2628, "held_masks_without_box": 15, "ties_with_different_label": 0, "held_masks_without_iou05_box": 15, "boxes_label_differs_bbox_field_vs_mask_rect": 192, "k_class_boxes_matched": 30669, "k_class_predictions_doubled": 20416}
+   {"predictions": 454500, "score_changed": 67240, "changed_outside_target": 0, "group_sum_max_abs_diff": 1.3322676295501878e-15, "all_finite": true} R-main 0.0027325833934124244 bbox欄 0.0027524281168984643
+D-42 {"groups_exact": 209955, "groups_round3": 209955, "boxes": 209955, "boxes_by_hand": {"なし": 185865, "左": 5097, "右": 16233, "両手": 2760}, "boxes_by_hand_top_score_ge_0.05": {"なし": 7920, "左": 1438, "右": 1711, "両手": 208}, "predictions_by_hand": {"なし": 363676, "左": 26607, "右": 55139, "両手": 9078}, "held_masks": 2628, "held_masks_without_box": 19, "ties_with_different_label": 0, "held_masks_without_iou05_box": 19, "boxes_label_differs_bbox_field_vs_mask_rect": 174, "k_class_boxes_matched": 31662, "k_class_predictions_doubled": 21783}
+   {"predictions": 454500, "score_changed": 73846, "changed_outside_target": 0, "group_sum_max_abs_diff": 1.3322676295501878e-15, "all_finite": true} R-main 0.0025161910355468997 bbox欄 0.00251345490337318
+D-123 {"groups_exact": 217778, "groups_round3": 217778, "boxes": 217778, "boxes_by_hand": {"なし": 196389, "左": 4753, "右": 14901, "両手": 1735}, "boxes_by_hand_top_score_ge_0.05": {"なし": 10218, "左": 1499, "右": 1838, "両手": 224}, "predictions_by_hand": {"なし": 370664, "左": 23912, "右": 52912, "両手": 7012}, "held_masks": 2628, "held_masks_without_box": 13, "ties_with_different_label": 0, "held_masks_without_iou05_box": 12, "boxes_label_differs_bbox_field_vs_mask_rect": 210, "k_class_boxes_matched": 30222, "k_class_predictions_doubled": 16939}
+   {"predictions": 454500, "score_changed": 68261, "changed_outside_target": 0, "group_sum_max_abs_diff": 1.1102230246251565e-15, "all_finite": true} R-main 0.004301243825245327 bbox欄 0.004180398453001888
+D-456 {"groups_exact": 221374, "groups_round3": 221374, "boxes": 221374, "boxes_by_hand": {"なし": 207575, "左": 4424, "右": 7787, "両手": 1588}, "boxes_by_hand_top_score_ge_0.05": {"なし": 10057, "左": 1617, "右": 1698, "両手": 221}, "predictions_by_hand": {"なし": 387374, "左": 23758, "右": 37433, "両手": 5935}, "held_masks": 2628, "held_masks_without_box": 13, "ties_with_different_label": 0, "held_masks_without_iou05_box": 13, "boxes_label_differs_bbox_field_vs_mask_rect": 126, "k_class_boxes_matched": 21143, "k_class_predictions_doubled": 15511}
+   {"predictions": 454500, "score_changed": 57203, "changed_outside_target": 0, "group_sum_max_abs_diff": 1.3322676295501878e-15, "all_finite": true} R-main 0.004486946747806031 bbox欄 0.0047096228208575175
+{
+ "K-zero": {
+  "value": {
+   "D-now": 0.0,
+   "D-42": 0.0,
+   "D-123": 0.0,
+   "D-456": 0.0
+  },
+  "ok": true
+ },
+ "K-swap": {
+  "value": {
+   "D-now": -0.04028434515476009,
+   "D-42": -0.03850230170574609,
+   "D-123": -0.0372386216710503,
+   "D-456": -0.03210135381172341
+  },
+  "ok": true
+ },
+ "K-perm": {
+  "value": {
+   "D-now": -0.019580263477257654,
+   "D-42": -0.02028385064795004,
+   "D-123": -0.01956131597956585,
+   "D-456": -0.01670305718626699
+  },
+  "each": {
+   "D-now": [
+    -0.017550642134021244,
+    -0.023396808484861364,
+    -0.020226922155388682,
+    -0.019138926016218805,
+    -0.01758801859579817
+   ],
+   "D-42": [
+    -0.017322488919832235,
+    -0.023659210715976764,
+    -0.020217277390788824,
+    -0.02059903604546165,
+    -0.019621240167690734
+   ],
+   "D-123": [
+    -0.019226827191520024,
+    -0.019450204492396428,
+    -0.021400232954087883,
+    -0.01927293168075883,
+    -0.018456383579066094
+   ],
+   "D-456": [
+    -0.014742649356072501,
+    -0.018176671115663567,
+    -0.017162444413166833,
+    -0.01697430327905014,
+    -0.016459217767381906
+   ]
+  },
+  "ok": true
+ },
+ "K-class": {
+  "value": {
+   "D-now": 0.03313412469307142,
+   "D-42": 0.0344890803919673,
+   "D-123": 0.03524655929535225,
+   "D-456": 0.03584648025643877
+  },
+  "ok": true
+ },
+ "table_matches_record": {
+  "ok": true
+ },
+ "R-main": {
+  "D-now": 0.0027325833934124244,
+  "D-42": 0.0025161910355468997,
+  "D-123": 0.004301243825245327,
+  "D-456": 0.004486946747806031
+ },
+ "G2": true
+}
+sec 38

@@ -1,0 +1,93 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-25-gt-holder-det-rescore"
+  kind: analysis
+  title: "正解の持つ手で検出のクラスの score を直すと、Fold A の val の mAP がどれだけ上がるかを、保存済みの予測だけで測る（学習なし、GPU なし）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-25T05:20:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-15-grasp-hand-towers-rebuild-tool15
+    - T-2026-11-22-dtower-class-error-breakdown
+  amendments:
+    - date: "2026-12-25"
+      reason: "利用者の決定（2026-12-25）による追加の指示。全文は同じフォルダの ADDENDUM.md。元の測定の後に、同じ分岐と PR で、パイプラインの各部分を正解に置き換える測定 A（検出、学習なし）・B（再判定 1 の学習）・C（工程）を足す。元の主の条件と 5 章の基準は変えない"
+      diff: "plan.resources.gpu 0 → 2（SPEC の「GPU を使用しない」「学習も推論もしない」は元の測定だけに当たる。追加は andrew の GPU を 2 枚まで使う）。plan.phases に E・F・G、outputs.acceptance に m〜s を足す。plan.resources.runs は元の測定の 0 のまま（追加の本数は experiments/analysis/gt_holder_det_rescore/oracle/plan.json）"
+intent:
+  question: "術具を左手と右手のどちらが持つかが正しく分かっているとき、その情報だけで検出のクラスの score を直すと、検出の mAP は上がるか。SPEC 五章の基準に届くか"
+  decision_at_stake: "検出を良くするために把持の情報を使い続けるかどうか（決めるのは利用者。基準に届かなくても、すぐにはやめない）"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（術具の公式の split と同じ。conventions#split）。数え表は train の動画の注釈、評価は val の動画。参考の測定だけ、train の動画の予測を評価する。test の動画の予測と注釈は読まない"
+    split_files: ["data/splits/ego_val.txt", "data/splits/ego_train.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "experiments/analysis/dtower_class_error_breakdown/tools/common.py"
+      - "experiments/analysis/dtower_class_error_breakdown/tools/c_decomp.py"
+      - "experiments/analysis/grasp_hand_towers_tool15/tools/ght15_teacher.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#split
+    - conventions#eval_recipe
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/gt_holder_det_rescore/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、材料の実在、補正なしの mAP の再現", gpu: false, est: "未測定"}
+    - {id: B, name: "数え表と、対応づけと、対照", gpu: false, est: "未測定"}
+    - {id: C, name: "主の条件と参考の条件の測定", gpu: false, est: "未測定"}
+    - {id: D, name: "集計、報告、PR", gpu: false, est: "未測定"}
+    - {id: E, name: "追加 A: 検出、学習なし（把持塔の val の推論を含む）", gpu: true, est: "ADDENDUM 2 章"}
+    - {id: F, name: "追加 B: 再判定 1 の学習", gpu: true, est: "ADDENDUM 3 章"}
+    - {id: G, name: "追加 C: 工程塔の再現、信号、学習、まとめの表、報告の送り直し", gpu: true, est: "ADDENDUM 4 章から 7 章"}
+  gates:
+    - {id: G1, after: A, check: "材料が在り、検出塔四本の補正なしの mAP が記録の値を小数第四位まで再現する", on_fail: stop}
+    - {id: G2, after: B, check: "数え表が記録の件数と一致し、対照が SPEC 四章の向きに動く", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active]
+  resources: {server: andrew, gpu: 2, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/gt_holder_det_rescore/"
+  acceptance:
+    - "a: 開始状態と、読んだ材料の経路と hash が記録されている"
+    - "b: 検出塔四本の補正なしの val の mAP が、記録の値を小数第四位まで再現している"
+    - "c: 数え表の左手、右手、両手の件数が、把持塔の教師の記録の件数と一致している"
+    - "d: 正解の持つ手を bounding box に移した件数が、検出塔ごと、クラスごとに記録されている"
+    - "e: 対照の四つが記録され、決めた向きに動いている"
+    - "f: 主の条件の値が、検出塔ごと、動画ごと、クラスごとに在る"
+    - "g: 基準の三つの条件それぞれについて、届いたかどうかが書かれている"
+    - "h: 参考の条件と、参考の測定（train の動画）の値が在る"
+    - "i: 混同の件数の、補正の前と後が在る"
+    - "j: test の動画の予測と注釈を読んでいない"
+    - "k: 保存先の既存の中身、data、凍結した塔、既存の仮想環境を変えていない。試験の失敗が増えていない"
+    - "l: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+    - "m: 追加 A の A-1 から A-4 の値と、持つ手の正しさの表が在る（ADDENDUM 6 章。以下同じ）"
+    - "n: 追加 B の 2 つの条件の seed ごとの値と、R-E の再現の結果が在る"
+    - "o: 工程塔 seed 3 つの val が記録と一致するか、違いが書かれている"
+    - "p: C-1、C-2、C-4、C-5 の信号のフレームの集合が train 9,657 と val 1,515 に一致し、test の動画が 0"
+    - "q: 4.2 節の条件と入れ替えの全部に、seed ごとの値、選んだ学習率、epoch が在り、学習前の出力が工程塔だけの出力と一致する"
+    - "r: 計画した本数と、終わった本数が一致する"
+    - "s: 部分ごとに、検出と工程の「今、正解、入れ替え」が 1 つの表に並ぶ"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "材料（SPEC 1.3 節）が無い、または補正なしの mAP が記録の値を再現しない場合"
+    - "対照が決めた向きに動かず、原因を直しても変わらない場合"
+    - "SPEC の定義に複数の読みがあり、値が変わる場合（両方の値を出せるなら出して並べ、出せないときだけ尋ねる）"

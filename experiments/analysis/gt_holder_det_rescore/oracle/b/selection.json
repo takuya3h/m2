@@ -1,0 +1,412 @@
+{
+  "task_id": "T-2026-12-25-gt-holder-det-rescore",
+  "runs": {
+    "R-E|3|42": {
+      "exp_dir": "ghp_rc1_001_R-E_lr3_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals/rc1/data_train.npz",
+          "sha256": "7749a3011ac244d8314f0b2620df9ecc27cde5d04cf0acb1867114203eef0249"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals/rc1/data_val.npz",
+          "sha256": "ef20ff2b74042b5984cdaf60f37ea15b7fe2948b1e608f4a58c2ceb6207c829a"
+        }
+      },
+      "L50": {
+        "mAP": 0.7284576067554439,
+        "epoch": 33,
+        "a": 0.125,
+        "target_AP": 0.7994155568021158,
+        "negctl_AP": 0.671708964190703
+      },
+      "L100": {
+        "mAP": 0.7297988534840257,
+        "epoch": 100,
+        "a": 0.125,
+        "target_AP": 0.8012044776212649,
+        "negctl_AP": 0.6732448732484662
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT|0.333333|42": {
+      "exp_dir": "ghp_rc1_002_R-Ha_lr0.333333_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7298076883216351,
+        "epoch": 7,
+        "a": 0.125,
+        "target_AP": 0.7951253624984247,
+        "negctl_AP": 0.6760796072153724
+      },
+      "L100": {
+        "mAP": 0.7298076883216351,
+        "epoch": 7,
+        "a": 0.125,
+        "target_AP": 0.7951253624984247,
+        "negctl_AP": 0.6760796072153724
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT|1|42": {
+      "exp_dir": "ghp_rc1_003_R-Ha_lr1_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.729665311502184,
+        "epoch": 47,
+        "a": 0.125,
+        "target_AP": 0.8013853449275677,
+        "negctl_AP": 0.6730211514678716
+      },
+      "L100": {
+        "mAP": 0.7299587051930679,
+        "epoch": 68,
+        "a": 0.125,
+        "target_AP": 0.8024482265486712,
+        "negctl_AP": 0.6731821567903467
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT-shuffle|0.333333|42": {
+      "exp_dir": "ghp_rc1_004_R-Has_lr0.333333_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7274971271205255,
+        "epoch": 1,
+        "a": 0.125,
+        "target_AP": 0.7940470483814315,
+        "negctl_AP": 0.6738007678368921
+      },
+      "L100": {
+        "mAP": 0.7274971271205255,
+        "epoch": 1,
+        "a": 0.125,
+        "target_AP": 0.7940470483814315,
+        "negctl_AP": 0.6738007678368921
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT-shuffle|1|42": {
+      "exp_dir": "ghp_rc1_005_R-Has_lr1_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7270270001340216,
+        "epoch": 1,
+        "a": 0.125,
+        "target_AP": 0.7925531421734832,
+        "negctl_AP": 0.6724308539457673
+      },
+      "L100": {
+        "mAP": 0.7270270001340216,
+        "epoch": 1,
+        "a": 0.125,
+        "target_AP": 0.7925531421734832,
+        "negctl_AP": 0.6724308539457673
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT|3|42": {
+      "exp_dir": "ghp_rc1_006_R-Ha_lr3_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7293462436555976,
+        "epoch": 13,
+        "a": 0.125,
+        "target_AP": 0.8028406912938463,
+        "negctl_AP": 0.6720143566365818
+      },
+      "L100": {
+        "mAP": 0.7293462436555976,
+        "epoch": 13,
+        "a": 0.125,
+        "target_AP": 0.8028406912938463,
+        "negctl_AP": 0.6720143566365818
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT-shuffle|3|42": {
+      "exp_dir": "ghp_rc1_007_R-Has_lr3_L100_seed42",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7267060831395057,
+        "epoch": 41,
+        "a": 0.125,
+        "target_AP": 0.8002942271508775,
+        "negctl_AP": 0.6656619903566052
+      },
+      "L100": {
+        "mAP": 0.7277890384702881,
+        "epoch": 77,
+        "a": 0.125,
+        "target_AP": 0.802813402873688,
+        "negctl_AP": 0.6705672056508017
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT-shuffle|0.333333|123": {
+      "exp_dir": "ghp_rc1_008_R-Has_lr0.333333_L100_seed123",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7276589606361596,
+        "epoch": 1,
+        "a": 0.125,
+        "target_AP": 0.7940628604449649,
+        "negctl_AP": 0.6737884926169719
+      },
+      "L100": {
+        "mAP": 0.7276589606361596,
+        "epoch": 1,
+        "a": 0.125,
+        "target_AP": 0.7940628604449649,
+        "negctl_AP": 0.6737884926169719
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT|0.333333|123": {
+      "exp_dir": "ghp_rc1_009_R-Ha_lr0.333333_L100_seed123",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.729933524643026,
+        "epoch": 5,
+        "a": 0.25,
+        "target_AP": 0.7927353333864421,
+        "negctl_AP": 0.6814006305957687
+      },
+      "L100": {
+        "mAP": 0.7300680151499234,
+        "epoch": 78,
+        "a": 0.125,
+        "target_AP": 0.80069040581949,
+        "negctl_AP": 0.6750904583253109
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT|1|123": {
+      "exp_dir": "ghp_rc1_010_R-Ha_lr1_L100_seed123",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7310231785621295,
+        "epoch": 42,
+        "a": 0.125,
+        "target_AP": 0.8032589634036242,
+        "negctl_AP": 0.6777281377575366
+      },
+      "L100": {
+        "mAP": 0.731470217855375,
+        "epoch": 61,
+        "a": 0.125,
+        "target_AP": 0.8041993590715665,
+        "negctl_AP": 0.6789148590309984
+      },
+      "a0_mAP_check": null
+    },
+    "R-Ha-GT-shuffle|3|123": {
+      "exp_dir": "ghp_rc1_011_R-Has_lr3_L100_seed123",
+      "data": {
+        "train": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_train.npz",
+          "sha256": "2ccaf48460f53982f934c770ab067c2dc933389c319d9a90be0bdc17df09685c"
+        },
+        "val": {
+          "path": "/home/ubuntu/slocal2/stage2pilot_store/gt_holder_det_rescore/rc1/signals_gt/rc1/data_val.npz",
+          "sha256": "8de1b182079e6fbb9ba1344c80ba4cb525fb4e729db3a6510005d1507c78c574"
+        }
+      },
+      "L50": {
+        "mAP": 0.7279417760964131,
+        "epoch": 35,
+        "a": 0.125,
+        "target_AP": 0.7981769837549721,
+        "negctl_AP": 0.6713986135603065
+      },
+      "L100": {
+        "mAP": 0.7279417760964131,
+        "epoch": 35,
+        "a": 0.125,
+        "target_AP": 0.7981769837549721,
+        "negctl_AP": 0.6713986135603065
+      },
+      "a0_mAP_check": null
+    }
+  },
+  "selection": {
+    "R-Ha-GT": {
+      "L50": {
+        "levels_seed42": {
+          "0.333333": 0.7298076883216351,
+          "1": 0.729665311502184,
+          "3": 0.7293462436555976
+        },
+        "chosen": "0.333333",
+        "seed42": {
+          "mAP": 0.7298076883216351,
+          "epoch": 7,
+          "a": 0.125,
+          "target_AP": 0.7951253624984247,
+          "negctl_AP": 0.6760796072153724
+        },
+        "seed123": {
+          "mAP": 0.729933524643026,
+          "epoch": 5,
+          "a": 0.25,
+          "target_AP": 0.7927353333864421,
+          "negctl_AP": 0.6814006305957687
+        },
+        "mean": 0.7298706064823306
+      },
+      "L100": {
+        "levels_seed42": {
+          "0.333333": 0.7298076883216351,
+          "1": 0.7299587051930679,
+          "3": 0.7293462436555976
+        },
+        "chosen": "1",
+        "seed42": {
+          "mAP": 0.7299587051930679,
+          "epoch": 68,
+          "a": 0.125,
+          "target_AP": 0.8024482265486712,
+          "negctl_AP": 0.6731821567903467
+        },
+        "seed123": {
+          "mAP": 0.731470217855375,
+          "epoch": 61,
+          "a": 0.125,
+          "target_AP": 0.8041993590715665,
+          "negctl_AP": 0.6789148590309984
+        },
+        "mean": 0.7307144615242215
+      }
+    },
+    "R-Ha-GT-shuffle": {
+      "L50": {
+        "levels_seed42": {
+          "0.333333": 0.7274971271205255,
+          "1": 0.7270270001340216,
+          "3": 0.7267060831395057
+        },
+        "chosen": "0.333333",
+        "seed42": {
+          "mAP": 0.7274971271205255,
+          "epoch": 1,
+          "a": 0.125,
+          "target_AP": 0.7940470483814315,
+          "negctl_AP": 0.6738007678368921
+        },
+        "seed123": {
+          "mAP": 0.7276589606361596,
+          "epoch": 1,
+          "a": 0.125,
+          "target_AP": 0.7940628604449649,
+          "negctl_AP": 0.6737884926169719
+        },
+        "mean": 0.7275780438783426
+      },
+      "L100": {
+        "levels_seed42": {
+          "0.333333": 0.7274971271205255,
+          "1": 0.7270270001340216,
+          "3": 0.7277890384702881
+        },
+        "chosen": "3",
+        "seed42": {
+          "mAP": 0.7277890384702881,
+          "epoch": 77,
+          "a": 0.125,
+          "target_AP": 0.802813402873688,
+          "negctl_AP": 0.6705672056508017
+        },
+        "seed123": {
+          "mAP": 0.7279417760964131,
+          "epoch": 35,
+          "a": 0.125,
+          "target_AP": 0.7981769837549721,
+          "negctl_AP": 0.6713986135603065
+        },
+        "mean": 0.7278654072833506
+      }
+    }
+  },
+  "todo": []
+}

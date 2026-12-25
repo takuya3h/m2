@@ -1,0 +1,1970 @@
+{
+ "task_id": "T-2026-12-25-gt-holder-det-rescore",
+ "controls": {
+  "identity": {
+   "n": 2628,
+   "label_correct": 2628,
+   "same_mask": 2628
+  },
+  "shifted_half_width_frames_with_one_held": {
+   "n": 374,
+   "none": 374
+  },
+  "shifted_half_width_all": {
+   "n": 2628,
+   "none": 2611
+  }
+ },
+ "towers": {
+  "D-now": {
+   "groups_exact": 228991,
+   "groups_round3": 228991,
+   "boxes": 228991,
+   "boxes_by_hand": {
+    "なし": 207978,
+    "左": 5205,
+    "右": 13409,
+    "両手": 2399
+   },
+   "boxes_by_hand_top_score_ge_0.05": {
+    "なし": 11028,
+    "左": 1567,
+    "右": 1967,
+    "両手": 282
+   },
+   "boxes_by_top_class_and_hand": {
+    "Bipolar Forceps": {
+     "なし": 356,
+     "左": 12,
+     "右": 251,
+     "両手": 0
+    },
+    "Electric Cautery": {
+     "なし": 245,
+     "左": 4,
+     "右": 117,
+     "両手": 2
+    },
+    "Forceps": {
+     "なし": 5153,
+     "左": 134,
+     "右": 214,
+     "両手": 19
+    },
+    "Gauze": {
+     "なし": 38613,
+     "左": 1257,
+     "右": 1792,
+     "両手": 205
+    },
+    "Hook": {
+     "なし": 2315,
+     "左": 27,
+     "右": 40,
+     "両手": 3
+    },
+    "Mouth Gag": {
+     "なし": 2433,
+     "左": 390,
+     "右": 268,
+     "両手": 64
+    },
+    "Needle Holders": {
+     "なし": 4182,
+     "左": 183,
+     "右": 1356,
+     "両手": 28
+    },
+    "Raspatory": {
+     "なし": 139,
+     "左": 12,
+     "右": 83,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 683,
+     "左": 44,
+     "右": 40,
+     "両手": 4
+    },
+    "Scalpel": {
+     "なし": 78925,
+     "左": 564,
+     "右": 6151,
+     "両手": 298
+    },
+    "Scissors": {
+     "なし": 5619,
+     "左": 123,
+     "右": 848,
+     "両手": 22
+    },
+    "Skewer": {
+     "なし": 2828,
+     "左": 0,
+     "右": 640,
+     "両手": 398
+    },
+    "Suction Cannula": {
+     "なし": 17849,
+     "左": 1148,
+     "右": 190,
+     "両手": 7
+    },
+    "Syringe": {
+     "なし": 10772,
+     "左": 70,
+     "右": 515,
+     "両手": 1209
+    },
+    "Tweezers": {
+     "なし": 37866,
+     "左": 1237,
+     "右": 904,
+     "両手": 140
+    }
+   },
+   "boxes_by_top_class_and_hand_top_score_ge_0.05": {
+    "Bipolar Forceps": {
+     "なし": 70,
+     "左": 0,
+     "右": 90,
+     "両手": 0
+    },
+    "Electric Cautery": {
+     "なし": 48,
+     "左": 3,
+     "右": 100,
+     "両手": 2
+    },
+    "Forceps": {
+     "なし": 795,
+     "左": 72,
+     "右": 42,
+     "両手": 1
+    },
+    "Gauze": {
+     "なし": 4123,
+     "左": 357,
+     "右": 111,
+     "両手": 35
+    },
+    "Hook": {
+     "なし": 338,
+     "左": 13,
+     "右": 14,
+     "両手": 0
+    },
+    "Mouth Gag": {
+     "なし": 1133,
+     "左": 252,
+     "右": 103,
+     "両手": 30
+    },
+    "Needle Holders": {
+     "なし": 347,
+     "左": 7,
+     "右": 568,
+     "両手": 12
+    },
+    "Raspatory": {
+     "なし": 24,
+     "左": 1,
+     "右": 68,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 85,
+     "左": 5,
+     "右": 1,
+     "両手": 0
+    },
+    "Scalpel": {
+     "なし": 636,
+     "左": 7,
+     "右": 380,
+     "両手": 40
+    },
+    "Scissors": {
+     "なし": 699,
+     "左": 34,
+     "右": 353,
+     "両手": 13
+    },
+    "Skewer": {
+     "なし": 20,
+     "左": 0,
+     "右": 53,
+     "両手": 38
+    },
+    "Suction Cannula": {
+     "なし": 677,
+     "左": 170,
+     "右": 11,
+     "両手": 1
+    },
+    "Syringe": {
+     "なし": 265,
+     "左": 0,
+     "右": 31,
+     "両手": 107
+    },
+    "Tweezers": {
+     "なし": 1768,
+     "左": 646,
+     "右": 42,
+     "両手": 3
+    }
+   },
+   "predictions_by_hand": {
+    "なし": 372493,
+    "左": 24919,
+    "右": 49649,
+    "両手": 7439
+   },
+   "held_masks": 2628,
+   "held_masks_without_box": 15,
+   "held_by_class_side": {
+    "Bipolar Forceps": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 50,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Electric Cautery": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 94,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 2,
+      "相手なし": 0
+     }
+    },
+    "Forceps": {
+     "左": {
+      "mask": 47,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 15,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Gauze": {
+     "左": {
+      "mask": 180,
+      "相手なし": 4
+     },
+     "右": {
+      "mask": 23,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Hook": {
+     "左": {
+      "mask": 20,
+      "相手なし": 2
+     },
+     "右": {
+      "mask": 5,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Mouth Gag": {
+     "左": {
+      "mask": 215,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 33,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 20,
+      "相手なし": 1
+     }
+    },
+    "Needle Holders": {
+     "左": {
+      "mask": 2,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 468,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 10,
+      "相手なし": 0
+     }
+    },
+    "Raspatory": {
+     "左": {
+      "mask": 1,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 73,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Retractor": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Scalpel": {
+     "左": {
+      "mask": 2,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 123,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 28,
+      "相手なし": 0
+     }
+    },
+    "Scissors": {
+     "左": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 278,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Skewer": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 55,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 45,
+      "相手なし": 0
+     }
+    },
+    "Suction Cannula": {
+     "左": {
+      "mask": 142,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 1,
+      "相手なし": 0
+     }
+    },
+    "Syringe": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 34,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 54,
+      "相手なし": 0
+     }
+    },
+    "Tweezers": {
+     "左": {
+      "mask": 565,
+      "相手なし": 2
+     },
+     "右": {
+      "mask": 13,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    }
+   },
+   "ties_with_different_label": 0,
+   "held_masks_without_iou05_box": 15,
+   "boxes_label_differs_bbox_field_vs_mask_rect": 192,
+   "k_class_boxes_matched": 30669,
+   "k_class_predictions_doubled": 20416
+  },
+  "D-42": {
+   "groups_exact": 209955,
+   "groups_round3": 209955,
+   "boxes": 209955,
+   "boxes_by_hand": {
+    "なし": 185865,
+    "左": 5097,
+    "右": 16233,
+    "両手": 2760
+   },
+   "boxes_by_hand_top_score_ge_0.05": {
+    "なし": 7920,
+    "左": 1438,
+    "右": 1711,
+    "両手": 208
+   },
+   "boxes_by_top_class_and_hand": {
+    "Bipolar Forceps": {
+     "なし": 321,
+     "左": 4,
+     "右": 149,
+     "両手": 2
+    },
+    "Electric Cautery": {
+     "なし": 125,
+     "左": 2,
+     "右": 397,
+     "両手": 3
+    },
+    "Forceps": {
+     "なし": 9860,
+     "左": 265,
+     "右": 627,
+     "両手": 48
+    },
+    "Gauze": {
+     "なし": 50178,
+     "左": 900,
+     "右": 1929,
+     "両手": 739
+    },
+    "Hook": {
+     "なし": 814,
+     "左": 15,
+     "右": 12,
+     "両手": 0
+    },
+    "Mouth Gag": {
+     "なし": 2167,
+     "左": 477,
+     "右": 195,
+     "両手": 41
+    },
+    "Needle Holders": {
+     "なし": 2065,
+     "左": 53,
+     "右": 2457,
+     "両手": 49
+    },
+    "Raspatory": {
+     "なし": 327,
+     "左": 18,
+     "右": 108,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 3359,
+     "左": 131,
+     "右": 215,
+     "両手": 41
+    },
+    "Scalpel": {
+     "なし": 63526,
+     "左": 408,
+     "右": 8085,
+     "両手": 974
+    },
+    "Scissors": {
+     "なし": 6331,
+     "左": 84,
+     "右": 1095,
+     "両手": 15
+    },
+    "Skewer": {
+     "なし": 1235,
+     "左": 1,
+     "右": 493,
+     "両手": 308
+    },
+    "Suction Cannula": {
+     "なし": 20465,
+     "左": 1308,
+     "右": 145,
+     "両手": 3
+    },
+    "Syringe": {
+     "なし": 1738,
+     "左": 3,
+     "右": 171,
+     "両手": 453
+    },
+    "Tweezers": {
+     "なし": 23354,
+     "左": 1428,
+     "右": 155,
+     "両手": 84
+    }
+   },
+   "boxes_by_top_class_and_hand_top_score_ge_0.05": {
+    "Bipolar Forceps": {
+     "なし": 32,
+     "左": 0,
+     "右": 45,
+     "両手": 0
+    },
+    "Electric Cautery": {
+     "なし": 28,
+     "左": 2,
+     "右": 151,
+     "両手": 3
+    },
+    "Forceps": {
+     "なし": 539,
+     "左": 53,
+     "右": 48,
+     "両手": 1
+    },
+    "Gauze": {
+     "なし": 3069,
+     "左": 264,
+     "右": 65,
+     "両手": 18
+    },
+    "Hook": {
+     "なし": 223,
+     "左": 10,
+     "右": 11,
+     "両手": 0
+    },
+    "Mouth Gag": {
+     "なし": 917,
+     "左": 233,
+     "右": 61,
+     "両手": 23
+    },
+    "Needle Holders": {
+     "なし": 300,
+     "左": 10,
+     "右": 552,
+     "両手": 10
+    },
+    "Raspatory": {
+     "なし": 48,
+     "左": 4,
+     "右": 68,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 97,
+     "左": 0,
+     "右": 1,
+     "両手": 0
+    },
+    "Scalpel": {
+     "なし": 141,
+     "左": 4,
+     "右": 251,
+     "両手": 34
+    },
+    "Scissors": {
+     "なし": 585,
+     "左": 24,
+     "右": 340,
+     "両手": 9
+    },
+    "Skewer": {
+     "なし": 20,
+     "左": 0,
+     "右": 46,
+     "両手": 43
+    },
+    "Suction Cannula": {
+     "なし": 609,
+     "左": 186,
+     "右": 8,
+     "両手": 1
+    },
+    "Syringe": {
+     "なし": 133,
+     "左": 2,
+     "右": 38,
+     "両手": 65
+    },
+    "Tweezers": {
+     "なし": 1179,
+     "左": 646,
+     "右": 26,
+     "両手": 1
+    }
+   },
+   "predictions_by_hand": {
+    "なし": 363676,
+    "左": 26607,
+    "右": 55139,
+    "両手": 9078
+   },
+   "held_masks": 2628,
+   "held_masks_without_box": 19,
+   "held_by_class_side": {
+    "Bipolar Forceps": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 50,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Electric Cautery": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 94,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 2,
+      "相手なし": 0
+     }
+    },
+    "Forceps": {
+     "左": {
+      "mask": 47,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 15,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Gauze": {
+     "左": {
+      "mask": 180,
+      "相手なし": 9
+     },
+     "右": {
+      "mask": 23,
+      "相手なし": 2
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Hook": {
+     "左": {
+      "mask": 20,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 5,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Mouth Gag": {
+     "左": {
+      "mask": 215,
+      "相手なし": 2
+     },
+     "右": {
+      "mask": 33,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 20,
+      "相手なし": 0
+     }
+    },
+    "Needle Holders": {
+     "左": {
+      "mask": 2,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 468,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 10,
+      "相手なし": 0
+     }
+    },
+    "Raspatory": {
+     "左": {
+      "mask": 1,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 73,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Retractor": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Scalpel": {
+     "左": {
+      "mask": 2,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 123,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 28,
+      "相手なし": 0
+     }
+    },
+    "Scissors": {
+     "左": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 278,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Skewer": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 55,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 45,
+      "相手なし": 0
+     }
+    },
+    "Suction Cannula": {
+     "左": {
+      "mask": 142,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 1,
+      "相手なし": 0
+     }
+    },
+    "Syringe": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 34,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 54,
+      "相手なし": 0
+     }
+    },
+    "Tweezers": {
+     "左": {
+      "mask": 565,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 13,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    }
+   },
+   "ties_with_different_label": 0,
+   "held_masks_without_iou05_box": 19,
+   "boxes_label_differs_bbox_field_vs_mask_rect": 174,
+   "k_class_boxes_matched": 31662,
+   "k_class_predictions_doubled": 21783
+  },
+  "D-123": {
+   "groups_exact": 217778,
+   "groups_round3": 217778,
+   "boxes": 217778,
+   "boxes_by_hand": {
+    "なし": 196389,
+    "左": 4753,
+    "右": 14901,
+    "両手": 1735
+   },
+   "boxes_by_hand_top_score_ge_0.05": {
+    "なし": 10218,
+    "左": 1499,
+    "右": 1838,
+    "両手": 224
+   },
+   "boxes_by_top_class_and_hand": {
+    "Bipolar Forceps": {
+     "なし": 424,
+     "左": 8,
+     "右": 95,
+     "両手": 0
+    },
+    "Electric Cautery": {
+     "なし": 573,
+     "左": 1,
+     "右": 123,
+     "両手": 1
+    },
+    "Forceps": {
+     "なし": 5522,
+     "左": 225,
+     "右": 783,
+     "両手": 38
+    },
+    "Gauze": {
+     "なし": 55557,
+     "左": 1416,
+     "右": 1083,
+     "両手": 183
+    },
+    "Hook": {
+     "なし": 2489,
+     "左": 10,
+     "右": 15,
+     "両手": 1
+    },
+    "Mouth Gag": {
+     "なし": 3347,
+     "左": 414,
+     "右": 214,
+     "両手": 45
+    },
+    "Needle Holders": {
+     "なし": 5169,
+     "左": 20,
+     "右": 2936,
+     "両手": 52
+    },
+    "Raspatory": {
+     "なし": 190,
+     "左": 11,
+     "右": 66,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 1891,
+     "左": 154,
+     "右": 190,
+     "両手": 11
+    },
+    "Scalpel": {
+     "なし": 68499,
+     "左": 800,
+     "右": 7034,
+     "両手": 377
+    },
+    "Scissors": {
+     "なし": 8298,
+     "左": 96,
+     "右": 834,
+     "両手": 10
+    },
+    "Skewer": {
+     "なし": 2492,
+     "左": 2,
+     "右": 133,
+     "両手": 50
+    },
+    "Suction Cannula": {
+     "なし": 7144,
+     "左": 439,
+     "右": 25,
+     "両手": 1
+    },
+    "Syringe": {
+     "なし": 8423,
+     "左": 19,
+     "右": 242,
+     "両手": 387
+    },
+    "Tweezers": {
+     "なし": 26371,
+     "左": 1138,
+     "右": 1128,
+     "両手": 579
+    }
+   },
+   "boxes_by_top_class_and_hand_top_score_ge_0.05": {
+    "Bipolar Forceps": {
+     "なし": 51,
+     "左": 0,
+     "右": 62,
+     "両手": 0
+    },
+    "Electric Cautery": {
+     "なし": 91,
+     "左": 0,
+     "右": 106,
+     "両手": 1
+    },
+    "Forceps": {
+     "なし": 468,
+     "左": 49,
+     "右": 77,
+     "両手": 1
+    },
+    "Gauze": {
+     "なし": 3986,
+     "左": 342,
+     "右": 136,
+     "両手": 23
+    },
+    "Hook": {
+     "なし": 286,
+     "左": 7,
+     "右": 5,
+     "両手": 0
+    },
+    "Mouth Gag": {
+     "なし": 1222,
+     "左": 238,
+     "右": 83,
+     "両手": 25
+    },
+    "Needle Holders": {
+     "なし": 379,
+     "左": 6,
+     "右": 604,
+     "両手": 11
+    },
+    "Raspatory": {
+     "なし": 29,
+     "左": 3,
+     "右": 66,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 85,
+     "左": 4,
+     "右": 1,
+     "両手": 0
+    },
+    "Scalpel": {
+     "なし": 452,
+     "左": 6,
+     "右": 228,
+     "両手": 35
+    },
+    "Scissors": {
+     "なし": 930,
+     "左": 42,
+     "右": 343,
+     "両手": 9
+    },
+    "Skewer": {
+     "なし": 46,
+     "左": 1,
+     "右": 55,
+     "両手": 39
+    },
+    "Suction Cannula": {
+     "なし": 755,
+     "左": 154,
+     "右": 7,
+     "両手": 1
+    },
+    "Syringe": {
+     "なし": 160,
+     "左": 0,
+     "右": 39,
+     "両手": 64
+    },
+    "Tweezers": {
+     "なし": 1278,
+     "左": 647,
+     "右": 26,
+     "両手": 15
+    }
+   },
+   "predictions_by_hand": {
+    "なし": 370664,
+    "左": 23912,
+    "右": 52912,
+    "両手": 7012
+   },
+   "held_masks": 2628,
+   "held_masks_without_box": 13,
+   "held_by_class_side": {
+    "Bipolar Forceps": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 50,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Electric Cautery": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 94,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 2,
+      "相手なし": 0
+     }
+    },
+    "Forceps": {
+     "左": {
+      "mask": 47,
+      "相手なし": 2
+     },
+     "右": {
+      "mask": 15,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Gauze": {
+     "左": {
+      "mask": 180,
+      "相手なし": 4
+     },
+     "右": {
+      "mask": 23,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Hook": {
+     "左": {
+      "mask": 20,
+      "相手なし": 2
+     },
+     "右": {
+      "mask": 5,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Mouth Gag": {
+     "左": {
+      "mask": 215,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 33,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 20,
+      "相手なし": 1
+     }
+    },
+    "Needle Holders": {
+     "左": {
+      "mask": 2,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 468,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 10,
+      "相手なし": 0
+     }
+    },
+    "Raspatory": {
+     "左": {
+      "mask": 1,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 73,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Retractor": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Scalpel": {
+     "左": {
+      "mask": 2,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 123,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 28,
+      "相手なし": 0
+     }
+    },
+    "Scissors": {
+     "左": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 278,
+      "相手なし": 2
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Skewer": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 55,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 45,
+      "相手なし": 0
+     }
+    },
+    "Suction Cannula": {
+     "左": {
+      "mask": 142,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 1,
+      "相手なし": 0
+     }
+    },
+    "Syringe": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 34,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 54,
+      "相手なし": 0
+     }
+    },
+    "Tweezers": {
+     "左": {
+      "mask": 565,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 13,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    }
+   },
+   "ties_with_different_label": 0,
+   "held_masks_without_iou05_box": 12,
+   "boxes_label_differs_bbox_field_vs_mask_rect": 210,
+   "k_class_boxes_matched": 30222,
+   "k_class_predictions_doubled": 16939
+  },
+  "D-456": {
+   "groups_exact": 221374,
+   "groups_round3": 221374,
+   "boxes": 221374,
+   "boxes_by_hand": {
+    "なし": 207575,
+    "左": 4424,
+    "右": 7787,
+    "両手": 1588
+   },
+   "boxes_by_hand_top_score_ge_0.05": {
+    "なし": 10057,
+    "左": 1617,
+    "右": 1698,
+    "両手": 221
+   },
+   "boxes_by_top_class_and_hand": {
+    "Bipolar Forceps": {
+     "なし": 377,
+     "左": 4,
+     "右": 101,
+     "両手": 0
+    },
+    "Electric Cautery": {
+     "なし": 243,
+     "左": 2,
+     "右": 112,
+     "両手": 2
+    },
+    "Forceps": {
+     "なし": 12069,
+     "左": 302,
+     "右": 1209,
+     "両手": 283
+    },
+    "Gauze": {
+     "なし": 71291,
+     "左": 1254,
+     "右": 921,
+     "両手": 191
+    },
+    "Hook": {
+     "なし": 450,
+     "左": 16,
+     "右": 15,
+     "両手": 0
+    },
+    "Mouth Gag": {
+     "なし": 2911,
+     "左": 364,
+     "右": 164,
+     "両手": 37
+    },
+    "Needle Holders": {
+     "なし": 2444,
+     "左": 18,
+     "右": 1312,
+     "両手": 32
+    },
+    "Raspatory": {
+     "なし": 1037,
+     "左": 12,
+     "右": 79,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 678,
+     "左": 15,
+     "右": 2,
+     "両手": 0
+    },
+    "Scalpel": {
+     "なし": 44892,
+     "左": 301,
+     "右": 2418,
+     "両手": 468
+    },
+    "Scissors": {
+     "なし": 4964,
+     "左": 69,
+     "右": 608,
+     "両手": 13
+    },
+    "Skewer": {
+     "なし": 2805,
+     "左": 0,
+     "右": 277,
+     "両手": 188
+    },
+    "Suction Cannula": {
+     "なし": 22818,
+     "左": 919,
+     "右": 296,
+     "両手": 4
+    },
+    "Syringe": {
+     "なし": 17450,
+     "左": 19,
+     "右": 129,
+     "両手": 359
+    },
+    "Tweezers": {
+     "なし": 23146,
+     "左": 1129,
+     "右": 144,
+     "両手": 11
+    }
+   },
+   "boxes_by_top_class_and_hand_top_score_ge_0.05": {
+    "Bipolar Forceps": {
+     "なし": 24,
+     "左": 0,
+     "右": 40,
+     "両手": 0
+    },
+    "Electric Cautery": {
+     "なし": 55,
+     "左": 2,
+     "右": 105,
+     "両手": 2
+    },
+    "Forceps": {
+     "なし": 598,
+     "左": 80,
+     "右": 64,
+     "両手": 0
+    },
+    "Gauze": {
+     "なし": 4550,
+     "左": 405,
+     "右": 158,
+     "両手": 28
+    },
+    "Hook": {
+     "なし": 210,
+     "左": 14,
+     "右": 13,
+     "両手": 0
+    },
+    "Mouth Gag": {
+     "なし": 937,
+     "左": 243,
+     "右": 54,
+     "両手": 24
+    },
+    "Needle Holders": {
+     "なし": 246,
+     "左": 3,
+     "右": 543,
+     "両手": 10
+    },
+    "Raspatory": {
+     "なし": 26,
+     "左": 3,
+     "右": 62,
+     "両手": 0
+    },
+    "Retractor": {
+     "なし": 84,
+     "左": 0,
+     "右": 0,
+     "両手": 0
+    },
+    "Scalpel": {
+     "なし": 317,
+     "左": 7,
+     "右": 173,
+     "両手": 29
+    },
+    "Scissors": {
+     "なし": 510,
+     "左": 19,
+     "右": 351,
+     "両手": 9
+    },
+    "Skewer": {
+     "なし": 23,
+     "左": 0,
+     "右": 51,
+     "両手": 45
+    },
+    "Suction Cannula": {
+     "なし": 754,
+     "左": 170,
+     "右": 17,
+     "両手": 1
+    },
+    "Syringe": {
+     "なし": 261,
+     "左": 2,
+     "右": 40,
+     "両手": 72
+    },
+    "Tweezers": {
+     "なし": 1462,
+     "左": 669,
+     "右": 27,
+     "両手": 1
+    }
+   },
+   "predictions_by_hand": {
+    "なし": 387374,
+    "左": 23758,
+    "右": 37433,
+    "両手": 5935
+   },
+   "held_masks": 2628,
+   "held_masks_without_box": 13,
+   "held_by_class_side": {
+    "Bipolar Forceps": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 50,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Electric Cautery": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 94,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 2,
+      "相手なし": 0
+     }
+    },
+    "Forceps": {
+     "左": {
+      "mask": 47,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 15,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Gauze": {
+     "左": {
+      "mask": 180,
+      "相手なし": 3
+     },
+     "右": {
+      "mask": 23,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Hook": {
+     "左": {
+      "mask": 20,
+      "相手なし": 2
+     },
+     "右": {
+      "mask": 5,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Mouth Gag": {
+     "左": {
+      "mask": 215,
+      "相手なし": 2
+     },
+     "右": {
+      "mask": 33,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 20,
+      "相手なし": 0
+     }
+    },
+    "Needle Holders": {
+     "左": {
+      "mask": 2,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 468,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 10,
+      "相手なし": 0
+     }
+    },
+    "Raspatory": {
+     "左": {
+      "mask": 1,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 73,
+      "相手なし": 2
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Retractor": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    },
+    "Scalpel": {
+     "左": {
+      "mask": 2,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 123,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 28,
+      "相手なし": 0
+     }
+    },
+    "Scissors": {
+     "左": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 278,
+      "相手なし": 1
+     },
+     "両手": {
+      "mask": 8,
+      "相手なし": 0
+     }
+    },
+    "Skewer": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 55,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 45,
+      "相手なし": 0
+     }
+    },
+    "Suction Cannula": {
+     "左": {
+      "mask": 142,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 7,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 1,
+      "相手なし": 0
+     }
+    },
+    "Syringe": {
+     "左": {
+      "mask": 0,
+      "相手なし": 0
+     },
+     "右": {
+      "mask": 34,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 54,
+      "相手なし": 0
+     }
+    },
+    "Tweezers": {
+     "左": {
+      "mask": 565,
+      "相手なし": 1
+     },
+     "右": {
+      "mask": 13,
+      "相手なし": 0
+     },
+     "両手": {
+      "mask": 0,
+      "相手なし": 0
+     }
+    }
+   },
+   "ties_with_different_label": 0,
+   "held_masks_without_iou05_box": 13,
+   "boxes_label_differs_bbox_field_vs_mask_rect": 126,
+   "k_class_boxes_matched": 21143,
+   "k_class_predictions_doubled": 15511
+  }
+ },
+ "rescore_check": {
+  "D-now": {
+   "R-main": {
+    "predictions": 454500,
+    "score_changed": 67240,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-zero": {
+    "max_abs_score_diff": 0.0
+   },
+   "R-main/bbox欄": {
+    "predictions": 454500,
+    "score_changed": 67143,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-swap": {
+    "predictions": 454500,
+    "score_changed": 67351,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/0": {
+    "predictions": 454500,
+    "score_changed": 59684,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/1": {
+    "predictions": 454500,
+    "score_changed": 59980,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/2": {
+    "predictions": 454500,
+    "score_changed": 60638,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/3": {
+    "predictions": 454500,
+    "score_changed": 60455,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/4": {
+    "predictions": 454500,
+    "score_changed": 61107,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   }
+  },
+  "D-42": {
+   "R-main": {
+    "predictions": 454500,
+    "score_changed": 73846,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-zero": {
+    "max_abs_score_diff": 0.0
+   },
+   "R-main/bbox欄": {
+    "predictions": 454500,
+    "score_changed": 73759,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-swap": {
+    "predictions": 454500,
+    "score_changed": 74101,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/0": {
+    "predictions": 454500,
+    "score_changed": 63947,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/1": {
+    "predictions": 454500,
+    "score_changed": 64201,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/2": {
+    "predictions": 454500,
+    "score_changed": 64718,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/3": {
+    "predictions": 454500,
+    "score_changed": 63361,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/4": {
+    "predictions": 454500,
+    "score_changed": 65530,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   }
+  },
+  "D-123": {
+   "R-main": {
+    "predictions": 454500,
+    "score_changed": 68261,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-zero": {
+    "max_abs_score_diff": 0.0
+   },
+   "R-main/bbox欄": {
+    "predictions": 454500,
+    "score_changed": 68347,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-swap": {
+    "predictions": 454500,
+    "score_changed": 68567,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/0": {
+    "predictions": 454500,
+    "score_changed": 58659,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/1": {
+    "predictions": 454500,
+    "score_changed": 58560,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/2": {
+    "predictions": 454500,
+    "score_changed": 58913,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/3": {
+    "predictions": 454500,
+    "score_changed": 58677,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/4": {
+    "predictions": 454500,
+    "score_changed": 59068,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   }
+  },
+  "D-456": {
+   "R-main": {
+    "predictions": 454500,
+    "score_changed": 57203,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-zero": {
+    "max_abs_score_diff": 0.0
+   },
+   "R-main/bbox欄": {
+    "predictions": 454500,
+    "score_changed": 57146,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-swap": {
+    "predictions": 454500,
+    "score_changed": 57376,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/0": {
+    "predictions": 454500,
+    "score_changed": 51598,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/1": {
+    "predictions": 454500,
+    "score_changed": 52827,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.1102230246251565e-15,
+    "all_finite": true
+   },
+   "K-perm/2": {
+    "predictions": 454500,
+    "score_changed": 52751,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/3": {
+    "predictions": 454500,
+    "score_changed": 52888,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   },
+   "K-perm/4": {
+    "predictions": 454500,
+    "score_changed": 53450,
+    "changed_outside_target": 0,
+    "group_sum_max_abs_diff": 1.3322676295501878e-15,
+    "all_finite": true
+   }
+  }
+ }
+}

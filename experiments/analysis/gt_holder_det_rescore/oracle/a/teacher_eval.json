@@ -1,0 +1,4789 @@
+{
+ "task_id": "T-2026-12-25-gt-holder-det-rescore",
+ "a_grid": [
+  0.0,
+  0.125,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "used": {
+  "D-now": "token",
+  "D-42": "list",
+  "D-123": "list",
+  "D-456": "list"
+ },
+ "record": {
+  "D-now": {
+   "boxes": 15150,
+   "boxes_with_teacher": 6765,
+   "boxes_with_teacher_T2": 4490,
+   "teacher_pair_not_in_top300": 89,
+   "annotations": 4707,
+   "annotations_reached": 4490,
+   "score_of_300th_max_first50": 0.018453707918524742,
+   "token_vs_list": {
+    "boxes_equal": true,
+    "max_abs_diff_where_listed": 0.0,
+    "teacher_equal_to_saved": true,
+    "max_score_not_listed": 0.03269647806882858
+   }
+  },
+  "D-42": {
+   "boxes": 15150,
+   "boxes_with_teacher": 6511,
+   "boxes_with_teacher_T2": 4497,
+   "teacher_pair_not_in_top300": 73,
+   "annotations": 4707,
+   "annotations_reached": 4497,
+   "score_of_300th_max_first50": 0.01896505244076252
+  },
+  "D-123": {
+   "boxes": 15150,
+   "boxes_with_teacher": 6617,
+   "boxes_with_teacher_T2": 4503,
+   "teacher_pair_not_in_top300": 154,
+   "annotations": 4707,
+   "annotations_reached": 4503,
+   "score_of_300th_max_first50": 0.014184355735778809
+  },
+  "D-456": {
+   "boxes": 15150,
+   "boxes_with_teacher": 6475,
+   "boxes_with_teacher_T2": 4494,
+   "teacher_pair_not_in_top300": 62,
+   "annotations": 4707,
+   "annotations_reached": 4494,
+   "score_of_300th_max_first50": 0.012480228208005428
+  }
+ },
+ "a0_minus_base": {
+  "D-now": 0.0,
+  "D-42": 0.0,
+  "D-123": 0.0,
+  "D-456": 0.0
+ },
+ "eval": {
+  "D-now|token|T1|0": {
+   "09": {
+    "AP": 0.704273483949694,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9761390218546803,
+     "Forceps": 0.39837439061778396,
+     "Gauze": 0.25795149164523323,
+     "Hook": 0.6566420810385138,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9319551877203504,
+     "Scissors": 0.753153232136951,
+     "Skewer": 0.9584871742708192,
+     "Suction Cannula": null,
+     "Syringe": 0.5881489771904898,
+     "Tweezers": 0.8176097990724236
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6420973291237674,
+    "per_class": {
+     "Bipolar Forceps": 0.8045525174455725,
+     "Electric Cautery": 0.006722689075630251,
+     "Forceps": 0.003964169670849047,
+     "Gauze": 0.7014700609140933,
+     "Hook": null,
+     "Mouth Gag": 0.7998424629674037,
+     "Needle Holders": 0.847122771322622,
+     "Raspatory": 0.8040114741653307,
+     "Retractor": null,
+     "Scalpel": 0.7406165091334862,
+     "Scissors": 0.6981042078595687,
+     "Skewer": 0.8559657325654638,
+     "Suction Cannula": 0.8398161581896008,
+     "Syringe": 0.4642654481921471,
+     "Tweezers": 0.7808110771072082
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7273450248398429,
+    "per_class": {
+     "Bipolar Forceps": 0.7898794444235409,
+     "Electric Cautery": 0.9687812331789367,
+     "Forceps": 0.3561239611642256,
+     "Gauze": 0.26918130139973323,
+     "Hook": 0.6365377594169036,
+     "Mouth Gag": 0.799206245873842,
+     "Needle Holders": 0.845680655120691,
+     "Raspatory": 0.803773438439878,
+     "Retractor": null,
+     "Scalpel": 0.9005223036860694,
+     "Scissors": 0.7096800075689964,
+     "Skewer": 0.9443283539032797,
+     "Suction Cannula": 0.8348758163714836,
+     "Syringe": 0.5368704638226811,
+     "Tweezers": 0.7873893633875403
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T1|1": {
+   "09": {
+    "AP": 0.5494275662409782,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.7947844652614581,
+     "Forceps": 0.44900278025675466,
+     "Gauze": 0.32186503346289774,
+     "Hook": 0.56898636569141,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.7746258089404034,
+     "Scissors": 0.7278131021152109,
+     "Skewer": 0.2531377535931863,
+     "Suction Cannula": null,
+     "Syringe": 0.32492069702892995,
+     "Tweezers": 0.7297120898185526
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.5528055056088743,
+    "per_class": {
+     "Bipolar Forceps": 0.3584190642484619,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.4591372214215923,
+     "Gauze": 0.5338823814515455,
+     "Hook": null,
+     "Mouth Gag": 0.5983638042470638,
+     "Needle Holders": 0.4993022256297574,
+     "Raspatory": 0.6610186724220936,
+     "Retractor": null,
+     "Scalpel": 0.7507766621260836,
+     "Scissors": 0.4382052746808945,
+     "Skewer": 0.4991620103102888,
+     "Suction Cannula": 0.6960829559624886,
+     "Syringe": 0.26001207361624845,
+     "Tweezers": 0.6321092267988494
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.5360013961463347,
+    "per_class": {
+     "Bipolar Forceps": 0.3582121399513058,
+     "Electric Cautery": 0.7904096390754731,
+     "Forceps": 0.44801532494504775,
+     "Gauze": 0.3249403910568018,
+     "Hook": 0.5689438766777605,
+     "Mouth Gag": 0.5981352589162269,
+     "Needle Holders": 0.4990980653219097,
+     "Raspatory": 0.6610086686972575,
+     "Retractor": null,
+     "Scalpel": 0.7591822852106811,
+     "Scissors": 0.5679198585786598,
+     "Skewer": 0.266785924616203,
+     "Suction Cannula": 0.6947466207549843,
+     "Syringe": 0.29447204675489097,
+     "Tweezers": 0.6721494454914836
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T2|0.125": {
+   "09": {
+    "AP": 0.742643149928043,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.978652597549715,
+     "Forceps": 0.46659263534546747,
+     "Gauze": 0.38466620603611423,
+     "Hook": 0.6975518155022099,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9469789742489969,
+     "Scissors": 0.7948426955629162,
+     "Skewer": 0.961018866438292,
+     "Suction Cannula": null,
+     "Syringe": 0.6046765664043462,
+     "Tweezers": 0.8488079922643291
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7392336300931688,
+    "per_class": {
+     "Bipolar Forceps": 0.8651498905342175,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.05733730230118936,
+     "Gauze": 0.7127789507725302,
+     "Hook": null,
+     "Mouth Gag": 0.8011656695663496,
+     "Needle Holders": 0.8783644397887622,
+     "Raspatory": 0.8428807719764385,
+     "Retractor": null,
+     "Scalpel": 0.8363758791812488,
+     "Scissors": 0.7466408765123297,
+     "Skewer": 0.8841456626503467,
+     "Suction Cannula": 0.8529052462608281,
+     "Syringe": 0.531763741505634,
+     "Tweezers": 0.8005287601613188
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.767155904361999,
+    "per_class": {
+     "Bipolar Forceps": 0.8539884770737637,
+     "Electric Cautery": 0.9758705018509812,
+     "Forceps": 0.4354806325332069,
+     "Gauze": 0.39692698925244113,
+     "Hook": 0.6840264274509733,
+     "Mouth Gag": 0.8006543584847664,
+     "Needle Holders": 0.8776865712089413,
+     "Raspatory": 0.8425403925493061,
+     "Retractor": null,
+     "Scalpel": 0.9265571894007978,
+     "Scissors": 0.7570487606325497,
+     "Skewer": 0.9535955764055803,
+     "Suction Cannula": 0.8499717184417355,
+     "Syringe": 0.5750711445801938,
+     "Tweezers": 0.8107639212027482
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T1|0.75": {
+   "09": {
+    "AP": 0.771762006876463,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9795211433467561,
+     "Forceps": 0.5686719239563199,
+     "Gauze": 0.4628426650214171,
+     "Hook": 0.716367736312173,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.95434848418243,
+     "Scissors": 0.8256409336463246,
+     "Skewer": 0.9592716079265399,
+     "Suction Cannula": null,
+     "Syringe": 0.6121785334810337,
+     "Tweezers": 0.8670150340151725
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7833936239432528,
+    "per_class": {
+     "Bipolar Forceps": 0.8569669758069188,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.47569904456313994,
+     "Gauze": 0.7446093525937016,
+     "Hook": null,
+     "Mouth Gag": 0.8021985037878627,
+     "Needle Holders": 0.8833073989979358,
+     "Raspatory": 0.8685160561471705,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7724695451508924,
+     "Skewer": 0.8928760070765942,
+     "Suction Cannula": 0.856006349344095,
+     "Syringe": 0.561483842730395,
+     "Tweezers": 0.8069722832618141
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7910941061075967,
+    "per_class": {
+     "Bipolar Forceps": 0.8567652956591659,
+     "Electric Cautery": 0.9773501928333374,
+     "Forceps": 0.5589456553272821,
+     "Gauze": 0.47368654389202297,
+     "Hook": 0.7156990433344772,
+     "Mouth Gag": 0.8019613611173684,
+     "Needle Holders": 0.8831154758156959,
+     "Raspatory": 0.8685134025297512,
+     "Retractor": null,
+     "Scalpel": 0.9372167395401535,
+     "Scissors": 0.7866256078498118,
+     "Skewer": 0.9492489444583498,
+     "Suction Cannula": 0.8547205077367872,
+     "Syringe": 0.5889801030783841,
+     "Tweezers": 0.8224886123337662
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T2|0.25": {
+   "09": {
+    "AP": 0.7580080969259008,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9794258299437951,
+     "Forceps": 0.5185465980619801,
+     "Gauze": 0.4183940995075052,
+     "Hook": 0.7105231881725166,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9506930191150809,
+     "Scissors": 0.8152636910039903,
+     "Skewer": 0.9619732672274781,
+     "Suction Cannula": null,
+     "Syringe": 0.6112957196700811,
+     "Tweezers": 0.8559574596306804
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7605653940957537,
+    "per_class": {
+     "Bipolar Forceps": 0.8836535416579634,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.18725230980987564,
+     "Gauze": 0.7373441979265045,
+     "Hook": null,
+     "Mouth Gag": 0.8020878264531401,
+     "Needle Holders": 0.8824466320664136,
+     "Raspatory": 0.857147592610934,
+     "Retractor": null,
+     "Scalpel": 0.8522694323627293,
+     "Scissors": 0.7690210507079054,
+     "Skewer": 0.9017672486971878,
+     "Suction Cannula": 0.8556637366524237,
+     "Syringe": 0.5531599955778772,
+     "Tweezers": 0.8055365587218448
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7820442140802546,
+    "per_class": {
+     "Bipolar Forceps": 0.8787658752373989,
+     "Electric Cautery": 0.9771818006939315,
+     "Forceps": 0.4951227789536123,
+     "Gauze": 0.430781791322553,
+     "Hook": 0.6997609462740427,
+     "Mouth Gag": 0.8016152614476306,
+     "Needle Holders": 0.8819684551106928,
+     "Raspatory": 0.8570208504377593,
+     "Retractor": null,
+     "Scalpel": 0.9325334548091148,
+     "Scissors": 0.7798213349903632,
+     "Skewer": 0.9561967852604827,
+     "Suction Cannula": 0.8540336330477973,
+     "Syringe": 0.5863344432304763,
+     "Tweezers": 0.8174815863077088
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|base": {
+   "09": {
+    "AP": 0.704273483949694,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9761390218546803,
+     "Forceps": 0.39837439061778396,
+     "Gauze": 0.25795149164523323,
+     "Hook": 0.6566420810385138,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9319551877203504,
+     "Scissors": 0.753153232136951,
+     "Skewer": 0.9584871742708192,
+     "Suction Cannula": null,
+     "Syringe": 0.5881489771904898,
+     "Tweezers": 0.8176097990724236
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6420973291237674,
+    "per_class": {
+     "Bipolar Forceps": 0.8045525174455725,
+     "Electric Cautery": 0.006722689075630251,
+     "Forceps": 0.003964169670849047,
+     "Gauze": 0.7014700609140933,
+     "Hook": null,
+     "Mouth Gag": 0.7998424629674037,
+     "Needle Holders": 0.847122771322622,
+     "Raspatory": 0.8040114741653307,
+     "Retractor": null,
+     "Scalpel": 0.7406165091334862,
+     "Scissors": 0.6981042078595687,
+     "Skewer": 0.8559657325654638,
+     "Suction Cannula": 0.8398161581896008,
+     "Syringe": 0.4642654481921471,
+     "Tweezers": 0.7808110771072082
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7273450248398429,
+    "per_class": {
+     "Bipolar Forceps": 0.7898794444235409,
+     "Electric Cautery": 0.9687812331789367,
+     "Forceps": 0.3561239611642256,
+     "Gauze": 0.26918130139973323,
+     "Hook": 0.6365377594169036,
+     "Mouth Gag": 0.799206245873842,
+     "Needle Holders": 0.845680655120691,
+     "Raspatory": 0.803773438439878,
+     "Retractor": null,
+     "Scalpel": 0.9005223036860694,
+     "Scissors": 0.7096800075689964,
+     "Skewer": 0.9443283539032797,
+     "Suction Cannula": 0.8348758163714836,
+     "Syringe": 0.5368704638226811,
+     "Tweezers": 0.7873893633875403
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T1|0.5": {
+   "09": {
+    "AP": 0.7708282722526777,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9795211433467561,
+     "Forceps": 0.5665507996656691,
+     "Gauze": 0.4603046714491938,
+     "Hook": 0.7150558420311756,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9543482022800428,
+     "Scissors": 0.8247571011513855,
+     "Skewer": 0.9592716079265399,
+     "Suction Cannula": null,
+     "Syringe": 0.6117410172404762,
+     "Tweezers": 0.8659040651828596
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7825266846955314,
+    "per_class": {
+     "Bipolar Forceps": 0.8568470494994164,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.4718025834576527,
+     "Gauze": 0.7422458353312303,
+     "Hook": null,
+     "Mouth Gag": 0.8020258807727689,
+     "Needle Holders": 0.8828422296306326,
+     "Raspatory": 0.8684902543835713,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7722604952543907,
+     "Skewer": 0.8913707816750879,
+     "Suction Cannula": 0.8556069603855245,
+     "Syringe": 0.5610346245630038,
+     "Tweezers": 0.8053084542868622
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7903354994065365,
+    "per_class": {
+     "Bipolar Forceps": 0.8566554162354004,
+     "Electric Cautery": 0.9773501928333374,
+     "Forceps": 0.5558751147358119,
+     "Gauze": 0.4710942324217279,
+     "Hook": 0.7142036283866305,
+     "Mouth Gag": 0.8016923394200209,
+     "Needle Holders": 0.8826343913725189,
+     "Raspatory": 0.8684876854623531,
+     "Retractor": null,
+     "Scalpel": 0.9372160314139896,
+     "Scissors": 0.786298465983484,
+     "Skewer": 0.9489646559637882,
+     "Suction Cannula": 0.8544387659589847,
+     "Syringe": 0.5885479873254835,
+     "Tweezers": 0.8212380841779795
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T2|0.5": {
+   "09": {
+    "AP": 0.7779994460990057,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9798170390209754,
+     "Forceps": 0.5837986450654835,
+     "Gauze": 0.48189790216648065,
+     "Hook": 0.7195452751470826,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9546857272269513,
+     "Scissors": 0.8319493365804156,
+     "Skewer": 0.9620062917790961,
+     "Suction Cannula": null,
+     "Syringe": 0.6211210143637709,
+     "Tweezers": 0.8671737835407949
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7959857843755663,
+    "per_class": {
+     "Bipolar Forceps": 0.9034733399509216,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.535174186387141,
+     "Gauze": 0.7484435927423133,
+     "Hook": null,
+     "Mouth Gag": 0.8030156345916928,
+     "Needle Holders": 0.8881984159330638,
+     "Raspatory": 0.8696881543437178,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7906879112051695,
+     "Skewer": 0.9080300188706975,
+     "Suction Cannula": 0.8580222746908667,
+     "Syringe": 0.5691153498648636,
+     "Tweezers": 0.8109545665001484
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.8004420746329368,
+    "per_class": {
+     "Bipolar Forceps": 0.9031850637331255,
+     "Electric Cautery": 0.9778824258814435,
+     "Forceps": 0.5765063537733331,
+     "Gauze": 0.4921963611499513,
+     "Hook": 0.7185440756795776,
+     "Mouth Gag": 0.8026504176059467,
+     "Needle Holders": 0.8879347767720961,
+     "Raspatory": 0.8696855075442724,
+     "Retractor": null,
+     "Scalpel": 0.9374358516159816,
+     "Scissors": 0.8018128847824612,
+     "Skewer": 0.9579337523389931,
+     "Suction Cannula": 0.856722274149082,
+     "Syringe": 0.5980549380812736,
+     "Tweezers": 0.825644361753578
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T1|0.125": {
+   "09": {
+    "AP": 0.7420314310874562,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.978682300520012,
+     "Forceps": 0.4659642218645505,
+     "Gauze": 0.3856182455883264,
+     "Hook": 0.6960277709373691,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9467934983809809,
+     "Scissors": 0.7928076576871652,
+     "Skewer": 0.9592420317114504,
+     "Suction Cannula": null,
+     "Syringe": 0.6042243360960964,
+     "Tweezers": 0.848922817001154
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7374828935558644,
+    "per_class": {
+     "Bipolar Forceps": 0.8459922762983725,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.05587815753363305,
+     "Gauze": 0.7205845621013528,
+     "Hook": null,
+     "Mouth Gag": 0.801040454300484,
+     "Needle Holders": 0.8762287909508539,
+     "Raspatory": 0.8428690936301951,
+     "Retractor": null,
+     "Scalpel": 0.8363758791812488,
+     "Scissors": 0.7420551482809301,
+     "Skewer": 0.8791331366186046,
+     "Suction Cannula": 0.8516594754215309,
+     "Syringe": 0.5370502638119062,
+     "Tweezers": 0.7984103780971243
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7650630600234614,
+    "per_class": {
+     "Bipolar Forceps": 0.8385176651389843,
+     "Electric Cautery": 0.9758382563814414,
+     "Forceps": 0.4351822279992879,
+     "Gauze": 0.3977453378678435,
+     "Hook": 0.6830403925795903,
+     "Mouth Gag": 0.8005644226374242,
+     "Needle Holders": 0.8756573772762338,
+     "Raspatory": 0.8425287734223504,
+     "Retractor": null,
+     "Scalpel": 0.9264666298978907,
+     "Scissors": 0.7530875339953866,
+     "Skewer": 0.9480937020980439,
+     "Suction Cannula": 0.8490070943752172,
+     "Syringe": 0.5754763252010285,
+     "Tweezers": 0.8096771014577369
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T1|0.25": {
+   "09": {
+    "AP": 0.7557767274024152,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.979306574210527,
+     "Forceps": 0.514146208815539,
+     "Gauze": 0.41797458699235235,
+     "Hook": 0.7067665168972405,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9504552783440571,
+     "Scissors": 0.8111822857975873,
+     "Skewer": 0.9592716079265399,
+     "Suction Cannula": null,
+     "Syringe": 0.606817751331615,
+     "Tweezers": 0.856069736306278
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7541151088533365,
+    "per_class": {
+     "Bipolar Forceps": 0.84976367867736,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.17227225300862106,
+     "Gauze": 0.7346842002179175,
+     "Hook": null,
+     "Mouth Gag": 0.8015643843560207,
+     "Needle Holders": 0.8793080908781506,
+     "Raspatory": 0.8564872103600077,
+     "Retractor": null,
+     "Scalpel": 0.8522694323627293,
+     "Scissors": 0.758504684264551,
+     "Skewer": 0.8894313519604223,
+     "Suction Cannula": 0.8538950035904164,
+     "Syringe": 0.5532601260560269,
+     "Tweezers": 0.8020559993611505
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7772280822443043,
+    "per_class": {
+     "Bipolar Forceps": 0.8474755136074401,
+     "Electric Cautery": 0.9769204853608449,
+     "Forceps": 0.49025422398857704,
+     "Gauze": 0.4299465649236419,
+     "Hook": 0.6967240981926328,
+     "Mouth Gag": 0.801127139497788,
+     "Needle Holders": 0.8789284705099515,
+     "Raspatory": 0.8564032681759483,
+     "Retractor": null,
+     "Scalpel": 0.9323915442968896,
+     "Scissors": 0.7714364042914343,
+     "Skewer": 0.9487017747100296,
+     "Suction Cannula": 0.852453662605646,
+     "Syringe": 0.5831349190207372,
+     "Tweezers": 0.8152950822386974
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T2|0.75": {
+   "09": {
+    "AP": 0.7792119347114718,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9798170390209754,
+     "Forceps": 0.5859208119718694,
+     "Gauze": 0.4856155314397679,
+     "Hook": 0.7211298688165099,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9546860309620867,
+     "Scissors": 0.8330088553971479,
+     "Skewer": 0.9620062917790961,
+     "Suction Cannula": null,
+     "Syringe": 0.6222399921025686,
+     "Tweezers": 0.8684829909132241
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7970697334159661,
+    "per_class": {
+     "Bipolar Forceps": 0.9037717758255168,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.5391675309054835,
+     "Gauze": 0.7517207085754457,
+     "Hook": null,
+     "Mouth Gag": 0.8032590869532079,
+     "Needle Holders": 0.8889440213483036,
+     "Raspatory": 0.8697152719317912,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7910645773722643,
+     "Skewer": 0.9098609289346055,
+     "Suction Cannula": 0.8585535863302376,
+     "Syringe": 0.5697339797187996,
+     "Tweezers": 0.8131033147101363
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.8014480314477138,
+    "per_class": {
+     "Bipolar Forceps": 0.90343118106098,
+     "Electric Cautery": 0.9778824258814435,
+     "Forceps": 0.5798331304386389,
+     "Gauze": 0.49573294484261604,
+     "Hook": 0.7203268445329174,
+     "Mouth Gag": 0.8029918473763863,
+     "Needle Holders": 0.8886886170598403,
+     "Raspatory": 0.8697124572135615,
+     "Retractor": null,
+     "Scalpel": 0.9374365686380646,
+     "Scissors": 0.8023792460103537,
+     "Skewer": 0.9585497532419424,
+     "Suction Cannula": 0.8570597658120493,
+     "Syringe": 0.5989727655046013,
+     "Tweezers": 0.827274892654599
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|token|T2|1": {
+   "09": {
+    "AP": 0.7606466496595503,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9742407199014619,
+     "Forceps": 0.5418853203649481,
+     "Gauze": 0.47829258921183,
+     "Hook": 0.6755677867455259,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9475790014928452,
+     "Scissors": 0.8092569201259155,
+     "Skewer": 0.9508045594475415,
+     "Suction Cannula": null,
+     "Syringe": 0.6363741342235782,
+     "Tweezers": 0.8318188154223055
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7836390293264893,
+    "per_class": {
+     "Bipolar Forceps": 0.9094603016443747,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.5160078139307287,
+     "Gauze": 0.7412170756293548,
+     "Hook": null,
+     "Mouth Gag": 0.7636699118681466,
+     "Needle Holders": 0.8703815197782255,
+     "Raspatory": 0.8586324009760095,
+     "Retractor": null,
+     "Scalpel": 0.8529813493954439,
+     "Scissors": 0.7836265665964824,
+     "Skewer": 0.912661181569668,
+     "Suction Cannula": 0.8354732852668378,
+     "Syringe": 0.5761323087088273,
+     "Tweezers": 0.7670636658802631
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7829601670007202,
+    "per_class": {
+     "Bipolar Forceps": 0.909072821276999,
+     "Electric Cautery": 0.9722619250041981,
+     "Forceps": 0.5391097284144599,
+     "Gauze": 0.4826475872885916,
+     "Hook": 0.6755246535958984,
+     "Mouth Gag": 0.7633803717075215,
+     "Needle Holders": 0.8700724177722096,
+     "Raspatory": 0.8586208283777674,
+     "Retractor": null,
+     "Scalpel": 0.9309397246854488,
+     "Scissors": 0.7849344768571634,
+     "Skewer": 0.950438130706342,
+     "Suction Cannula": 0.8338640677990437,
+     "Syringe": 0.6020709487992753,
+     "Tweezers": 0.7885046557251641
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T1|0": {
+   "09": {
+    "AP": 0.704273483949694,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9761390218546803,
+     "Forceps": 0.39837439061778396,
+     "Gauze": 0.25795149164523323,
+     "Hook": 0.6566420810385138,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9319551877203504,
+     "Scissors": 0.753153232136951,
+     "Skewer": 0.9584871742708192,
+     "Suction Cannula": null,
+     "Syringe": 0.5881489771904898,
+     "Tweezers": 0.8176097990724236
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6420973291237674,
+    "per_class": {
+     "Bipolar Forceps": 0.8045525174455725,
+     "Electric Cautery": 0.006722689075630251,
+     "Forceps": 0.003964169670849047,
+     "Gauze": 0.7014700609140933,
+     "Hook": null,
+     "Mouth Gag": 0.7998424629674037,
+     "Needle Holders": 0.847122771322622,
+     "Raspatory": 0.8040114741653307,
+     "Retractor": null,
+     "Scalpel": 0.7406165091334862,
+     "Scissors": 0.6981042078595687,
+     "Skewer": 0.8559657325654638,
+     "Suction Cannula": 0.8398161581896008,
+     "Syringe": 0.4642654481921471,
+     "Tweezers": 0.7808110771072082
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7273450248398429,
+    "per_class": {
+     "Bipolar Forceps": 0.7898794444235409,
+     "Electric Cautery": 0.9687812331789367,
+     "Forceps": 0.3561239611642256,
+     "Gauze": 0.26918130139973323,
+     "Hook": 0.6365377594169036,
+     "Mouth Gag": 0.799206245873842,
+     "Needle Holders": 0.845680655120691,
+     "Raspatory": 0.803773438439878,
+     "Retractor": null,
+     "Scalpel": 0.9005223036860694,
+     "Scissors": 0.7096800075689964,
+     "Skewer": 0.9443283539032797,
+     "Suction Cannula": 0.8348758163714836,
+     "Syringe": 0.5368704638226811,
+     "Tweezers": 0.7873893633875403
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T1|0.125": {
+   "09": {
+    "AP": 0.7420219990081443,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.978682300520012,
+     "Forceps": 0.4659642218645505,
+     "Gauze": 0.38561894213907516,
+     "Hook": 0.6959288599473691,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9467934983809809,
+     "Scissors": 0.7928161783132391,
+     "Skewer": 0.9592420317114504,
+     "Suction Cannula": null,
+     "Syringe": 0.6042243360960964,
+     "Tweezers": 0.8489276221005243
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7374829487635314,
+    "per_class": {
+     "Bipolar Forceps": 0.8459922762983725,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.05587815753363305,
+     "Gauze": 0.7205845621013528,
+     "Hook": null,
+     "Mouth Gag": 0.801040454300484,
+     "Needle Holders": 0.8762287909508539,
+     "Raspatory": 0.8428690936301951,
+     "Retractor": null,
+     "Scalpel": 0.8363758791812488,
+     "Scissors": 0.7420558659806012,
+     "Skewer": 0.8791331366186046,
+     "Suction Cannula": 0.8516594754215309,
+     "Syringe": 0.5370502638119062,
+     "Tweezers": 0.7984103780971243
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7650573894832416,
+    "per_class": {
+     "Bipolar Forceps": 0.8385176651389843,
+     "Electric Cautery": 0.9758382563814414,
+     "Forceps": 0.4351822279992879,
+     "Gauze": 0.3977457967099487,
+     "Hook": 0.6829555426367142,
+     "Mouth Gag": 0.8005644226374242,
+     "Needle Holders": 0.8756573772762338,
+     "Raspatory": 0.8425287734223504,
+     "Retractor": null,
+     "Scalpel": 0.9264666298978907,
+     "Scissors": 0.7530925375330798,
+     "Skewer": 0.9480937020980439,
+     "Suction Cannula": 0.8490070943752172,
+     "Syringe": 0.5754763252010285,
+     "Tweezers": 0.8096771014577369
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T1|0.25": {
+   "09": {
+    "AP": 0.7557767274024152,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.979306574210527,
+     "Forceps": 0.514146208815539,
+     "Gauze": 0.41797458699235235,
+     "Hook": 0.7067665168972405,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9504552783440571,
+     "Scissors": 0.8111822857975873,
+     "Skewer": 0.9592716079265399,
+     "Suction Cannula": null,
+     "Syringe": 0.606817751331615,
+     "Tweezers": 0.856069736306278
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7541151978348899,
+    "per_class": {
+     "Bipolar Forceps": 0.84976367867736,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.17227225300862106,
+     "Gauze": 0.7346842002179175,
+     "Hook": null,
+     "Mouth Gag": 0.8015643843560207,
+     "Needle Holders": 0.8793080908781506,
+     "Raspatory": 0.8564872103600077,
+     "Retractor": null,
+     "Scalpel": 0.8522694323627293,
+     "Scissors": 0.7585058410247453,
+     "Skewer": 0.8894313519604223,
+     "Suction Cannula": 0.8538950035904164,
+     "Syringe": 0.5532601260560269,
+     "Tweezers": 0.8020559993611505
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.77722826652168,
+    "per_class": {
+     "Bipolar Forceps": 0.8474755136074401,
+     "Electric Cautery": 0.9769204853608449,
+     "Forceps": 0.49025422398857704,
+     "Gauze": 0.4299465649236419,
+     "Hook": 0.6967240981926328,
+     "Mouth Gag": 0.801127139497788,
+     "Needle Holders": 0.8789284705099515,
+     "Raspatory": 0.8564032681759483,
+     "Retractor": null,
+     "Scalpel": 0.9323915442968896,
+     "Scissors": 0.7714384787660468,
+     "Skewer": 0.9487017747100296,
+     "Suction Cannula": 0.852453662605646,
+     "Syringe": 0.5831349190207372,
+     "Tweezers": 0.8152955876473448
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T1|0.5": {
+   "09": {
+    "AP": 0.7708282722526777,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9795211433467561,
+     "Forceps": 0.5665507996656691,
+     "Gauze": 0.4603046714491938,
+     "Hook": 0.7150558420311756,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9543482022800428,
+     "Scissors": 0.8247571011513855,
+     "Skewer": 0.9592716079265399,
+     "Suction Cannula": null,
+     "Syringe": 0.6117410172404762,
+     "Tweezers": 0.8659040651828596
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7825267969856856,
+    "per_class": {
+     "Bipolar Forceps": 0.8568470494994164,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.4718025834576527,
+     "Gauze": 0.7422458353312303,
+     "Hook": null,
+     "Mouth Gag": 0.8020258807727689,
+     "Needle Holders": 0.8828422296306326,
+     "Raspatory": 0.8684902543835713,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7722619550263949,
+     "Skewer": 0.8913707816750879,
+     "Suction Cannula": 0.8556069603855245,
+     "Syringe": 0.5610346245630038,
+     "Tweezers": 0.8053084542868622
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7903357518815768,
+    "per_class": {
+     "Bipolar Forceps": 0.8566554162354004,
+     "Electric Cautery": 0.9773501928333374,
+     "Forceps": 0.5558751147358119,
+     "Gauze": 0.4710942324217279,
+     "Hook": 0.7142036283866305,
+     "Mouth Gag": 0.8016923394200209,
+     "Needle Holders": 0.8826343913725189,
+     "Raspatory": 0.8684876854623531,
+     "Retractor": null,
+     "Scalpel": 0.9372160314139896,
+     "Scissors": 0.7863013445973384,
+     "Skewer": 0.9489646559637882,
+     "Suction Cannula": 0.8544387659589847,
+     "Syringe": 0.5885479873254835,
+     "Tweezers": 0.8212387402146897
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T1|0.75": {
+   "09": {
+    "AP": 0.771762006876463,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9795211433467561,
+     "Forceps": 0.5686719239563199,
+     "Gauze": 0.4628426650214171,
+     "Hook": 0.716367736312173,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.95434848418243,
+     "Scissors": 0.8256409336463246,
+     "Skewer": 0.9592716079265399,
+     "Suction Cannula": null,
+     "Syringe": 0.6121785334810337,
+     "Tweezers": 0.8670150340151725
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.783393736233407,
+    "per_class": {
+     "Bipolar Forceps": 0.8569669758069188,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.47569904456313994,
+     "Gauze": 0.7446093525937016,
+     "Hook": null,
+     "Mouth Gag": 0.8021985037878627,
+     "Needle Holders": 0.8833073989979358,
+     "Raspatory": 0.8685160561471705,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7724710049228968,
+     "Skewer": 0.8928760070765942,
+     "Suction Cannula": 0.856006349344095,
+     "Syringe": 0.561483842730395,
+     "Tweezers": 0.8069722832618141
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.791094358582637,
+    "per_class": {
+     "Bipolar Forceps": 0.8567652956591659,
+     "Electric Cautery": 0.9773501928333374,
+     "Forceps": 0.5589456553272821,
+     "Gauze": 0.47368654389202297,
+     "Hook": 0.7156990433344772,
+     "Mouth Gag": 0.8019613611173684,
+     "Needle Holders": 0.8831154758156959,
+     "Raspatory": 0.8685134025297512,
+     "Retractor": null,
+     "Scalpel": 0.9372167395401535,
+     "Scissors": 0.786628486463666,
+     "Skewer": 0.9492489444583498,
+     "Suction Cannula": 0.8547205077367872,
+     "Syringe": 0.5889801030783841,
+     "Tweezers": 0.8224892683704764
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T1|1": {
+   "09": {
+    "AP": 0.549427823586817,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.7947844652614581,
+     "Forceps": 0.44900278025675466,
+     "Gauze": 0.32186503346289774,
+     "Hook": 0.5689886818039593,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.7746258089404034,
+     "Scissors": 0.7278131021152109,
+     "Skewer": 0.2531377535931863,
+     "Suction Cannula": null,
+     "Syringe": 0.32492069702892995,
+     "Tweezers": 0.7297120898185526
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.5528055056088743,
+    "per_class": {
+     "Bipolar Forceps": 0.3584190642484619,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.4591372214215923,
+     "Gauze": 0.5338823814515455,
+     "Hook": null,
+     "Mouth Gag": 0.5983638042470638,
+     "Needle Holders": 0.4993022256297574,
+     "Raspatory": 0.6610186724220936,
+     "Retractor": null,
+     "Scalpel": 0.7507766621260836,
+     "Scissors": 0.4382052746808945,
+     "Skewer": 0.4991620103102888,
+     "Suction Cannula": 0.6960829559624886,
+     "Syringe": 0.26001207361624845,
+     "Tweezers": 0.6321092267988494
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.5360015058399972,
+    "per_class": {
+     "Bipolar Forceps": 0.3582121399513058,
+     "Electric Cautery": 0.7904096390754731,
+     "Forceps": 0.44801532494504775,
+     "Gauze": 0.3249403910568018,
+     "Hook": 0.568945412389035,
+     "Mouth Gag": 0.5981352589162269,
+     "Needle Holders": 0.4990980653219097,
+     "Raspatory": 0.6610086686972575,
+     "Retractor": null,
+     "Scalpel": 0.7591822852106811,
+     "Scissors": 0.5679198585786598,
+     "Skewer": 0.266785924616203,
+     "Suction Cannula": 0.6947466207549843,
+     "Syringe": 0.29447204675489097,
+     "Tweezers": 0.6721494454914836
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T2|0.125": {
+   "09": {
+    "AP": 0.742630298175578,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.978652597549715,
+     "Forceps": 0.46659263534546747,
+     "Gauze": 0.38466620603611423,
+     "Hook": 0.6974361497300251,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9469789742489969,
+     "Scissors": 0.7948426955629162,
+     "Skewer": 0.961018866438292,
+     "Suction Cannula": null,
+     "Syringe": 0.6046765664043462,
+     "Tweezers": 0.8488079922643291
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7392336300931688,
+    "per_class": {
+     "Bipolar Forceps": 0.8651498905342175,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.05733730230118936,
+     "Gauze": 0.7127789507725302,
+     "Hook": null,
+     "Mouth Gag": 0.8011656695663496,
+     "Needle Holders": 0.8783644397887622,
+     "Raspatory": 0.8428807719764385,
+     "Retractor": null,
+     "Scalpel": 0.8363758791812488,
+     "Scissors": 0.7466408765123297,
+     "Skewer": 0.8841456626503467,
+     "Suction Cannula": 0.8529052462608281,
+     "Syringe": 0.531763741505634,
+     "Tweezers": 0.8005287601613188
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7671489014316434,
+    "per_class": {
+     "Bipolar Forceps": 0.8539884770737637,
+     "Electric Cautery": 0.9758705018509812,
+     "Forceps": 0.4354806325332069,
+     "Gauze": 0.39692698925244113,
+     "Hook": 0.6839283864259947,
+     "Mouth Gag": 0.8006543584847664,
+     "Needle Holders": 0.8776865712089413,
+     "Raspatory": 0.8425403925493061,
+     "Retractor": null,
+     "Scalpel": 0.9265571894007978,
+     "Scissors": 0.7570487606325497,
+     "Skewer": 0.9535955764055803,
+     "Suction Cannula": 0.8499717184417355,
+     "Syringe": 0.5750711445801938,
+     "Tweezers": 0.8107639212027482
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T2|0.5": {
+   "09": {
+    "AP": 0.7779994460990057,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9798170390209754,
+     "Forceps": 0.5837986450654835,
+     "Gauze": 0.48189790216648065,
+     "Hook": 0.7195452751470826,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9546857272269513,
+     "Scissors": 0.8319493365804156,
+     "Skewer": 0.9620062917790961,
+     "Suction Cannula": null,
+     "Syringe": 0.6211210143637709,
+     "Tweezers": 0.8671737835407949
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "all": {
+    "AP": 0.8004420746329368,
+    "per_class": {
+     "Bipolar Forceps": 0.9031850637331255,
+     "Electric Cautery": 0.9778824258814435,
+     "Forceps": 0.5765063537733331,
+     "Gauze": 0.4921963611499513,
+     "Hook": 0.7185440756795776,
+     "Mouth Gag": 0.8026504176059467,
+     "Needle Holders": 0.8879347767720961,
+     "Raspatory": 0.8696855075442724,
+     "Retractor": null,
+     "Scalpel": 0.9374358516159816,
+     "Scissors": 0.8018128847824612,
+     "Skewer": 0.9579337523389931,
+     "Suction Cannula": 0.856722274149082,
+     "Syringe": 0.5980549380812736,
+     "Tweezers": 0.825644361753578
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   },
+   "10": {
+    "AP": 0.7959857843755663,
+    "per_class": {
+     "Bipolar Forceps": 0.9034733399509216,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.535174186387141,
+     "Gauze": 0.7484435927423133,
+     "Hook": null,
+     "Mouth Gag": 0.8030156345916928,
+     "Needle Holders": 0.8881984159330638,
+     "Raspatory": 0.8696881543437178,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7906879112051695,
+     "Skewer": 0.9080300188706975,
+     "Suction Cannula": 0.8580222746908667,
+     "Syringe": 0.5691153498648636,
+     "Tweezers": 0.8109545665001484
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T2|0.25": {
+   "09": {
+    "AP": 0.7580080969259008,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9794258299437951,
+     "Forceps": 0.5185465980619801,
+     "Gauze": 0.4183940995075052,
+     "Hook": 0.7105231881725166,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9506930191150809,
+     "Scissors": 0.8152636910039903,
+     "Skewer": 0.9619732672274781,
+     "Suction Cannula": null,
+     "Syringe": 0.6112957196700811,
+     "Tweezers": 0.8559574596306804
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7605653940957537,
+    "per_class": {
+     "Bipolar Forceps": 0.8836535416579634,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.18725230980987564,
+     "Gauze": 0.7373441979265045,
+     "Hook": null,
+     "Mouth Gag": 0.8020878264531401,
+     "Needle Holders": 0.8824466320664136,
+     "Raspatory": 0.857147592610934,
+     "Retractor": null,
+     "Scalpel": 0.8522694323627293,
+     "Scissors": 0.7690210507079054,
+     "Skewer": 0.9017672486971878,
+     "Suction Cannula": 0.8556637366524237,
+     "Syringe": 0.5531599955778772,
+     "Tweezers": 0.8055365587218448
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7820442140802546,
+    "per_class": {
+     "Bipolar Forceps": 0.8787658752373989,
+     "Electric Cautery": 0.9771818006939315,
+     "Forceps": 0.4951227789536123,
+     "Gauze": 0.430781791322553,
+     "Hook": 0.6997609462740427,
+     "Mouth Gag": 0.8016152614476306,
+     "Needle Holders": 0.8819684551106928,
+     "Raspatory": 0.8570208504377593,
+     "Retractor": null,
+     "Scalpel": 0.9325334548091148,
+     "Scissors": 0.7798213349903632,
+     "Skewer": 0.9561967852604827,
+     "Suction Cannula": 0.8540336330477973,
+     "Syringe": 0.5863344432304763,
+     "Tweezers": 0.8174815863077088
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T2|0.75": {
+   "09": {
+    "AP": 0.7792119347114718,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9798170390209754,
+     "Forceps": 0.5859208119718694,
+     "Gauze": 0.4856155314397679,
+     "Hook": 0.7211298688165099,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9546860309620867,
+     "Scissors": 0.8330088553971479,
+     "Skewer": 0.9620062917790961,
+     "Suction Cannula": null,
+     "Syringe": 0.6222399921025686,
+     "Tweezers": 0.8684829909132241
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7970697334159661,
+    "per_class": {
+     "Bipolar Forceps": 0.9037717758255168,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.5391675309054835,
+     "Gauze": 0.7517207085754457,
+     "Hook": null,
+     "Mouth Gag": 0.8032590869532079,
+     "Needle Holders": 0.8889440213483036,
+     "Raspatory": 0.8697152719317912,
+     "Retractor": null,
+     "Scalpel": 0.8630117518017661,
+     "Scissors": 0.7910645773722643,
+     "Skewer": 0.9098609289346055,
+     "Suction Cannula": 0.8585535863302376,
+     "Syringe": 0.5697339797187996,
+     "Tweezers": 0.8131033147101363
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.8014480314477138,
+    "per_class": {
+     "Bipolar Forceps": 0.90343118106098,
+     "Electric Cautery": 0.9778824258814435,
+     "Forceps": 0.5798331304386389,
+     "Gauze": 0.49573294484261604,
+     "Hook": 0.7203268445329174,
+     "Mouth Gag": 0.8029918473763863,
+     "Needle Holders": 0.8886886170598403,
+     "Raspatory": 0.8697124572135615,
+     "Retractor": null,
+     "Scalpel": 0.9374365686380646,
+     "Scissors": 0.8023792460103537,
+     "Skewer": 0.9585497532419424,
+     "Suction Cannula": 0.8570597658120493,
+     "Syringe": 0.5989727655046013,
+     "Tweezers": 0.827274892654599
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-now|list|T2|1": {
+   "09": {
+    "AP": 0.760646998979364,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9742407199014619,
+     "Forceps": 0.5418860749116937,
+     "Gauze": 0.47829258921183,
+     "Hook": 0.6755701760771031,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9475790014928452,
+     "Scissors": 0.8092569201259155,
+     "Skewer": 0.9508045594475415,
+     "Suction Cannula": null,
+     "Syringe": 0.6363741342235782,
+     "Tweezers": 0.8318188154223055
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7836390293264893,
+    "per_class": {
+     "Bipolar Forceps": 0.9094603016443747,
+     "Electric Cautery": 0.7999999999999999,
+     "Forceps": 0.5160078139307287,
+     "Gauze": 0.7412170756293548,
+     "Hook": null,
+     "Mouth Gag": 0.7636699118681466,
+     "Needle Holders": 0.8703815197782255,
+     "Raspatory": 0.8586324009760095,
+     "Retractor": null,
+     "Scalpel": 0.8529813493954439,
+     "Scissors": 0.7836265665964824,
+     "Skewer": 0.912661181569668,
+     "Suction Cannula": 0.8354732852668378,
+     "Syringe": 0.5761323087088273,
+     "Tweezers": 0.7670636658802631
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7829602969587532,
+    "per_class": {
+     "Bipolar Forceps": 0.909072821276999,
+     "Electric Cautery": 0.9722619250041981,
+     "Forceps": 0.5391099639882717,
+     "Gauze": 0.4826475872885916,
+     "Hook": 0.6755262374345496,
+     "Mouth Gag": 0.7633803717075215,
+     "Needle Holders": 0.8700724177722096,
+     "Raspatory": 0.8586208283777674,
+     "Retractor": null,
+     "Scalpel": 0.9309397246854488,
+     "Scissors": 0.7849344768571634,
+     "Skewer": 0.950438130706342,
+     "Suction Cannula": 0.8338640677990437,
+     "Syringe": 0.6020709487992753,
+     "Tweezers": 0.7885046557251641
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T1|0": {
+   "09": {
+    "AP": 0.7015139602100248,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9772706200156127,
+     "Forceps": 0.4243728894446151,
+     "Gauze": 0.24968783114257612,
+     "Hook": 0.6176159037606385,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9375081823098688,
+     "Scissors": 0.7340952243755641,
+     "Skewer": 0.958102207265643,
+     "Suction Cannula": null,
+     "Syringe": 0.6172187879378533,
+     "Tweezers": 0.7977539956378504
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6469584954855712,
+    "per_class": {
+     "Bipolar Forceps": 0.788750493087603,
+     "Electric Cautery": 0.045000000000000005,
+     "Forceps": 0.020920888481544435,
+     "Gauze": 0.6737068422987448,
+     "Hook": null,
+     "Mouth Gag": 0.8068235819833253,
+     "Needle Holders": 0.8546980604469475,
+     "Raspatory": 0.8329785434062442,
+     "Retractor": null,
+     "Scalpel": 0.7183068383397218,
+     "Scissors": 0.7091751370485632,
+     "Skewer": 0.8432470399120121,
+     "Suction Cannula": 0.8364494417137511,
+     "Syringe": 0.49510077024981725,
+     "Tweezers": 0.7853028043441488
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7302938994613697,
+    "per_class": {
+     "Bipolar Forceps": 0.7792682466503553,
+     "Electric Cautery": 0.971639862719925,
+     "Forceps": 0.38464951880382675,
+     "Gauze": 0.2601861259960585,
+     "Hook": 0.5938799397252886,
+     "Mouth Gag": 0.8061249244552545,
+     "Needle Holders": 0.8528155112518273,
+     "Raspatory": 0.832931978705744,
+     "Retractor": null,
+     "Scalpel": 0.8982755238394405,
+     "Scissors": 0.7140957939877886,
+     "Skewer": 0.9439812968873805,
+     "Suction Cannula": 0.8319009686598814,
+     "Syringe": 0.5707717919078995,
+     "Tweezers": 0.783593108868504
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T1|0.125": {
+   "09": {
+    "AP": 0.7403600765028956,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9804919869168178,
+     "Forceps": 0.4850678712261174,
+     "Gauze": 0.37033827853143036,
+     "Hook": 0.6776871555626744,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9487517454162235,
+     "Scissors": 0.7786733707711585,
+     "Skewer": 0.9589689374215323,
+     "Suction Cannula": null,
+     "Syringe": 0.6263934755042471,
+     "Tweezers": 0.8368678671758591
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7520597288246736,
+    "per_class": {
+     "Bipolar Forceps": 0.8356472326036304,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.10442543320982277,
+     "Gauze": 0.7054920273892332,
+     "Hook": null,
+     "Mouth Gag": 0.8080304218315675,
+     "Needle Holders": 0.8860222172976248,
+     "Raspatory": 0.860737901416202,
+     "Retractor": null,
+     "Scalpel": 0.8154176961607384,
+     "Scissors": 0.7473984039272923,
+     "Skewer": 0.8984661123983448,
+     "Suction Cannula": 0.8464357437879735,
+     "Syringe": 0.5676991342893005,
+     "Tweezers": 0.8010041504090274
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7677181923791343,
+    "per_class": {
+     "Bipolar Forceps": 0.8314459638209529,
+     "Electric Cautery": 0.9780471964466987,
+     "Forceps": 0.45860593590244664,
+     "Gauze": 0.38263946354832823,
+     "Hook": 0.6550999599531195,
+     "Mouth Gag": 0.8074425727154234,
+     "Needle Holders": 0.8853083199582636,
+     "Raspatory": 0.8607342587943191,
+     "Retractor": null,
+     "Scalpel": 0.9233287132714942,
+     "Scissors": 0.7540552544025694,
+     "Skewer": 0.9529867883625971,
+     "Suction Cannula": 0.8441010761189907,
+     "Syringe": 0.6053627224094428,
+     "Tweezers": 0.8088964676032336
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T1|0.25": {
+   "09": {
+    "AP": 0.7542954287296109,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9806660120035031,
+     "Forceps": 0.5289269144910408,
+     "Gauze": 0.40157253174247254,
+     "Hook": 0.6939366154595694,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9531283046626235,
+     "Scissors": 0.79507679645202,
+     "Skewer": 0.9589767913096265,
+     "Suction Cannula": null,
+     "Syringe": 0.6288176241113229,
+     "Tweezers": 0.8475572683343187
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7728759766643756,
+    "per_class": {
+     "Bipolar Forceps": 0.8465574455928669,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.2768319243633191,
+     "Gauze": 0.7241050627408041,
+     "Hook": null,
+     "Mouth Gag": 0.808366099524619,
+     "Needle Holders": 0.8896984143210636,
+     "Raspatory": 0.8688123061643119,
+     "Retractor": null,
+     "Scalpel": 0.8263381383160094,
+     "Scissors": 0.7620368154488779,
+     "Skewer": 0.9156296715107585,
+     "Suction Cannula": 0.8482530128967715,
+     "Syringe": 0.5766897975859,
+     "Tweezers": 0.8040690081715808
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7799270476486853,
+    "per_class": {
+     "Bipolar Forceps": 0.8449631713384669,
+     "Electric Cautery": 0.9785486084687836,
+     "Forceps": 0.5138091057920215,
+     "Gauze": 0.4138457208397605,
+     "Hook": 0.6774560170105772,
+     "Mouth Gag": 0.8078070941258154,
+     "Needle Holders": 0.8891454797814335,
+     "Raspatory": 0.8688088509752361,
+     "Retractor": null,
+     "Scalpel": 0.9284434070610028,
+     "Scissors": 0.7703206268178393,
+     "Skewer": 0.9537496157968864,
+     "Suction Cannula": 0.8470694254951194,
+     "Syringe": 0.6105164042463593,
+     "Tweezers": 0.81449513933229
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|base": {
+   "09": {
+    "AP": 0.7015139602100248,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9772706200156127,
+     "Forceps": 0.4243728894446151,
+     "Gauze": 0.24968783114257612,
+     "Hook": 0.6176159037606385,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9375081823098688,
+     "Scissors": 0.7340952243755641,
+     "Skewer": 0.958102207265643,
+     "Suction Cannula": null,
+     "Syringe": 0.6172187879378533,
+     "Tweezers": 0.7977539956378504
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6469584954855712,
+    "per_class": {
+     "Bipolar Forceps": 0.788750493087603,
+     "Electric Cautery": 0.045000000000000005,
+     "Forceps": 0.020920888481544435,
+     "Gauze": 0.6737068422987448,
+     "Hook": null,
+     "Mouth Gag": 0.8068235819833253,
+     "Needle Holders": 0.8546980604469475,
+     "Raspatory": 0.8329785434062442,
+     "Retractor": null,
+     "Scalpel": 0.7183068383397218,
+     "Scissors": 0.7091751370485632,
+     "Skewer": 0.8432470399120121,
+     "Suction Cannula": 0.8364494417137511,
+     "Syringe": 0.49510077024981725,
+     "Tweezers": 0.7853028043441488
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7302938994613697,
+    "per_class": {
+     "Bipolar Forceps": 0.7792682466503553,
+     "Electric Cautery": 0.971639862719925,
+     "Forceps": 0.38464951880382675,
+     "Gauze": 0.2601861259960585,
+     "Hook": 0.5938799397252886,
+     "Mouth Gag": 0.8061249244552545,
+     "Needle Holders": 0.8528155112518273,
+     "Raspatory": 0.832931978705744,
+     "Retractor": null,
+     "Scalpel": 0.8982755238394405,
+     "Scissors": 0.7140957939877886,
+     "Skewer": 0.9439812968873805,
+     "Suction Cannula": 0.8319009686598814,
+     "Syringe": 0.5707717919078995,
+     "Tweezers": 0.783593108868504
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T1|0.5": {
+   "09": {
+    "AP": 0.7697557026731557,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9810140008721576,
+     "Forceps": 0.5727843531600352,
+     "Gauze": 0.44774667928324713,
+     "Hook": 0.7044655910507581,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9569327383937518,
+     "Scissors": 0.8128419592445048,
+     "Skewer": 0.9590013345806949,
+     "Suction Cannula": null,
+     "Syringe": 0.6317478480689942,
+     "Tweezers": 0.8612668194042584
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.8002693770603644,
+    "per_class": {
+     "Bipolar Forceps": 0.8596344236858071,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.5441043664946092,
+     "Gauze": 0.7367140128358808,
+     "Hook": null,
+     "Mouth Gag": 0.8089710747011605,
+     "Needle Holders": 0.8937872167964266,
+     "Raspatory": 0.8762809540199996,
+     "Retractor": null,
+     "Scalpel": 0.8392745737488135,
+     "Scissors": 0.7778341089537016,
+     "Skewer": 0.919491938300584,
+     "Suction Cannula": 0.8501450725240477,
+     "Syringe": 0.5906037850714158,
+     "Tweezers": 0.8066603746522896
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7937122451237397,
+    "per_class": {
+     "Bipolar Forceps": 0.8590011346402211,
+     "Electric Cautery": 0.9791987147798396,
+     "Forceps": 0.572382625458573,
+     "Gauze": 0.458782825717269,
+     "Hook": 0.7029180871452437,
+     "Mouth Gag": 0.8085141425408096,
+     "Needle Holders": 0.8936010476908549,
+     "Raspatory": 0.8762773470093314,
+     "Retractor": null,
+     "Scalpel": 0.9334338191575715,
+     "Scissors": 0.7874943922519755,
+     "Skewer": 0.9539850638836164,
+     "Suction Cannula": 0.8494232636285991,
+     "Syringe": 0.6161738009045262,
+     "Tweezers": 0.8207851669239257
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T1|0.75": {
+   "09": {
+    "AP": 0.7707458004670578,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9810791546091253,
+     "Forceps": 0.5757366877715836,
+     "Gauze": 0.4499483505860263,
+     "Hook": 0.706777652854492,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9569346103523985,
+     "Scissors": 0.8131597153962705,
+     "Skewer": 0.9590323462368013,
+     "Suction Cannula": null,
+     "Syringe": 0.632602440444563,
+     "Tweezers": 0.8614412459522596
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.8005885728761429,
+    "per_class": {
+     "Bipolar Forceps": 0.8602991893322229,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.5444446582312142,
+     "Gauze": 0.736714182642846,
+     "Hook": null,
+     "Mouth Gag": 0.8094142732324213,
+     "Needle Holders": 0.8942976625927264,
+     "Raspatory": 0.8764993219296052,
+     "Retractor": null,
+     "Scalpel": 0.8392751539447623,
+     "Scissors": 0.7780962833430843,
+     "Skewer": 0.9196403096191973,
+     "Suction Cannula": 0.8504029955664426,
+     "Syringe": 0.5911655513662961,
+     "Tweezers": 0.8074018655890407
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7946443845645494,
+    "per_class": {
+     "Bipolar Forceps": 0.8597501655833608,
+     "Electric Cautery": 0.9793068711418084,
+     "Forceps": 0.5762352446150395,
+     "Gauze": 0.4612994298030624,
+     "Hook": 0.7055982000567768,
+     "Mouth Gag": 0.8090212499487383,
+     "Needle Holders": 0.894114947445328,
+     "Raspatory": 0.8764967328452181,
+     "Retractor": null,
+     "Scalpel": 0.9334373272150491,
+     "Scissors": 0.7877674047357147,
+     "Skewer": 0.9540663905129482,
+     "Suction Cannula": 0.8496257542550327,
+     "Syringe": 0.6169252189054957,
+     "Tweezers": 0.8213764468401205
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T1|1": {
+   "09": {
+    "AP": 0.5355897671300305,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.6777197866518425,
+     "Forceps": 0.4910327650698238,
+     "Gauze": 0.3399308443526481,
+     "Hook": 0.6102781879494631,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.684608682059585,
+     "Scissors": 0.7040321914773214,
+     "Skewer": 0.26202483190022036,
+     "Suction Cannula": null,
+     "Syringe": 0.3235548555942339,
+     "Tweezers": 0.7271257591151362
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.5645277712676962,
+    "per_class": {
+     "Bipolar Forceps": 0.33289791112812744,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.5938874414055928,
+     "Gauze": 0.560030319005677,
+     "Hook": null,
+     "Mouth Gag": 0.6556630100930394,
+     "Needle Holders": 0.5772211034637991,
+     "Raspatory": 0.6572994240681813,
+     "Retractor": null,
+     "Scalpel": 0.46310006110799323,
+     "Scissors": 0.5516555909025189,
+     "Skewer": 0.5310540716641888,
+     "Suction Cannula": 0.6455072991322317,
+     "Syringe": 0.2404411147950469,
+     "Tweezers": 0.630103679713654
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.5369158000074158,
+    "per_class": {
+     "Bipolar Forceps": 0.332365939032472,
+     "Electric Cautery": 0.672612908089039,
+     "Forceps": 0.4991929736984897,
+     "Gauze": 0.34265528388926425,
+     "Hook": 0.6100765319594733,
+     "Mouth Gag": 0.6552515503448656,
+     "Needle Holders": 0.577007692010346,
+     "Raspatory": 0.65729373736566,
+     "Retractor": null,
+     "Scalpel": 0.6596472970246801,
+     "Scissors": 0.6146883121499185,
+     "Skewer": 0.27763678755246674,
+     "Suction Cannula": 0.644744151097224,
+     "Syringe": 0.30477759050523157,
+     "Tweezers": 0.6688704453846896
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T2|0.125": {
+   "09": {
+    "AP": 0.7407974400216236,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9799715952798594,
+     "Forceps": 0.4862991696023936,
+     "Gauze": 0.3719388317468709,
+     "Hook": 0.6795661638374069,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9485131360931985,
+     "Scissors": 0.7789302482718813,
+     "Skewer": 0.9588640367037905,
+     "Suction Cannula": null,
+     "Syringe": 0.6271702102641498,
+     "Tweezers": 0.8359235683950611
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7500595837297833,
+    "per_class": {
+     "Bipolar Forceps": 0.8512172022989016,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.10327890567160132,
+     "Gauze": 0.6992208346326632,
+     "Hook": null,
+     "Mouth Gag": 0.8083493842727154,
+     "Needle Holders": 0.886677726328815,
+     "Raspatory": 0.8608728263148523,
+     "Retractor": null,
+     "Scalpel": 0.8154176963526729,
+     "Scissors": 0.7526301812314495,
+     "Skewer": 0.9076984186417383,
+     "Suction Cannula": 0.8472298622691379,
+     "Syringe": 0.515662075577526,
+     "Tweezers": 0.8025194748951114
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7684921167178692,
+    "per_class": {
+     "Bipolar Forceps": 0.8450481116568417,
+     "Electric Cautery": 0.9779731896460369,
+     "Forceps": 0.4589041529346858,
+     "Gauze": 0.383620629358533,
+     "Hook": 0.6565791960281961,
+     "Mouth Gag": 0.8077400291354702,
+     "Needle Holders": 0.885835341094967,
+     "Raspatory": 0.8608691602648263,
+     "Retractor": null,
+     "Scalpel": 0.923136925230153,
+     "Scissors": 0.7572157295692956,
+     "Skewer": 0.9559165333682293,
+     "Suction Cannula": 0.8447375697399946,
+     "Syringe": 0.5921923869371365,
+     "Tweezers": 0.8091206790858027
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T2|0.5": {
+   "09": {
+    "AP": 0.7746813691404318,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9809810370415544,
+     "Forceps": 0.5864112277414479,
+     "Gauze": 0.4709874486804347,
+     "Hook": 0.7087866106863911,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9566571955918868,
+     "Scissors": 0.8146905233562032,
+     "Skewer": 0.9571495898559714,
+     "Suction Cannula": null,
+     "Syringe": 0.6351822728291627,
+     "Tweezers": 0.8612864164808338
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.8194508746294527,
+    "per_class": {
+     "Bipolar Forceps": 0.8920186691617223,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.7241719085375906,
+     "Gauze": 0.761214202673869,
+     "Hook": null,
+     "Mouth Gag": 0.8095301021245821,
+     "Needle Holders": 0.8982291329383358,
+     "Raspatory": 0.8769024750947807,
+     "Retractor": null,
+     "Scalpel": 0.8392745747704589,
+     "Scissors": 0.7943898795320421,
+     "Skewer": 0.9368716336647392,
+     "Suction Cannula": 0.8517011713927211,
+     "Syringe": 0.5581229716124668,
+     "Tweezers": 0.8104346486795766
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.8005298642213741,
+    "per_class": {
+     "Bipolar Forceps": 0.8904843935317225,
+     "Electric Cautery": 0.9798657571801506,
+     "Forceps": 0.5912850989002126,
+     "Gauze": 0.48202486838512826,
+     "Hook": 0.7070904979212238,
+     "Mouth Gag": 0.8090485706510109,
+     "Needle Holders": 0.8979986891140049,
+     "Raspatory": 0.8768988265008825,
+     "Retractor": null,
+     "Scalpel": 0.933156477156058,
+     "Scissors": 0.7991742844016941,
+     "Skewer": 0.9572353353286057,
+     "Suction Cannula": 0.85082363687725,
+     "Syringe": 0.6090430409971953,
+     "Tweezers": 0.8232886221540975
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T2|0.25": {
+   "09": {
+    "AP": 0.7557698620386193,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9802035838515343,
+     "Forceps": 0.5347559457746272,
+     "Gauze": 0.40526870894436534,
+     "Hook": 0.6978007799715377,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9528767235352162,
+     "Scissors": 0.7958669857332741,
+     "Skewer": 0.9578720331593255,
+     "Suction Cannula": null,
+     "Syringe": 0.6305672851490494,
+     "Tweezers": 0.846716712228644
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "all": {
+    "AP": 0.7823992435847277,
+    "per_class": {
+     "Bipolar Forceps": 0.8674851053178516,
+     "Electric Cautery": 0.9785752368532736,
+     "Forceps": 0.5196977662533554,
+     "Gauze": 0.41726446944878604,
+     "Hook": 0.6805313623507903,
+     "Mouth Gag": 0.8081888670812792,
+     "Needle Holders": 0.8905564599858987,
+     "Raspatory": 0.8691602822553834,
+     "Retractor": null,
+     "Scalpel": 0.9282024807792872,
+     "Scissors": 0.7766209588246882,
+     "Skewer": 0.9567685625268801,
+     "Suction Cannula": 0.8480204958613179,
+     "Syringe": 0.59723488118652,
+     "Tweezers": 0.8152824814608768
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   },
+   "10": {
+    "AP": 0.7749468424578178,
+    "per_class": {
+     "Bipolar Forceps": 0.8710532086608627,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.307539188038749,
+     "Gauze": 0.726972918775371,
+     "Hook": null,
+     "Mouth Gag": 0.8087714189308665,
+     "Needle Holders": 0.8912459969678372,
+     "Raspatory": 0.8691637632347916,
+     "Retractor": null,
+     "Scalpel": 0.8263381387263706,
+     "Scissors": 0.7713699615726198,
+     "Skewer": 0.9255392850150083,
+     "Suction Cannula": 0.8493338792915138,
+     "Syringe": 0.5204259854338589,
+     "Tweezers": 0.8065552073037809
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T2|0.75": {
+   "09": {
+    "AP": 0.7758641100458998,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9810836301426189,
+     "Forceps": 0.5896850726252999,
+     "Gauze": 0.47385278445483786,
+     "Hook": 0.7112915166614389,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9566591817034551,
+     "Scissors": 0.8150388779898659,
+     "Skewer": 0.957212967815389,
+     "Suction Cannula": null,
+     "Syringe": 0.6364824517779704,
+     "Tweezers": 0.8614705072422224
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.819963354683037,
+    "per_class": {
+     "Bipolar Forceps": 0.8942844483424295,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.7245155043209541,
+     "Gauze": 0.7612143727040417,
+     "Hook": null,
+     "Mouth Gag": 0.8100685583893681,
+     "Needle Holders": 0.898991963891474,
+     "Raspatory": 0.8772299151648472,
+     "Retractor": null,
+     "Scalpel": 0.8392751595258925,
+     "Scissors": 0.7948015815135077,
+     "Skewer": 0.9370357513133756,
+     "Suction Cannula": 0.8520310728789718,
+     "Syringe": 0.5587566047258665,
+     "Tweezers": 0.8113186781087526
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.8017347761948912,
+    "per_class": {
+     "Bipolar Forceps": 0.8926108246336092,
+     "Electric Cautery": 0.9800233990531864,
+     "Forceps": 0.5955296377499638,
+     "Gauze": 0.48528378179499143,
+     "Hook": 0.7100015711698613,
+     "Mouth Gag": 0.8096438810724564,
+     "Needle Holders": 0.898758170539671,
+     "Raspatory": 0.8772272599187817,
+     "Retractor": null,
+     "Scalpel": 0.9331601057856973,
+     "Scissors": 0.7995938877708251,
+     "Skewer": 0.9573630979833047,
+     "Suction Cannula": 0.8510461743329775,
+     "Syringe": 0.610085424045665,
+     "Tweezers": 0.8239596508774838
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|base": {
+   "09": {
+    "AP": 0.6975522771008472,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9670259062367382,
+     "Forceps": 0.3906882277430894,
+     "Gauze": 0.2820597705808154,
+     "Hook": 0.5833964137965739,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.939703466894296,
+     "Scissors": 0.7172949296443529,
+     "Skewer": 0.9522385635868674,
+     "Suction Cannula": null,
+     "Syringe": 0.6414901133845446,
+     "Tweezers": 0.8040731020403472
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6509196257546929,
+    "per_class": {
+     "Bipolar Forceps": 0.8462675265842302,
+     "Electric Cautery": 0.004390243902439024,
+     "Forceps": 0.09384307112573735,
+     "Gauze": 0.630371592226369,
+     "Hook": null,
+     "Mouth Gag": 0.8078439688799696,
+     "Needle Holders": 0.8443703189260707,
+     "Raspatory": 0.8398769973768043,
+     "Retractor": null,
+     "Scalpel": 0.7935405907667771,
+     "Scissors": 0.7122888693655343,
+     "Skewer": 0.8216375669998325,
+     "Suction Cannula": 0.8252644082028998,
+     "Syringe": 0.46487686889042,
+     "Tweezers": 0.7773831115639241
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7291778095772903,
+    "per_class": {
+     "Bipolar Forceps": 0.8282259966061852,
+     "Electric Cautery": 0.958609679952553,
+     "Forceps": 0.3485066113063527,
+     "Gauze": 0.2890504867831787,
+     "Hook": 0.5736297827061588,
+     "Mouth Gag": 0.8077390127219563,
+     "Needle Holders": 0.8416173352663535,
+     "Raspatory": 0.8394292442531507,
+     "Retractor": null,
+     "Scalpel": 0.910439402520999,
+     "Scissors": 0.7118836383213283,
+     "Skewer": 0.9278233066730437,
+     "Suction Cannula": 0.8141166103125554,
+     "Syringe": 0.576287367081337,
+     "Tweezers": 0.7811308595769131
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T1|0.125": {
+   "09": {
+    "AP": 0.738814867986353,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9719094700655047,
+     "Forceps": 0.4619541771870662,
+     "Gauze": 0.4132540762041779,
+     "Hook": 0.6437339294406099,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9495694789826915,
+     "Scissors": 0.7621408104504616,
+     "Skewer": 0.9574798753641415,
+     "Suction Cannula": null,
+     "Syringe": 0.6490901305884907,
+     "Tweezers": 0.8402018635940329
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7516253178951336,
+    "per_class": {
+     "Bipolar Forceps": 0.8770863065436912,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.16787572950147878,
+     "Gauze": 0.6729586307280778,
+     "Hook": null,
+     "Mouth Gag": 0.8089862762388169,
+     "Needle Holders": 0.8724765745680041,
+     "Raspatory": 0.866158415659471,
+     "Retractor": null,
+     "Scalpel": 0.8363122374046111,
+     "Scissors": 0.7491183855456798,
+     "Skewer": 0.8429300429320613,
+     "Suction Cannula": 0.8381700810001155,
+     "Syringe": 0.5460970721116679,
+     "Tweezers": 0.7929593804030618
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7677922892972033,
+    "per_class": {
+     "Bipolar Forceps": 0.86778215370704,
+     "Electric Cautery": 0.9693561294471618,
+     "Forceps": 0.4358237666090391,
+     "Gauze": 0.4219458625688209,
+     "Hook": 0.6355976438057778,
+     "Mouth Gag": 0.8088963953181804,
+     "Needle Holders": 0.8715005770957852,
+     "Raspatory": 0.8658208161905776,
+     "Retractor": null,
+     "Scalpel": 0.926095002923227,
+     "Scissors": 0.7510960887691225,
+     "Skewer": 0.9392324441712556,
+     "Suction Cannula": 0.832761651208883,
+     "Syringe": 0.6208522806280471,
+     "Tweezers": 0.802331237717928
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-42|list|T2|1": {
+   "09": {
+    "AP": 0.7557647950118,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9767228524423069,
+     "Forceps": 0.5520774587711811,
+     "Gauze": 0.48344468081115555,
+     "Hook": 0.6655916642329264,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9479711405738727,
+     "Scissors": 0.7839647947671476,
+     "Skewer": 0.9468600157917735,
+     "Suction Cannula": null,
+     "Syringe": 0.6307559814488259,
+     "Tweezers": 0.8144945662670111
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.8109863232418466,
+    "per_class": {
+     "Bipolar Forceps": 0.9006634078151986,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.7331799979736521,
+     "Gauze": 0.74926990729676,
+     "Hook": null,
+     "Mouth Gag": 0.7693621192335738,
+     "Needle Holders": 0.8800810747145547,
+     "Raspatory": 0.8646839848515198,
+     "Retractor": null,
+     "Scalpel": 0.8298241348033131,
+     "Scissors": 0.7872148673113428,
+     "Skewer": 0.935543722641495,
+     "Suction Cannula": 0.8293052378018502,
+     "Syringe": 0.603372618857205,
+     "Tweezers": 0.7603211288435416
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.783841256147041,
+    "per_class": {
+     "Bipolar Forceps": 0.8986404776431327,
+     "Electric Cautery": 0.9757148029920364,
+     "Forceps": 0.562073925120433,
+     "Gauze": 0.48824052021437214,
+     "Hook": 0.6653800671223192,
+     "Mouth Gag": 0.7688807663189595,
+     "Needle Holders": 0.8797636430045762,
+     "Raspatory": 0.8646780165841883,
+     "Retractor": null,
+     "Scalpel": 0.9280461778888296,
+     "Scissors": 0.7791127704406684,
+     "Skewer": 0.9506044007354592,
+     "Suction Cannula": 0.8282846733574579,
+     "Syringe": 0.608859815132907,
+     "Tweezers": 0.7754975295032345
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T1|0": {
+   "09": {
+    "AP": 0.6975522771008472,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9670259062367382,
+     "Forceps": 0.3906882277430894,
+     "Gauze": 0.2820597705808154,
+     "Hook": 0.5833964137965739,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.939703466894296,
+     "Scissors": 0.7172949296443529,
+     "Skewer": 0.9522385635868674,
+     "Suction Cannula": null,
+     "Syringe": 0.6414901133845446,
+     "Tweezers": 0.8040731020403472
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6509196257546929,
+    "per_class": {
+     "Bipolar Forceps": 0.8462675265842302,
+     "Electric Cautery": 0.004390243902439024,
+     "Forceps": 0.09384307112573735,
+     "Gauze": 0.630371592226369,
+     "Hook": null,
+     "Mouth Gag": 0.8078439688799696,
+     "Needle Holders": 0.8443703189260707,
+     "Raspatory": 0.8398769973768043,
+     "Retractor": null,
+     "Scalpel": 0.7935405907667771,
+     "Scissors": 0.7122888693655343,
+     "Skewer": 0.8216375669998325,
+     "Suction Cannula": 0.8252644082028998,
+     "Syringe": 0.46487686889042,
+     "Tweezers": 0.7773831115639241
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7291778095772903,
+    "per_class": {
+     "Bipolar Forceps": 0.8282259966061852,
+     "Electric Cautery": 0.958609679952553,
+     "Forceps": 0.3485066113063527,
+     "Gauze": 0.2890504867831787,
+     "Hook": 0.5736297827061588,
+     "Mouth Gag": 0.8077390127219563,
+     "Needle Holders": 0.8416173352663535,
+     "Raspatory": 0.8394292442531507,
+     "Retractor": null,
+     "Scalpel": 0.910439402520999,
+     "Scissors": 0.7118836383213283,
+     "Skewer": 0.9278233066730437,
+     "Suction Cannula": 0.8141166103125554,
+     "Syringe": 0.576287367081337,
+     "Tweezers": 0.7811308595769131
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T1|0.25": {
+   "09": {
+    "AP": 0.7549465183971567,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9720758198650344,
+     "Forceps": 0.5052741593945923,
+     "Gauze": 0.4497786550809915,
+     "Hook": 0.6739956508353171,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.950490051229818,
+     "Scissors": 0.7878881379039142,
+     "Skewer": 0.9577443389032153,
+     "Suction Cannula": null,
+     "Syringe": 0.6494940528306424,
+     "Tweezers": 0.847777799530885
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7660162624376003,
+    "per_class": {
+     "Bipolar Forceps": 0.8885800208322154,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.25353598120979765,
+     "Gauze": 0.7030283327104644,
+     "Hook": null,
+     "Mouth Gag": 0.8092983573350615,
+     "Needle Holders": 0.8754373232050414,
+     "Raspatory": 0.8726625177888782,
+     "Retractor": null,
+     "Scalpel": 0.8419825293768388,
+     "Scissors": 0.7636449897167548,
+     "Skewer": 0.8561409862418367,
+     "Suction Cannula": 0.8410271308281605,
+     "Syringe": 0.5568116504404702,
+     "Tweezers": 0.7960615920032866
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7812423755695386,
+    "per_class": {
+     "Bipolar Forceps": 0.8843136028975193,
+     "Electric Cautery": 0.9706779579796999,
+     "Forceps": 0.48842889686599955,
+     "Gauze": 0.45885842313363645,
+     "Hook": 0.6676439769537177,
+     "Mouth Gag": 0.8092183779919261,
+     "Needle Holders": 0.874860579405132,
+     "Raspatory": 0.8725565564496891,
+     "Retractor": null,
+     "Scalpel": 0.9274862602643501,
+     "Scissors": 0.7686683790449285,
+     "Skewer": 0.9431628742645622,
+     "Suction Cannula": 0.8386480924565788,
+     "Syringe": 0.6253404373050305,
+     "Tweezers": 0.8075288429607691
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T1|0.5": {
+   "09": {
+    "AP": 0.7702693771861169,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9722537493014703,
+     "Forceps": 0.5470672694906427,
+     "Gauze": 0.494765009634413,
+     "Hook": 0.6939019065329403,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9509740273093182,
+     "Scissors": 0.8101722125210157,
+     "Skewer": 0.9578327228643757,
+     "Suction Cannula": null,
+     "Syringe": 0.6500971230461424,
+     "Tweezers": 0.8553603739747333
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7993461448617829,
+    "per_class": {
+     "Bipolar Forceps": 0.8993747442738516,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.5932348986834303,
+     "Gauze": 0.7251093320413083,
+     "Hook": null,
+     "Mouth Gag": 0.8096866280100045,
+     "Needle Holders": 0.8789233239286192,
+     "Raspatory": 0.8772759154965131,
+     "Retractor": null,
+     "Scalpel": 0.8419844460839163,
+     "Scissors": 0.7774282762790754,
+     "Skewer": 0.8690473442928615,
+     "Suction Cannula": 0.8438056523975459,
+     "Syringe": 0.5768170087668867,
+     "Tweezers": 0.7988123129491659
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7946465980954859,
+    "per_class": {
+     "Bipolar Forceps": 0.8989709179713306,
+     "Electric Cautery": 0.9710087609345958,
+     "Forceps": 0.5466471443591814,
+     "Gauze": 0.5036536380532655,
+     "Hook": 0.6932931164915335,
+     "Mouth Gag": 0.8096250029075871,
+     "Needle Holders": 0.8787463120955066,
+     "Raspatory": 0.8772064312753637,
+     "Retractor": null,
+     "Scalpel": 0.9279119606461737,
+     "Scissors": 0.7849023337945705,
+     "Skewer": 0.9459747373829976,
+     "Suction Cannula": 0.8437276486898052,
+     "Syringe": 0.6305139737707312,
+     "Tweezers": 0.8128703949641607
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T1|0.75": {
+   "09": {
+    "AP": 0.7712980828432789,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9722537493014703,
+     "Forceps": 0.5508992231591715,
+     "Gauze": 0.4971539376607469,
+     "Hook": 0.6956514386684834,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9509763962541172,
+     "Scissors": 0.8101011146185133,
+     "Skewer": 0.9578327228643757,
+     "Suction Cannula": null,
+     "Syringe": 0.6501950044257536,
+     "Tweezers": 0.8566191586368771
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.8003691091535792,
+    "per_class": {
+     "Bipolar Forceps": 0.899925005555136,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.5979195779109684,
+     "Gauze": 0.7252527498455528,
+     "Hook": null,
+     "Mouth Gag": 0.8097869563105423,
+     "Needle Holders": 0.879335477604613,
+     "Raspatory": 0.8779576120445463,
+     "Retractor": null,
+     "Scalpel": 0.841986062895954,
+     "Scissors": 0.777602168446831,
+     "Skewer": 0.873693195396798,
+     "Suction Cannula": 0.8438718721869817,
+     "Syringe": 0.5775378443446089,
+     "Tweezers": 0.7999298964539973
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7955657600515884,
+    "per_class": {
+     "Bipolar Forceps": 0.8993776016662828,
+     "Electric Cautery": 0.9710087609345958,
+     "Forceps": 0.5515985417426393,
+     "Gauze": 0.5058439302732107,
+     "Hook": 0.695167745983532,
+     "Mouth Gag": 0.8097413602554021,
+     "Needle Holders": 0.8792028207227522,
+     "Raspatory": 0.8779576120445463,
+     "Retractor": null,
+     "Scalpel": 0.9279179394863213,
+     "Scissors": 0.7849636442065615,
+     "Skewer": 0.9464899690155224,
+     "Suction Cannula": 0.8437748196222193,
+     "Syringe": 0.6309919565788557,
+     "Tweezers": 0.8138839381897957
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T2|0.25": {
+   "09": {
+    "AP": 0.7574954572306166,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9722651531019244,
+     "Forceps": 0.5152727610501346,
+     "Gauze": 0.4563578797007027,
+     "Hook": 0.6792478094122075,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9493938505655699,
+     "Scissors": 0.7885825735249049,
+     "Skewer": 0.9602361829418241,
+     "Suction Cannula": null,
+     "Syringe": 0.6481813205154517,
+     "Tweezers": 0.8479215842628307
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7713327695747243,
+    "per_class": {
+     "Bipolar Forceps": 0.8949525657934537,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.27891011724403225,
+     "Gauze": 0.7047935628171217,
+     "Hook": null,
+     "Mouth Gag": 0.8100377418017756,
+     "Needle Holders": 0.8791959314400917,
+     "Raspatory": 0.8756039012738304,
+     "Retractor": null,
+     "Scalpel": 0.8393388385788365,
+     "Scissors": 0.7698706945089361,
+     "Skewer": 0.8563156308671076,
+     "Suction Cannula": 0.844038285876023,
+     "Syringe": 0.5755499138608842,
+     "Tweezers": 0.7987188204093228
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7845637207525786,
+    "per_class": {
+     "Bipolar Forceps": 0.8902271854459827,
+     "Electric Cautery": 0.971094411391422,
+     "Forceps": 0.4984562866966751,
+     "Gauze": 0.465115598516174,
+     "Hook": 0.6723290153183489,
+     "Mouth Gag": 0.8099553156569829,
+     "Needle Holders": 0.8784279517959888,
+     "Raspatory": 0.8754276415094892,
+     "Retractor": null,
+     "Scalpel": 0.9259192253434417,
+     "Scissors": 0.7730771693336806,
+     "Skewer": 0.9430581375954022,
+     "Suction Cannula": 0.8414448550874801,
+     "Syringe": 0.6302387318441351,
+     "Tweezers": 0.8091205650008956
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T2|0.5": {
+   "09": {
+    "AP": 0.77735983273901,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9724517514546269,
+     "Forceps": 0.5694612776664415,
+     "Gauze": 0.5209540446747013,
+     "Hook": 0.7029770307772971,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9501002455754671,
+     "Scissors": 0.8114864333736101,
+     "Skewer": 0.9631310832391612,
+     "Suction Cannula": null,
+     "Syringe": 0.6491769116060956,
+     "Tweezers": 0.8564997162836904
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.8116186658458665,
+    "per_class": {
+     "Bipolar Forceps": 0.9090479578914858,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.6567499091656875,
+     "Gauze": 0.7342972730663714,
+     "Hook": null,
+     "Mouth Gag": 0.81066421122421,
+     "Needle Holders": 0.8854258082313398,
+     "Raspatory": 0.8811571815567255,
+     "Retractor": null,
+     "Scalpel": 0.8403590535292711,
+     "Scissors": 0.7896739173205847,
+     "Skewer": 0.8695328856877116,
+     "Suction Cannula": 0.8478657734312434,
+     "Syringe": 0.6230872408782491,
+     "Tweezers": 0.8031814440133855
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.8025975724898511,
+    "per_class": {
+     "Bipolar Forceps": 0.9085137277843283,
+     "Electric Cautery": 0.9714495613651607,
+     "Forceps": 0.5720709793984088,
+     "Gauze": 0.5293735029065466,
+     "Hook": 0.7023342323234633,
+     "Mouth Gag": 0.8106001909349493,
+     "Needle Holders": 0.8851549054167576,
+     "Raspatory": 0.8810312251408592,
+     "Retractor": null,
+     "Scalpel": 0.9266258020758367,
+     "Scissors": 0.7937781993394195,
+     "Skewer": 0.9510168240208688,
+     "Suction Cannula": 0.8477866539388146,
+     "Syringe": 0.6403909859182123,
+     "Tweezers": 0.8162392242942897
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T2|0.125": {
+   "09": {
+    "AP": 0.7395019051473348,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9720940869434821,
+     "Forceps": 0.46390367415485034,
+     "Gauze": 0.41514814038472725,
+     "Hook": 0.6451884878800299,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.948593296615305,
+     "Scissors": 0.7624146292786869,
+     "Skewer": 0.9601611109821973,
+     "Suction Cannula": null,
+     "Syringe": 0.6477734223137288,
+     "Tweezers": 0.840240297773005
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7536677837182528,
+    "per_class": {
+     "Bipolar Forceps": 0.8816969383503233,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.17306113966186254,
+     "Gauze": 0.6723932969457898,
+     "Hook": null,
+     "Mouth Gag": 0.8093973834404187,
+     "Needle Holders": 0.8744394956300011,
+     "Raspatory": 0.8670579731847176,
+     "Retractor": null,
+     "Scalpel": 0.8354484526377264,
+     "Scissors": 0.7518954350716824,
+     "Skewer": 0.8430517974238921,
+     "Suction Cannula": 0.8403531232524026,
+     "Syringe": 0.55442011329204,
+     "Tweezers": 0.7944660394464292
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7690555127139734,
+    "per_class": {
+     "Bipolar Forceps": 0.8716782480564645,
+     "Electric Cautery": 0.9695823401292047,
+     "Forceps": 0.4380740743468551,
+     "Gauze": 0.4236560171162917,
+     "Hook": 0.6367683746110446,
+     "Mouth Gag": 0.8093047815209045,
+     "Needle Holders": 0.8731966889043318,
+     "Raspatory": 0.8666907356887308,
+     "Retractor": null,
+     "Scalpel": 0.9251304679433475,
+     "Scissors": 0.7529485340811294,
+     "Skewer": 0.9390350823010589,
+     "Suction Cannula": 0.8343947727621894,
+     "Syringe": 0.6231852679325919,
+     "Tweezers": 0.8031317926014842
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T2|0.75": {
+   "09": {
+    "AP": 0.7787114885984153,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9724517514546269,
+     "Forceps": 0.5743419936500779,
+     "Gauze": 0.5247089123614038,
+     "Hook": 0.7050231797010215,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9501027173042459,
+     "Scissors": 0.8114136041764706,
+     "Skewer": 0.9631310832391612,
+     "Suction Cannula": null,
+     "Syringe": 0.6492762121727378,
+     "Tweezers": 0.8579539433259936
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.8128836881673316,
+    "per_class": {
+     "Bipolar Forceps": 0.9099920438145868,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.6615881339949976,
+     "Gauze": 0.734453942790711,
+     "Hook": null,
+     "Mouth Gag": 0.8107869365250334,
+     "Needle Holders": 0.8862626962923097,
+     "Raspatory": 0.8824324902673719,
+     "Retractor": null,
+     "Scalpel": 0.8403606734663422,
+     "Scissors": 0.7899757953427129,
+     "Skewer": 0.8750510123608806,
+     "Suction Cannula": 0.8479358146073118,
+     "Syringe": 0.6241024913420972,
+     "Tweezers": 0.8045459153709571
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.8039059612810441,
+    "per_class": {
+     "Bipolar Forceps": 0.9090851647986979,
+     "Electric Cautery": 0.9714495613651607,
+     "Forceps": 0.5781911565333988,
+     "Gauze": 0.5326230262084807,
+     "Hook": 0.7045042919511012,
+     "Mouth Gag": 0.8107385543770012,
+     "Needle Holders": 0.8860348238417309,
+     "Raspatory": 0.8824324902673719,
+     "Retractor": null,
+     "Scalpel": 0.9266319326707451,
+     "Scissors": 0.7938098282560536,
+     "Skewer": 0.9528173222899483,
+     "Suction Cannula": 0.8478354752893953,
+     "Syringe": 0.6410203508866651,
+     "Tweezers": 0.8175094791988659
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T1|1": {
+   "09": {
+    "AP": 0.5724023954250813,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.6803506231141845,
+     "Forceps": 0.45013621599097164,
+     "Gauze": 0.3659283414886018,
+     "Hook": 0.6086190309769494,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.7484672895772492,
+     "Scissors": 0.7571961049669408,
+     "Skewer": 0.28298550875587486,
+     "Suction Cannula": null,
+     "Syringe": 0.5280561345722855,
+     "Tweezers": 0.729882309382675
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6102804636770144,
+    "per_class": {
+     "Bipolar Forceps": 0.42675641445953655,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.5109239258503893,
+     "Gauze": 0.603049267210836,
+     "Hook": null,
+     "Mouth Gag": 0.6334034342060292,
+     "Needle Holders": 0.4140072730002448,
+     "Raspatory": 0.7110712540738879,
+     "Retractor": null,
+     "Scalpel": 0.650949173447484,
+     "Scissors": 0.5845656287911527,
+     "Skewer": 0.7281368578034275,
+     "Suction Cannula": 0.6633643714053784,
+     "Syringe": 0.4541027615557964,
+     "Tweezers": 0.6533156659970247
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.5575182997923785,
+    "per_class": {
+     "Bipolar Forceps": 0.42622258794735995,
+     "Electric Cautery": 0.676453046115858,
+     "Forceps": 0.45389818008496435,
+     "Gauze": 0.3668467001364786,
+     "Hook": 0.608334202959991,
+     "Mouth Gag": 0.633354992394329,
+     "Needle Holders": 0.4139123287863663,
+     "Raspatory": 0.7110712540738879,
+     "Retractor": null,
+     "Scalpel": 0.7238291864550407,
+     "Scissors": 0.6559752621395154,
+     "Skewer": 0.2970998194639343,
+     "Suction Cannula": 0.6632638107104831,
+     "Syringe": 0.4902735254710676,
+     "Tweezers": 0.6847213003540239
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-123|list|T2|1": {
+   "09": {
+    "AP": 0.7570679991115139,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.968836777885525,
+     "Forceps": 0.529152182321574,
+     "Gauze": 0.5215883805883319,
+     "Hook": 0.6592724004394352,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9437435180720914,
+     "Scissors": 0.776985958620613,
+     "Skewer": 0.9615381454111799,
+     "Suction Cannula": null,
+     "Syringe": 0.6376103528454097,
+     "Tweezers": 0.8148842758194639
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7995985008889117,
+    "per_class": {
+     "Bipolar Forceps": 0.9102439501705352,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.6690749127794854,
+     "Gauze": 0.7230877429829126,
+     "Hook": null,
+     "Mouth Gag": 0.7789094226282932,
+     "Needle Holders": 0.8663863036201405,
+     "Raspatory": 0.8639395461181498,
+     "Retractor": null,
+     "Scalpel": 0.8253863813151454,
+     "Scissors": 0.7750858138190105,
+     "Skewer": 0.8922434414164175,
+     "Suction Cannula": 0.8180051814388006,
+     "Syringe": 0.608311613084532,
+     "Tweezers": 0.7641062021824299
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7834515763532305,
+    "per_class": {
+     "Bipolar Forceps": 0.9092506173043146,
+     "Electric Cautery": 0.9677942330369809,
+     "Forceps": 0.5364127877324607,
+     "Gauze": 0.5237182875350074,
+     "Hook": 0.6589716953992487,
+     "Mouth Gag": 0.778852786041509,
+     "Needle Holders": 0.8661939803120535,
+     "Raspatory": 0.8639395461181498,
+     "Retractor": null,
+     "Scalpel": 0.9231202012881812,
+     "Scissors": 0.7669214569293717,
+     "Skewer": 0.9582790927086764,
+     "Suction Cannula": 0.8178982012202998,
+     "Syringe": 0.6175920908267312,
+     "Tweezers": 0.7793770924922422
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|base": {
+   "09": {
+    "AP": 0.6945413828228626,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9679820893419196,
+     "Forceps": 0.42136625775164893,
+     "Gauze": 0.27853367344561747,
+     "Hook": 0.6159586436374328,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9354463885911438,
+     "Scissors": 0.7080341625707941,
+     "Skewer": 0.9570129909126319,
+     "Suction Cannula": null,
+     "Syringe": 0.5668902181088942,
+     "Tweezers": 0.7996480210456797
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6353959480809745,
+    "per_class": {
+     "Bipolar Forceps": 0.7840118068634393,
+     "Electric Cautery": 0.005625000000000001,
+     "Forceps": 0.0026590081960508457,
+     "Gauze": 0.6250591790421314,
+     "Hook": null,
+     "Mouth Gag": 0.8090709547773532,
+     "Needle Holders": 0.8459778689093981,
+     "Raspatory": 0.8014553430121228,
+     "Retractor": null,
+     "Scalpel": 0.7490820508155674,
+     "Scissors": 0.7093836587314134,
+     "Skewer": 0.8532947554151431,
+     "Suction Cannula": 0.8126023670957551,
+     "Syringe": 0.48431931389169774,
+     "Tweezers": 0.7776060183025959
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.721658691470358,
+    "per_class": {
+     "Bipolar Forceps": 0.7711927165800244,
+     "Electric Cautery": 0.9599954105559951,
+     "Forceps": 0.37648979994262705,
+     "Gauze": 0.2883701080443034,
+     "Hook": 0.5931680457162432,
+     "Mouth Gag": 0.8087296010498494,
+     "Needle Holders": 0.8453552047155419,
+     "Raspatory": 0.801336139508976,
+     "Retractor": null,
+     "Scalpel": 0.9012383585011551,
+     "Scissors": 0.7074908956785941,
+     "Skewer": 0.9471032269945292,
+     "Suction Cannula": 0.7992806406223606,
+     "Syringe": 0.5254158741340453,
+     "Tweezers": 0.7780556585407667
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T1|0": {
+   "09": {
+    "AP": 0.6945413828228626,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9679820893419196,
+     "Forceps": 0.42136625775164893,
+     "Gauze": 0.27853367344561747,
+     "Hook": 0.6159586436374328,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9354463885911438,
+     "Scissors": 0.7080341625707941,
+     "Skewer": 0.9570129909126319,
+     "Suction Cannula": null,
+     "Syringe": 0.5668902181088942,
+     "Tweezers": 0.7996480210456797
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.6353959480809745,
+    "per_class": {
+     "Bipolar Forceps": 0.7840118068634393,
+     "Electric Cautery": 0.005625000000000001,
+     "Forceps": 0.0026590081960508457,
+     "Gauze": 0.6250591790421314,
+     "Hook": null,
+     "Mouth Gag": 0.8090709547773532,
+     "Needle Holders": 0.8459778689093981,
+     "Raspatory": 0.8014553430121228,
+     "Retractor": null,
+     "Scalpel": 0.7490820508155674,
+     "Scissors": 0.7093836587314134,
+     "Skewer": 0.8532947554151431,
+     "Suction Cannula": 0.8126023670957551,
+     "Syringe": 0.48431931389169774,
+     "Tweezers": 0.7776060183025959
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.721658691470358,
+    "per_class": {
+     "Bipolar Forceps": 0.7711927165800244,
+     "Electric Cautery": 0.9599954105559951,
+     "Forceps": 0.37648979994262705,
+     "Gauze": 0.2883701080443034,
+     "Hook": 0.5931680457162432,
+     "Mouth Gag": 0.8087296010498494,
+     "Needle Holders": 0.8453552047155419,
+     "Raspatory": 0.801336139508976,
+     "Retractor": null,
+     "Scalpel": 0.9012383585011551,
+     "Scissors": 0.7074908956785941,
+     "Skewer": 0.9471032269945292,
+     "Suction Cannula": 0.7992806406223606,
+     "Syringe": 0.5254158741340453,
+     "Tweezers": 0.7780556585407667
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T1|0.25": {
+   "09": {
+    "AP": 0.7536923677004509,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9750603234387188,
+     "Forceps": 0.5247197125958734,
+     "Gauze": 0.45258964917432964,
+     "Hook": 0.6754119934394504,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.944855285589972,
+     "Scissors": 0.7955122130933304,
+     "Skewer": 0.9587272968250858,
+     "Suction Cannula": null,
+     "Syringe": 0.6144849046869292,
+     "Tweezers": 0.8418699304603684
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7464355378258586,
+    "per_class": {
+     "Bipolar Forceps": 0.8422070209644201,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.0819662804680441,
+     "Gauze": 0.7100328044295742,
+     "Hook": null,
+     "Mouth Gag": 0.8101598079586164,
+     "Needle Holders": 0.8772930175501593,
+     "Raspatory": 0.8424536856208337,
+     "Retractor": null,
+     "Scalpel": 0.8185007013221693,
+     "Scissors": 0.7629676625287944,
+     "Skewer": 0.865081350465685,
+     "Suction Cannula": 0.8288418221749764,
+     "Syringe": 0.5648258982575749,
+     "Tweezers": 0.799331939995315
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7738819738197578,
+    "per_class": {
+     "Bipolar Forceps": 0.8412644159686817,
+     "Electric Cautery": 0.9734045868395355,
+     "Forceps": 0.4949725522704654,
+     "Gauze": 0.4612585429720532,
+     "Hook": 0.6669995733550025,
+     "Mouth Gag": 0.8098695267127287,
+     "Needle Holders": 0.8770884085015586,
+     "Raspatory": 0.8424151219151925,
+     "Retractor": null,
+     "Scalpel": 0.9211740521143568,
+     "Scissors": 0.7710627825798484,
+     "Skewer": 0.949898008128874,
+     "Suction Cannula": 0.8254398339824937,
+     "Syringe": 0.5901953868208265,
+     "Tweezers": 0.8093048413149911
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T1|0.5": {
+   "09": {
+    "AP": 0.7679097114678244,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9751964598543068,
+     "Forceps": 0.5634654270367451,
+     "Gauze": 0.4956516573335287,
+     "Hook": 0.6869139024114926,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9454015889791025,
+     "Scissors": 0.8095352381489088,
+     "Skewer": 0.9587663572628656,
+     "Suction Cannula": null,
+     "Syringe": 0.6227325935548464,
+     "Tweezers": 0.8535241786286224
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7688109497382355,
+    "per_class": {
+     "Bipolar Forceps": 0.853079629670155,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.2835398631509512,
+     "Gauze": 0.7257172516556589,
+     "Hook": null,
+     "Mouth Gag": 0.8107315776041125,
+     "Needle Holders": 0.8809419556820709,
+     "Raspatory": 0.8587704259625938,
+     "Retractor": null,
+     "Scalpel": 0.8290978652222222,
+     "Scissors": 0.778493041351195,
+     "Skewer": 0.8669289683810223,
+     "Suction Cannula": 0.8312861988855453,
+     "Syringe": 0.5733903936298977,
+     "Tweezers": 0.8025651754016361
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7866599118765814,
+    "per_class": {
+     "Bipolar Forceps": 0.8523126190023166,
+     "Electric Cautery": 0.9738477654796108,
+     "Forceps": 0.5430078713362967,
+     "Gauze": 0.5044602007181664,
+     "Hook": 0.6857638826656136,
+     "Mouth Gag": 0.8104393880072479,
+     "Needle Holders": 0.8807709374417829,
+     "Raspatory": 0.8587340362381486,
+     "Retractor": null,
+     "Scalpel": 0.9236827203189042,
+     "Scissors": 0.7861473785150511,
+     "Skewer": 0.9502622603527517,
+     "Suction Cannula": 0.8307962473393884,
+     "Syringe": 0.5973413004179213,
+     "Tweezers": 0.8156721584389383
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T1|0.75": {
+   "09": {
+    "AP": 0.7691745452133766,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9752246756714367,
+     "Forceps": 0.5675757024841411,
+     "Gauze": 0.4983559120557583,
+     "Hook": 0.6892857021799681,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9454024738547869,
+     "Scissors": 0.8110772191431669,
+     "Skewer": 0.9587781085197039,
+     "Suction Cannula": null,
+     "Syringe": 0.6229041821181117,
+     "Tweezers": 0.853966930893316
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7706678207673718,
+    "per_class": {
+     "Bipolar Forceps": 0.8535671595032666,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.29680281449952906,
+     "Gauze": 0.7270441270819189,
+     "Hook": null,
+     "Mouth Gag": 0.8110520189405294,
+     "Needle Holders": 0.8813573002668484,
+     "Raspatory": 0.8596572181252141,
+     "Retractor": null,
+     "Scalpel": 0.8296483413610011,
+     "Scissors": 0.7791811055764178,
+     "Skewer": 0.8718042009055583,
+     "Suction Cannula": 0.831537676947733,
+     "Syringe": 0.573446958797052,
+     "Tweezers": 0.8035827479707659
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7878096079594221,
+    "per_class": {
+     "Bipolar Forceps": 0.8528561565461792,
+     "Electric Cautery": 0.973900981397127,
+     "Forceps": 0.5486321953848148,
+     "Gauze": 0.5072201789184873,
+     "Hook": 0.6887763248338148,
+     "Mouth Gag": 0.810756994348887,
+     "Needle Holders": 0.8811392633007863,
+     "Raspatory": 0.8596177247524944,
+     "Retractor": null,
+     "Scalpel": 0.9237214926549124,
+     "Scissors": 0.7868609200967022,
+     "Skewer": 0.9509592044116322,
+     "Suction Cannula": 0.830980612057064,
+     "Syringe": 0.5974454488274121,
+     "Tweezers": 0.8164670139015957
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T1|1": {
+   "09": {
+    "AP": 0.563481424917076,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.8801623587835695,
+     "Forceps": 0.4858338361440599,
+     "Gauze": 0.3437989191622708,
+     "Hook": 0.5269963027730329,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.5856912692839977,
+     "Scissors": 0.7080152675175532,
+     "Skewer": 0.32748517118811765,
+     "Suction Cannula": null,
+     "Syringe": 0.5054912455277827,
+     "Tweezers": 0.7078584538732982
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.5832386119783888,
+    "per_class": {
+     "Bipolar Forceps": 0.5474574610649612,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.3142384168658426,
+     "Gauze": 0.5824393195828087,
+     "Hook": null,
+     "Mouth Gag": 0.6476474431471632,
+     "Needle Holders": 0.6185356697022847,
+     "Raspatory": 0.6164486738040346,
+     "Retractor": null,
+     "Scalpel": 0.5485280229596905,
+     "Scissors": 0.4991704166397684,
+     "Skewer": 0.6369266281691265,
+     "Suction Cannula": 0.6524663488852998,
+     "Syringe": 0.4422702230305855,
+     "Tweezers": 0.5759733318674879
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.5653958205668312,
+    "per_class": {
+     "Bipolar Forceps": 0.546800249624484,
+     "Electric Cautery": 0.8773839345512326,
+     "Forceps": 0.4730854392856572,
+     "Gauze": 0.3457317587923229,
+     "Hook": 0.5269059993357159,
+     "Mouth Gag": 0.6473345309514017,
+     "Needle Holders": 0.6182386768718356,
+     "Raspatory": 0.616371578889085,
+     "Retractor": null,
+     "Scalpel": 0.5722843100179048,
+     "Scissors": 0.5854442400770961,
+     "Skewer": 0.34243461307453105,
+     "Suction Cannula": 0.6519149668767186,
+     "Syringe": 0.47303047211284854,
+     "Tweezers": 0.6385807174748044
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T1|0.125": {
+   "09": {
+    "AP": 0.73859954095757,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9749655051915503,
+     "Forceps": 0.4874024796828941,
+     "Gauze": 0.4066410915062065,
+     "Hook": 0.6583962471836939,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9436414496613746,
+     "Scissors": 0.7754869873995534,
+     "Skewer": 0.9587181531845829,
+     "Suction Cannula": null,
+     "Syringe": 0.6079513505483239,
+     "Tweezers": 0.83419260425995
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7339449555877519,
+    "per_class": {
+     "Bipolar Forceps": 0.8365879881250969,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.02507661752534935,
+     "Gauze": 0.6780628065597734,
+     "Hook": null,
+     "Mouth Gag": 0.8097980244300927,
+     "Needle Holders": 0.873217518881482,
+     "Raspatory": 0.8323221286612482,
+     "Retractor": null,
+     "Scalpel": 0.7980796647835002,
+     "Scissors": 0.749969732157493,
+     "Skewer": 0.8641349036286231,
+     "Suction Cannula": 0.8265929647802669,
+     "Syringe": 0.5519730136867772,
+     "Tweezers": 0.7954690594210715
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7615150715240421,
+    "per_class": {
+     "Bipolar Forceps": 0.8325247289317576,
+     "Electric Cautery": 0.9724999182741753,
+     "Forceps": 0.44985550264099194,
+     "Gauze": 0.41668488307433776,
+     "Hook": 0.6470732158255861,
+     "Mouth Gag": 0.8095065467794854,
+     "Needle Holders": 0.872970412549505,
+     "Raspatory": 0.832293309908957,
+     "Retractor": null,
+     "Scalpel": 0.9171607275692125,
+     "Scissors": 0.755943564007218,
+     "Skewer": 0.9492602944688114,
+     "Suction Cannula": 0.8193678783825086,
+     "Syringe": 0.5825331641069933,
+     "Tweezers": 0.8035368548170485
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T2|0.25": {
+   "09": {
+    "AP": 0.7583998194190159,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9751665704187374,
+     "Forceps": 0.5291137815553818,
+     "Gauze": 0.4578753940392543,
+     "Hook": 0.6774759137204583,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9463715254786341,
+     "Scissors": 0.7960747760567825,
+     "Skewer": 0.9675160917509815,
+     "Suction Cannula": null,
+     "Syringe": 0.6345349642264448,
+     "Tweezers": 0.8414693575244673
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7527945843972713,
+    "per_class": {
+     "Bipolar Forceps": 0.8824390247726941,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.08652981850304653,
+     "Gauze": 0.7231227551100441,
+     "Hook": null,
+     "Mouth Gag": 0.8106051784429077,
+     "Needle Holders": 0.8813907921825945,
+     "Raspatory": 0.8422312868200227,
+     "Retractor": null,
+     "Scalpel": 0.8141639572967735,
+     "Scissors": 0.7626463196026778,
+     "Skewer": 0.8755154554269182,
+     "Suction Cannula": 0.831429027645204,
+     "Syringe": 0.5743807266500605,
+     "Tweezers": 0.8018752547115846
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7798435181803626,
+    "per_class": {
+     "Bipolar Forceps": 0.8799097347270061,
+     "Electric Cautery": 0.9737322941959875,
+     "Forceps": 0.4993163820728236,
+     "Gauze": 0.4665135729588858,
+     "Hook": 0.6681466740733124,
+     "Mouth Gag": 0.8102959643430853,
+     "Needle Holders": 0.8811645346020707,
+     "Raspatory": 0.8421877104590785,
+     "Retractor": null,
+     "Scalpel": 0.9212798918968033,
+     "Scissors": 0.7710682536436578,
+     "Skewer": 0.95812991456817,
+     "Suction Cannula": 0.8277671446187786,
+     "Syringe": 0.6078744945388138,
+     "Tweezers": 0.8104226878266019
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T2|0.125": {
+   "09": {
+    "AP": 0.7419520957609749,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9750718149502504,
+     "Forceps": 0.48768221759130315,
+     "Gauze": 0.4092831405803876,
+     "Hook": 0.6580035125951259,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9448376690049024,
+     "Scissors": 0.7749934506000554,
+     "Skewer": 0.9675489231464812,
+     "Suction Cannula": null,
+     "Syringe": 0.6269007770676208,
+     "Tweezers": 0.8332473563126476
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7380082261970754,
+    "per_class": {
+     "Bipolar Forceps": 0.8731845554028896,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.025020747326614714,
+     "Gauze": 0.6817436305945141,
+     "Hook": null,
+     "Mouth Gag": 0.8101472901141407,
+     "Needle Holders": 0.8760032195725467,
+     "Raspatory": 0.8320898967760662,
+     "Retractor": null,
+     "Scalpel": 0.796924543870862,
+     "Scissors": 0.7477542606608664,
+     "Skewer": 0.8710679691228216,
+     "Suction Cannula": 0.8285855387989121,
+     "Syringe": 0.5552574680332215,
+     "Tweezers": 0.7963278202885249
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7657256749446986,
+    "per_class": {
+     "Bipolar Forceps": 0.8655145958992656,
+     "Electric Cautery": 0.9727838463205937,
+     "Forceps": 0.44991984216655745,
+     "Gauze": 0.41885432859783844,
+     "Hook": 0.646040914311495,
+     "Mouth Gag": 0.8098397755363,
+     "Needle Holders": 0.8757476742435544,
+     "Raspatory": 0.8320591956790719,
+     "Retractor": null,
+     "Scalpel": 0.9171805922407332,
+     "Scissors": 0.7540347606883295,
+     "Skewer": 0.9570558925670677,
+     "Suction Cannula": 0.8210633729293031,
+     "Syringe": 0.5966208834613037,
+     "Tweezers": 0.8034437745843658
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T2|0.5": {
+   "09": {
+    "AP": 0.7770641682355103,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9753084511948392,
+     "Forceps": 0.5746921426383638,
+     "Gauze": 0.526158577782412,
+     "Hook": 0.6904216186062347,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9469611323461055,
+     "Scissors": 0.8119516871192195,
+     "Skewer": 0.9658238116638667,
+     "Suction Cannula": null,
+     "Syringe": 0.6481036176669628,
+     "Tweezers": 0.8541564751015873
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7828227307915303,
+    "per_class": {
+     "Bipolar Forceps": 0.8955125482663102,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.3437058335878763,
+     "Gauze": 0.7471161436898436,
+     "Hook": null,
+     "Mouth Gag": 0.811509918473343,
+     "Needle Holders": 0.8875875811993456,
+     "Raspatory": 0.8592378244277528,
+     "Retractor": null,
+     "Scalpel": 0.8299932011926522,
+     "Scissors": 0.7829690978905103,
+     "Skewer": 0.8805099283020441,
+     "Suction Cannula": 0.8349492707757931,
+     "Syringe": 0.5959521792648471,
+     "Tweezers": 0.8076519732195755
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7968382536250423,
+    "per_class": {
+     "Bipolar Forceps": 0.8941337333041801,
+     "Electric Cautery": 0.9742877838860697,
+     "Forceps": 0.5559463975918107,
+     "Gauze": 0.5347940066220108,
+     "Hook": 0.6890271902519718,
+     "Mouth Gag": 0.811189332256642,
+     "Needle Holders": 0.8874091527120956,
+     "Raspatory": 0.8591863817812887,
+     "Retractor": null,
+     "Scalpel": 0.9244367681026204,
+     "Scissors": 0.7908058761249351,
+     "Skewer": 0.9574188548344805,
+     "Suction Cannula": 0.8343663756276134,
+     "Syringe": 0.6233067852921086,
+     "Tweezers": 0.8194269123627644
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T2|1": {
+   "09": {
+    "AP": 0.756458475281964,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.9703320496112883,
+     "Forceps": 0.5437235067498055,
+     "Gauze": 0.5297981607099095,
+     "Hook": 0.6376820383215246,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9404494370707682,
+     "Scissors": 0.7922949768408083,
+     "Skewer": 0.9510333434230159,
+     "Suction Cannula": null,
+     "Syringe": 0.6408859015723251,
+     "Tweezers": 0.8019268632382299
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7730844318703469,
+    "per_class": {
+     "Bipolar Forceps": 0.894926383290206,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.3760946813994328,
+     "Gauze": 0.7346638875926831,
+     "Hook": null,
+     "Mouth Gag": 0.7741901492199522,
+     "Needle Holders": 0.8690841839202037,
+     "Raspatory": 0.8415189356227468,
+     "Retractor": null,
+     "Scalpel": 0.8219813874812258,
+     "Scissors": 0.7798960998252693,
+     "Skewer": 0.8923725767779518,
+     "Suction Cannula": 0.8105016883140846,
+     "Syringe": 0.5872044815030041,
+     "Tweezers": 0.7676631593677495
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7780478920913624,
+    "per_class": {
+     "Bipolar Forceps": 0.893193991030374,
+     "Electric Cautery": 0.9692986855070985,
+     "Forceps": 0.5300264135910289,
+     "Gauze": 0.5337052639165302,
+     "Hook": 0.6375835335937076,
+     "Mouth Gag": 0.7737956345866176,
+     "Needle Holders": 0.8687222746351035,
+     "Raspatory": 0.8414003233453893,
+     "Retractor": null,
+     "Scalpel": 0.9207880874954163,
+     "Scissors": 0.777248471829152,
+     "Skewer": 0.949417652800716,
+     "Suction Cannula": 0.8097956004744332,
+     "Syringe": 0.6090698740806098,
+     "Tweezers": 0.7786246823928957
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  },
+  "D-456|list|T2|0.75": {
+   "09": {
+    "AP": 0.7787519790904984,
+    "per_class": {
+     "Bipolar Forceps": null,
+     "Electric Cautery": 0.975339619874139,
+     "Forceps": 0.57961151463847,
+     "Gauze": 0.530734740668723,
+     "Hook": 0.6934660562319712,
+     "Mouth Gag": null,
+     "Needle Holders": null,
+     "Raspatory": null,
+     "Retractor": null,
+     "Scalpel": 0.9469621221468979,
+     "Scissors": 0.8138667776769781,
+     "Skewer": 0.9658464171059082,
+     "Suction Cannula": null,
+     "Syringe": 0.6483091814306164,
+     "Tweezers": 0.854631382040782
+    },
+    "images": 518,
+    "missing": [
+     "Bipolar Forceps",
+     "Mouth Gag",
+     "Needle Holders",
+     "Raspatory",
+     "Retractor",
+     "Suction Cannula"
+    ]
+   },
+   "10": {
+    "AP": 0.7850664620125986,
+    "per_class": {
+     "Bipolar Forceps": 0.8971882146957038,
+     "Electric Cautery": 0.8999999999999999,
+     "Forceps": 0.35738165771431346,
+     "Gauze": 0.7494931220268233,
+     "Hook": null,
+     "Mouth Gag": 0.8119522665081056,
+     "Needle Holders": 0.8880478713788343,
+     "Raspatory": 0.860636334660269,
+     "Retractor": null,
+     "Scalpel": 0.8306221802586928,
+     "Scissors": 0.7838572145417094,
+     "Skewer": 0.8862503730808505,
+     "Suction Cannula": 0.8352786740711066,
+     "Syringe": 0.59600896500867,
+     "Tweezers": 0.8091471322187019
+    },
+    "images": 997,
+    "missing": [
+     "Hook",
+     "Retractor"
+    ]
+   },
+   "all": {
+    "AP": 0.7984622672467059,
+    "per_class": {
+     "Bipolar Forceps": 0.8955387523232172,
+     "Electric Cautery": 0.9743456349953259,
+     "Forceps": 0.5624207449783207,
+     "Gauze": 0.5392694987985441,
+     "Hook": 0.6928849252634881,
+     "Mouth Gag": 0.8116117830006506,
+     "Needle Holders": 0.8878097958206327,
+     "Raspatory": 0.8605773470799197,
+     "Retractor": null,
+     "Scalpel": 0.9244807793769262,
+     "Scissors": 0.7918674435139587,
+     "Skewer": 0.9591965778348563,
+     "Suction Cannula": 0.8345883658602721,
+     "Syringe": 0.6234240828681163,
+     "Tweezers": 0.8204560097396532
+    },
+    "images": 1515,
+    "missing": [
+     "Retractor"
+    ]
+   }
+  }
+ }
+}

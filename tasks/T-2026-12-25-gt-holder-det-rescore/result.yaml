@@ -1,0 +1,75 @@
+result_version: 3
+task_id: "T-2026-12-25-gt-holder-det-rescore"
+status: pass
+host: "andrew"
+branch: "feat/gt-holder-det-rescore"
+pr: 354
+merged: false
+
+gates:
+  - {id: G1, verdict: pass, note: "材料 11 件が在り、記録の在る 10 件の hash が一致した。補正なしの val の mAP は D-now 0.7273450、D-42 0.7302939、D-123 0.7291778、D-456 0.7216587 で、4 本とも記録と小数第 4 位まで一致した"}
+  - {id: G2, verdict: pass, note: "数え表は train・val とも記録の件数と全部一致した。K-zero は 4 本とも 0、K-swap は −0.0403 から −0.0321、K-perm の平均は −0.0203 から −0.0167、K-class は +0.0331 から +0.0358 で、SPEC 4 章の向きどおりだった"}
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1064
+
+deviations:
+  - {type: judgement, note: "「mask を囲む長方形」に、mask から計算した長方形と、注釈の bbox の欄（最大 1 画素違う）の 2 つが在る。前者を主とし、後者の値も出した。4 本の平均は 0.0035092 と 0.0035390 で、どちらも「届かない」"}
+  - {type: judgement, note: "R-near で把持の正解の mask と術具の注釈を結ぶ規則が SPEC に無いので、IoU が最大（0.5 以上）の注釈に結んだ。同じクラスに限る版も出し、4 本の平均の差は 0.0001 未満だった"}
+  - {type: judgement, note: "採点を画像の束に分けて並列に走らせ、最後に 1 回まとめた。前の契約の道具との mAP の差は 4 本とも 0"}
+  - {type: judgement, note: "data・保存先・仮想環境などの開始時の一覧は、Task A の再現の後に取った。材料の hash は Task A の始めに取った"}
+  - {type: judgement, note: "基準を当てる道具と測定の道具は測る前に書き終えていたが、lint の指摘で commit が止まり、最初の commit（a4dbfc84）は Task B の測定の後になった。その後に直したのは、使っていない import の 1 行だけ。基準そのものは SPEC 5 章のまま変えていない"}
+  - {type: judgement, note: "SPEC 9 章が「3 実測」に置くと決めた表をすべて載せたので、RESULT.md は目安の 150 行を超えた"}
+  - {type: judgement, note: "README と docs/experiment_log.md は、SPEC 6 章が出力先を限るので更新していない"}
+  - {type: judgement, note: "追加（ADDENDUM）: B は 100 epoch で回し、先頭の 50 epoch の選び方を 50 epoch の run の値とした。学習率が一定で評価が学習の後なので同じになる（R-E の seed 42 で、両方の記録と差 0）"}
+  - {type: judgement, note: "追加: A-2 の「両手の予測は使わない」は 2 通りに読めるので、両手の予測に結びついた box を直さない版（主）と、両手の予測を相手から除く版の両方を出した"}
+  - {type: judgement, note: "追加: A-4 の score は、D-now は保存済みの token、ほかの 3 本は上位 300 件に在る値だけを使い、無いものは 0 とした。D-now で 2 つの作り方の mAP の差は最大 0.000007"}
+  - {type: judgement, note: "追加: 両手は、C の HS では左手用と右手用の両方、token では (1, 1, 1) とした。B は R-Ha と同じ 3 クラスの形のまま"}
+  - {type: judgement, note: "追加: C-1 の D1-L2 は「score × embedding」の score を教師に、query を上位 10 個のうち教師が 1 の box に替えた。C-2 と C-5 の token は、正解の術具（最大 11 個）を 10 個で切らずに全部渡した"}
+  - {type: judgement, note: "追加: 完了判定 q の対照（工程の one-hot を D1-L1 で渡すとどの条件よりも高い）は期待どおりにならなかった（0.9443。C-1 の D1-L2 は seed 42 で 0.9692）。信号と label の対応、別の渡し方、決められた水準の外の学習率、フレームの入れ替えを確かめ、道具の間違いではないと判断した"}
+  - {type: judgement, note: "追加: plan.resources.gpu を 0 から 2 に改め、phases と acceptance を足した（meta.amendments に記録）"}
+
+issuer_defects:
+  - {type: asymmetric_comparison, note: "ADDENDUM 3 章は B を 50 epoch と決めながら、比べる値に R-E 0.7295 と R-Ha 0.7289 を挙げる。この 2 つは 12-15 の契約が 100 epoch に延ばした run の値で、50 epoch の値は 0.7287 と 0.7288 である。指示どおりに比べると、長さの違う学習どうしの差を持つ手の効果と読むことになる"}
+  - {type: asserted_without_measuring, note: "ADDENDUM 6 章の q は、正解の工程の one-hot を D1-L1 で渡した条件がどの条件よりも高いと期待を置くが、D1-L1 が決められた学習率（100 倍まで）と 50 epoch で正解の工程を使い切れるかは測っていない。実際は 0.9443 で、C-1 の D1-L2 の 0.9692 より低い。指示どおりに読むと、道具が正しくても C を止めることになる"}
+
+positive_controls:
+  - {judgement: "a 材料の hash の照合", breaking_input: "1 バイト変えた写し", observed: "記録の在る 10 件とも不一致になった"}
+  - {judgement: "b 補正なしの再現", breaking_input: "1 つの画像の score の並びを逆にした写し", observed: "D-now の mAP が 0.7273450 から 0.7271100 に変わった"}
+  - {judgement: "c 数え表の件数", breaking_input: "mask を 1 個除いた写し", observed: "そのクラスと手の件数が 1 減り、記録との不一致が 0 件から 1 件になった"}
+  - {judgement: "d 対応づけ", breaking_input: "把持の正解の長方形を横に半分ずらして予測に入れる（持たれた術具が 1 つだけのフレーム）", observed: "374 個すべてが「なし」になった。ずらさないと 2,628 個すべてに正しい手が付いた。全フレームでずらすと、17 個は別の術具に対応した"}
+  - {judgement: "e 対照", breaking_input: "正解のクラスの score を 2 倍にする（K-class）と、強さを 0 にする（K-zero）", observed: "K-class は 4 本とも正（平均 +0.0347）、K-zero は 4 本とも 0"}
+  - {judgement: "g 基準を当てる道具", breaking_input: "0.0059、0.006、1 本だけ負の作り物", observed: "順に「届かない」「基準に届いた」「届かない」になった"}
+  - {judgement: "h 数えた動画と評価した動画の分離", breaking_input: "評価する動画を 1 本、数え表の動画に混ぜる", observed: "共通が 0 から 1 になった"}
+  - {judgement: "i 混同の件数", breaking_input: "予測のクラスを 1 つ変えた作り物", observed: "混同が 0 から 1 に増えた"}
+  - {judgement: "j test を読んでいない", breaking_input: "読んだファイルの一覧に instances_test.json を混ぜる", observed: "検査が 0 件から 1 件を返した"}
+  - {judgement: "k 秘匿の検査", breaking_input: "偽の文字列を 1 つ入れる", observed: "1 件検出した。本物の出力では 0 件"}
+  - {judgement: "m A-4 の混ぜ方と、持つ手の一致の表", breaking_input: "a を 0 にする。正解の持つ手を予測として入れる", observed: "補正なしとの差は 4 本とも 0。一致の表は 4 本とも対角だけに数が入った"}
+  - {judgement: "n 再判定 1 に渡した正解の持つ手", breaking_input: "R-Ha の入力との比較と、フレームの入れ替え", observed: "値が違う box は train 94,841 / 96,570、val 14,289 / 15,150。入れ替えの前後で値の集まりの hash は同じ"}
+  - {judgement: "o 工程塔の再現", breaking_input: "1 つ前の epoch の値", observed: "0.7550、0.7921、0.8428 で、記録（0.8596、0.8317、0.8528）と一致しない。選んだ epoch の値は 3 本とも記録と差 0"}
+  - {judgement: "p 正解の信号", breaking_input: "1 フレームの正解を書き換えた写しと、動画 04 を混ぜた写し", observed: "調べた 11 種とも違いが出た。動画 04 を混ぜると検査が落ちた"}
+  - {judgement: "q 工程の interface", breaking_input: "正解の工程の one-hot を D1-L1 で渡す（seed 42）", observed: "期待どおりでない。0.9443 で、C-1 の D1-L2 の 0.9692 より低い。同じ one-hot は D2 で 0.9957、D1-L1 の 1,000 倍の学習率で 0.9897、フレームを入れ替えると 0.8596 だった"}
+  - {judgement: "r 本数", breaking_input: "記録を 1 つ外した写し", observed: "297 本のうち足りない数が 0 から 1 になった"}
+  - {judgement: "s まとめの表", breaking_input: "記録の値を 2 つ変えた写し", observed: "その 2 つの欄だけが変わった"}
+
+followups:
+  - "基準には届かなかった（4 本の平均 +0.0035092、基準は 0.006）。検出に把持の情報を使い続けるかどうかは利用者が決める"
+  - "追加の測定（各部分を正解に置き換えた値）の採否と、次に行うことは利用者が決める"
+
+unknowns:
+  - "train の 301 フレームには把持の正解の注釈が無く、その中の術具の bounding box 751 個を「なし」に数えた。これが値に与える影響は測っていない"
+  - "検出塔 3 本（seed 42、123、456）の学習設定が D-now とすべて同じかどうか"
+  - "把持の正解の注釈が無いフレーム（train 301、val 1）の術具を C-4 と C-5 でも「なし」としたことが、値に与える影響"
+  - "C-4 の token＋手で、入れ替え（30 倍、0.9176）が正解（1 倍、0.8670）より高い理由。高い学習率では val が epoch ごとに大きく動く"
+
+commits:
+  - "a4dbfc84"
+  - "66813d5f"
+  - "cd81a970"
+  - "a0933f26"
+  - "222e52b1"
+  - "77cd4fb1"
+  - "b820ddc9"
+  - "643f65c8"
