@@ -23,8 +23,17 @@ deviations:
   - {type: judgement, note: "基準を当てる道具と測定の道具は測る前に書き終えていたが、lint の指摘で commit が止まり、最初の commit（a4dbfc84）は Task B の測定の後になった。その後に直したのは、使っていない import の 1 行だけ。基準そのものは SPEC 5 章のまま変えていない"}
   - {type: judgement, note: "SPEC 9 章が「3 実測」に置くと決めた表をすべて載せたので、RESULT.md は目安の 150 行を超えた"}
   - {type: judgement, note: "README と docs/experiment_log.md は、SPEC 6 章が出力先を限るので更新していない"}
+  - {type: judgement, note: "追加（ADDENDUM）: B は 100 epoch で回し、先頭の 50 epoch の選び方を 50 epoch の run の値とした。学習率が一定で評価が学習の後なので同じになる（R-E の seed 42 で、両方の記録と差 0）"}
+  - {type: judgement, note: "追加: A-2 の「両手の予測は使わない」は 2 通りに読めるので、両手の予測に結びついた box を直さない版（主）と、両手の予測を相手から除く版の両方を出した"}
+  - {type: judgement, note: "追加: A-4 の score は、D-now は保存済みの token、ほかの 3 本は上位 300 件に在る値だけを使い、無いものは 0 とした。D-now で 2 つの作り方の mAP の差は最大 0.000007"}
+  - {type: judgement, note: "追加: 両手は、C の HS では左手用と右手用の両方、token では (1, 1, 1) とした。B は R-Ha と同じ 3 クラスの形のまま"}
+  - {type: judgement, note: "追加: C-1 の D1-L2 は「score × embedding」の score を教師に、query を上位 10 個のうち教師が 1 の box に替えた。C-2 と C-5 の token は、正解の術具（最大 11 個）を 10 個で切らずに全部渡した"}
+  - {type: judgement, note: "追加: 完了判定 q の対照（工程の one-hot を D1-L1 で渡すとどの条件よりも高い）は期待どおりにならなかった（0.9443。C-1 の D1-L2 は seed 42 で 0.9692）。信号と label の対応、別の渡し方、決められた水準の外の学習率、フレームの入れ替えを確かめ、道具の間違いではないと判断した"}
+  - {type: judgement, note: "追加: plan.resources.gpu を 0 から 2 に改め、phases と acceptance を足した（meta.amendments に記録）"}
 
-issuer_defects: []
+issuer_defects:
+  - {type: asymmetric_comparison, note: "ADDENDUM 3 章は B を 50 epoch と決めながら、比べる値に R-E 0.7295 と R-Ha 0.7289 を挙げる。この 2 つは 12-15 の契約が 100 epoch に延ばした run の値で、50 epoch の値は 0.7287 と 0.7288 である。指示どおりに比べると、長さの違う学習どうしの差を持つ手の効果と読むことになる"}
+  - {type: asserted_without_measuring, note: "ADDENDUM 6 章の q は、正解の工程の one-hot を D1-L1 で渡した条件がどの条件よりも高いと期待を置くが、D1-L1 が決められた学習率（100 倍まで）と 50 epoch で正解の工程を使い切れるかは測っていない。実際は 0.9443 で、C-1 の D1-L2 の 0.9692 より低い。指示どおりに読むと、道具が正しくても C を止めることになる"}
 
 positive_controls:
   - {judgement: "a 材料の hash の照合", breaking_input: "1 バイト変えた写し", observed: "記録の在る 10 件とも不一致になった"}
