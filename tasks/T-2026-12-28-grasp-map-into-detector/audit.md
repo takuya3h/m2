@@ -68,3 +68,5 @@
 
 - 計画 `$O/plan.txt`（16 本、`t_collect.py plan` が選択から作った）。先に P4・P4-sh の seed 42 を andrew の GPU 0・1、G4 の seed 42 を lecun の GPU 0 で回す
 - 同じ seed で比べる P4・P4-sh・P-hand・P-merge は同じ機械に置く（seed 42・123 は andrew、456 は lecun）。G4 と G-tool は lecun
+- 先の 3 本は 1 回で終わった: G4 15:22 JST（lecun、97 分）、P4 15:40 JST（andrew、115 分）、P4-sh 15:42 JST（andrew、117 分）。検査は 3 本とも通った
+- 値の向き（seed 42、最後の epoch、6 クラスの差）: P4 +0.01004、P4-sh +0.00256、G4 +0.01792。P4 > P4-sh、G4 > P4 で、道具の誤りを疑う向きではない。残りの 13 本へ進む
