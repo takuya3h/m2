@@ -95,3 +95,5 @@
 - D1-L2 が下がったので、道具の誤りでないかを見る対照として、地図も interface も入れない検出塔の信号を同じ道具で全フレーム作る（`s3_signals.py --plain`、7 本）。今の信号と同じになるはず（学習はしない）
 - 21:16 JST: 対照の結果 `python $O/tools/s3_plaincmp.py`: 地図なしで作り直した信号は、今の信号と train 9,657・val 1,515 枚の全部で同じ値（D0・D0-RT とも差の最大 0.0）。`NOW-*` の写しも元と同じ。信号を作る道具とフレームの並びの誤りではない。工程塔の側は、今の信号の 6 本が記録と差 0.0 で再現している（B）。D1-L2 の値はこのまま使う
 - 21:21 JST: 利用者の指示「lecunは切りの良いところで使用をやめて」。学習は optimizer の状態を保存しておらず途中から移せないので、「切りの良いところ」は各 run の終わりとする。今の 7 本が終わったら lecun で新しい計算を始めない（落ちた run の回し直しと残りの測定は andrew）。進み（4 epoch のうち）: P4_s456 36%、P4-sh_s456・P-hand_s456・G-tool_s42 32%、P-merge_s456 45%、G4_s123・G4_s456 42%
+- 22:11 JST: 利用者の返事「3 本を移す」。lecun の G-tool_s42（2 epoch 目の 4,000 step）、G4_s123・G4_s456（3 epoch 目の 1,000 step）を、t_slot.sh・run_one.sh・t_run.py と子の process group ごと SIGTERM で終了した（21 プロセス、残り 0）。lecun の途中の run と重みのフォルダは `<run>.moved` に名前を替えて残し、引き取らない（`fetch.sh` で除く）。途中の値は使わない
+- 22:11 JST: 3 本を andrew で最初から開始（始める前の compute のプロセス 0 件）: `t_slot.sh 0 G4_s123 G-tool_s42`、`t_slot.sh 1 G4_s456`。lecun に残したのは seed 456 の 4 本（GPU 0 に P4・P4-sh・P-hand、GPU 1 に P-merge）で、これが終わったら lecun の使用を終える。G4 は seed 42 が lecun、123 と 456 が andrew になった

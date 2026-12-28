@@ -21,8 +21,8 @@ P
   sha) ssh -o BatchMode=yes lecun "cd $L/store/maps && sha256sum *_train.npy *_val.npy" > $S/logs/maps_sha_lecun.txt; (cd $S/maps && sha256sum -c $S/logs/maps_sha_lecun.txt) ;;
   runs)
     mkdir -p $S/runs $S/ckpt $S/logs/reads $O/runs
-    "${RS[@]}" --exclude='smoke*' --ignore-existing lecun:$L/store/ckpt/ $S/ckpt/
-    "${RS[@]}" --exclude='smoke*' lecun:$L/store/runs/ $S/runs/
-    "${RS[@]}" --exclude='smoke*' lecun:$L/m2/$R/runs/ $O/runs/
+    "${RS[@]}" --exclude='smoke*' --exclude='*.moved' --ignore-existing lecun:$L/store/ckpt/ $S/ckpt/
+    "${RS[@]}" --exclude='smoke*' --exclude='*.moved' lecun:$L/store/runs/ $S/runs/
+    "${RS[@]}" --exclude='smoke*' --exclude='*.moved' lecun:$L/m2/$R/runs/ $O/runs/
     "${RS[@]}" lecun:$L/store/logs/reads/ $S/logs/reads_lecun/ ;;
 esac
