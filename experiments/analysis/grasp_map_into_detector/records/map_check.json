@@ -1,0 +1,137 @@
+{
+ "rule_iou": "予測 ≥ 128/255 と、正解の 4×4 の平均 ≥ 128/255 を 270×480 で比べ、全フレームの画素で IoU（scripts/grasppilot/g_signals.py の compare と同じ）",
+ "rule_direction": "予測の地図の値 × 正解の mask の面積の割合 の、全フレームの和。正解は [左手, 右手, 左手が持つ術具, 右手が持つ術具]",
+ "previous_tower_iou_val": {
+  "tool_L": 0.512,
+  "tool_R": 0.386,
+  "tool_B": 0.283,
+  "hand_L": 0.826,
+  "hand_R": 0.846,
+  "source": "tasks/T-2026-11-05-grasp-tower-rebuild/RESULT.md:46"
+ },
+ "parts": {
+  "train": {
+   "frames": 9657,
+   "frames_in_map": 9657,
+   "direction": {
+    "tool_L": {
+     "overlap_with_hand_L": 3037660.557324103,
+     "overlap_with_hand_R": 32229.65816224529,
+     "overlap_with_tool_L": 16667561.508788856,
+     "overlap_with_tool_R": 463919.16442906216,
+     "ok_hand": true,
+     "ok_tool": true
+    },
+    "tool_R": {
+     "overlap_with_hand_L": 32498.85422529781,
+     "overlap_with_hand_R": 3762055.436078434,
+     "overlap_with_tool_L": 370665.58603613696,
+     "overlap_with_tool_R": 14702594.72901196,
+     "ok_hand": true,
+     "ok_tool": true
+    },
+    "hand_L": {
+     "overlap_with_hand_L": 93255777.77104205,
+     "overlap_with_hand_R": 813422.9035140362,
+     "overlap_with_tool_L": 1476765.1558169946,
+     "overlap_with_tool_R": 17722.909250288354,
+     "ok_hand": true,
+     "ok_tool": true
+    },
+    "hand_R": {
+     "overlap_with_hand_L": 685218.5808535177,
+     "overlap_with_hand_R": 81489271.31910779,
+     "overlap_with_tool_L": 11402.837216455244,
+     "overlap_with_tool_R": 2076564.838692825,
+     "ok_hand": true,
+     "ok_tool": true
+    }
+   },
+   "direction_ok": true,
+   "control_swapped_ok": {
+    "tool_L": false,
+    "tool_R": false,
+    "hand_L": false,
+    "hand_R": false
+   },
+   "iou": {
+    "tool_L": 0.6113517546331612,
+    "tool_R": 0.5461593778661243,
+    "hand_L": 0.7982154759389567,
+    "hand_R": 0.7705804106432795
+   },
+   "tool_B_channel_max": [
+    0,
+    0
+   ],
+   "cells_where_gt_map_differs_from_union_of_left_right": 0,
+   "cells_of_both_only_in_gt_map": 0,
+   "control_both_added_cells_of_both_only": 2815381,
+   "cells_on_in_gt_tool_map": 40867399,
+   "cells_of_both_only": 2815381,
+   "blank_pred_tool_frames": 0
+  },
+  "val": {
+   "frames": 1515,
+   "frames_in_map": 1515,
+   "direction": {
+    "tool_L": {
+     "overlap_with_hand_L": 331928.3171241827,
+     "overlap_with_hand_R": 9118.2002460592,
+     "overlap_with_tool_L": 2597391.219838523,
+     "overlap_with_tool_R": 36849.577654748195,
+     "ok_hand": true,
+     "ok_tool": true
+    },
+    "tool_R": {
+     "overlap_with_hand_L": 1833.5497116493661,
+     "overlap_with_hand_R": 592820.0833064195,
+     "overlap_with_tool_L": 32041.63763168015,
+     "overlap_with_tool_R": 1930156.8903960027,
+     "ok_hand": true,
+     "ok_tool": true
+    },
+    "hand_L": {
+     "overlap_with_hand_L": 23274271.170134556,
+     "overlap_with_hand_R": 35607.694133025725,
+     "overlap_with_tool_L": 122339.92435217196,
+     "overlap_with_tool_R": 595.8177777777777,
+     "ok_hand": true,
+     "ok_tool": true
+    },
+    "hand_R": {
+     "overlap_with_hand_L": 28224.907158785085,
+     "overlap_with_hand_R": 13937200.422237586,
+     "overlap_with_tool_L": 311.3824836601305,
+     "overlap_with_tool_R": 380065.72830449825,
+     "ok_hand": true,
+     "ok_tool": true
+    }
+   },
+   "direction_ok": true,
+   "control_swapped_ok": {
+    "tool_L": false,
+    "tool_R": false,
+    "hand_L": false,
+    "hand_R": false
+   },
+   "iou": {
+    "tool_L": 0.5779663145568007,
+    "tool_R": 0.6064336070466388,
+    "hand_L": 0.8876684269137247,
+    "hand_R": 0.8953298372649152
+   },
+   "tool_B_channel_max": [
+    0,
+    0
+   ],
+   "cells_where_gt_map_differs_from_union_of_left_right": 0,
+   "cells_of_both_only_in_gt_map": 0,
+   "control_both_added_cells_of_both_only": 356778,
+   "cells_on_in_gt_tool_map": 6342094,
+   "cells_of_both_only": 356778,
+   "blank_pred_tool_frames": 0
+  }
+ },
+ "G2": true
+}
