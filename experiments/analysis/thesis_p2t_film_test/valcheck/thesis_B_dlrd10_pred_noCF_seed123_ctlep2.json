@@ -1,0 +1,31 @@
+{
+ "what": "score.score_test を val で走らせた値（test は読まない）",
+ "name": "thesis_B_dlrd10_pred_noCF_seed123_ctlep2",
+ "epoch": 2,
+ "started_at": "2026-12-28T23:19:10+09:00",
+ "ended_at": "2026-12-28T23:23:53+09:00",
+ "host": "Andrew",
+ "ms_deform_attn_ext": true,
+ "signal": {
+  "path": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/valcheck/sig/seed123/pred_test.npz",
+  "sha256": "5040c7e854478478124b87c728efb1d3b8838905374e7dcdc99ba4685321de2b"
+ },
+ "val": {
+  "AP": 0.7295698497136084,
+  "target_AP": 0.8021879611077722,
+  "control_AP": 0.6743400575923899
+ },
+ "want": {
+  "AP": 0.7316184,
+  "target_AP": 0.807341,
+  "control_AP": 0.6756064
+ },
+ "matches_record_7digits": false,
+ "vs_training_val_preds_of_chosen_epoch": {
+  "comparable": true,
+  "max_abs_score_diff": 0.49421098828315735,
+  "max_abs_bbox_diff_px": 1943.1994934082031,
+  "label_mismatch": 353079
+ },
+ "identical_preds": false
+}

@@ -1,0 +1,31 @@
+{
+ "what": "score.score_test を val で走らせた値（test は読まない）",
+ "name": "thesis_B_dlrd10_shuffle_seed42",
+ "epoch": 1,
+ "started_at": "2026-12-28T23:14:24+09:00",
+ "ended_at": "2026-12-28T23:19:18+09:00",
+ "host": "Andrew",
+ "ms_deform_attn_ext": true,
+ "signal": {
+  "path": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/valcheck/sig/seed42/shuffle_test.npz",
+  "sha256": "7749824f50b57f9e5212539768ed3872f14c59860aa7acdcacd9fd37b0b461f7"
+ },
+ "val": {
+  "AP": 0.7281230385144603,
+  "target_AP": 0.7990137959115138,
+  "control_AP": 0.6749752604250996
+ },
+ "want": {
+  "AP": 0.728123,
+  "target_AP": 0.7990138,
+  "control_AP": 0.6749753
+ },
+ "matches_record_7digits": true,
+ "vs_training_val_preds_of_chosen_epoch": {
+  "comparable": true,
+  "max_abs_score_diff": 0.0,
+  "max_abs_bbox_diff_px": 0.0,
+  "label_mismatch": 0
+ },
+ "identical_preds": true
+}

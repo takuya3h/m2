@@ -1,0 +1,324 @@
+{
+ "what": "test を読む前に固定した記録（FiLM、W2、検出側の学習率 1/10 倍、交差適合なし）",
+ "written_at": "2026-12-28T23:24:54+09:00",
+ "git_head": "b41a13595f91ee6829970294232043111f265b01",
+ "scope": {
+  "user_instruction": "B の seed 42 と 123 だけやって（2026-12-28、依頼書を渡した後の指示）",
+  "scored_on_test": [
+   "thesis_B_dlrd10_pred_noCF_seed42",
+   "thesis_B_dlrd10_pred_noCF_seed123",
+   "thesis_B_dlrd10_shuffle_seed42"
+  ],
+  "not_done": [
+   "A（W1、交差適合あり）の 3 seed",
+   "B の seed 456 の予測と入れ替え"
+  ],
+  "training": "しない",
+  "host": "andrew。依頼書の bengio は GPU 2 枚とも別の利用者の計算で埋まっていた（各 44 GB、使用率 100%）。baseline の test は 12 月に 2 台で同じ値"
+ },
+ "runs": {
+  "thesis_B_dlrd10_pred_noCF_seed42": {
+   "arm": "pred_noCF",
+   "seed": 42,
+   "det_lr": 1e-05,
+   "det_lr_multiplier": "1/10",
+   "film_lr": 0.0005,
+   "trainable": "W2",
+   "trained_on": "bengio",
+   "zero_ctx": false,
+   "source_run": "dia_P1W2_pred_noCF_seed42",
+   "epoch": 3,
+   "chosen_epoch": 3,
+   "val_mAP": 0.7319655484469928,
+   "val_mAP_per_epoch": {
+    "-1": 0.7273450248398429,
+    "0": 0.7299884214877019,
+    "1": 0.7298145807269727,
+    "2": 0.7266778967898032,
+    "3": 0.7319655484469928,
+    "4": 0.7293301503399284,
+    "5": 0.7291370740738958,
+    "6": 0.7319658700348513,
+    "7": 0.7296074121170206
+   },
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/src_bengio/dia_P1W2_pred_noCF_seed42/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "848c4fe2c8cdbf4de26f769d98a0389b700e0051d5ec1e9c7efc75a94efba508",
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/src_bengio/dia_P1W2_pred_noCF_seed42/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "a13618d87c5b8ed65f7f3f8cfcebedb2dee012160d71de8a20d2fc0642853aab",
+   "val": {
+    "AP": 0.7319655484469928,
+    "target_AP": 0.8143500718506441,
+    "control_AP": 0.6727131339945062
+   },
+   "val_diff_vs_baseline": {
+    "AP": 0.004620523607149929,
+    "target_AP": 0.019275270995554372,
+    "control_AP": 4.995223635639867e-05
+   }
+  },
+  "thesis_B_dlrd10_pred_noCF_seed123": {
+   "arm": "pred_noCF",
+   "seed": 123,
+   "det_lr": 1e-05,
+   "det_lr_multiplier": "1/10",
+   "film_lr": 0.0005,
+   "trainable": "W2",
+   "trained_on": "andrew",
+   "zero_ctx": false,
+   "source_run": "dia_P1_pred_noCF_seed123_ep8_w2_dlrd10",
+   "epoch": 3,
+   "chosen_epoch": 3,
+   "val_mAP": 0.7316184334163784,
+   "val_mAP_per_epoch": {
+    "-1": 0.7273450248398429,
+    "0": 0.7272927208465463,
+    "1": 0.729446155538203,
+    "2": 0.7295698497136084,
+    "3": 0.7316184334163784,
+    "4": 0.7312268171252653,
+    "5": 0.7279561996568691,
+    "6": 0.7282148058185869,
+    "7": 0.7295232045530452
+   },
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/src_andrew/dia_P1_pred_noCF_seed123_ep8_w2_dlrd10/ckpt/epoch3.pth",
+   "iface_ckpt_sha256": "c90643e28f816c9a6a1697dc9d61b30759e74c7baa6cfdc5c25d5872efffdf7a",
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/src_andrew/dia_P1_pred_noCF_seed123_ep8_w2_dlrd10/work/predictions/val_inj_ep3.json.gz",
+   "val_preds_sha256": "53b41c81ad696bd42e99682ccbeb10034861da02c395eefcba7e71475bc81142",
+   "val": {
+    "AP": 0.7316184334163784,
+    "target_AP": 0.8073410346334977,
+    "control_AP": 0.6756064438023786
+   },
+   "val_diff_vs_baseline": {
+    "AP": 0.004273408576535576,
+    "target_AP": 0.012266233778407964,
+    "control_AP": 0.0029432620442287893
+   }
+  },
+  "thesis_B_dlrd10_shuffle_seed42": {
+   "arm": "shuffle",
+   "seed": 42,
+   "det_lr": 1e-05,
+   "det_lr_multiplier": "1/10",
+   "film_lr": 0.0005,
+   "trainable": "W2",
+   "trained_on": "bengio",
+   "zero_ctx": false,
+   "source_run": "dia_P1W2_shuffle_seed42",
+   "epoch": 1,
+   "chosen_epoch": 1,
+   "val_mAP": 0.7281230385144603,
+   "val_mAP_per_epoch": {
+    "-1": 0.7273450248398429,
+    "0": 0.726559358672085,
+    "1": 0.7281230385144603,
+    "2": 0.723206966157153,
+    "3": 0.7253620933230288,
+    "4": 0.722548042074527,
+    "5": 0.7242684062749193,
+    "6": 0.725446461983689,
+    "7": 0.7230272807373973
+   },
+   "iface_ckpt": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/src_bengio/dia_P1W2_shuffle_seed42/ckpt/epoch1.pth",
+   "iface_ckpt_sha256": "c2f2d8ff75627500ef07a9f600410b29ff959e0c5ac4ccc31af2fadb7ef0fe68",
+   "val_preds": "/home/ubuntu/slocal2/stage2pilot_store/thesis_p2t_film_test/src_bengio/dia_P1W2_shuffle_seed42/work/predictions/val_inj_ep1.json.gz",
+   "val_preds_sha256": "872cf0776d13b5a1aa4432067b445f2a32dd11370feaca20e100d9c7c139e5b2",
+   "val": {
+    "AP": 0.7281230385144603,
+    "target_AP": 0.7990137959115138,
+    "control_AP": 0.6749752604250996
+   },
+   "val_diff_vs_baseline": {
+    "AP": 0.0007780136746173838,
+    "target_AP": 0.003938995056424033,
+    "control_AP": 0.002312078666949824
+   }
+  }
+ },
+ "baseline_val": {
+  "AP": 0.7273450248398429,
+  "target_AP": 0.7950748008550897,
+  "control_AP": 0.6726631817581498
+ },
+ "epoch_rule": "学習前（-1）と 8 つの epoch の終わりのうち val の overall mAP が最大（小数第 4 位に丸め、同点は早い方）",
+ "test_values_from_records": {
+  "baseline": "origin/feat/dia-t2p-offline-test-bengio:experiments/analysis/dia_t2p_offline_test/p1_final/scores/test/plain.json",
+  "d10_empty": {
+   "42": "origin/feat/dia-t2p-offline-test-bengio:experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_empty_seed42.json",
+   "123": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/scores/test/dia_P1_empty_seed123_ep8_w2_dlrd10.json",
+   "456": "origin/feat/dia-t2p-offline-test-bengio:experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_empty_seed456.json"
+  },
+  "d10_shuffle_123_same_ckpt_as_empty": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/scores/test/dia_P1_empty_seed123_ep8_w2_dlrd10.json",
+  "d30_pred": {
+   "42": "origin/feat/dia-t2p-offline-test-bengio:experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_pred_noCF_seed42.json",
+   "123": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/scores/test/dia_P1_pred_noCF_seed123_ep8_w2_dlrd30.json",
+   "456": "origin/feat/dia-t2p-offline-test-bengio:experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_pred_noCF_seed456.json"
+  },
+  "d30_shuffle": {
+   "42": "origin/feat/dia-t2p-offline-test-bengio:experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_shuffle_seed42.json",
+   "123": "origin/feat/dia-p2t-offline-test-andrew:experiments/analysis/dia_p2t_offline_test/scores/test/dia_P1_shuffle_seed123_ep8_w2_dlrd30.json",
+   "456": "origin/feat/dia-t2p-offline-test-bengio:experiments/analysis/dia_t2p_offline_test/p1_w2/scores/test/dia_P1W2_shuffle_seed456.json"
+  }
+ },
+ "shuffle_seed123": "val で学習前が選ばれ、重みの sha256 が空の seed 123 と同じ。空の seed 123 の test の記録を使う",
+ "sigma": {
+  "definition": "W2（1/10 倍）の空の 3 seed の test の値の標本標準偏差（n-1）。12 月の記録から計算",
+  "values_by_seed": {
+   "42": {
+    "AP": 0.5106517436131426,
+    "target_AP": 0.654900143208913,
+    "control_AP": 0.542704277684229
+   },
+   "123": {
+    "AP": 0.5085214694781,
+    "target_AP": 0.6513439635291238,
+    "control_AP": 0.5388012605727548
+   },
+   "456": {
+    "AP": 0.5100419473566731,
+    "target_AP": 0.6535594048963944,
+    "control_AP": 0.5426144975895062
+   }
+  },
+  "sigma": {
+   "AP": 0.0010971001431095584,
+   "target_AP": 0.0017959293596637865,
+   "control_AP": 0.0022279429819077583
+  }
+ },
+ "judgement": {
+  "note": "依頼書 5.1 は 3 seed の平均で判定する規則。seed 456 を測らないので、条件はそのままで平均を seed 42・123 の 2 つで取る。2 seed の判定として報告する",
+  "improved": "signature class: 予測 − baseline の平均が正で σ を超える",
+  "content": "signature class: 予測 − 空 の平均と 予測 − 入れ替え の平均（同じ seed どうしの差）が、どちらも正で σ を超える",
+  "biased": "signature class の差（予測 − baseline）が陰性対照群の差より、2 seed とも大きい",
+  "report_only": "陰性対照群と overall mAP の差は判定を付けない"
+ },
+ "prediction_by_requester": {
+  "signature_diff_vs_baseline": [
+   0.004,
+   0.008
+  ]
+ },
+ "level_choice": {
+  "rule": "依頼書 5.3: 1/10 倍と 1/30 倍のうち、val の signature class の AP の 3 seed の平均が高い方。1/30 倍の test の値を見た後に決めた規則",
+  "val_signature_diff_d10": {
+   "42": 0.019275270995554372,
+   "123": 0.012266233778407964
+  },
+  "val_signature_diff_d30": {
+   "42": 0.016270811976077604,
+   "456": 0.014145876796621493,
+   "123": 0.013508454640154932
+  },
+  "mean_42_123": {
+   "d10": 0.01577075238698117,
+   "d30": 0.014889633308116268
+  },
+  "mean_3seed": {
+   "d10": null,
+   "d30": 0.014641714470951342
+  },
+  "chosen_on_2_seeds": "1/10",
+  "status": "1/10 倍の seed 456 が無いので、3 seed の規則では決まらない。seed 42・123 の平均で採る水準を暫定として書く",
+  "d10_seed456_needed_to_win_3seed": 0.012383638638891692
+ },
+ "signals": {
+  "seed42/pred_train": {
+   "sha256": "73aa336e84fb054ccfb839f349179bb503e39349e96b4e9020b76a4307c244e6",
+   "bengio_record": "73aa336e84fb054ccfb839f349179bb503e39349e96b4e9020b76a4307c244e6",
+   "match": true
+  },
+  "seed42/pred_val": {
+   "sha256": "905d1305973ededfe2a0d83cf3de5095fdf3fa5403793e63dce6eb507f57d002",
+   "bengio_record": "905d1305973ededfe2a0d83cf3de5095fdf3fa5403793e63dce6eb507f57d002",
+   "match": true
+  },
+  "seed42/pred_test": {
+   "sha256": "714e418e8d3b336cd0f9d923d73aae1462ce6a99e64980b34731344961a75c74",
+   "bengio_record": "714e418e8d3b336cd0f9d923d73aae1462ce6a99e64980b34731344961a75c74",
+   "match": true
+  },
+  "seed42/cf_train": {
+   "sha256": "2081114b681262e8057d047ae961aa459fd4f09db6f51398038d0f58b12df91c",
+   "bengio_record": "2081114b681262e8057d047ae961aa459fd4f09db6f51398038d0f58b12df91c",
+   "match": true
+  },
+  "seed42/shuffle_val": {
+   "sha256": "7749824f50b57f9e5212539768ed3872f14c59860aa7acdcacd9fd37b0b461f7",
+   "bengio_record": "7749824f50b57f9e5212539768ed3872f14c59860aa7acdcacd9fd37b0b461f7",
+   "match": true
+  },
+  "seed42/shuffle_test": {
+   "sha256": "516a2a0f925fdfb8785f92ca410bb01d417d4fd77fe58aaf8fb218ede1c10782",
+   "bengio_record": "516a2a0f925fdfb8785f92ca410bb01d417d4fd77fe58aaf8fb218ede1c10782",
+   "match": true
+  },
+  "seed123/pred_train": {
+   "sha256": "bc86d3931f30dbf1bd4167ad2d8011153b804af2836accd855b0720072724dda",
+   "bengio_record": "bc86d3931f30dbf1bd4167ad2d8011153b804af2836accd855b0720072724dda",
+   "match": true
+  },
+  "seed123/pred_val": {
+   "sha256": "5040c7e854478478124b87c728efb1d3b8838905374e7dcdc99ba4685321de2b",
+   "bengio_record": "5040c7e854478478124b87c728efb1d3b8838905374e7dcdc99ba4685321de2b",
+   "match": true
+  },
+  "seed123/pred_test": {
+   "sha256": "930b78388f18899c0dc43849d71b5111060710b7dd997c7bc849f2dc1f645946",
+   "bengio_record": "930b78388f18899c0dc43849d71b5111060710b7dd997c7bc849f2dc1f645946",
+   "match": true
+  },
+  "seed123/cf_train": {
+   "sha256": "156a85baa81e541a4a63540d2c6a0d1f1195003d57bba21202610575b4da6894",
+   "bengio_record": "156a85baa81e541a4a63540d2c6a0d1f1195003d57bba21202610575b4da6894",
+   "match": true
+  },
+  "seed123/shuffle_val": {
+   "sha256": "34d2a524bc688f091df0f3e069a0f7a1b20e917460c95987be9b341c26ddfd8f",
+   "bengio_record": "34d2a524bc688f091df0f3e069a0f7a1b20e917460c95987be9b341c26ddfd8f",
+   "match": true
+  },
+  "seed123/shuffle_test": {
+   "sha256": "99f9b126d60f000f0254d13d518a59452cc9b4c15761571041da99364c287ffa",
+   "bengio_record": "99f9b126d60f000f0254d13d518a59452cc9b4c15761571041da99364c287ffa",
+   "match": true
+  }
+ },
+ "valcheck": {
+  "plain": {
+   "epoch": null,
+   "matches": true,
+   "identical_preds": null
+  },
+  "thesis_B_dlrd10_pred_noCF_seed123": {
+   "epoch": 3,
+   "matches": true,
+   "identical_preds": true
+  },
+  "thesis_B_dlrd10_pred_noCF_seed123_ctlep2": {
+   "epoch": 2,
+   "matches": false,
+   "identical_preds": false
+  },
+  "thesis_B_dlrd10_pred_noCF_seed42": {
+   "epoch": 3,
+   "matches": true,
+   "identical_preds": true
+  },
+  "thesis_B_dlrd10_pred_noCF_seed42_ctlep2": {
+   "epoch": 2,
+   "matches": false,
+   "identical_preds": false
+  },
+  "thesis_B_dlrd10_shuffle_seed42": {
+   "epoch": 1,
+   "matches": true,
+   "identical_preds": true
+  },
+  "thesis_B_dlrd10_shuffle_seed42_ctlep0": {
+   "epoch": 0,
+   "matches": false,
+   "identical_preds": false
+  }
+ }
+}
