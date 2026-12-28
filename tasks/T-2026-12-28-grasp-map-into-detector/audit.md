@@ -110,3 +110,5 @@
 - 04:05 JST: andrew の G4_s123・G4_s456 を SIGCONT で続きから再開した（利用者の明示の指示。相手と GPU を分け合うので両方が遅くなる。メモリは一時停止中から持っていた分のまま、GPU の合計 41,379・41,583 MiB）。メモリが足りなくなるので andrew で新しい学習は始めない。次に G-tool を始める予定だった親の枠（t_slot.sh、pid 3304267）だけを終えた
 - 04:07 JST: lecun で 4 本を最初から開始: `t_slot.sh 0 P4_s456 P-hand_s456`、`t_slot.sh 1 P4-sh_s456 G-tool_s42`（GPU 1 枚に 1 本ずつ）。これで seed 456 の比べる 4 本は、全部 lecun になる
 - `tools/lecun_guard.sh` を GPU ごと・枠ごとに書き直した（ほかの誰かの使用が 1,500 MiB 以上なら自分の枠だけを SIGSTOP、空いたら SIGCONT）。始める前に、照会の値が出ること、STOP で T・CONT で S になること、引数の違う枠には当たらないこと（none）を確かめた。記録は `$S/logs/lecun_guard{0,1}.log`
+- 04:24 JST: 利用者の返事「VLM が終わるまで止める」。andrew の G4_s123（3 epoch 目の 1,000 step 台）・G4_s456（500 step 台）を SIGSTOP で一時停止した（重なっていたのは 04:05〜04:24 JST）。VLM の仕事は `run_fold.sh 0|1 F1〜F5` と、その後に GPU 0 を使う `after.sh`（読んだだけで、触れていない）
+- `tools/andrew_guard.sh <GPU> <process group> <run>` を 2 本動かす。その GPU にほかの compute が無く、VLM の台本（GPU 0 は after.sh も）も終わっている状態が 6 回（2 分）続いたら SIGCONT。始める前に 1 回動かし、今の値（ほかの compute 1 件・台本 2 本と 1 本・状態 T）が出ることと、組が違うと「相手が無い」で止まることを確かめた。記録は `$S/logs/andrew_guard{0,1}.log`
