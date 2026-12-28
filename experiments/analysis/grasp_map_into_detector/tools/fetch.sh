@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# lecun と andrew の間の受け渡し（どちらも削除はしない）。 fetch.sh tools|maps|runs
+# lecun と andrew の間の受け渡し（どちらも削除はしない）。 fetch.sh tools|maps|sha|runs
 set -euo pipefail
 source "$(dirname "$0")/env_det.sh"; cd $M
 L=/home/ubuntu/slocal/gmd_T-2026-12-28; R=experiments/analysis/grasp_map_into_detector; RS=(rsync -a -e 'ssh -o BatchMode=yes')
@@ -17,8 +17,8 @@ for p in sorted((S / "maps").glob("view_*.json")):
     (S / "maps/lecun" / p.name).write_text(json.dumps(d))
 P
     "${RS[@]}" $S/maps/lecun/ lecun:$L/store/maps/
-    shift; for f in "$@"; do "${RS[@]}" --partial $S/maps/$f lecun:$L/store/maps/ & done; wait
-    ssh -o BatchMode=yes lecun "cd $L/store/maps && sha256sum *_train.npy *_val.npy" > $S/logs/maps_sha_lecun.txt; (cd $S/maps && sha256sum -c $S/logs/maps_sha_lecun.txt) ;;
+    shift; for f in "$@"; do "${RS[@]}" --partial $S/maps/$f lecun:$L/store/maps/ & done; wait ;;
+  sha) ssh -o BatchMode=yes lecun "cd $L/store/maps && sha256sum *_train.npy *_val.npy" > $S/logs/maps_sha_lecun.txt; (cd $S/maps && sha256sum -c $S/logs/maps_sha_lecun.txt) ;;
   runs)
     mkdir -p $S/runs $S/ckpt $S/logs/reads $O/runs
     "${RS[@]}" --exclude='smoke*' --ignore-existing lecun:$L/store/ckpt/ $S/ckpt/

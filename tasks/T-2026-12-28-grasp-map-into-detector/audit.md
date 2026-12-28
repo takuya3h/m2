@@ -47,3 +47,12 @@
 - 0a: `python $O/tools/s0a.py --mode pred --pred-view … --iface-state <前の interface の重み>`（lecun）→ `$O/s0/s0a_{P4,G4}.json`、`s0a_report.py` → `$O/s0/s0a.json`。予測の地図 +0.01253（6 クラス。目安 0.006）、正解の地図 +0.01707（目安 0.014）。どちらも届いた。同じ重みに零の地図を入れると、検出塔だけと同じ 0.7273450248398429
 - lecun の道具の確かめ: 学習の短い試走 2 本（C5 と C3〜C5）が最後まで通った。始めの 2 本は、ssh の既定の文字コードが ascii で記録の書き出しだけが落ちた（`tools/lecun_env.sh` で UTF-8 にして回し直した。試走の値は使わない）。
   `s3_signals.py --plain --part val --limit 200` は、andrew で作った今の信号 D0・D0-RT と全部同じ値（差 0.0）
+- 地図: `b_maps.py gt|pred|views|check`（`$S/logs/chain_b.sh`）→ `$O/records/{gt_maps_*,pred_maps_*,shuffle,map_check}.json`。**G2 満たす**: train 9,657・val 1,515 を全部覆う。左右の向きは 4 種類とも正しい側（種類を入れ替えた写しは 4 種類とも逆を指す）。
+  正解の術具の画素は G3f の左手と右手の和集合と一致し、両手だけの画素は 0（両手を足した写しは val 356,778・train 2,815,381 セル。270×480 の格子）
+- 把持の注釈が無いフレーム（正解の術具の地図は 0）: train 301、val 1。手の信号が無いフレーム（予測の手の地図も把持塔への手の入力も 0）: train 301、val 0
+- 0c: `s0c.py data`、`s0c.py fit` → `$O/s0/s0c.json`。検出塔が正しいもの 0.924（2,634 件）、間違えたもの 0.467（150 件）→ 0.95 に届かず「候補にしない」。教師を入れ替えると 0.033
+- 工程塔の今の値: `source scripts/load_env.sh`、W&B は offline（手元の記録だけ。送信なし）で `s3_phase.py queue --which now`。6 本とも記録の値と差 0.0（完了判定 l の対照）。今の側の最後の 10 epoch の平均が andrew に無かったため 6 本を回した
+
+## C. 段階 1
+
+- 2026-12-28 12:50 JST に開始: `t_slot.sh 0 s1_S1`、`t_slot.sh 1 s1_S2`（andrew）、`t_slot.sh 0 s1_S3`（lecun）。計画は `$O/plan.txt`
