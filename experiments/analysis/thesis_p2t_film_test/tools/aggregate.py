@@ -1,7 +1,7 @@
 """test の採点の記録（本作業の 3 本と 12 月の記録）と val の予測から、表・判定・CSV を作る。GPU は使わない。
 
     valrefs    12 月の val の予測を採点し直す（置き場の val_ref/ に写したもの。sha256 を 12 月の選定の記録と照合）
-    tables     aggregate.json、CSV、tables.md を書く
+    tables     aggregate.json、CSV と、REPORT.md に写す表（置き場の tables.md）を書く
 """
 from __future__ import annotations
 
@@ -30,7 +30,8 @@ def slim(m: dict) -> dict:
     oth = [c for c in pc if c not in SIG + CTL]
     assert len(pc) == 15 and len(oth) == 6
     bc = m["phase_mismatch"]["by_class"]
-    out = {"sig": mean([pc[c] for c in SIG]), "ctl": mean([pc[c] for c in CTL if pc[c] == pc[c]]), "oth": mean([pc[c] for c in oth]), "AP": m["AP"],
+    # 評価集合に正解が無いクラス（AP が nan）は、12 月の det_metrics の群と同じく平均から除く
+    out = {"missing": [c for c in pc if pc[c] != pc[c]], "sig": mean([pc[c] for c in SIG]), "ctl": mean([pc[c] for c in CTL if pc[c] == pc[c]]), "oth": mean([pc[c] for c in oth if pc[c] == pc[c]]), "AP": m["AP"],
            "AP50": m["AP50"], "sig_wo_skewer": mean([pc[c] for c in SIG if c != "Skewer"]), "per_class": pc, "per_video": m["per_video_AP"],
            "mismatch": {"sig": sum(bc.get(c, 0) for c in SIG), "ctl": sum(bc.get(c, 0) for c in CTL), "oth": sum(bc.get(c, 0) for c in oth),
                         "all": m["phase_mismatch"]["count"]}}
@@ -165,6 +166,9 @@ def cmd_tables():
     for k, n in keys:
         md.append(f"| {n} | {T[k]['sig_wo_skewer']:.4f} | {sdiff(T[k]['sig_wo_skewer'] - b['sig_wo_skewer'])} |")
         rs.append([n, T[k]["sig_wo_skewer"], T[k]["sig_wo_skewer"] - b["sig_wo_skewer"]])
+    m4 = mean([T[f"d10_pred_noCF_{s}"]["sig_wo_skewer"] for s in P2])
+    md.append(f"| **1/10 予測 平均（2 seed）** | {m4:.4f} | {sdiff(m4 - b['sig_wo_skewer'])} |")
+    rs.append(["1/10 予測 平均（2 seed）", m4, m4 - b["sig_wo_skewer"]])
     vids = list(b["per_video"])
     md += ["", "## 動画ごとの overall mAP（test）", "", "| run | " + " | ".join(vids) + " |", "|---" * (1 + len(vids)) + "|"]
     for k, n in keys:
@@ -179,7 +183,7 @@ def cmd_tables():
     write_csv("table_per_video.csv", ["run"] + vids + [f"{x} の差" for x in vids], rv)
     write_csv("table_phase_mismatch.csv", ["run", "signature class", "陰性対照群", "そのほか", "合計"], rm)
     C.write_json(F.DEST / "aggregate.json", {"written_at": F.now(), "judgement": judge, "test": T, "val": V, "n_gt_test": n_gt})
-    (F.DEST / "tables.md").write_text("\n".join(md) + "\n")
+    (F.STORE / "tables.md").write_text("\n".join(md) + "\n")
     print(json.dumps(judge, ensure_ascii=False, indent=1))
 
 

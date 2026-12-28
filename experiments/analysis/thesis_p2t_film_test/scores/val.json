@@ -1,0 +1,1347 @@
+{
+ "what": "選んだ epoch の val の予測の採点（参考。epoch を val で選んだ）",
+ "sources": {
+  "d10_empty_42": {
+   "preds_sha256": "c04222157bcc80a671c5258e58fb6a4cd0dcd92489f18902b3c3c77ec9df2678"
+  },
+  "d10_empty_456": {
+   "preds_sha256": "6d6c96892cf8ae888f8238d7b28670cc02a10b31b61a51485899cc8d45d2729d"
+  },
+  "d10_empty_123": {
+   "preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19"
+  },
+  "d30_pred_noCF_42": {
+   "preds_sha256": "b17b86db0a162ae9c2e607198c84367afeabd18f787ed629fc55f01532794dff"
+  },
+  "d30_pred_noCF_456": {
+   "preds_sha256": "0442bacd71cbf6a9471474ecc919884330e5f9d0ab942e53472373b9967b1dae"
+  },
+  "d30_pred_noCF_123": {
+   "preds_sha256": "23406dc2701eadb62861ddad442a38d23762812b2445e7a5afaeddcd5522a4f2"
+  },
+  "d30_shuffle_42": {
+   "preds_sha256": "80cbbbd0638856823bf5d463928e0f94291e214bbf7fd09b9e64d2b9bff881d5"
+  },
+  "d30_shuffle_456": {
+   "preds_sha256": "9099865a1e78e776191a159c4e6225bedb375a85a7c1bcfccc1e2734abdb3202"
+  },
+  "d30_shuffle_123": {
+   "preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19"
+  },
+  "d10_pred_noCF_42": {
+   "preds_sha256": "a13618d87c5b8ed65f7f3f8cfcebedb2dee012160d71de8a20d2fc0642853aab"
+  },
+  "d10_pred_noCF_123": {
+   "preds_sha256": "53b41c81ad696bd42e99682ccbeb10034861da02c395eefcba7e71475bc81142"
+  },
+  "d10_shuffle_42": {
+   "preds_sha256": "872cf0776d13b5a1aa4432067b445f2a32dd11370feaca20e100d9c7c139e5b2"
+  },
+  "d10_shuffle_123": {
+   "preds_sha256": "0ac1aae518f8e69d1f8dc0d5f315c1a8285051d3782b73b1d358e6094dcaba19"
+  }
+ },
+ "metrics": {
+  "baseline": {
+   "AP": 0.7273450248398429,
+   "AP50": 0.851807431425236,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.7898794444235409,
+    "Electric Cautery": 0.9687812331789367,
+    "Forceps": 0.3561239611642256,
+    "Gauze": 0.26918130139973323,
+    "Hook": 0.6365377594169036,
+    "Mouth Gag": 0.799206245873842,
+    "Needle Holders": 0.845680655120691,
+    "Raspatory": 0.803773438439878,
+    "Retractor": NaN,
+    "Scalpel": 0.9005223036860694,
+    "Scissors": 0.7096800075689964,
+    "Skewer": 0.9443283539032797,
+    "Suction Cannula": 0.8348758163714836,
+    "Syringe": 0.5368704638226811,
+    "Tweezers": 0.7873893633875403
+   },
+   "n_images": 1515,
+   "target_AP": 0.7950748008550897,
+   "target_missing": [],
+   "control_AP": 0.6726631817581498,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.704273483949694,
+    "10": 0.6420973291237674
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 261,
+     "per_frame": 0.17227722772277226
+    },
+    "r2": {
+     "count": 41,
+     "per_frame": 0.02706270627062706
+    }
+   },
+   "confusion_pred_side": {
+    "count": 9784,
+    "per_frame": 6.458085808580858
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4272,
+     "confusion": 261,
+     "localization": 134,
+     "missed": 40
+    },
+    "r2": {
+     "correct": 4492,
+     "confusion": 41,
+     "localization": 134,
+     "missed": 40
+    },
+    "pred": {
+     "hit": 4490,
+     "duplicate": 1539,
+     "confusion": 9784,
+     "localization": 3320,
+     "background": 4549,
+     "other": 3148
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 26830,
+   "phase_mismatch": {
+    "count": 972,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 972,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 125,
+     "Needle Holders": 218,
+     "Hook": 36,
+     "Syringe": 42,
+     "Raspatory": 182,
+     "Forceps": 9,
+     "Skewer": 124,
+     "Scissors": 28,
+     "Bipolar Forceps": 56,
+     "Retractor": 4,
+     "Electric Cautery": 67,
+     "Suction Cannula": 14,
+     "Mouth Gag": 67
+    },
+    "per_frame": 0.6415841584158416,
+    "per_frame_readB": 0.6415841584158416
+   }
+  },
+  "d10_empty_42": {
+   "AP": 0.7289146941466931,
+   "AP50": 0.8531243101886135,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.797026750792414,
+    "Electric Cautery": 0.9655703383987263,
+    "Forceps": 0.3467844027093502,
+    "Gauze": 0.2782353361597652,
+    "Hook": 0.6315415196530757,
+    "Mouth Gag": 0.7989079719108435,
+    "Needle Holders": 0.8480926557639401,
+    "Raspatory": 0.8145628585003755,
+    "Retractor": NaN,
+    "Scalpel": 0.8985033722284922,
+    "Scissors": 0.7073217746213968,
+    "Skewer": 0.9468285469485213,
+    "Suction Cannula": 0.8359309783848448,
+    "Syringe": 0.5480926966001284,
+    "Tweezers": 0.7874065153818305
+   },
+   "n_images": 1515,
+   "target_AP": 0.8010028450139863,
+   "target_missing": [],
+   "control_AP": 0.675120200459321,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7043230234930676,
+    "10": 0.6442207993514709
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 252,
+     "per_frame": 0.16633663366336635
+    },
+    "r2": {
+     "count": 43,
+     "per_frame": 0.02838283828382838
+    }
+   },
+   "confusion_pred_side": {
+    "count": 8497,
+    "per_frame": 5.6085808580858085
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4282,
+     "confusion": 252,
+     "localization": 131,
+     "missed": 42
+    },
+    "r2": {
+     "correct": 4491,
+     "confusion": 43,
+     "localization": 131,
+     "missed": 42
+    },
+    "pred": {
+     "hit": 4489,
+     "duplicate": 1724,
+     "confusion": 8497,
+     "localization": 3517,
+     "background": 4240,
+     "other": 3089
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 25556,
+   "phase_mismatch": {
+    "count": 803,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 803,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 118,
+     "Needle Holders": 169,
+     "Hook": 22,
+     "Syringe": 46,
+     "Skewer": 88,
+     "Scissors": 30,
+     "Forceps": 8,
+     "Bipolar Forceps": 52,
+     "Raspatory": 130,
+     "Electric Cautery": 40,
+     "Suction Cannula": 13,
+     "Mouth Gag": 85,
+     "Retractor": 2
+    },
+    "per_frame": 0.53003300330033,
+    "per_frame_readB": 0.53003300330033
+   }
+  },
+  "d10_empty_456": {
+   "AP": 0.7307137504598934,
+   "AP50": 0.854749048709483,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.8008811829457296,
+    "Electric Cautery": 0.968489780783464,
+    "Forceps": 0.356459276983032,
+    "Gauze": 0.2774491249250142,
+    "Hook": 0.636959448576866,
+    "Mouth Gag": 0.7951924882233329,
+    "Needle Holders": 0.8504507602817946,
+    "Raspatory": 0.8168525710055343,
+    "Retractor": NaN,
+    "Scalpel": 0.9030457602329237,
+    "Scissors": 0.7106035343038285,
+    "Skewer": 0.9487975647084473,
+    "Suction Cannula": 0.8365784136748174,
+    "Syringe": 0.543935831326978,
+    "Tweezers": 0.7842967684667442
+   },
+   "n_images": 1515,
+   "target_AP": 0.8027025820439226,
+   "target_missing": [],
+   "control_AP": 0.6733791988224772,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7044595319731496,
+    "10": 0.6470686424669545
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 258,
+     "per_frame": 0.1702970297029703
+    },
+    "r2": {
+     "count": 50,
+     "per_frame": 0.033003300330033
+    }
+   },
+   "confusion_pred_side": {
+    "count": 8738,
+    "per_frame": 5.767656765676568
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4277,
+     "confusion": 258,
+     "localization": 127,
+     "missed": 45
+    },
+    "r2": {
+     "correct": 4485,
+     "confusion": 50,
+     "localization": 127,
+     "missed": 45
+    },
+    "pred": {
+     "hit": 4483,
+     "duplicate": 1673,
+     "confusion": 8738,
+     "localization": 3814,
+     "background": 4544,
+     "other": 3446
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 26698,
+   "phase_mismatch": {
+    "count": 892,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 892,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 136,
+     "Needle Holders": 179,
+     "Syringe": 35,
+     "Hook": 15,
+     "Raspatory": 174,
+     "Skewer": 126,
+     "Scissors": 27,
+     "Bipolar Forceps": 57,
+     "Retractor": 3,
+     "Electric Cautery": 52,
+     "Suction Cannula": 18,
+     "Mouth Gag": 66,
+     "Forceps": 4
+    },
+    "per_frame": 0.5887788778877888,
+    "per_frame_readB": 0.5887788778877888
+   }
+  },
+  "d10_empty_123": {
+   "AP": 0.7273450248398429,
+   "AP50": 0.851807431425236,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.7898794444235409,
+    "Electric Cautery": 0.9687812331789367,
+    "Forceps": 0.3561239611642256,
+    "Gauze": 0.26918130139973323,
+    "Hook": 0.6365377594169036,
+    "Mouth Gag": 0.799206245873842,
+    "Needle Holders": 0.845680655120691,
+    "Raspatory": 0.803773438439878,
+    "Retractor": NaN,
+    "Scalpel": 0.9005223036860694,
+    "Scissors": 0.7096800075689964,
+    "Skewer": 0.9443283539032797,
+    "Suction Cannula": 0.8348758163714836,
+    "Syringe": 0.5368704638226811,
+    "Tweezers": 0.7873893633875403
+   },
+   "n_images": 1515,
+   "target_AP": 0.7950748008550897,
+   "target_missing": [],
+   "control_AP": 0.6726631817581498,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.704273483949694,
+    "10": 0.6420973291237674
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 261,
+     "per_frame": 0.17227722772277226
+    },
+    "r2": {
+     "count": 41,
+     "per_frame": 0.02706270627062706
+    }
+   },
+   "confusion_pred_side": {
+    "count": 9784,
+    "per_frame": 6.458085808580858
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4272,
+     "confusion": 261,
+     "localization": 134,
+     "missed": 40
+    },
+    "r2": {
+     "correct": 4492,
+     "confusion": 41,
+     "localization": 134,
+     "missed": 40
+    },
+    "pred": {
+     "hit": 4490,
+     "duplicate": 1539,
+     "confusion": 9784,
+     "localization": 3320,
+     "background": 4549,
+     "other": 3148
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 26830,
+   "phase_mismatch": {
+    "count": 972,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 972,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 125,
+     "Needle Holders": 218,
+     "Hook": 36,
+     "Syringe": 42,
+     "Raspatory": 182,
+     "Forceps": 9,
+     "Skewer": 124,
+     "Scissors": 28,
+     "Bipolar Forceps": 56,
+     "Retractor": 4,
+     "Electric Cautery": 67,
+     "Suction Cannula": 14,
+     "Mouth Gag": 67
+    },
+    "per_frame": 0.6415841584158416,
+    "per_frame_readB": 0.6415841584158416
+   }
+  },
+  "d30_pred_noCF_42": {
+   "AP": 0.732285065972078,
+   "AP50": 0.8569879741109028,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.8004967606866759,
+    "Electric Cautery": 0.9651315088842579,
+    "Forceps": 0.33524965662633266,
+    "Gauze": 0.294535510480159,
+    "Hook": 0.6313037391067574,
+    "Mouth Gag": 0.7968724381013739,
+    "Needle Holders": 0.8527067747838847,
+    "Raspatory": 0.8254412871646929,
+    "Retractor": NaN,
+    "Scalpel": 0.9255805595399618,
+    "Scissors": 0.7033781952258709,
+    "Skewer": 0.955107876188927,
+    "Suction Cannula": 0.8270408456915294,
+    "Syringe": 0.550101580575579,
+    "Tweezers": 0.7890441905530895
+   },
+   "n_images": 1515,
+   "target_AP": 0.8113456128311674,
+   "target_missing": [],
+   "control_AP": 0.6768732462065379,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7075216429881723,
+    "10": 0.6520179201411955
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 227,
+     "per_frame": 0.14983498349834984
+    },
+    "r2": {
+     "count": 66,
+     "per_frame": 0.04356435643564356
+    }
+   },
+   "confusion_pred_side": {
+    "count": 7204,
+    "per_frame": 4.755115511551155
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4295,
+     "confusion": 227,
+     "localization": 132,
+     "missed": 53
+    },
+    "r2": {
+     "correct": 4456,
+     "confusion": 66,
+     "localization": 132,
+     "missed": 53
+    },
+    "pred": {
+     "hit": 4452,
+     "duplicate": 1570,
+     "confusion": 7204,
+     "localization": 3463,
+     "background": 3201,
+     "other": 2579
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 22469,
+   "phase_mismatch": {
+    "count": 582,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 582,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 74,
+     "Syringe": 30,
+     "Raspatory": 126,
+     "Skewer": 90,
+     "Needle Holders": 117,
+     "Bipolar Forceps": 14,
+     "Suction Cannula": 14,
+     "Electric Cautery": 16,
+     "Mouth Gag": 81,
+     "Scissors": 14,
+     "Retractor": 2,
+     "Forceps": 4
+    },
+    "per_frame": 0.38415841584158417,
+    "per_frame_readB": 0.38415841584158417
+   }
+  },
+  "d30_pred_noCF_456": {
+   "AP": 0.7319482507217212,
+   "AP50": 0.8558707199853842,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.8042879476306162,
+    "Electric Cautery": 0.964300040203423,
+    "Forceps": 0.34734815312578443,
+    "Gauze": 0.2809263517132272,
+    "Hook": 0.6354972593649645,
+    "Mouth Gag": 0.7955140537621516,
+    "Needle Holders": 0.8491065159108069,
+    "Raspatory": 0.8313641290575071,
+    "Retractor": NaN,
+    "Scalpel": 0.9141982394091491,
+    "Scissors": 0.7078844662187714,
+    "Skewer": 0.9514991917276198,
+    "Suction Cannula": 0.8338349565794064,
+    "Syringe": 0.5447538804336642,
+    "Tweezers": 0.7867603249670053
+   },
+   "n_images": 1515,
+   "target_AP": 0.8092206776517112,
+   "target_missing": [],
+   "control_AP": 0.6742589217554477,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7054940636579392,
+    "10": 0.6474107205016567
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 249,
+     "per_frame": 0.16435643564356436
+    },
+    "r2": {
+     "count": 56,
+     "per_frame": 0.036963696369636964
+    }
+   },
+   "confusion_pred_side": {
+    "count": 7969,
+    "per_frame": 5.26006600660066
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4292,
+     "confusion": 249,
+     "localization": 122,
+     "missed": 44
+    },
+    "r2": {
+     "correct": 4485,
+     "confusion": 56,
+     "localization": 122,
+     "missed": 44
+    },
+    "pred": {
+     "hit": 4480,
+     "duplicate": 1656,
+     "confusion": 7969,
+     "localization": 4012,
+     "background": 4220,
+     "other": 3197
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 25534,
+   "phase_mismatch": {
+    "count": 654,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 654,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 113,
+     "Syringe": 25,
+     "Hook": 9,
+     "Raspatory": 150,
+     "Skewer": 85,
+     "Needle Holders": 133,
+     "Bipolar Forceps": 16,
+     "Scissors": 14,
+     "Electric Cautery": 23,
+     "Mouth Gag": 73,
+     "Suction Cannula": 10,
+     "Retractor": 1,
+     "Forceps": 2
+    },
+    "per_frame": 0.4316831683168317,
+    "per_frame_readB": 0.4316831683168317
+   }
+  },
+  "d30_pred_noCF_123": {
+   "AP": 0.7324421044772358,
+   "AP50": 0.8564947196065869,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.8065050902009767,
+    "Electric Cautery": 0.967179675133234,
+    "Forceps": 0.34316523880681904,
+    "Gauze": 0.2866967131452641,
+    "Hook": 0.6355494498430083,
+    "Mouth Gag": 0.7957579889582619,
+    "Needle Holders": 0.8483400107329951,
+    "Raspatory": 0.8236352537756986,
+    "Retractor": NaN,
+    "Scalpel": 0.9177622727931958,
+    "Scissors": 0.7126855784954425,
+    "Skewer": 0.9525162458514014,
+    "Suction Cannula": 0.8338467884897979,
+    "Syringe": 0.5424974148549507,
+    "Tweezers": 0.7880517416002546
+   },
+   "n_images": 1515,
+   "target_AP": 0.8085832554952447,
+   "target_missing": [],
+   "control_AP": 0.6760883080483946,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.706702347036657,
+    "10": 0.6486622444083289
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 248,
+     "per_frame": 0.16369636963696368
+    },
+    "r2": {
+     "count": 45,
+     "per_frame": 0.0297029702970297
+    }
+   },
+   "confusion_pred_side": {
+    "count": 8311,
+    "per_frame": 5.485808580858086
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4289,
+     "confusion": 248,
+     "localization": 127,
+     "missed": 43
+    },
+    "r2": {
+     "correct": 4492,
+     "confusion": 45,
+     "localization": 127,
+     "missed": 43
+    },
+    "pred": {
+     "hit": 4490,
+     "duplicate": 1609,
+     "confusion": 8311,
+     "localization": 3595,
+     "background": 4462,
+     "other": 3125
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 25592,
+   "phase_mismatch": {
+    "count": 701,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 701,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 113,
+     "Needle Holders": 133,
+     "Syringe": 35,
+     "Hook": 8,
+     "Skewer": 93,
+     "Bipolar Forceps": 31,
+     "Raspatory": 147,
+     "Scissors": 18,
+     "Suction Cannula": 11,
+     "Electric Cautery": 35,
+     "Mouth Gag": 70,
+     "Retractor": 2,
+     "Forceps": 5
+    },
+    "per_frame": 0.4627062706270627,
+    "per_frame_readB": 0.4627062706270627
+   }
+  },
+  "d30_shuffle_42": {
+   "AP": 0.7289588811682198,
+   "AP50": 0.8524442146236527,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.7909786949126681,
+    "Electric Cautery": 0.9660589346691092,
+    "Forceps": 0.3505593253673906,
+    "Gauze": 0.2762963272063732,
+    "Hook": 0.6326108260688267,
+    "Mouth Gag": 0.8006553389532255,
+    "Needle Holders": 0.8492686678777644,
+    "Raspatory": 0.8156261200602454,
+    "Retractor": NaN,
+    "Scalpel": 0.898839081136686,
+    "Scissors": 0.708607757524035,
+    "Skewer": 0.9460943351547239,
+    "Suction Cannula": 0.8352251806488282,
+    "Syringe": 0.5480585405262383,
+    "Tweezers": 0.7865452062489632
+   },
+   "n_images": 1515,
+   "target_AP": 0.7999193543581123,
+   "target_missing": [],
+   "control_AP": 0.6746805132643475,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7045669366730085,
+    "10": 0.644253394741149
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 260,
+     "per_frame": 0.1716171617161716
+    },
+    "r2": {
+     "count": 41,
+     "per_frame": 0.02706270627062706
+    }
+   },
+   "confusion_pred_side": {
+    "count": 9118,
+    "per_frame": 6.018481848184819
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4272,
+     "confusion": 260,
+     "localization": 134,
+     "missed": 41
+    },
+    "r2": {
+     "correct": 4491,
+     "confusion": 41,
+     "localization": 134,
+     "missed": 41
+    },
+    "pred": {
+     "hit": 4488,
+     "duplicate": 1707,
+     "confusion": 9118,
+     "localization": 3713,
+     "background": 4449,
+     "other": 3321
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 26796,
+   "phase_mismatch": {
+    "count": 891,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 891,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 127,
+     "Needle Holders": 187,
+     "Hook": 19,
+     "Syringe": 50,
+     "Skewer": 96,
+     "Scissors": 28,
+     "Bipolar Forceps": 61,
+     "Retractor": 3,
+     "Forceps": 7,
+     "Raspatory": 156,
+     "Electric Cautery": 49,
+     "Suction Cannula": 15,
+     "Mouth Gag": 93
+    },
+    "per_frame": 0.5881188118811881,
+    "per_frame_readB": 0.5881188118811881
+   }
+  },
+  "d30_shuffle_456": {
+   "AP": 0.7284619834499991,
+   "AP50": 0.8527346204530638,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.7927334811201882,
+    "Electric Cautery": 0.9644532559735468,
+    "Forceps": 0.35495586353089603,
+    "Gauze": 0.2776164179413896,
+    "Hook": 0.6360593785229522,
+    "Mouth Gag": 0.7968181032581729,
+    "Needle Holders": 0.850158790085437,
+    "Raspatory": 0.8068320405564607,
+    "Retractor": NaN,
+    "Scalpel": 0.9013952839513792,
+    "Scissors": 0.7092617813088018,
+    "Skewer": 0.9474447911707308,
+    "Suction Cannula": 0.834600027627692,
+    "Syringe": 0.5411954639328624,
+    "Tweezers": 0.7849430893194786
+   },
+   "n_images": 1515,
+   "target_AP": 0.7979202121463242,
+   "target_missing": [],
+   "control_AP": 0.6734944095366833,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7030484317114861,
+    "10": 0.6449534143203238
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 254,
+     "per_frame": 0.16765676567656765
+    },
+    "r2": {
+     "count": 40,
+     "per_frame": 0.026402640264026403
+    }
+   },
+   "confusion_pred_side": {
+    "count": 9206,
+    "per_frame": 6.076567656765676
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4282,
+     "confusion": 254,
+     "localization": 129,
+     "missed": 42
+    },
+    "r2": {
+     "correct": 4496,
+     "confusion": 40,
+     "localization": 129,
+     "missed": 42
+    },
+    "pred": {
+     "hit": 4494,
+     "duplicate": 1662,
+     "confusion": 9206,
+     "localization": 3790,
+     "background": 4500,
+     "other": 3364
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 27016,
+   "phase_mismatch": {
+    "count": 941,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 941,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 128,
+     "Needle Holders": 196,
+     "Syringe": 40,
+     "Raspatory": 195,
+     "Hook": 17,
+     "Skewer": 124,
+     "Bipolar Forceps": 63,
+     "Scissors": 26,
+     "Retractor": 3,
+     "Electric Cautery": 54,
+     "Suction Cannula": 18,
+     "Mouth Gag": 73,
+     "Forceps": 4
+    },
+    "per_frame": 0.6211221122112212,
+    "per_frame_readB": 0.6211221122112212
+   }
+  },
+  "d30_shuffle_123": {
+   "AP": 0.7273450248398429,
+   "AP50": 0.851807431425236,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.7898794444235409,
+    "Electric Cautery": 0.9687812331789367,
+    "Forceps": 0.3561239611642256,
+    "Gauze": 0.26918130139973323,
+    "Hook": 0.6365377594169036,
+    "Mouth Gag": 0.799206245873842,
+    "Needle Holders": 0.845680655120691,
+    "Raspatory": 0.803773438439878,
+    "Retractor": NaN,
+    "Scalpel": 0.9005223036860694,
+    "Scissors": 0.7096800075689964,
+    "Skewer": 0.9443283539032797,
+    "Suction Cannula": 0.8348758163714836,
+    "Syringe": 0.5368704638226811,
+    "Tweezers": 0.7873893633875403
+   },
+   "n_images": 1515,
+   "target_AP": 0.7950748008550897,
+   "target_missing": [],
+   "control_AP": 0.6726631817581498,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.704273483949694,
+    "10": 0.6420973291237674
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 261,
+     "per_frame": 0.17227722772277226
+    },
+    "r2": {
+     "count": 41,
+     "per_frame": 0.02706270627062706
+    }
+   },
+   "confusion_pred_side": {
+    "count": 9784,
+    "per_frame": 6.458085808580858
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4272,
+     "confusion": 261,
+     "localization": 134,
+     "missed": 40
+    },
+    "r2": {
+     "correct": 4492,
+     "confusion": 41,
+     "localization": 134,
+     "missed": 40
+    },
+    "pred": {
+     "hit": 4490,
+     "duplicate": 1539,
+     "confusion": 9784,
+     "localization": 3320,
+     "background": 4549,
+     "other": 3148
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 26830,
+   "phase_mismatch": {
+    "count": 972,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 972,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 125,
+     "Needle Holders": 218,
+     "Hook": 36,
+     "Syringe": 42,
+     "Raspatory": 182,
+     "Forceps": 9,
+     "Skewer": 124,
+     "Scissors": 28,
+     "Bipolar Forceps": 56,
+     "Retractor": 4,
+     "Electric Cautery": 67,
+     "Suction Cannula": 14,
+     "Mouth Gag": 67
+    },
+    "per_frame": 0.6415841584158416,
+    "per_frame_readB": 0.6415841584158416
+   }
+  },
+  "d10_pred_noCF_42": {
+   "AP": 0.7319655484469928,
+   "AP50": 0.8550658746950798,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.8135791111880936,
+    "Electric Cautery": 0.9637740563220328,
+    "Forceps": 0.3329441133077269,
+    "Gauze": 0.2638875989221821,
+    "Hook": 0.6353301763706035,
+    "Mouth Gag": 0.7978272458108666,
+    "Needle Holders": 0.8478297349159707,
+    "Raspatory": 0.819441139025077,
+    "Retractor": NaN,
+    "Scalpel": 0.9226080071720519,
+    "Scissors": 0.7050367021103201,
+    "Skewer": 0.9562164286385662,
+    "Suction Cannula": 0.8372821230058567,
+    "Syringe": 0.5599056732294324,
+    "Tweezers": 0.7918555682391193
+   },
+   "n_images": 1515,
+   "target_AP": 0.8143500718506441,
+   "target_missing": [],
+   "control_AP": 0.6727131339945062,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7048464536131636,
+    "10": 0.6524893362219213
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 237,
+     "per_frame": 0.15643564356435644
+    },
+    "r2": {
+     "count": 63,
+     "per_frame": 0.041584158415841586
+    }
+   },
+   "confusion_pred_side": {
+    "count": 6869,
+    "per_frame": 4.533993399339934
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4304,
+     "confusion": 237,
+     "localization": 120,
+     "missed": 46
+    },
+    "r2": {
+     "correct": 4478,
+     "confusion": 63,
+     "localization": 120,
+     "missed": 46
+    },
+    "pred": {
+     "hit": 4474,
+     "duplicate": 1701,
+     "confusion": 6869,
+     "localization": 4091,
+     "background": 3682,
+     "other": 3010
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 23827,
+   "phase_mismatch": {
+    "count": 620,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 620,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 106,
+     "Hook": 19,
+     "Raspatory": 135,
+     "Syringe": 36,
+     "Skewer": 90,
+     "Needle Holders": 83,
+     "Bipolar Forceps": 22,
+     "Suction Cannula": 10,
+     "Scissors": 16,
+     "Electric Cautery": 8,
+     "Mouth Gag": 92,
+     "Retractor": 1,
+     "Forceps": 2
+    },
+    "per_frame": 0.40924092409240925,
+    "per_frame_readB": 0.40924092409240925
+   }
+  },
+  "d10_pred_noCF_123": {
+   "AP": 0.7316184334163784,
+   "AP50": 0.8561676082246518,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.8058517699267049,
+    "Electric Cautery": 0.9696052615123506,
+    "Forceps": 0.33923895155172895,
+    "Gauze": 0.28414367098290993,
+    "Hook": 0.6368522206168885,
+    "Mouth Gag": 0.7958393440472887,
+    "Needle Holders": 0.8470637378316843,
+    "Raspatory": 0.8221429167755019,
+    "Retractor": NaN,
+    "Scalpel": 0.9122885299272618,
+    "Scissors": 0.7107669479396418,
+    "Skewer": 0.950249249477285,
+    "Suction Cannula": 0.8338871885376995,
+    "Syringe": 0.546172707060735,
+    "Tweezers": 0.7885555716416158
+   },
+   "n_images": 1515,
+   "target_AP": 0.8073410346334977,
+   "target_missing": [],
+   "control_AP": 0.6756064438023786,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7061917958389333,
+    "10": 0.6470069484094737
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 253,
+     "per_frame": 0.166996699669967
+    },
+    "r2": {
+     "count": 54,
+     "per_frame": 0.03564356435643564
+    }
+   },
+   "confusion_pred_side": {
+    "count": 7701,
+    "per_frame": 5.083168316831683
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4293,
+     "confusion": 253,
+     "localization": 118,
+     "missed": 43
+    },
+    "r2": {
+     "correct": 4492,
+     "confusion": 54,
+     "localization": 118,
+     "missed": 43
+    },
+    "pred": {
+     "hit": 4489,
+     "duplicate": 1644,
+     "confusion": 7701,
+     "localization": 3847,
+     "background": 4301,
+     "other": 3130
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 25112,
+   "phase_mismatch": {
+    "count": 634,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 634,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 118,
+     "Syringe": 33,
+     "Hook": 7,
+     "Skewer": 85,
+     "Forceps": 8,
+     "Needle Holders": 100,
+     "Bipolar Forceps": 19,
+     "Raspatory": 137,
+     "Scissors": 18,
+     "Electric Cautery": 25,
+     "Mouth Gag": 74,
+     "Retractor": 2,
+     "Suction Cannula": 8
+    },
+    "per_frame": 0.4184818481848185,
+    "per_frame_readB": 0.4184818481848185
+   }
+  },
+  "d10_shuffle_42": {
+   "AP": 0.7281230385144603,
+   "AP50": 0.8526611805052359,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.7870228626498322,
+    "Electric Cautery": 0.9639654596956864,
+    "Forceps": 0.34729318592822367,
+    "Gauze": 0.27828936726564923,
+    "Hook": 0.6314333500969292,
+    "Mouth Gag": 0.8000070777811469,
+    "Needle Holders": 0.8473119612861812,
+    "Raspatory": 0.8155734776309567,
+    "Retractor": NaN,
+    "Scalpel": 0.8998501483550468,
+    "Scissors": 0.7087485609374545,
+    "Skewer": 0.9469767326408534,
+    "Suction Cannula": 0.8358574401362512,
+    "Syringe": 0.5456457582808805,
+    "Tweezers": 0.7857471565173509
+   },
+   "n_images": 1515,
+   "target_AP": 0.7990137959115138,
+   "target_missing": [],
+   "control_AP": 0.6749752604250996,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.7038932611924493,
+    "10": 0.6434549847314542
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 257,
+     "per_frame": 0.16963696369636963
+    },
+    "r2": {
+     "count": 44,
+     "per_frame": 0.029042904290429043
+    }
+   },
+   "confusion_pred_side": {
+    "count": 8581,
+    "per_frame": 5.664026402640264
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4282,
+     "confusion": 257,
+     "localization": 127,
+     "missed": 41
+    },
+    "r2": {
+     "correct": 4495,
+     "confusion": 44,
+     "localization": 127,
+     "missed": 41
+    },
+    "pred": {
+     "hit": 4493,
+     "duplicate": 1720,
+     "confusion": 8581,
+     "localization": 3605,
+     "background": 4322,
+     "other": 3173
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 25894,
+   "phase_mismatch": {
+    "count": 811,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 811,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 119,
+     "Needle Holders": 171,
+     "Hook": 20,
+     "Syringe": 49,
+     "Skewer": 88,
+     "Scissors": 31,
+     "Bipolar Forceps": 46,
+     "Retractor": 3,
+     "Forceps": 8,
+     "Raspatory": 132,
+     "Electric Cautery": 41,
+     "Suction Cannula": 14,
+     "Mouth Gag": 89
+    },
+    "per_frame": 0.5353135313531353,
+    "per_frame_readB": 0.5353135313531353
+   }
+  },
+  "d10_shuffle_123": {
+   "AP": 0.7273450248398429,
+   "AP50": 0.851807431425236,
+   "per_class_ap": {
+    "Bipolar Forceps": 0.7898794444235409,
+    "Electric Cautery": 0.9687812331789367,
+    "Forceps": 0.3561239611642256,
+    "Gauze": 0.26918130139973323,
+    "Hook": 0.6365377594169036,
+    "Mouth Gag": 0.799206245873842,
+    "Needle Holders": 0.845680655120691,
+    "Raspatory": 0.803773438439878,
+    "Retractor": NaN,
+    "Scalpel": 0.9005223036860694,
+    "Scissors": 0.7096800075689964,
+    "Skewer": 0.9443283539032797,
+    "Suction Cannula": 0.8348758163714836,
+    "Syringe": 0.5368704638226811,
+    "Tweezers": 0.7873893633875403
+   },
+   "n_images": 1515,
+   "target_AP": 0.7950748008550897,
+   "target_missing": [],
+   "control_AP": 0.6726631817581498,
+   "control_missing": [],
+   "per_video_AP": {
+    "09": 0.704273483949694,
+    "10": 0.6420973291237674
+   },
+   "n_frames": 1515,
+   "confusion_gt_side": {
+    "r1": {
+     "count": 261,
+     "per_frame": 0.17227722772277226
+    },
+    "r2": {
+     "count": 41,
+     "per_frame": 0.02706270627062706
+    }
+   },
+   "confusion_pred_side": {
+    "count": 9784,
+    "per_frame": 6.458085808580858
+   },
+   "decomp_totals": {
+    "r1": {
+     "correct": 4272,
+     "confusion": 261,
+     "localization": 134,
+     "missed": 40
+    },
+    "r2": {
+     "correct": 4492,
+     "confusion": 41,
+     "localization": 134,
+     "missed": 40
+    },
+    "pred": {
+     "hit": 4490,
+     "duplicate": 1539,
+     "confusion": 9784,
+     "localization": 3320,
+     "background": 4549,
+     "other": 3148
+    }
+   },
+   "decomp_all_sums_ok": true,
+   "n_pred_ge_0.05": 26830,
+   "phase_mismatch": {
+    "count": 972,
+    "count_in_phases_not_in_train": 0,
+    "preds_without_phase": 0,
+    "count_readB": 972,
+    "images_without_phase": 0,
+    "by_class": {
+     "Scalpel": 125,
+     "Needle Holders": 218,
+     "Hook": 36,
+     "Syringe": 42,
+     "Raspatory": 182,
+     "Forceps": 9,
+     "Skewer": 124,
+     "Scissors": 28,
+     "Bipolar Forceps": 56,
+     "Retractor": 4,
+     "Electric Cautery": 67,
+     "Suction Cannula": 14,
+     "Mouth Gag": 67
+    },
+    "per_frame": 0.6415841584158416,
+    "per_frame_readB": 0.6415841584158416
+   }
+  }
+ }
+}

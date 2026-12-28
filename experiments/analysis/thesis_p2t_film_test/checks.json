@@ -1,0 +1,106 @@
+{
+ "a_val_reproduced": {
+  "rows": {
+   "plain": true,
+   "thesis_B_dlrd10_pred_noCF_seed123": true,
+   "thesis_B_dlrd10_pred_noCF_seed42": true,
+   "thesis_B_dlrd10_shuffle_seed42": true
+  },
+  "other_epoch_weights": {
+   "thesis_B_dlrd10_pred_noCF_seed123_ctlep2": false,
+   "thesis_B_dlrd10_pred_noCF_seed42_ctlep2": false,
+   "thesis_B_dlrd10_shuffle_seed42_ctlep0": false
+  }
+ },
+ "b_training": "行っていない（利用者の指示で seed 42・123 だけにした）",
+ "c_crossfit_signal": "A を行わないので対象外。参考: andrew の cf_train と pred_train の hash は bengio の記録と一致し、互いに違う",
+ "c_reference": {
+  "seed42": {
+   "cf_train": "2081114b6812",
+   "pred_train": "73aa336e84fb"
+  },
+  "seed123": {
+   "cf_train": "156a85baa81e",
+   "pred_train": "bc86d3931f30"
+  }
+ },
+ "d_order": {
+  "selection_commit": "ccdf8163a4df3b24f9af77350df426f79438dbea",
+  "push_finished_at": "2026-12-28T23:25:12+09:00",
+  "first_test_started_at": "2026-12-28T23:25:21+09:00",
+  "push_before_test": true,
+  "commit_is_ancestor_of_scoring_head": true,
+  "same_commit_in_scores": true
+ },
+ "e_frames": {
+  "thesis_B_dlrd10_pred_noCF_seed42": {
+   "annotation": 4265,
+   "predictions": 4265,
+   "same_set": true
+  },
+  "thesis_B_dlrd10_pred_noCF_seed123": {
+   "annotation": 4265,
+   "predictions": 4265,
+   "same_set": true
+  },
+  "thesis_B_dlrd10_shuffle_seed42": {
+   "annotation": 4265,
+   "predictions": 4265,
+   "same_set": true
+  }
+ },
+ "e_control_one_frame_dropped_is_same_set": false,
+ "f_cuda_ext": {
+  "scores": {
+   "thesis_B_dlrd10_pred_noCF_seed42": true,
+   "thesis_B_dlrd10_pred_noCF_seed123": true,
+   "thesis_B_dlrd10_shuffle_seed42": true
+  },
+  "env_check": {
+   "not_activated": {
+    "virtual_env": null,
+    "ms_deform_attn_ext_loaded": false,
+    "at": "2026-12-28T23:14:02+09:00",
+    "warning": "Ninja is required to load C++ extensions"
+   },
+   "activated": {
+    "virtual_env": "/home/ubuntu/slocal2/m2/.venv-relation-detr",
+    "ms_deform_attn_ext_loaded": true,
+    "at": "2026-12-28T23:14:03+09:00"
+   }
+  }
+ },
+ "test_signals": {
+  "thesis_B_dlrd10_pred_noCF_seed42": {
+   "sha256": "714e418e8d3b",
+   "matches_record": true
+  },
+  "thesis_B_dlrd10_pred_noCF_seed123": {
+   "sha256": "930b78388f18",
+   "matches_record": true
+  },
+  "thesis_B_dlrd10_shuffle_seed42": {
+   "sha256": "516a2a0f925f",
+   "matches_record": true
+  }
+ },
+ "scored_at": {
+  "thesis_B_dlrd10_pred_noCF_seed42": [
+   "2026-12-28T23:25:21+09:00",
+   "2026-12-28T23:33:05+09:00"
+  ],
+  "thesis_B_dlrd10_pred_noCF_seed123": [
+   "2026-12-28T23:25:25+09:00",
+   "2026-12-28T23:39:43+09:00"
+  ],
+  "thesis_B_dlrd10_shuffle_seed42": [
+   "2026-12-28T23:25:30+09:00",
+   "2026-12-28T23:39:45+09:00"
+  ]
+ },
+ "preds_AP_equals_recorded": {
+  "thesis_B_dlrd10_pred_noCF_seed42": 0.0,
+  "thesis_B_dlrd10_pred_noCF_seed123": 0.0,
+  "thesis_B_dlrd10_shuffle_seed42": 0.0
+ }
+}
