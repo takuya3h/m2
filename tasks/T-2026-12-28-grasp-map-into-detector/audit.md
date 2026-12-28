@@ -56,3 +56,15 @@
 ## C. 段階 1
 
 - 2026-12-28 12:50 JST に開始: `t_slot.sh 0 s1_S1`、`t_slot.sh 1 s1_S2`（andrew）、`t_slot.sh 0 s1_S3`（lecun）。計画は `$O/plan.txt`
+- 地図 8 ファイル（正解 4 種類・予測 4 種類・手だけ・左右まとめの train と val）の sha256 は 2 台で同じ（`$O/records/maps_sha256.txt`）
+- 学習前の val の mAP は S1・S2（andrew）、S3（lecun）とも 0.7273（log の表示。丸め前の照合は `t_collect.py check`）
+- 速さと GPU メモリ（GPU 1 枚に 1 本、最初の 500 step）: andrew 毎秒 3.5 step・7,442 MiB、lecun 毎秒 3.7 step・7,325 MiB（S3）。1 epoch（4,809 step）の学習は約 21 分
+- 終わり: S1 13:43 JST、S2 13:44 JST（andrew）、S3 13:40 JST（lecun）。3 本とも 1 回で終わった（rc 0）。2 epoch と 3 回の採点で 50〜54 分。GPU メモリの予約は 7,650〜7,768 MiB
+- `t_collect.py check s1_S1 s1_S2 s1_S3` → `$O/records/run_checks.json`。3 本とも通った（学習率などの設定の照合、学習前の値＝検出塔だけ、凍結部の hash、最後の epoch の値）
+- `t_collect.py stage1` → `$O/stage1/selection.json`。最後の epoch の 6 クラスの差は S1 +0.01065、S2 +0.00610、S3 +0.00717。**S1 を使う**（S2 は S1 より −0.00455、S3 は −0.00347）。**G3 満たす**（最大 0.01065 ≥ 0.007）
+- 段階 2 の見積もり: 1 本 4 epoch で約 1 時間 45 分。先の 3 本を GPU 1 枚に 1 本ずつ、残りの 13 本を GPU 4 枚に 3〜4 本ずつ載せて、合わせて 4 時間ほど
+
+## D. 段階 2
+
+- 計画 `$O/plan.txt`（16 本、`t_collect.py plan` が選択から作った）。先に P4・P4-sh の seed 42 を andrew の GPU 0・1、G4 の seed 42 を lecun の GPU 0 で回す
+- 同じ seed で比べる P4・P4-sh・P-hand・P-merge は同じ機械に置く（seed 42・123 は andrew、456 は lecun）。G4 と G-tool は lecun
