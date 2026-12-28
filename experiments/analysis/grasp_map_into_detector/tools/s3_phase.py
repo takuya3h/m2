@@ -27,11 +27,12 @@ D.O = C.S / "phase"
 D.TASK_ID = CR.TASK = C.TASK
 F18 = C.PILOT / "T-2026-10-18-stage2-pilot-folda/signals/final"
 TYPES = {"D1-L2": ("rt", "D0-RT"), "D2": ("vec", "D0")}
+DETS = [int(x) for x in os.environ.get("GMD_DETS", "").split(",") if x] or C.SEEDS          # 信号の揃った検出塔の seed だけを先に回すとき GMD_DETS=42,123
 NOW = {"D1-L2": [0.9483359495765796, 0.8676300368322064, 0.9320660453434148], "D2": [0.9329284310769947, 0.878069195699028, 0.8940615211172577]}
 
 
 def arms():
-    return [(t, a, s) for t, (k, _) in TYPES.items() for a in [f"P4-{x}-{k}" for x in C.SEEDS] + [f"NOW-{k}"] for s in C.SEEDS]
+    return [(t, a, s) for t, (k, _) in TYPES.items() for a in [f"P4-{x}-{k}" for x in DETS] + [f"NOW-{k}"] for s in C.SEEDS]
 
 
 def build(which):
@@ -47,7 +48,7 @@ def build(which):
                 np.savez(CR.SIG / f"NOW-{k}_{part}.npz", frame_ids=np.asarray(ids), x=z[n]["x"])
         if which == "now":
             continue
-        for s in C.SEEDS:
+        for s in DETS:
             ps = sorted((C.S / "phase/raw").glob(f"P4_s{s}_{part}_*of*.npz"), key=lambda p: int(p.stem.split("_")[-1].split("of")[0]))
             zs = [np.load(p) for p in ps]
             f = [str(x) for q in zs for x in q["frame_ids"]]
@@ -60,7 +61,8 @@ def build(which):
                 y = z["D0" if k == "vec" else "D0-RT"]["x"]
                 rec[f"P4-{s}-{k}_{part}"] = {"shape": list(x.shape), "sha256": C.sha256(CR.SIG / f"P4-{s}-{k}_{part}.npz"), "mean_abs_diff_from_now": float(np.abs(x - y).mean()), "corr_with_now": float(np.corrcoef(x.ravel(), y.ravel())[0, 1])}
     if rec:
-        C.write_json(C.O / "stage3/signals.json", rec)
+        f = C.O / "stage3/signals.json"
+        C.write_json(f, (C.load(f) if f.exists() else {}) | rec)
         print(rec)
 
 

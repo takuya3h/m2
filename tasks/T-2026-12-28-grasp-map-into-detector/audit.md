@@ -82,3 +82,11 @@
 - andrew の 6 本は 1 回で終わった（rc 0）: P4_s123 20:37、P4-sh_s123 20:42、P-hand_s42 20:37、P-hand_s123 20:38、P-merge_s42 20:42、P-merge_s123 20:42 JST。3 本ずつの相乗りで 1 本 約 4 時間 55 分（単独は 115〜117 分）。GPU メモリの予約は 8,024〜8,216 MiB
 - `t_collect.py check` は 6 本とも通った。`t_collect.py stage2`（9 本。seed 456 と G4 の 2 本・G-tool は未完なので、判定は出さない）→ `$O/stage2/table.json`。6 クラスの差（seed 42・123）: P4 +0.01004・+0.00858、P4-sh +0.00256・+0.00366、P-hand +0.00670・+0.00466、P-merge +0.00415・+0.00647
 - 20:44 JST: `s3_signals.py`（P4_s42 は andrew の GPU 0、P4_s123 は GPU 1。val 1 本と train 3 本に分ける）を開始。始める前の andrew の GPU は 2 枚とも compute のプロセス 0 件
+- 21:00 JST: P4_s42・P4_s123 の信号ができた（8 本とも rc 0、train 988〜1,005 秒・val 540〜548 秒）
+
+## E. 段階 3
+
+- 信号の照合 `python $O/tools/s3_sigcheck.py P4_s42`（`P4_s123` も）: train 9,657・val 1,515 枚が 1 回ずつ在り、04・05・07 は 0 件。信号を作った推論の val の mAP は、学習の記録と差 0.0（2 本とも）。今の信号との相関は val で D0 0.998・D0-RT 0.995
+- 信号の揃った検出塔 2 本の分だけ先に進めるため、`tools/s3_phase.py` に環境変数 `GMD_DETS`（検出塔の seed の指定。無ければ 3 本）を足した。学習の中身は変えていない
+- `GMD_DETS=42,123 s3_phase.py build p4` → `$O/stage3/signals.json`。21:02 JST に `queue --which p4 --gpus 0,1 --slots 6`（12 本、W&B は offline）を開始
+- 重ねる測定の途中の値（`s3_stack.py P4_s42 P4_s123 P4-sh_s42 P4-sh_s123`。seed 456 が揃ったら作り直す）: 強さ 0 では差 0.0
