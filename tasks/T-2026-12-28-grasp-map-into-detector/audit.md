@@ -97,3 +97,7 @@
 - 21:21 JST: 利用者の指示「lecunは切りの良いところで使用をやめて」。学習は optimizer の状態を保存しておらず途中から移せないので、「切りの良いところ」は各 run の終わりとする。今の 7 本が終わったら lecun で新しい計算を始めない（落ちた run の回し直しと残りの測定は andrew）。進み（4 epoch のうち）: P4_s456 36%、P4-sh_s456・P-hand_s456・G-tool_s42 32%、P-merge_s456 45%、G4_s123・G4_s456 42%
 - 22:11 JST: 利用者の返事「3 本を移す」。lecun の G-tool_s42（2 epoch 目の 4,000 step）、G4_s123・G4_s456（3 epoch 目の 1,000 step）を、t_slot.sh・run_one.sh・t_run.py と子の process group ごと SIGTERM で終了した（21 プロセス、残り 0）。lecun の途中の run と重みのフォルダは `<run>.moved` に名前を替えて残し、引き取らない（`fetch.sh` で除く）。途中の値は使わない
 - 22:11 JST: 3 本を andrew で最初から開始（始める前の compute のプロセス 0 件）: `t_slot.sh 0 G4_s123 G-tool_s42`、`t_slot.sh 1 G4_s456`。lecun に残したのは seed 456 の 4 本（GPU 0 に P4・P4-sh・P-hand、GPU 1 に P-merge）で、これが終わったら lecun の使用を終える。G4 は seed 42 が lecun、123 と 456 が andrew になった
+- 22:53 JST: lecun の P-merge_s456 が終わった（rc の照合は引き取りの後）
+- 23:04 JST: 利用者の「andrew一旦止めれる？」を受け、andrew の自分の 2 本（G4_s123・G4_s456。2 epoch 目の 4,500 step 台）を、親の t_slot.sh ごと SIGSTOP で一時停止した。使用率は 2 枚とも 0%、GPU のメモリ 8,358・8,562 MiB は持ったまま
+- 23:04 JST: lecun の GPU 2 枚を、ほかの誰かがまた使っている（説明できない使用 GPU 0 に 9,457 MiB、GPU 1 に 36,383 MiB）。23:05 JST に自分の残りの 3 本（P4_s456 が 3 epoch 目の 2,000 step 台、P4-sh_s456・P-hand_s456 が 1,000 step 台）を一時停止した。止めた後も 2 枚とも使用率 71〜100%
+- **見張りの誤り**: 19:52 JST から動かしていた「ほかの誰かが使い始めたか」の見張りは、lecun の zsh で `echo ==` が失敗し、毎回の照会が失敗のまま黙って続いていた（一度も値を見ていない）。22:12 JST の手での確認では説明できない使用は無く、3 epoch 目の始め（22:16 JST ごろ）から速さが 1 本あたり毎秒 0.5〜0.8 step に落ちていたので、重なっていたのは最長で約 50 分と見られる。直した見張りは、始めに 1 回値を出し、照会の失敗が続けば止まる
