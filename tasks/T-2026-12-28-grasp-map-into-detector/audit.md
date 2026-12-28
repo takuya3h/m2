@@ -42,3 +42,8 @@
 - `CUDA_VISIBLE_DEVICES=… GTM_LABELS=lr .venv/bin/python $O/tools/b_infer.py --part train --shard i/4`（4 本）、`--part val --rle`。試走 12 枚の score と一番上の mask は、保存済みの epoch 6 の予測（preds_ep06.json）と同じ（差 0.0）
 - 0b: `.venv/bin/python $O/tools/s0b.py select` → `$O/s0/s0b_select.json`。H1+H2 の 6 クラスの差は左右両方 +0.00516・右手だけ +0.00093、ほかの 8 クラスの差は −0.00648・−0.00880。
   どちらも下がりが 0.003 を超えたので、規則により下がりの小さい「**左手と右手の両方を直す**」を選んだ。両手を相手に残す読みと除く読みで、左右の label が違う box は 0 個で、値も同じ（`$O/records/s0b_both_reading.json`）
+- 把持塔の推論の照合: `.venv/bin/python $O/tools/b_verify.py` → `$O/records/infer_check.json`。保存済みの epoch 6 の予測（1,338 枚、133,800 件）と、score の差の最大 1.8e-6、クラスは全部同じ、mask の RLE は 133,774 件が同じ
+- 0b を val に当てる: `s0b.py use` → `$O/s0/s0b_val.json`。検出塔 4 本の平均で、選んだ「左右両方」は 6 クラス +0.01552・ほかの 8 クラス −0.00420。下がりが 0.002 を超えるので「参考」。選ばなかった「右手だけ」は +0.00967・+0.00272（並べるだけで、選び直さない）
+- 0a: `python $O/tools/s0a.py --mode pred --pred-view … --iface-state <前の interface の重み>`（lecun）→ `$O/s0/s0a_{P4,G4}.json`、`s0a_report.py` → `$O/s0/s0a.json`。予測の地図 +0.01253（6 クラス。目安 0.006）、正解の地図 +0.01707（目安 0.014）。どちらも届いた。同じ重みに零の地図を入れると、検出塔だけと同じ 0.7273450248398429
+- lecun の道具の確かめ: 学習の短い試走 2 本（C5 と C3〜C5）が最後まで通った。始めの 2 本は、ssh の既定の文字コードが ascii で記録の書き出しだけが落ちた（`tools/lecun_env.sh` で UTF-8 にして回し直した。試走の値は使わない）。
+  `s3_signals.py --plain --part val --limit 200` は、andrew で作った今の信号 D0・D0-RT と全部同じ値（差 0.0）

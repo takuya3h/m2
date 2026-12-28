@@ -1,0 +1,63 @@
+{
+  "task_id": "T-2026-10-31-grasp-pilot-probe",
+  "unofficial": true,
+  "cfg": "/home/ubuntu/slocal/gmd_T-2026-12-28/m2/configs/stage2pilot/pd_graspmap_pred5.py",
+  "cfg_sha256": "3e06cd4a8138743b54999bf21de4a8df4153efe229473db6f3db5af93d9d77d6",
+  "pred_view": "/home/ubuntu/slocal/gmd_T-2026-12-28/store/maps/view_G4_val.json",
+  "det_ckpt_sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+  "mode": "pred",
+  "iface_state": "/home/ubuntu/slocal/gmd_T-2026-12-28/store/old/iface_gt_ep4_seed42.pth",
+  "perturb": false,
+  "perturb_scale": 0.05,
+  "videos": [
+    "09",
+    "10"
+  ],
+  "load_report": {
+    "missing_from_ckpt": [
+      "phase_iface.weight"
+    ],
+    "unexpected_in_ckpt": []
+  },
+  "iface_state_keys": [
+    "phase_iface.weight"
+  ],
+  "iface_state_sha256": "aa196327cfa7bddf63f91f60234d44b38ba04615b185bc06dfb4a65685076b30",
+  "non_interface_digest": "4fed85166852cd54f07071a5b9ce57804828e95c23148db11bf7bf0afe08ce60",
+  "iface_weight": {
+    "iface_max_abs": 0.3965856730937958,
+    "iface_l2": 9.718179702758789
+  },
+  "eval_detection_mAP": 0.7358910497610959,
+  "metrics": {
+    "AP": 0.7358910497610959,
+    "AP50": 0.8595578300485457,
+    "per_class_ap": {
+      "Bipolar Forceps": 0.812737425237827,
+      "Electric Cautery": 0.9667723070776161,
+      "Forceps": 0.3614572633190109,
+      "Gauze": 0.2863412624558019,
+      "Hook": 0.639352373019175,
+      "Mouth Gag": 0.7994267600711028,
+      "Needle Holders": 0.8564931338673057,
+      "Raspatory": 0.8143874986952977,
+      "Retractor": NaN,
+      "Scalpel": 0.9158300804174888,
+      "Scissors": 0.7261125582168085,
+      "Skewer": 0.9472607514087271,
+      "Suction Cannula": 0.8332848100216286,
+      "Syringe": 0.5569194429376726,
+      "Tweezers": 0.7860990299098799
+    },
+    "n_images": 1515,
+    "target_AP": 0.8094270397394027,
+    "target_missing": [],
+    "control_AP": 0.6762879656146032,
+    "control_missing": [],
+    "per_video_AP": {
+      "09": 0.713338838205697,
+      "10": 0.6518628340547338
+    }
+  },
+  "saved_preds": "/home/ubuntu/slocal/gmd_T-2026-12-28/store/s0/s0a_G4.json.gz"
+}

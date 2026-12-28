@@ -38,8 +38,9 @@ def src(part):
     out = {}
     g = C.load(C.GRASP_ANN / f"G3f_{part}.json")
     im = {i["id"]: i["stem"] for i in g["images"]}
-    C.no_test(im.values())
-    for s in im.values():
+    g3f = set(im.values())
+    C.no_test(g3f)
+    for s in g3f:
         out[s] = {}
     for a in g["annotations"]:
         out[im[a["image_id"]]].setdefault("tool_" + "LRB"[a["category_id"] - 1], []).append(a["segmentation"])
@@ -52,7 +53,7 @@ def src(part):
         for a in d["annotations"]:
             if a["category_id"] <= 2:
                 out.setdefault(im[a["image_id"]], {}).setdefault(f"{kind}_" + "LR"[a["category_id"] - 1], []).append(a["segmentation"])
-    return out, set(C.load(C.GRASP_ANN / f"G3f_{part}.json")["images"][k]["stem"] for k in range(len(g["images"]))), have
+    return out, g3f, have
 
 
 def union(segs):
@@ -109,7 +110,7 @@ def pred(part):
         out["pred4"][a:a + len(ids), 0:2] = m
         seen[a:a + len(ids)] = True
     assert seen.all()
-    hs, n_sig = np.zeros(N, bool), 0
+    hs = np.zeros(N, bool)
     for p in C.HAND_SIG[part]:
         idx = C.load(str(p) + "_hand_index.json")
         mm = np.memmap(str(p) + "_hand.u8", dtype=np.uint8, mode="r", shape=tuple(idx["shape"]))

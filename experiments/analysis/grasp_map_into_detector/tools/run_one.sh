@@ -18,7 +18,7 @@ nvidia-smi --query-gpu=index,uuid,memory.used,power.limit --format=csv >> $WORK/
 echo "CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES" >> $WORK/gpu_at_start.txt
 sha256sum scripts/grasppilot/pd_grasp.py scripts/grasppilot/pd_grasp_model.py scripts/grasppilot/grasp_signals.py scripts/train_t1b.py $CFG $O/tools/t_run.py $O/tools/gmd_model.py $O/tools/run_one.sh > $WORK/code_sha256.txt
 sha256sum $S/maps/view_${VIEW}_train.json $S/maps/view_${VIEW}_val.json > $WORK/view_sha256.txt
-git rev-parse HEAD > $WORK/code_commit.txt
+echo "${GMD_COMMIT:-$(git rev-parse HEAD)}" > $WORK/code_commit.txt
 (cd $M/third_party/Relation-DETR && python -c "import torch, models.bricks.ms_deform_attn as m; print('[env] torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'ms_deform_attn_ext', m._C is not None)") > $WORK/env_check.txt 2>&1
 python $O/tools/t_run.py --seed $SEED --trainable film --task-id T-2026-12-28-grasp-map-into-detector --run-name $RUN \
   --det-ckpt $M/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth \
