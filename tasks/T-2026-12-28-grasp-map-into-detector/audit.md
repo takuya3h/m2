@@ -1,0 +1,44 @@
+# audit — T-2026-12-28-grasp-map-into-detector
+
+命令と出力、検証の出力、変更の範囲の一覧。数値の表と機械可読の記録は `experiments/analysis/grasp_map_into_detector/`（以下 `$O`）、
+大きな出力は保存先 `/home/ubuntu/slocal2/stage2pilot_store/T-2026-12-28-grasp-map-into-detector/`（以下 `$S`）に置いた。時刻は断りの無い限り JST。
+
+## 0. 始める（2026-12-28 12:11〜12:12）
+
+- 前の分岐は feat/gt-holder-det-rescore、汚れ 0 件、`feat/grasp-map-into-detector` は手元にも遠隔にも無し、`.sync-pause` 無し
+- `python3 scripts/task_start_classify.py --auto --task-id <task_id>` → `[task-start] 分類: 通す`（全項目 0 件）
+- `make task-start TASK=<task_id> AUTO=1` → `[task-start] .sync-pause を作成`、`[task-start] 完了。`（自動の無視の追加・退避は無し。起点 origin/phase0 59e05d98）
+- `make task-validate` → 0 failed、WARN 無し
+- `make task-restamp`（表示だけ）→ runindex 036d6a60、件数、conventions_rev 2d946b07 とも起点の値と同じ。注入する節の変化なし。書き換えていない
+- 注入節（prohibitions、issuer_cautions、env_p0、folds、split、eval_recipe、crossfit、sigma）と context/env-facts.md を読んだ
+- `make task-preflight` → 7 PASS / 0 WARN / 7 SKIP / 0 FAIL（SKIP: P2、P3、P4、P5、P12、P13、P14）
+- 開始時の状態: `$O/start/`（git、試験の失敗の名前 6 件、材料・保存先・data・仮想環境の一覧の hash）。試験は 6 failed / 1064 passed / 5 skipped
+
+### gpu-acquire（2026-12-28 12:12:13 JST、道具が追記）
+
+```
+[gpu-acquire] 結果: 使う GPU 0,1（必要 2 枚）。待ち 0:00:00（0 秒、2026-12-28 12:12:12 JST 〜 2026-12-28 12:12:13 JST、判定 2 回）
+[gpu-acquire] 埋めていたもの: なし
+[gpu-acquire] 止めた常駐: GPU0 pid 2990660（解放を確かめた（GPU0 の memory.used 16 MiB）） / GPU1 pid 2990696（解放を確かめた（GPU1 の memory.used 16 MiB））
+```
+
+## A. 開始状態と検出塔だけの値の再現
+
+- `.venv/bin/python $O/tools/a_materials.py start` → `$O/a/materials_start.json`。材料はすべて在り、記録の在るものは hash が一致。1 バイト変えた写しはすべて違う hash
+- `$O/tools/a_g1.sh zero`（GPU 0）→ `$O/a/g1_zero.json`: mAP 0.7273450248398429（記録 0.7273450248398429）、AP50 0.851807431425236
+- 対照 `$O/tools/a_g1.sh control`（GPU 1。右手の術具の地図を 1 で埋め、畳み込みの重みを N(0, 0.05²) にした）→ `$O/a/g1_control.json`: mAP 0.7267050499884987
+- **G1: 満たす**
+
+### 途中の利用者の指示（2026-12-28 12:27 ごろ）
+
+「いまlecunってserverのGPU空いてるからandrewと並行して使って良い」。契約 6 章の「ssh をしない」と `resources.server: andrew` を、lecun について利用者が替えた（bengio と hinton は使わない）。
+
+- lecun: RTX A6000 2 枚（48 GB、電力の上限 250 W）、compute のプロセス 0 件。lecun の repo（`~/slocal/m2`、phase0 の古い版）は読むだけで、書き込みは repo の外の新しいフォルダ `/home/ubuntu/slocal/gmd_T-2026-12-28/`（以下 `$L`）だけ
+- lecun の `.venv-relation-detr` は python の実体が無く動かないので、andrew の `.venv-relation-detr` と uv の python を `$L` へ写した（既存の環境は変えていない。外部からの取得なし）
+- 画像 11,172 枚の sha256 の一覧、Fold A の注釈 2 つ、検出塔の重みは、2 台で同じ
+
+## B. 地図と段階 0
+
+- `CUDA_VISIBLE_DEVICES=… GTM_LABELS=lr .venv/bin/python $O/tools/b_infer.py --part train --shard i/4`（4 本）、`--part val --rle`。試走 12 枚の score と一番上の mask は、保存済みの epoch 6 の予測（preds_ep06.json）と同じ（差 0.0）
+- 0b: `.venv/bin/python $O/tools/s0b.py select` → `$O/s0/s0b_select.json`。H1+H2 の 6 クラスの差は左右両方 +0.00516・右手だけ +0.00093、ほかの 8 クラスの差は −0.00648・−0.00880。
+  どちらも下がりが 0.003 を超えたので、規則により下がりの小さい「**左手と右手の両方を直す**」を選んだ。両手を相手に残す読みと除く読みで、左右の label が違う box は 0 個で、値も同じ（`$O/records/s0b_both_reading.json`）

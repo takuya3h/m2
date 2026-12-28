@@ -1,0 +1,99 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-28-grasp-map-into-detector"
+  kind: analysis
+  title: "手と把持の予測を mask の地図として検出塔の内側に渡し、ほぼいつも手に持たれている術具の検出が上がるか、上がるならそれが把持の情報の効果かを測る（学習するのは interface だけ、andrew）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-28T01:50:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-25-gt-holder-det-rescore
+    - T-2026-12-20-hand-seeds-grasp-tower-methods
+    - T-2026-11-06-grasp-pilot-arms
+  amendments: []
+intent:
+  question: "今の把持塔と手の塔の予測を地図として検出塔の内側に足すと、SPEC 五章の六クラスの検出が、検出塔だけのとき、別のフレームの地図を足したとき、手の地図だけを足したときより上がるか"
+  decision_at_stake: "提案手法で、把持と手の情報を検出塔の内側に渡す形を採るかどうか（決めるのは利用者）"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（術具の公式の split と同じ。conventions#split）。学習は train の動画、評価は val の動画。test の動画の画像、注釈、予測は読まず、どのモデルにも通さない"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "scripts/train_t1b.py"
+      - "scripts/grasppilot/pd_grasp.py"
+      - "scripts/grasppilot/pd_grasp_model.py"
+      - "scripts/grasppilot/g5_signals.py"
+      - "scripts/grasppilot/grasp_signals.py"
+      - "scripts/stage2pilot/shuffle_signals.py"
+      - "experiments/analysis/gt_holder_det_rescore/oracle/tools/a_infer.py"
+      - "experiments/analysis/gt_holder_det_rescore/oracle/tools/a_measure.py"
+      - "experiments/analysis/dia_t2p_offline_test/tools/arm_train.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+    - conventions#eval_recipe
+    - conventions#crossfit
+    - conventions#sigma
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/grasp_map_into_detector/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、材料の実在、検出塔だけの値の再現", gpu: true, est: "未測定"}
+    - {id: B, name: "地図の作成と検査、段階 0（学習なしの確かめ）", gpu: true, est: "未測定"}
+    - {id: C, name: "段階 1（作り方を決める学習）", gpu: true, est: "未測定"}
+    - {id: D, name: "段階 2（効果を測る学習）", gpu: true, est: "未測定"}
+    - {id: E, name: "段階 3（後から直す方法を重ねる、工程塔へ流す）", gpu: true, est: "未測定"}
+    - {id: F, name: "集計、報告、PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "材料が在り、すべて零の地図を入れた val の mAP が、検出塔だけの記録の値を小数第六位まで再現する", on_fail: stop}
+    - {id: G2, after: B, check: "地図が train と val の全フレームを覆い、左右の向きの検査が正しい側を指し、両手の mask が地図に入っていない", on_fail: stop}
+    - {id: G3, after: C, check: "SPEC 3.2 節の続ける条件を、少なくとも一本が満たす。満たさなければ段階 2 と段階 3 の学習を飛ばし、段階 3 の重ねる測定と報告へ進む", on_fail: skip}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 2, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/grasp_map_into_detector/"
+  acceptance:
+    - "a: 開始状態と、材料の経路と hash と、在るか無いかが記録されている"
+    - "b: すべて零の地図で、検出塔だけの val の mAP が記録の値を小数第六位まで再現している"
+    - "c: 予測と正解の地図が train と val の全フレームを覆い、左右の向きの検査が正しい側を指している"
+    - "d: 両手の mask が、正解の地図に入っていない"
+    - "e: 段階 0 の三つの確かめの値と、選んだ当て方が、段階 3 の値より前に記録されている"
+    - "f: 段階 1 の三本の値と、選び方と続ける条件の当てはめが記録されている"
+    - "g: 段階 2 の十六本の値が在り、条件どうしの設定の差が地図と seed だけである（やめた場合は理由が在る）"
+    - "h: 学習の前の値が検出塔だけと同じで、凍結した部分が学習の前後で変わっていない"
+    - "i: 別のフレームの地図の、対応が元と同じフレームの数が記録されている"
+    - "j: SPEC 五章の三つの名前それぞれに、条件ごとの値と、満たしたかどうかが在る"
+    - "k: 後から直す方法を重ねる前と後の値が、検出塔だけ、予測の地図、別のフレームの地図について在る"
+    - "l: 工程塔へ流した値と、今の値との差が在る（段階 2 をやめた場合は、行わないと書かれている）"
+    - "m: test の動画の画像、注釈、予測を読んでいない"
+    - "n: 読んだ材料、data、保存先の既存の中身、既存の仮想環境を変えていない。試験の失敗が増えていない。秘匿の値が出力に無い"
+    - "o: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew に本契約以外の compute プロセスがある場合（GPU の排他確保の常駐は除く。止めずに利用者に伝える）"
+    - "検出塔だけの値を再現しない場合、または把持塔の重みが一つも無い場合"
+    - "左右の向きの検査が逆を指し、原因を直しても変わらない場合"
+    - "保存先の空きが足りない場合"
+    - "実行基盤が、書き込み、移動、削除を拒む場合（回避せず、利用者に伝える）"
+    - "SPEC の定義に複数の読みがあり、値が変わる場合（両方の値を出せるなら出して並べ、出せないときだけ尋ねる）"
