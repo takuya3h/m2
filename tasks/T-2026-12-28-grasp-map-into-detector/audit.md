@@ -106,3 +106,7 @@
 - 00:29 JST: 利用者の返事「終了して空ける」。lecun の P4_s456（3 epoch 目の 2,000 step 台）、P4-sh_s456・P-hand_s456（1,000 step 台）を process group ごと終了した（21 プロセス、残り 0、lecun に本契約のプロセスなし、見えている compute 0 件）。途中のフォルダは `<run>.moved` に替えて残し、値は使わない。3 本は andrew で最初から回し直す。**lecun の使用はこれで終わり**
 - lecun で終わった P-merge_s456（22:53 JST、rc 0）を引き取り、`t_collect.py check` は通った。lecun で終わった 3 本（s1_S3、G4_s42、P-merge_s456）の run と重みは、2 台の sha256 が全部同じ（`$S/logs/lecun/sha256.txt`）
 - P-merge の 6 クラスの差は seed 42・123・456 で +0.00415・+0.00647・+0.00586（平均 +0.00549）。seed 456 は、P-merge が lecun、P4・P4-sh・P-hand が andrew になる（同じ seed の比べる組を同じ機械に置くという割り当ては崩れる）
+- 2026-12-29 04:04 JST: 利用者の「andrew再開して」「lecunも再開して」。始める前の状態: lecun は 2 枚とも空き（11 MiB、0%）。**andrew には本契約以外の compute プロセスが在る**（03:58・03:59 JST に始まった `vlm_tower5/tower5.py --action finetune` の F1・F2。GPU 0・1 に 1 本ずつ、33,014 MiB。同じ uid の別の仕事）。触れていない
+- 04:05 JST: andrew の G4_s123・G4_s456 を SIGCONT で続きから再開した（利用者の明示の指示。相手と GPU を分け合うので両方が遅くなる。メモリは一時停止中から持っていた分のまま、GPU の合計 41,379・41,583 MiB）。メモリが足りなくなるので andrew で新しい学習は始めない。次に G-tool を始める予定だった親の枠（t_slot.sh、pid 3304267）だけを終えた
+- 04:07 JST: lecun で 4 本を最初から開始: `t_slot.sh 0 P4_s456 P-hand_s456`、`t_slot.sh 1 P4-sh_s456 G-tool_s42`（GPU 1 枚に 1 本ずつ）。これで seed 456 の比べる 4 本は、全部 lecun になる
+- `tools/lecun_guard.sh` を GPU ごと・枠ごとに書き直した（ほかの誰かの使用が 1,500 MiB 以上なら自分の枠だけを SIGSTOP、空いたら SIGCONT）。始める前に、照会の値が出ること、STOP で T・CONT で S になること、引数の違う枠には当たらないこと（none）を確かめた。記録は `$S/logs/lecun_guard{0,1}.log`
