@@ -6,8 +6,50 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 183 件）。
-ここに出ない 178 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 184 件）。
+ここに出ない 179 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-28-grasp-map-into-detector
+
+状態 `pass` / ホスト `andrew` / 起票 `356` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — 材料はすべて在り、記録の在るものは hash が一致した。すべて 0 の地図を入れた val の mAP は 0.7273450248398429 で、検出塔だけの記録と全桁一致した
+- `G2` pass — 予測と正解の地図が train 9,657 枚と val 1,515 枚を全部覆った。左右の向きは 4 種類とも正しい側で、両手の mask だけに在る画素は 0 だった
+- `G3` pass — 段階 1 の 6 クラスの差は S1 +0.01065、S2 +0.00610、S3 +0.00717 で、0.007 以上が 2 本在った。S1 を選んだ
+
+### 起票者の誤り
+
+- `asymmetric_comparison` — SPEC 2.2 節と 9 章は、地図の IoU を前の把持塔の値と並べるよう求める。前の値は「両手が持つ術具」を別の種類として学習した塔のもので、今の塔は両手の label を捨てた 2 種類である。塔と種類の決め方が同時に違うので、指示どおりに並べると、種類の決め方の違いも塔の良し悪しと読むことになる
+- `asserted_without_measuring` — SPEC 1.3 節は学習の道具を「前の測定で使った版」と書くが、scripts/train_t1b.py は前の測定（7ffd6356）の後に、epoch ごとの重みの保存のために 15 行増えている。前の記録の hash と照合すると、学習の中身が同じでも不一致になる。差分を読んで、今の版の hash で照合した
+
+### 逸脱
+
+- `judgement` — 利用者の途中の指示で、andrew に加えて lecun の GPU を使った（契約 6 章の「ssh をしない」と server: andrew を利用者が替えた）。既存の環境は変えず、新しいフォルダに写しを作った。画像・注釈・重み・地図の hash と、信号 200 枚の値は 2 台で同じだった
+- `environment` — lecun をほかの誰かが使い始めたことと利用者の指示により、学習を途中で止めた。G-tool、G4 の seed 123・456、P4・P4-sh・P-hand の seed 456 は、lecun での途中まで（1.8〜2.4 epoch）を捨てて最初から回した。G4 の 2 本は andrew で一時停止を挟んで続けた
+- `judgement` — ほかの利用者の使用を見る見張りが、照会の失敗を黙って飲み、約 3 時間空振りした。最長で約 50 分、lecun で相手の計算と重なった。その後、始めに値を確かめる作りに直した
+- `environment` — andrew で、利用者の別の学習（VLM）と約 20 分重なった。利用者の「andrew再開して」に従って再開し、重なりを伝え、指示で止めた。相手には触れていない
+- `environment` — 保存先に、本契約の途中で別の仕事が作ったフォルダ thesis_p2t_film_test（159 ファイル）が増えた。触れていない。それを除いた一覧の hash は開始時と同じ
+- `judgement` — 地図は前の測定の道具の 5 枚の入力のまま、両手の 1 枚を常に 0 にした。すべての条件で同じである
+- `judgement` — 把持の注釈と手の信号が無い train の 301 枚は、正解の術具の地図、予測の手の地図、把持塔への手の入力が 0 のままである。フレームは減らしていない
+- `judgement` — 手の正解は hand_tool_seg の自分の左右の手を読んだ。正解の地図も予測と同じ 270×480 の uint8 で渡し、P-merge の画素ごとの最大もこの大きさで取った
+- `judgement` — 0b の両手の扱いは 2 通りに読めるので、両手の予測を相手に残す読みと除く読みの両方を出した。値は同じだった
+- `judgement` — 工程塔の今の側の最後の 10 epoch の平均が andrew に無かったので、6 本を回し直した。6 本とも記録と差 0.0 だった。P4 の 18 本は、信号の揃った順に 12 本と 6 本に分けて回した
+- `judgement` — W&B は offline の記録だけで、送っていない。README と docs/experiment_log.md は、SPEC 6 章が出力先を限るので更新していない
+- `judgement` — SPEC 9 章が「3 実測」に置くと決めた表をすべて載せたので、RESULT.md は目安の 150 行を超えた
+
+### 申し送り
+
+- 成果の条件に届かなかった（P4 と検出塔だけの差 +0.00862、条件は 0.010）。把持と手の情報を検出塔の内側に渡す形を採るかは利用者が決める
+- lecun に作ったフォルダ（/home/ubuntu/slocal/gmd_T-2026-12-28、41 GB）を消すかは利用者が決める
+
+### 断定できなかったこと
+
+- 別のフレームの地図（P4-sh）でも 6 クラスが上がる理由（seed 3 つの平均 +0.0044、seed 456 では +0.0070）
+- 把持の注釈と手の信号が無い train の 301 枚で地図が 0 になることが、値に与えた影響
+- GPU 1 枚に 3 本を載せても合計の速さが増えなかった理由（前の契約の記録は 1.24 倍）
+- lecun の GPU をほかに使っていたのが誰の何か
 
 ## T-2026-12-25-gt-holder-det-rescore
 
@@ -179,42 +221,4 @@
 - test の値（SPEC の指示で、test の動画のフレームはどのモデルにも通していない）
 - 手の正解が無い train の 30 枚のうち、実際に手が写っている枚数
 - S-1 と D-2 を長く学習したときの値（S-1 は 2 epoch、D-2 は 5 epoch で、どちらも最良が最後の epoch）
-
-## T-2026-12-18-hand-box-errors-sam3-box-prompt
-
-状態 `pass` / ホスト `andrew` / 起票 `346` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 最初は hand4 が SPEC 1.3 節の経路に無く、重みの認証も無いため止まって諮った。利用者の決定で読み先を egosurgery_tool_hand の手の 4 クラスに変え、退避先と train 27,726 手・val 4,918 手の bounding box とクラスが全数一致（違うフレーム 0、対照で 1）。ほかの材料の sha256 は前の契約の記録と一致、空き 1.20 TB、本契約以外の compute 0 件。
-- `G2` pass — 保存された予測から H4x 0.6777540176968195・H4cur 0.6044968167327793 が全桁で再現し、3.5 節の 4 つの対照と 4 章の 2 つの対照が両方向で働いた。正解の bbox の欄と mask の外接の一致 4,918/4,918。
-- `G3` pass — .venv-sam3 で SAM 3 が動き、正解の bounding box の IoU の中央値 0.9606 に対し、重ならない場所 0.0、横と縦の入れ替え 0.0003、同じ入力の 2 回は 123/123 で同一。既存の仮想環境 2 つのファイルの hash と package の一覧の hash は開始時と同じ。
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — 1.3 節と 4 章が hand4 の置き場を data/annotations/egosurgery_hand4 と書いたが、2026-07-31 に _deprecated へ退避されていて今は無い。指示どおりに進めると G1 で材料が見つからず止まり、利用者に読み先を諮ることになった。
-- `asserted_without_measuring` — 7.4 節は、術具の正解の mask を返った mask として入れるとすべて「術具を返した」になると書いたが、術具と手の正解の mask の重なりを測っていない。指示どおり回すと 86/2,628 が「手を返した」になり、道具が正しくても対照が満たされない。
-- `self_contradiction` — 5.1 節は仮想環境の hash の取り方を前の契約（package の一覧の hash）に合わせると書くが、完了判定 f の対照はファイルを 1 つ変えると hash が変わることを求める。一覧の hash はファイルを変えても変わらず対照が働かないので、ファイルの中身の hash を足した。
-
-### 逸脱
-
-- `spec_defect` — hand4 の読み先を、利用者の決定で data/annotations/egosurgery_tool_hand/instances_{train,val}.json の手の 4 クラスに変えた。SPEC の経路 data/annotations/egosurgery_hand4 は 2026-07-31 に退避されて無い。
-- `judgement` — 退避先を見つけたとき、要約値の計算で test の分割ファイル instances_test.json のバイトも読んだ。JSON としては読んでおらず、動画・手・bounding box は見ていない。以後の照合と道具から test を除いた。
-- `judgement` — 完了判定 k の対照の片方（術具の正解の mask を入れるとすべて「術具を返した」になる）が 2,542/2,628 で全数にならなかった。SPEC 7.2 節の定義を変えず、止まらずに進め、外れた 86 個が正解の mask どうしの重なりと完全に一致することを確かめて、分けた数を別の表に足した。
-- `judgement` — 4 章の train の hand4 の自身との突き合わせは、幅 0 の bounding box 1 個（01_1_0843）を対照からだけ除いて 1.0 になった。除かない値（AP 0.9975・0.9901）も記録した。測定の表からは除いていない。
-- `judgement` — SPEC に無い測定を 2 つ足した。train の hand4 の手がどのフレームに付いているか、術具の正解の mask と手の正解の mask の重なり。どちらも GPU を使わない。
-- `judgement` — bounding box は最初 64 個ずつまとめて渡して試した。bfloat16 の丸めで同じ bounding box の値が一緒に渡したものに依る（mask の IoU が最小 0.9979）ため、1 個ずつに変えて試走をやり直し、本番を回した。
-- `environment` — SAM 3 の仮想環境に、公式の依存に書かれていない psutil と scikit-image を足した。andrew の既定の LD_LIBRARY_PATH（CUDA 12.9）が在ると torch 同梱の cuBLAS の bfloat16 の行列積が落ちるため、SAM 3 のプロセスからだけ外した。
-
-### 申し送り
-
-- data/annotations/egosurgery_tool_hand/instances_train.json の手は、03_2_0538 から後ろの 8,032 フレームで 1〜30 枚ずれたフレームに付いている（scripts/build_tool_hand_coco.py が画像の番号を対応づけずに併合するため）。この手を読む過去の成果（例: scripts/build_oracle_handfeature.py、configs/stage/s2_hand.yaml・s3_phase_frame.yaml）への影響の調査と、併合の道具の修正。hand4 を train の正解に使うときは、同じフォルダの train.json（手だけ）を読む
-- 手の正解の mask が、手ではなく持っている術具を覆っている例が在る（術具の正解と持つ手の正解の IoU が 0.5 以上の術具が val で 38 個）。手の塔の正解にも同じ mask が入る。train の数は測っていない
-- 手を検出するモデルの正解（hand_seg か hand4 か）と、bounding box を SAM 3 に渡す構成を次の実験に採るかは利用者が決める（SPEC 0 章）。材料は RESULT の 3 章
-
-### 断定できなかったこと
-
-- instances_train.json の手のずれが過去の成果に及ぼす影響。test の分割のファイルは開いていないので、test のずれの有無も UNKNOWN
-- seed 間の標準偏差。SAM 3 の測定は 1 回で、P-H と T-G の AP の差（−0.0213、−0.0311）の揺れは測っていない
-- SAM 3 の mask と塔の mask の差のうち、HTS の正解の mask が SAM で作られたことに由来する分
 
