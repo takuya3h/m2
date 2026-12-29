@@ -25,8 +25,8 @@
 ## A. 開始状態と再現
 
 - `$O/start/`: 起点、GPU、保存先の空き（759 GB）、触れてはいけない場所 15 か所の一覧の hash（`$O/tools/snapshot.sh`）、試験の失敗の名前
-- 試験（開始時）: 7 failed / 1068 passed（9 分 57 秒）。前の契約の 6 件に加えて `test_stage1_ptower_r3_dist.py::test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail` が落ちた。GPU 2 枚を使う試験で、GPU が空いている時だけ走る
-  （前の契約の開始時は 5 skipped）。変更の前の状態での失敗である
+- 試験（開始時）: 7 failed / 1068 passed（9 分 57 秒）。前の契約の 6 件に加えて `test_stage1_ptower_r3_dist.py::test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail` が失敗に数えられた。GPU 2 枚を使う試験で、終わらないまま、
+  実行者の `timeout 580` の打ち切り（SIGTERM）で失敗になった（値の誤りではない）。変更の前の状態での結果である
 - `python $O/tools/a_materials.py start` → `$O/a/materials_start.json`。材料 39 件はすべて在り、記録の在るものは hash が一致。1 バイト変えた写しはすべて違う hash。別のフレームの対応 6 つの `mapping_sha256` は前の契約の `records/shuffle.json` と同じ
 - **G4 の seed 42 の重みは andrew に在った**（`$S0/ckpt/G4_s42/best_t1b.pth`。hash は前の契約の `records/run_checks.json` の `iface_sha256` と同じ）。lecun には触れていない
 - `$O/tools/b_eval.sh`（`scripts/grasppilot/pd_grasp_eval.py` を変えずに動かす `gmp_eval.py`）→ `$O/a/{zero_now,G4_s*_gt,G4_s*_swap}.json`、`collect.py g1` → `$O/a/g1.json`。
@@ -44,3 +44,19 @@
 - すべて 0 の mask（学習の前）→ `$O/a/zero_{A,B,C}.json`。3 つとも mAP の差 0.0、予測の score と bounding box の差の最大も 0.0
 - クラス別の正解の mask `$O/tools/c_maps.py` → `$O/records/c_maps.json`、`$S/maps/cls_{train,val}.npy`（在る枚だけを並べて持つ。読むときに 32 枚へ戻す）。クラスが引けなかった mask は 0 件（train 14,708・val 2,628 件の全部が引けた）。
   持つ手ごとの和集合は前の契約の正解の mask と全セル同じ（1080×1920 で和を取り、同じ縮め方をした値）。両手だけに在る画素は 0。両手を足した写しでは val 5,238,911・train 42,103,314 画素
+- 段階 1 は 21:50 JST に開始（`setsid nohup $O/tools/slot.sh 0 A-G_s42 C-G_s42`、`… 1 B-G_s42`。GPU 1 枚に 1 本）。3 本とも 1 回で終わった（rc 0）: B-G 23:23、A-G 23:37、C-G 翌 01:24 JST
+- 最初の 1 epoch（学習と val の採点）と GPU の記憶: A-G 25.2 分・7,430 MiB、B-G 21.9 分・4,374 MiB、C-G 25.4 分（予約の最大 8,966 MiB）
+- `collect.py check all` → `$O/records/run_checks.json`。3 本とも通った（設定の違いは渡し方・mask・置き場だけ、学習前の値、凍結した部分の hash、最後の epoch の値、共有の道具の hash）
+- `collect.py stage1` → `$O/stage1/gate.json`。6 クラスの差: A-G +0.01521、B-G −0.00023、C-G +0.03465。進む線 +0.02092。**G2: A も B も満たさない → 段階 2 を行わない**。commit eb35345f
+- 学習した重みでの検査 `b_eval.sh`（左右を入れ替えた mask、すべて 0 の mask）→ `$O/stage1/{A,B}-G_{G4swap,zero}.json`。1 回目は view の経路の誤りで落ち（出力なし）、直して回し直した
+- B-G の値が低いので `$O/tools/c_attn.py` で実装を確かめた → `$O/records/attn_B.json`。層に渡した query の位置の符号は、bounding box の中心から計算した符号と 6 層とも差 0.0
+
+## E. 終わりの検査（2026-12-30 01:25〜）
+
+- `collect.py judge` → `$O/judgement.json`、`report.py` → `$O/REPORT.md`、`result_md.py` → `RESULT.md`
+- `snapshot.sh` → `$O/end/snapshot_end.txt`。15 か所とも開始時と同じ（`diff` の出力なし）。`a_materials.py end` → 39 件とも開始時と同じ hash
+- 試験は 2 つに分けた。`tests/test_stage1_ptower_r3_dist.py` 以外は 6 failed / 1055 passed（`$O/end/pytest_rest.txt`）
+- `checks.py reads` → `$O/records/reads_check.json`。画像 11,133 件、04・05・07 と test の材料は 0 件。test のフレームを 1 つ混ぜると 1 件
+- `tests/test_stage1_ptower_r3_dist.py`: 14 件のうち 13 件が通り、最後の `test_two_gpus_…_uneven_tail` は終わらず、`timeout 1200` で打ち切った（`$O/end/pytest_dist.txt` は 13 個の点だけで、まとめの行が無い）。
+  `NCCL_P2P_DISABLE=1` を付けると 14 件とも 8 秒で通った（`$O/end/pytest_dist_p2p_off.txt`）。andrew の GPU の間の直接の通信が止まる既知の問題である。合わせて 1068 passed で、通らない 7 件の名前は開始時と同じ
+- `make forbidden-check TASK=…` → pass、違反 0 件（`$O/records/forbidden_check.json`）。`checks.py secrets` → 0 件（偽の文字列は 1 件検出。`$O/records/secrets_check.json`）
