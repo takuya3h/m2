@@ -1,0 +1,198 @@
+{
+ "form": "B",
+ "phase_params": {
+  "phase_conv1.weight": [
+   64,
+   4,
+   3,
+   3
+  ],
+  "phase_conv2.weight": [
+   64,
+   64,
+   3,
+   3
+  ],
+  "phase_token.weight": [
+   256,
+   64,
+   1,
+   1
+  ],
+  "phase_ca.0.norm.weight": [
+   256
+  ],
+  "phase_ca.0.norm.bias": [
+   256
+  ],
+  "phase_ca.0.attn.in_proj_weight": [
+   768,
+   256
+  ],
+  "phase_ca.0.attn.in_proj_bias": [
+   768
+  ],
+  "phase_ca.0.attn.out_proj.weight": [
+   256,
+   256
+  ],
+  "phase_ca.0.attn.out_proj.bias": [
+   256
+  ],
+  "phase_ca.1.norm.weight": [
+   256
+  ],
+  "phase_ca.1.norm.bias": [
+   256
+  ],
+  "phase_ca.1.attn.in_proj_weight": [
+   768,
+   256
+  ],
+  "phase_ca.1.attn.in_proj_bias": [
+   768
+  ],
+  "phase_ca.1.attn.out_proj.weight": [
+   256,
+   256
+  ],
+  "phase_ca.1.attn.out_proj.bias": [
+   256
+  ],
+  "phase_ca.2.norm.weight": [
+   256
+  ],
+  "phase_ca.2.norm.bias": [
+   256
+  ],
+  "phase_ca.2.attn.in_proj_weight": [
+   768,
+   256
+  ],
+  "phase_ca.2.attn.in_proj_bias": [
+   768
+  ],
+  "phase_ca.2.attn.out_proj.weight": [
+   256,
+   256
+  ],
+  "phase_ca.2.attn.out_proj.bias": [
+   256
+  ],
+  "phase_ca.3.norm.weight": [
+   256
+  ],
+  "phase_ca.3.norm.bias": [
+   256
+  ],
+  "phase_ca.3.attn.in_proj_weight": [
+   768,
+   256
+  ],
+  "phase_ca.3.attn.in_proj_bias": [
+   768
+  ],
+  "phase_ca.3.attn.out_proj.weight": [
+   256,
+   256
+  ],
+  "phase_ca.3.attn.out_proj.bias": [
+   256
+  ],
+  "phase_ca.4.norm.weight": [
+   256
+  ],
+  "phase_ca.4.norm.bias": [
+   256
+  ],
+  "phase_ca.4.attn.in_proj_weight": [
+   768,
+   256
+  ],
+  "phase_ca.4.attn.in_proj_bias": [
+   768
+  ],
+  "phase_ca.4.attn.out_proj.weight": [
+   256,
+   256
+  ],
+  "phase_ca.4.attn.out_proj.bias": [
+   256
+  ],
+  "phase_ca.5.norm.weight": [
+   256
+  ],
+  "phase_ca.5.norm.bias": [
+   256
+  ],
+  "phase_ca.5.attn.in_proj_weight": [
+   768,
+   256
+  ],
+  "phase_ca.5.attn.in_proj_bias": [
+   768
+  ],
+  "phase_ca.5.attn.out_proj.weight": [
+   256,
+   256
+  ],
+  "phase_ca.5.attn.out_proj.bias": [
+   256
+  ]
+ },
+ "n_params": 1637632,
+ "trainable_all_start_with_phase": true,
+ "detector_state_equal": true,
+ "last_layer_zero": true,
+ "loss_diff_zero_init_vs_detector_only": [
+  1.4901161193847656e-07,
+  1.7881393432617188e-07,
+  5.841255187988281e-06
+ ],
+ "eval_diff_zero_init": [
+  0.000213623046875,
+  0.000244140625,
+  0.000732421875
+ ],
+ "c3_shape": [
+  2,
+  4,
+  108,
+  136
+ ],
+ "c5_shape": [
+  2,
+  64,
+  27,
+  34
+ ],
+ "padded_image": [
+  2,
+  3,
+  864,
+  1088
+ ],
+ "reduced_equal_to_parent": true,
+ "reduced_unused_channel_max": 0.0,
+ "query_and_token_position_code_max_diff": [
+  4.76837158203125e-07,
+  4.76837158203125e-07
+ ],
+ "query_position_code_shape": [
+  2,
+  900,
+  256
+ ],
+ "grad_only_in_phase": true,
+ "params_with_nonzero_grad": {
+  "0": 12,
+  "1": 39
+ },
+ "params": 39,
+ "perturbed": {
+  "vs_no_mask": 1244.7384033203125,
+  "vs_zero_mask": 1248.0106201171875,
+  "vs_left_right_swapped": 1243.4439697265625,
+  "same_input_twice": 0.0
+ }
+}

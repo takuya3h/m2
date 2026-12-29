@@ -1,0 +1,37 @@
+{
+ "form": "C",
+ "phase_params": {
+  "phase_iface.weight": [
+   2048,
+   32,
+   1,
+   1
+  ]
+ },
+ "n_params": 65536,
+ "trainable_all_start_with_phase": true,
+ "detector_state_equal": true,
+ "last_layer_zero": true,
+ "loss_diff_zero_init_vs_detector_only": [
+  1.4901161193847656e-07,
+  1.7881393432617188e-07,
+  5.841255187988281e-06
+ ],
+ "eval_diff_zero_init": [
+  0.000213623046875,
+  0.000244140625,
+  0.000732421875
+ ],
+ "grad_only_in_phase": true,
+ "params_with_nonzero_grad": {
+  "0": 1,
+  "1": 1
+ },
+ "params": 1,
+ "perturbed": {
+  "vs_no_mask": 1244.9129638671875,
+  "vs_zero_mask": 1244.9129638671875,
+  "vs_left_right_swapped": 1248.630126953125,
+  "same_input_twice": 0.0
+ }
+}
