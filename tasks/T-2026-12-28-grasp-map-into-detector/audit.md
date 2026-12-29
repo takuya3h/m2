@@ -132,3 +132,4 @@
 - `gmd_checks.py secrets` → 381 ファイルで 0 件、偽の文字列は 1 件検出
 - `make forbidden-check TASK=<task_id>` → pass、違反 0 件（許可された変更 378 件）
 - `RESULT.md` の完了判定 m・n は、上の記録から `tools/result_md.py` が書く
+- PR: `gh pr create --base phase0` → rc 0、takuya3h/m2#356（OPEN、Draft でない。応答は `$O/records/pr.json`）。この後に、台帳への報告、抑止の解除、排他確保の常駐の起動を行う（結果は最後の応答に書く。解除の後は git の状態を変えないため、ここには残らない）
