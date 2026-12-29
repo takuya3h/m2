@@ -40,9 +40,29 @@ def line(s):
 
 t, jd, sel, mp, a0, bv, c0, sh, ck, stk, ph = (J(p) for p in ("stage2/table.json", "stage2/judgement.json", "stage1/selection.json", "records/map_check.json", "s0/s0a.json", "s0/s0b_val.json", "s0/s0c.json", "records/shuffle.json", "records/run_checks.json", "stage3/stack.json", "stage3/phase.json"))
 sb = J("s0/s0b_select.json")
-fin = J("records/final.json") or {}
+fin = {}
+rd, se, fb, me, pr = J("records/reads_check.json"), J("records/secrets_check.json"), J("records/forbidden_check.json"), J("a/materials_end.json"), J("records/pr.json")
+E = C.O / "end"
+if me and (E / "pytest_fail_names_end.txt").exists():          # 終わりの検査の記録が在るときだけ、その中身から書く
+    ms = {x["path"]: x.get("sha256") for x in J("a/materials_start.json")["materials"]}
+    mat = all(ms[x["path"]] == x.get("sha256") for x in me["materials"])
+    a, b = ({x.rsplit(" ", 2)[0]: x.rsplit(" ", 1)[1] for x in (C.O / q).read_text().splitlines()} for q in ("start/snapshot_start.txt", "end/snapshot_end.txt"))
+    dif = [x for x in a if a[x] != b[x]]
+    store = next(x for x in a if x.endswith("stage2pilot_store"))
+    rest = (E / "snapshot_store_without_other_job.txt").read_text().split()[-1] == a[store]
+    nm = lambda q: sorted((C.O / q).read_text().split("\n"))          # noqa: E731
+    same_fail, last = nm("start/pytest_fail_names_start.txt") == nm("end/pytest_fail_names_end.txt"), (E / "pytest_end.txt").read_text().splitlines()[-1].split(" in ")[0]
+    ok_m = not rd["test_hits"] and not set(rd["images_by_video"]) & set(C.TEST_V)
+    fin["m"] = ["済" if ok_m else "**違反**", f"読んだ画像 {rd['images']:,} 件の動画は {'、'.join(rd['images_by_video'])}。04・05・07 と test の材料は {len(rd['test_hits'])} 件（`records/reads_check.json`）。経路に test の語が在る {len(rd['names_with_test_but_not_test_material'])} 件は、動画の番号だけの一覧と、フォルダの名前", f"test のフレームを 1 つ混ぜると、検査は {rd['control_one_test_frame_added']} 件を返した"]
+    ok_n = mat and dif in ([], [store]) and rest and same_fail and not se["hits"] and fb["status"] == "pass"
+    fin["n"] = ["済" if ok_n else "**違い在り**", f"材料の hash は開始時と{'同じ' if mat else '**違う**'}。`data/`・仮想環境・`scripts/`・`configs/`・過去の出力など {len(a)} か所の一覧のうち、違うのは {len(dif)} か所（保存先。別の仕事が増やした 1 フォルダを除くと{'同じ' if rest else '**違う**'}）。試験の失敗の名前は{'同じ' if same_fail else '**違う**'}（{last}）。秘匿の値は {se['files']} ファイルで {len(se['hits'])} 件", f"`make forbidden-check` は本契約の {fb['permitted']} 件を許可された変更として数え、違反 {fb['violations']} 件。秘匿の検査は偽の文字列を {se['control_fake_detected']} 件検出した"]
+if pr:
+    ok_o = pr["baseRefName"] == "phase0" and pr["headRefName"].startswith("feat/") and not pr["isDraft"]
+    fin["o"] = ["済" if ok_o else "**違う**", f"#{pr['number']}（{pr['state']}）", f"応答の base {pr['baseRefName']}、head {pr['headRefName']}、Draft {pr['isDraft']}"]
+    fin["send"] = f"- PR: takuya3h/m2#{pr['number']}\n- 終了コード: 起票 0。台帳への報告（`make task-report`）は、この版を commit した後に送るので、ここには書けない"
 R, M, cd = t["runs"], t["mean"], jd["conditions"]
 n16 = len(R)
+n_all = all(fin.get(x, [""])[0] == "済" for x in "mn")
 UN = "**未了**"
 by = lambda k: "、".join(f(x, 5) for x in cd[k]["by_seed"])          # noqa: E731
 yes = lambda b: "満たす" if b else "**満たさない**"          # noqa: E731
@@ -55,7 +75,7 @@ host andrew と lecun（lecun は利用者の指示。5 節）、分岐 `feat/gr
 
 ## 1. 判定
 
-**verdict {'pass' if n16 == 16 and fin else '（作成中）'}**（G1 pass、G2 pass、G3 pass）。5 章の 3 つの名前は次のとおり。
+**verdict {'pass' if n16 == 16 and n_all else '（作成中）'}**（G1 pass、G2 pass、G3 pass）。5 章の 3 つの名前は次のとおり。
 
 | 名前 | 結果 |
 |---|---|

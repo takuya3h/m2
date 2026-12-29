@@ -121,3 +121,14 @@
 - 2026-12-29 11:57 JST: VLM の F1〜F5 が終わり、11:59 に `andrew_guard.sh` が GPU 1 の G4_s456 を続きから再開した。GPU 0 では VLM の続き（after.sh の 15 本）が動いているので、G4_s123 は止まったまま
 - 12:00 JST: 空いた GPU 1 で工程塔の残り 6 本（`GMD_DETS=456 s3_phase.py queue --which p4 --gpus 1 --slots 6`）。6 本とも rc 0（280〜283 秒）。`andrew_guard.sh` は自分の 6 本も「ほかの compute」と数えたため、G4_s456 をその間（12:00〜12:05）止めた（終われば再開する）
 - `s3_phase.py report` → `$O/stage3/phase.json`（18 本、欠けなし）: D1-L2 は今 0.9160 → P4 0.8806（−0.0354。9 本とも同じ seed の今の値より低い）、D2 は 0.9017 → 0.9011（−0.0006）。最後の 10 epoch の平均は 0.8167 → 0.7889、0.8735 → 0.8684。今の側 6 本は記録と差 0.0
+- 12:10 JST: VLM が全部終わり、`andrew_guard.sh` が G4_s123 を再開した。G4_s456 は 12:53、G4_s123 は 12:57 JST に終わった（rc 0）。`t_collect.py check` は 2 本とも通り、段階 1・2 の 19 本が全部通った。`t_collect.py stage2` を 16 本で作り直した（判定は変わらない）。G4 の 6 クラスの差は +0.01792・+0.01796・+0.01567
+
+## F. 終わりの検査（2026-12-29 12:57〜）
+
+- `$O/tools/snapshot.sh $O/end/snapshot_end.txt`: 15 か所のうち 14 か所は開始時と同じ。保存先だけ違い、増えた 159 ファイルは全部 `thesis_p2t_film_test/`（2026-12-28 23:12〜23:40 JST に別の仕事が作った）。それを除いた hash は開始時と同じ（`$O/end/snapshot_store_without_other_job.txt`）
+- `python -m pytest -q -p no:cacheprovider tests` → 6 failed / 1068 passed / 1 skipped。失敗の名前は開始時と同じ 6 件（`$O/end/`）。開始時の 5 skipped のうち 4 件は、今回は通った
+- `a_materials.py end` → 材料はすべて在り、hash は開始時と同じ
+- `gmd_checks.py reads` → 読んだ画像 22,344 件に 04・05・07 は 0 件。経路に test の語が在る 2 件（`data/splits/ego_test.txt` は動画の番号 3 行だけ、`dia_t2p_offline_test/phase_groups.json` は工程の分け方）は、中身を見て test の材料ではないと確かめ、別の欄に出した
+- `gmd_checks.py secrets` → 381 ファイルで 0 件、偽の文字列は 1 件検出
+- `make forbidden-check TASK=<task_id>` → pass、違反 0 件（許可された変更 378 件）
+- `RESULT.md` の完了判定 m・n は、上の記録から `tools/result_md.py` が書く
