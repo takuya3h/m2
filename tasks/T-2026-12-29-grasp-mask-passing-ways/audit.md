@@ -27,7 +27,7 @@
 - `$O/start/`: 起点、GPU、保存先の空き（759 GB）、触れてはいけない場所 15 か所の一覧の hash（`$O/tools/snapshot.sh`）、試験の失敗の名前
 - 試験（開始時）: 7 failed / 1068 passed（9 分 57 秒）。前の契約の 6 件に加えて `test_stage1_ptower_r3_dist.py::test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail` が落ちた。GPU 2 枚を使う試験で、GPU が空いている時だけ走る
   （前の契約の開始時は 5 skipped）。変更の前の状態での失敗である
-- `python $O/tools/a_materials.py start` → `$O/a/materials_start.json`。材料 33 件はすべて在り、記録の在るものは hash が一致。1 バイト変えた写しはすべて違う hash。別のフレームの対応 6 つの `mapping_sha256` は前の契約の `records/shuffle.json` と同じ
+- `python $O/tools/a_materials.py start` → `$O/a/materials_start.json`。材料 39 件はすべて在り、記録の在るものは hash が一致。1 バイト変えた写しはすべて違う hash。別のフレームの対応 6 つの `mapping_sha256` は前の契約の `records/shuffle.json` と同じ
 - **G4 の seed 42 の重みは andrew に在った**（`$S0/ckpt/G4_s42/best_t1b.pth`。hash は前の契約の `records/run_checks.json` の `iface_sha256` と同じ）。lecun には触れていない
 - `$O/tools/b_eval.sh`（`scripts/grasppilot/pd_grasp_eval.py` を変えずに動かす `gmp_eval.py`）→ `$O/a/{zero_now,G4_s*_gt,G4_s*_swap}.json`、`collect.py g1` → `$O/a/g1.json`。
   すべて 0 の mask で mAP 0.7273450248398429（記録と差 0.0）。G4 の重みに正解の mask で 0.7364067467498943・0.7359163719348931・0.7355392434441634（3 つとも記録と差 0.0）。左右の mask を入れ替えると −0.0116・−0.0086・−0.0081 変わる。**G1: 満たす**
