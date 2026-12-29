@@ -6,8 +6,44 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 184 件）。
-ここに出ない 179 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 185 件）。
+ここに出ない 180 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-29-grasp-mask-passing-ways
+
+状態 `pass` / ホスト `andrew` / 起票 `358` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — 材料 39 件はすべて在り、記録の在るものは hash が一致した。すべて 0 の mask を入れた val の mAP は 0.7273450248398429 で記録と全桁一致し、G4 の重みに正解の mask を入れた値は seed 3 つとも記録と差 0.0 だった
+- `G2` skip — 6 クラスの差は A-G +0.01521、B-G -0.00023 で、進む線の +0.02092（今の形の G4 の seed 42 の +0.01792 に 0.003 を足した値）に届かなかった。契約の on_fail: skip に従い、段階 2 を行わず報告へ進んだ
+
+### 起票者の誤り
+
+- `asserted_without_measuring` — SPEC 1.1 節は scripts/train_t1b.py が学習の対象に拾うのは名前が phase で始まる parameter だと書くが、実装は名前に phase を含むものを拾う。既存の cross attention の実装の名前は transformer.decoder.layers.0.phase_attn などで phase で始まらないので、2.2 節の「名前は phase で始める」に字面どおり従うと既存の層をそのまま使えず、B の層を書き直すことになった
+
+### 逸脱
+
+- `judgement` — 渡し方 B の query に、bounding box の中心の位置の符号を足した。既存の実装の query は位置を持たず、token にだけ位置の符号を足しても、query が近くの token を選べないため。画像の余白の token は見せない
+- `judgement` — A と B の 2 層は、正規化の層なし、活性化は ReLU、bias なし、初期値は PyTorch の既定にした。bias を入れないので、mask が 0 の所の特徴は 0 になる
+- `judgement` — B-G の値が低かったので、学習した重みでの attention の検査と、すべて 0 の mask を入れた値を足した。学習も選択もしていない
+- `judgement` — 採点（学習なし）は GPU 1 枚に 2〜5 本を並べた。学習は GPU 1 枚に 1 本で回した
+- `environment` — 1 回目の取り込みは、前の契約の PR takuya3h/m2#356 が phase0 に未統合で、検証が 5 件の FAIL を出して止まった。利用者が統合してから始め直した
+- `environment` — G4 の seed 42 の interface の重みは andrew の前の契約の置き場に在り、hash が記録と一致した。lecun には触れていない
+- `judgement` — 終わりの試験は、GPU 2 枚を使う 1 ファイルと残りに分けて同時に走らせた。開始時は 1 回で全部を走らせた
+- `environment` — 試験 test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail は、開始時も終了時も終わらず、実行者の時間の上限で打ち切ったので、通らない 7 件に数えた。andrew の GPU の間の直接の通信が止まるためで、NCCL_P2P_DISABLE=1 を付けると通る。値の誤りではない
+- `judgement` — W&B には送っていない。README と docs/experiment_log.md は、SPEC 6 章が出力先を限るので更新していない
+
+### 申し送り
+
+- 正解の mask で学習した今の形の interface に予測の mask を入れる形（G→P）は、「成果が出た」と「今の形より良い」の条件を満たした。提案手法で、把持と手の情報を検出塔へ渡す形をどれにするかは利用者が決める
+- クラス別の正解の mask（C-G）は 6 クラス +0.03465 だった。予測のクラス別の mask を出す塔は無い。作るかは利用者が決める
+
+### 断定できなかったこと
+
+- B-G が検出塔だけを上回らない理由
+- A-G と B-G の、seed を替えたときの値（段階 1 は seed 42 だけ）
+- 正解の mask で学習した重みに予測の mask を入れた値が、予測の mask で学習した P4 より高い理由
 
 ## T-2026-12-28-grasp-map-into-detector
 
@@ -180,45 +216,4 @@
 - 開けなかったファイル（data 25、保存先 4,502、repo 3,904。重みなど）の中に、動画 16〜22 の注釈が在るかどうか
 - 公式の表に parameter の数が無い構成のうち、試走していないもの。D-FINE の backbone と、RF-DETR の COCO の前の段の事前学習のデータ
 - 複数の GPU での学習が andrew で動くか（手段を文書で確かめただけ）
-
-## T-2026-12-18-hand-mask-methods-two-hosts
-
-状態 `pass` / ホスト `andrew` / 起票 `350` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 保存された予測から、今の手の塔の val の mask の AP 0.6777540176968195 を差 0.0 で再現した。予測の mask を 1 個空にすると 0.6771361629186479。bengio は既に在る ssh の設定と鍵で届き、GPU 2 枚を使えた。
-- `G2` pass — 候補ごとの試走の時間と GPU メモリ、4 枚の GPU への割り当て、残す候補（無し）を records/plan.json と settings.json に、最初の学習（01:06:46）の前に書いた。
-- `G3` pass — 8 候補すべての学習が終了コード 0 で終わった（S-1 を 1 epoch に縮める予備の仕事は要らなかったので始めていない）。採点の対照は records/controls.json: 正解の mask で 1.0、左右の label を入れ替えると 0.7396 → 0.0824。C-5 は停止規則の 12 epoch まで回り、開始から 28.5 時間で終わった（24 時間の枠を 4.5 時間超えた。走っている学習は終わらせる、という SPEC 5 章に従った）。
-
-### 起票者の誤り
-
-- `asserted_without_measuring` — SPEC 6 章は、C-1 が baseline 以上という予測のもとで、作り方の違いを C-1 との差で読むと決めた。実測の C-1 は baseline より 0.023 低い。指示どおり C-1 との差だけで読むと、baseline に届かない候補が C-1 と同じくらい良いように見える。baseline との差も並べた。
-- `asserted_without_measuring` — SPEC 3 章は C-3 と C-4 に、GPU 1 枚で学習できる最大の backbone を使うよう求めるが、時間を確かめていない。指示どおり Mask R-CNN の ViT-H を使うと、GPU メモリには載るが 9 epoch に 24.6 時間かかり、この候補 1 つで 24 時間の枠を超える。
-
-### 逸脱
-
-- `spec_defect` — C-4 は、GPU 1 枚で学習できる最大の backbone の ViT-H ではなく ViT-L で回した。ViT-H は試走で 1 更新 5.89 秒、1 epoch 約 2.7 時間で、24 時間で 9 epoch に届かない。学習の前に決めて settings.json に書いた。
-- `judgement` — D-2 は、SAM 3 の公式のコードに bounding box を渡す側の fine-tune の設定が無いので、学習率・weight decay・clip・揺らしを公式の検出側の設定から、loss を SAM 2 の公式の設定から取った。epoch 5 と cosine は実行者が置いた。
-- `judgement` — S-1 は、公式の設定のコメントに在る mask の loss を有効にし、学習率の timescale・warmup・cooldown を更新の数に比例させた。2 epoch は時間に収まる長さとして置いた。
-- `judgement` — D-FINE は公式の batch 32（GPU 4 枚）が 1 枚に載らないので batch 8 にし、学習率・EMA・warmup を公式の README の線形の換算で直した。
-- `judgement` — 利用者の追加の指示（2026-12-19 14:36、精度に影響しない範囲で早く終わるように並列で）を受け、学習の後の推論だけを空いた GPU に分けた。学習のコード・設定・停止規則・実行中の仕事には触れていない。
-- `environment` — SAM 3 の保存先の写しを 1 行直した（tools/sam3_train.patch）。画像の encoder の中の推論専用の計算が、学習のときに勾配を切って止まるため。
-- `environment` — SAM 3 の公式の学習の道具が環境変数をすべて log に書くため、andrew の試走の log 4 つに、この作業のセッションの通信用の token が写り込んだ。値を表示せずに伏せ、本契約のほかのファイルに残っていないことを確かめた。
-- `environment` — bengio の GPU を占有していた hold4.py の 2 本を、利用者の指示で使う直前（01:03:29）に止めた。再起動していない。
-
-### 申し送り
-
-- C-2（Mask2Former ＋ DINOv3 ConvNeXt-L）と C-5（同 ViT-L）の seed を増やす契約。C-1 も同じ seed で並べ、最良の epoch と最後の epoch の両方で差が残るかを見る。andrew の GPU 1 枚で、C-2 は 1 epoch 約 0.84 時間・16.6 GiB、C-5 は 1 epoch 約 1.69 時間・26.6 GiB なので、1 つに絞るなら C-2 が速い
-- 手の塔を替えると、手の塔の予測を入力に使う把持塔の学習し直しが要る。値が確かまる前に替えない
-- 手の正解が無い train の 30 枚（手が写っている画像を含む）の注釈の漏れを直すか、学習から除くかは未決
-- SAM 3 の公式の学習の道具は環境変数をすべて log に書く。次に使うときは、秘匿の値を持つ環境変数を外してから起動する
-- bengio に残した試走の出力 21 GB と、取得の残り物（weights/*.part）2.3 GB は、利用者の了承が在れば消してよい。一覧は audit.md の段 F
-
-### 断定できなかったこと
-
-- seed を変えたときの値の揺れ（すべて seed 42 の 1 つ）と、val で epoch を選んだことによる値の高さの大きさ
-- test の値（SPEC の指示で、test の動画のフレームはどのモデルにも通していない）
-- 手の正解が無い train の 30 枚のうち、実際に手が写っている枚数
-- S-1 と D-2 を長く学習したときの値（S-1 は 2 epoch、D-2 は 5 epoch で、どちらも最良が最後の epoch）
 
