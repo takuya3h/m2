@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# 自動生成: この run を起動したコマンドの記録
+# 生成日時: 2026-12-29T14:37:21+00:00
+python /home/ubuntu/slocal2/m2/experiments/analysis/grasp_mask_passing_ways/tools/gmp_run.py --seed 42 --trainable film --task-id T-2026-12-29-grasp-mask-passing-ways --run-name C-G_s42 --det-ckpt /home/ubuntu/slocal2/m2/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth --grasp-map pred --grasp-pred-train /home/ubuntu/slocal2/stage2pilot_store/T-2026-12-29-grasp-mask-passing-ways/maps/view_C_train.json --grasp-pred-val /home/ubuntu/slocal2/stage2pilot_store/T-2026-12-29-grasp-mask-passing-ways/maps/view_C_val.json --epochs 4 --fixed-epochs --amp bf16 --film-lr 0.0005 --ckpt-dir /home/ubuntu/slocal2/stage2pilot_store/T-2026-12-29-grasp-mask-passing-ways/ckpt/C-G_s42 --save-trainable-only --save-trainable-each-epoch --print-freq 500
