@@ -1,0 +1,301 @@
+{
+ "task_id": "T-2026-12-28-grasp-map-into-detector",
+ "at": "2026-12-28 03:26:38 UTC",
+ "materials": [
+  {
+   "material": "検出塔",
+   "path": "/home/ubuntu/slocal2/m2/experiments/baselines/stage1_dtower_r2/dcoco_foldA_seed42/work/best_ap.pth",
+   "exists": true,
+   "bytes": 195421066,
+   "sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+   "record": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "先頭の 64 MiB"
+  },
+  {
+   "material": "把持塔",
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/ckpt/ght15_gtmlr_G0_seed43_prelowlr/best.pth",
+   "exists": true,
+   "bytes": 866396326,
+   "sha256": "99b42a10a189870ed34670b68b15d04b59f6ef67d816b1512593e678fedb8297",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "先頭の 64 MiB"
+  },
+  {
+   "material": "手の信号",
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/H2_onH1_train_hand.u8",
+   "exists": true,
+   "bytes": 5665075200,
+   "sha256": "d62253e20e7ffcdbfa03cd58f6c25e739510c049744aa118db0e355caad13900",
+   "record": "d62253e20e7ffcdbfa03cd58f6c25e739510c049744aa118db0e355caad13900",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "先頭の 64 MiB"
+  },
+  {
+   "material": "手の信号",
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/H1_onH2_train_hand.u8",
+   "exists": true,
+   "bytes": 6618931200,
+   "sha256": "62d92b8bf31b96caf329864e753e25bfe02199a56f551752130b7d613eb3f6e1",
+   "record": "62d92b8bf31b96caf329864e753e25bfe02199a56f551752130b7d613eb3f6e1",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "先頭の 64 MiB"
+  },
+  {
+   "material": "手の信号",
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_tower_methods/signals/all_val_hand.u8",
+   "exists": true,
+   "bytes": 1570752000,
+   "sha256": "a25a788219571ab21d36c90b80123553603192951a1f9cbd5cc4303f6bcc7f90",
+   "record": "a25a788219571ab21d36c90b80123553603192951a1f9cbd5cc4303f6bcc7f90",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "先頭の 64 MiB"
+  },
+  {
+   "material": "把持の正解",
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann/G3f_train.json",
+   "exists": true,
+   "bytes": 32550263,
+   "sha256": "89d9844f3a345378bc403d88621dc53871791e4fea4bfeae0c5b85daecf697c8",
+   "record": "89d9844f3a345378bc403d88621dc53871791e4fea4bfeae0c5b85daecf697c8",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "把持の正解",
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/grasp_hand_towers_tool15/ann/G3f_val.json",
+   "exists": true,
+   "bytes": 5213842,
+   "sha256": "4f0550801651332e1409a93ec3e2ac16f94f2d5ec7c48997545f1fb9c898423b",
+   "record": "4f0550801651332e1409a93ec3e2ac16f94f2d5ec7c48997545f1fb9c898423b",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "前の測定の interface の重み",
+   "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-11-01-grasp-pilot-g/pd_ckpt/grasppilot2_B_gt_ep4_seed42/best_t1b.pth",
+   "exists": true,
+   "bytes": 42209,
+   "sha256": "aa196327cfa7bddf63f91f60234d44b38ba04615b185bc06dfb4a65685076b30",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "手の正解の mask",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_hts/hand_tool_seg/train.json",
+   "exists": true,
+   "bytes": 94917937,
+   "sha256": "8d36e75d6fe23ed5e8b36f9cdc8c7efe9b0f14080887554bfcbde183d319346e",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "先頭の 64 MiB"
+  },
+  {
+   "material": "手の正解の mask",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_hts/hand_tool_seg/val.json",
+   "exists": true,
+   "bytes": 16325511,
+   "sha256": "0c61c3ea383449af533c59f26df96251ab7f1e43a6da372580ff868b0dfddbdb",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "手の正解の mask",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_hts/hand_seg/train.json",
+   "exists": true,
+   "bytes": 82782614,
+   "sha256": "265c64d10f78e6faa51c5e8eef42ba99e115e07fb26dd5a26d80f614d020ec48",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "先頭の 64 MiB"
+  },
+  {
+   "material": "手の正解の mask",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_hts/hand_seg/val.json",
+   "exists": true,
+   "bytes": 15300013,
+   "sha256": "d07e9cf3ae2a58bbbacc66e3ea116f3881fe87a2f852ed8342e3d183a374db2a",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "学習の道具",
+   "path": "/home/ubuntu/slocal2/m2/scripts/train_t1b.py",
+   "exists": true,
+   "bytes": 44964,
+   "sha256": "c2470081f5346f70fdc50fef2ff1d41250520adff05e2c7e6ee98ddaabbf7981",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "学習の道具",
+   "path": "/home/ubuntu/slocal2/m2/scripts/grasppilot/pd_grasp.py",
+   "exists": true,
+   "bytes": 7420,
+   "sha256": "e763bf0feae85031c59cb937eaaf0a50077346ac076f998c5bd05eed2d574742",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "学習の道具",
+   "path": "/home/ubuntu/slocal2/m2/scripts/grasppilot/pd_grasp_model.py",
+   "exists": true,
+   "bytes": 4474,
+   "sha256": "08da2875d0fc0b7b23de18c4f94814ed4f3178f09a03e61d40b3f20ed4b05a9b",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "学習の道具",
+   "path": "/home/ubuntu/slocal2/m2/scripts/grasppilot/grasp_signals.py",
+   "exists": true,
+   "bytes": 7509,
+   "sha256": "5dcfbc1ae9d1093808faeb84a561cff8763af2506a4bcc715cfed1e913e49e23",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "学習の道具",
+   "path": "/home/ubuntu/slocal2/m2/configs/stage2pilot/pd_graspmap_pred5.py",
+   "exists": true,
+   "bytes": 4675,
+   "sha256": "3e06cd4a8138743b54999bf21de4a8df4153efe229473db6f3db5af93d9d77d6",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "把持塔の推論の道具",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/gt_holder_det_rescore/oracle/tools/a_infer.py",
+   "exists": true,
+   "bytes": 1750,
+   "sha256": "5719b39824ae155d3c6e30444cf985fbe2358a7061909dc537ede7c02c13a072",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "把持塔の推論の道具",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/grasp_tower_methods/tools/gtm_tower.py",
+   "exists": true,
+   "bytes": 27209,
+   "sha256": "bcfa2ded1f75451e8126e4e9b5c2d10cd5d0804c44cc28766e11e29945ba6302",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "後から直す道具",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/gt_holder_det_rescore/tools/ghd_common.py",
+   "exists": true,
+   "bytes": 13503,
+   "sha256": "c9683b62e6385d6bfe7d4c6983c5e013e7d89262020cc23acb7ccd4833d27110",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "後から直す道具",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/gt_holder_det_rescore/tools/measure.py",
+   "exists": true,
+   "bytes": 19695,
+   "sha256": "b136523c915c147f81ff562eb8e44cdf20f2080e9312005a8b554a4d5ba61568",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "後から直す道具",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/gt_holder_det_rescore/oracle/tools/a_measure.py",
+   "exists": true,
+   "bytes": 12494,
+   "sha256": "efd051488ed25b9d5f9b12a9c5b7f590264088803426dcf9cab00ce2a592edb8",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "後から直す道具",
+   "path": "/home/ubuntu/slocal2/m2/experiments/analysis/gt_holder_det_rescore/oracle/tools/o_common.py",
+   "exists": true,
+   "bytes": 3106,
+   "sha256": "bf37c48635aec8f420f2cc8c1bf8562e1130b358a65261fb78e66bbe944f0bc4",
+   "record": null,
+   "match_record": null,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "検出の注釈",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_train.json",
+   "exists": true,
+   "bytes": 14801507,
+   "sha256": "fc63621ea496ccdc7f49099b1f0b58763d3302e13611f40d6812e258f829db2f",
+   "record": "fc63621ea496ccdc",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  },
+  {
+   "material": "検出の注釈",
+   "path": "/home/ubuntu/slocal2/m2/data/annotations/egosurgery_tool_folds/A/instances_val.json",
+   "exists": true,
+   "bytes": 2184273,
+   "sha256": "db605c06626ff82407f88d9342af339914bda1c24c2ee291fc860cd46542c615",
+   "record": "db605c06626ff824",
+   "match_record": true,
+   "control_one_byte_changed_equal": false,
+   "control_on": "全体"
+  }
+ ],
+ "all_exist": true,
+ "all_match": true,
+ "controls_all_differ": true,
+ "head": "59e05d989063853e215ce32b1e97067b2b787db3",
+ "branch": "feat/grasp-map-into-detector",
+ "base": "59e05d989063853e215ce32b1e97067b2b787db3",
+ "disk": "797G  89%",
+ "gpu": [
+  "0, NVIDIA RTX A6000, GPU-06de23a6-117b-46f2-427c-002409cf5a05, 49140 MiB, 300.00 W",
+  "1, NVIDIA RTX A6000, GPU-07e03d7e-7920-b988-01b6-02389e69294c, 49140 MiB, 300.00 W"
+ ],
+ "pytest_failures": [
+  "tests/test_engines.py::test_mmdet_trainer_eval_recipe_in_metrics",
+  "tests/test_fetch_task.py::test_rejects_unknown_file_name",
+  "tests/test_research_logger.py::test_log_run_idempotent",
+  "tests/test_research_logger.py::test_run_logging_invokes_log_run_on_finally",
+  "tests/test_research_logger.py::test_run_logging_no_double_post_on_normal_exit",
+  "tests/test_research_logger.py::test_run_logging_swallows_exception_in_user_block"
+ ],
+ "seconds": 11.01924467086792
+}
