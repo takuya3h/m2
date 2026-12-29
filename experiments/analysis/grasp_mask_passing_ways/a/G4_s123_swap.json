@@ -1,0 +1,64 @@
+{
+ "task_id": "T-2026-12-29-grasp-mask-passing-ways",
+ "unofficial": true,
+ "cfg": "/home/ubuntu/slocal2/m2/configs/stage2pilot/pd_graspmap_pred5.py",
+ "cfg_sha256": "3e06cd4a8138743b54999bf21de4a8df4153efe229473db6f3db5af93d9d77d6",
+ "pred_view": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-12-29-grasp-mask-passing-ways/maps/view_G4swap_val.json",
+ "det_ckpt_sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+ "mode": "pred",
+ "iface_state": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-12-28-grasp-map-into-detector/ckpt/G4_s123/best_t1b.pth",
+ "perturb": false,
+ "perturb_scale": 0.05,
+ "videos": [
+  "09",
+  "10"
+ ],
+ "load_report": {
+  "missing_from_ckpt": [
+   "phase_iface.weight"
+  ],
+  "unexpected_in_ckpt": []
+ },
+ "iface_state_keys": [
+  "phase_iface.weight"
+ ],
+ "iface_state_sha256": "480fc34a94f8585fb28b0893bf93dc2c15fcaa95c466afa28d9309052dc20753",
+ "non_interface_digest": "4fed85166852cd54f07071a5b9ce57804828e95c23148db11bf7bf0afe08ce60",
+ "iface_weight": {
+  "iface_max_abs": 0.41327980160713196,
+  "iface_l2": 8.890116691589355
+ },
+ "eval_detection_mAP": 0.7272889709435332,
+ "metrics": {
+  "AP": 0.7272889709435332,
+  "AP50": 0.8496897305156629,
+  "per_class_ap": {
+   "Bipolar Forceps": 0.7987072125562695,
+   "Electric Cautery": 0.9669651752379723,
+   "Forceps": 0.3390240163929321,
+   "Gauze": 0.2786328488421697,
+   "Hook": 0.6439546674892022,
+   "Mouth Gag": 0.8004449883728713,
+   "Needle Holders": 0.8541095116328635,
+   "Raspatory": 0.7807319135832914,
+   "Retractor": NaN,
+   "Scalpel": 0.8945292615360696,
+   "Scissors": 0.710449867923348,
+   "Skewer": 0.9472516648237971,
+   "Suction Cannula": 0.834677205532768,
+   "Syringe": 0.5495158768237488,
+   "Tweezers": 0.7830513824621625
+  },
+  "n_images": 1515,
+  "target_AP": 0.7941471858646353,
+  "target_missing": [],
+  "control_AP": 0.6742016063024929,
+  "control_missing": [],
+  "per_video_AP": {
+   "09": 0.7023039022609437,
+   "10": 0.6431760020188791
+  }
+ },
+ "saved_preds": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-12-29-grasp-mask-passing-ways/preds/a_G4_s123_swap.json.gz",
+ "tool_task_id": "T-2026-10-31-grasp-pilot-probe"
+}

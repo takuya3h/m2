@@ -1,0 +1,88 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-29-grasp-mask-passing-ways"
+  kind: analysis
+  title: "手と把持の mask を検出塔へ渡す方法を三つ足して比べる（mask の形を読む層、decoder の query への cross attention、クラス別の mask）。正解の mask で上限を測り、上限が今の形を超えた方法だけ予測の mask で測る（andrew）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-29T11:50:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-28-grasp-map-into-detector
+  amendments: []
+intent:
+  question: "手と把持の mask を検出塔へ渡す方法を替えると、正解の mask での上がり幅（上限）が今の形より大きくなるか。大きくなった方法は、予測の mask でも SPEC 五章の条件を満たすか"
+  decision_at_stake: "提案手法で、把持と手の情報を検出塔へ渡す形をどれにするか（決めるのは利用者）"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（術具の公式の split と同じ。conventions#split）。学習は train の動画、評価は val の動画。test の動画の画像、注釈、予測は読まず、どのモデルにも通さない"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "scripts/train_t1b.py"
+      - "scripts/grasppilot/pd_grasp.py"
+      - "scripts/grasppilot/pd_grasp_model.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/t_run.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/gmd_model.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/gmd_common.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/b_maps.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/s0a.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+    - conventions#eval_recipe
+    - conventions#sigma
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/grasp_mask_passing_ways/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、材料の実在、検出塔だけの値と前の契約の値の再現", gpu: true, est: "未測定"}
+    - {id: B, name: "段階 0（正解の mask で学習した interface に予測の mask を入れる。学習なし）", gpu: true, est: "未測定"}
+    - {id: C, name: "三つの渡し方の実装と、段階 1（正解の mask で上限を測る学習）", gpu: true, est: "未測定"}
+    - {id: D, name: "段階 2（上限が今の形を超えた渡し方を、予測の mask で測る学習）", gpu: true, est: "未測定"}
+    - {id: E, name: "集計、報告、PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "材料が在り、すべて零の mask を入れた val の mAP が検出塔だけの記録の値を小数第六位まで再現し、前の契約の正解の mask の値も再現する", on_fail: stop}
+    - {id: G2, after: C, check: "SPEC 3.3 節の進む条件を、形を読む層か decoder の query の少なくとも一方が満たす。満たさなければ段階 2 を飛ばして報告へ進む", on_fail: skip}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 2, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/grasp_mask_passing_ways/"
+  acceptance:
+    - "a: 開始状態と、材料の経路と hash と、在るか無いかが記録されている"
+    - "b: すべて零の mask で検出塔だけの値を再現し、前の契約の正解の mask の値を seed ごとに再現している"
+    - "c: 段階 0 の値が、予測の mask と別のフレームの mask について seed ごとに在る"
+    - "d: すべての run で、学習の前の値が検出塔だけと同じで、凍結した部分が学習の前後で変わっていない"
+    - "e: クラス別の正解の mask が、前の契約の正解の術具の mask と画素で一致し、両手の mask を含まない"
+    - "f: 段階 1 の三本の値と、進む条件の当てはめが、段階 2 の前に記録されている"
+    - "g: 段階 2 の値が在り、条件どうしの設定の差が渡し方と mask と seed だけである（進まなかった場合は理由が在る）"
+    - "h: SPEC 五章の名前それぞれに、条件ごとの値と、満たしたかどうかが在る"
+    - "i: test の動画の画像、注釈、予測を読んでいない"
+    - "j: 読んだ材料、data、保存先の既存の中身、既存の仮想環境、既存の道具を変えていない。試験の失敗が増えていない。秘匿の値が出力に無い"
+    - "k: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew に本契約以外の compute プロセスがある場合（GPU の排他確保の常駐は除く。止めずに利用者に伝える）"
+    - "検出塔だけの値か、前の契約の正解の mask の値を再現しない場合"
+    - "保存先の空きが足りない場合"
+    - "実行基盤が、書き込み、移動、削除を拒む場合（回避せず、利用者に伝える）"
+    - "SPEC の定義に複数の読みがあり、値が変わる場合（両方の値を出せるなら出して並べ、出せないときだけ尋ねる）"

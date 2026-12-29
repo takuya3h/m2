@@ -1,0 +1,69 @@
+{
+ "form": "A",
+ "phase_params": {
+  "phase_conv1.weight": [
+   64,
+   4,
+   3,
+   3
+  ],
+  "phase_conv2.weight": [
+   64,
+   64,
+   3,
+   3
+  ],
+  "phase_iface.weight": [
+   2048,
+   64,
+   1,
+   1
+  ]
+ },
+ "n_params": 170240,
+ "trainable_all_start_with_phase": true,
+ "detector_state_equal": true,
+ "last_layer_zero": true,
+ "loss_diff_zero_init_vs_detector_only": [
+  1.4901161193847656e-07,
+  1.7881393432617188e-07,
+  5.841255187988281e-06
+ ],
+ "eval_diff_zero_init": [
+  0.000213623046875,
+  0.000244140625,
+  0.000732421875
+ ],
+ "c3_shape": [
+  2,
+  4,
+  108,
+  136
+ ],
+ "c5_shape": [
+  2,
+  64,
+  27,
+  34
+ ],
+ "padded_image": [
+  2,
+  3,
+  864,
+  1088
+ ],
+ "reduced_equal_to_parent": true,
+ "reduced_unused_channel_max": 0.0,
+ "grad_only_in_phase": true,
+ "params_with_nonzero_grad": {
+  "0": 1,
+  "1": 3
+ },
+ "params": 3,
+ "perturbed": {
+  "vs_no_mask": 1248.4744873046875,
+  "vs_zero_mask": 1248.4744873046875,
+  "vs_left_right_swapped": 1247.5338134765625,
+  "same_input_twice": 0.0
+ }
+}
