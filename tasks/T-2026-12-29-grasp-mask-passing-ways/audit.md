@@ -60,3 +60,8 @@
 - `tests/test_stage1_ptower_r3_dist.py`: 14 件のうち 13 件が通り、最後の `test_two_gpus_…_uneven_tail` は終わらず、`timeout 1200` で打ち切った（`$O/end/pytest_dist.txt` は 13 個の点だけで、まとめの行が無い）。
   `NCCL_P2P_DISABLE=1` を付けると 14 件とも 8 秒で通った（`$O/end/pytest_dist_p2p_off.txt`）。andrew の GPU の間の直接の通信が止まる既知の問題である。合わせて 1068 passed で、通らない 7 件の名前は開始時と同じ
 - `make forbidden-check TASK=…` → pass、違反 0 件（`$O/records/forbidden_check.json`）。`checks.py secrets` → 0 件（偽の文字列は 1 件検出。`$O/records/secrets_check.json`）
+
+## F. PR
+
+- `git push -u origin feat/grasp-mask-passing-ways`、`gh pr create --base phase0` → https://github.com/takuya3h/m2/pull/358
+- `gh pr view` の応答: `baseRefName` phase0、`headRefName` feat/grasp-mask-passing-ways、`isDraft` false、`state` OPEN

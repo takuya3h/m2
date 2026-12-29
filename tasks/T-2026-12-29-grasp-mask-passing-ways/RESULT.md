@@ -38,7 +38,7 @@ host andrew、分岐 `feat/grasp-mask-passing-ways`（起点 7c92ce4d）。test 
 | h | 済 | 1 節 | 平均は足りて 1 つの seed だけ負の作り物は「届かない」、ちょうどの値は「満たす」 |
 | i | 済 | 読んだ画像 11,133 件の動画は 01、02、03、06、08、09、10、11、12、13、14、15。04・05・07 と test の材料は 0 件 | test のフレームを 1 つ混ぜると、検査は 1 件を返した |
 | j | 済 | 材料の hash と、`data/`・保存先・仮想環境・`scripts/` など 15 か所の一覧は開始時と同じ。通らない試験の名前は開始時と同じ 7 件（うち 1 件は、終わらないので打ち切ったもの。6 節）。秘匿の値は 123 ファイルで 0 件 | `make forbidden-check` は本契約の 117 件を許可された変更として数え、違反 0 件。秘匿の検査は偽の文字列を 1 件検出した |
-| k | 未 | takuya3h/m2#UNKNOWN | PR の応答の base、head、Draft の欄（`audit.md` の F） |
+| k | 済 | takuya3h/m2#358 | PR の応答の base、head、Draft の欄（`audit.md` の F） |
 
 ## 3 実測
 
@@ -142,5 +142,5 @@ host andrew、分岐 `feat/grasp-mask-passing-ways`（起点 7c92ce4d）。test 
 
 ## 7 送出
 
-- PR: takuya3h/m2#UNKNOWN
+- PR: takuya3h/m2#358
 - 終了コード: 起票 0。台帳への報告（`make task-report`）は、この版を commit した後に送るので、ここには書けない
