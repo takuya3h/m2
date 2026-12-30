@@ -1,0 +1,181 @@
+{
+  "a": {
+    "files": {
+      "phase_six_iface.py": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower/handoff/phase_six_iface.py",
+        "exists": true,
+        "size": 30625,
+        "sha256": "126ed79801b8aee79537d994a413a6423f4a38942ac87eb8f006d3e00ee7c3e9",
+        "match": true
+      },
+      "phase_six_answers.py": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower/handoff/phase_six_answers.py",
+        "exists": true,
+        "size": 10753,
+        "sha256": "2ad3111b0fe01f51dde805ab20d3b7826b5ec2caae061d5c3c51d1a69414e1cc",
+        "match": true
+      },
+      "qwen4_6q_full.csv": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower/handoff/qwen4_6q_full.csv",
+        "exists": true,
+        "size": 256755,
+        "sha256": "c4007ddaeaf1f707e5b12422dbb7f67b661d9a12c8e7fdc0e8b4ace18eee9602",
+        "match": true
+      },
+      "qwen4_6q_test.csv": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower/handoff/qwen4_6q_test.csv",
+        "exists": true,
+        "size": 98147,
+        "sha256": "4afc8b1aa25a577d8080d72aabf3a8152091fe2063d9306e90225648e5cc2cc9",
+        "match": true
+      },
+      "phase_manifest/train.json": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower/handoff/phase_manifest/train.json",
+        "exists": true,
+        "size": 1068981,
+        "sha256": "f8bee9f9b4651add6f692e4deb70c29bdfb6493cd85eca634446054acfe2b19d",
+        "match": true
+      },
+      "phase_manifest/val.json": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower/handoff/phase_manifest/val.json",
+        "exists": true,
+        "size": 164386,
+        "sha256": "9f935375a093024a5124b873e243954d048d091c518534b7ee50079767309bd2",
+        "match": true
+      },
+      "phase_manifest/test.json": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower/handoff/phase_manifest/test.json",
+        "exists": true,
+        "size": 465823,
+        "sha256": "f2077541feb0b3c98cdef34e7c1707b667c50316cf6f768f2a36f7da3dc6db4d",
+        "match": true
+      },
+      "backbone_all_gap": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz",
+        "exists": true,
+        "size": 127016156,
+        "sha256": "c402e214d28d32c68b396fe84bbefefffdf7577d9550c421364543af78f172da",
+        "match": true
+      },
+      "half_H1_all_gap": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H1/all_gap.npz",
+        "exists": true,
+        "size": 91923736,
+        "sha256": "682538b499ebafe209d583930aa80178adeacee4f0d3a1fdf5773d3b16b9dafc",
+        "match": true
+      },
+      "half_H2_all_gap": {
+        "path": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H2/all_gap.npz",
+        "exists": true,
+        "size": 91923736,
+        "sha256": "eb28aeaa6786a720a842ae9d6c6e6a11b0bfe167f995698a6578392c65361e52",
+        "match": true
+      }
+    },
+    "positive_control_1byte_flip_detected": true
+  },
+  "b": {
+    "phase_six_answers_diff_lines": 20,
+    "phase_six_iface_diff_lines": 445,
+    "positive_control_identical_0_lines": true,
+    "diffs": {
+      "phase_six_answers.py": "--- handoff/phase_six_answers.py\n+++ tools/phase_six_answers.py\n@@ -16,11 +16,12 @@\n import torch.nn.functional as F\n from torch import nn\n \n-ROOT = Path(__file__).resolve().parents[1]\n-OUT = ROOT / \"data/processed/phase_six_answers\"\n-CACHE = ROOT / \"data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz\"\n-MANIFEST = ROOT / \"data/processed/phase_manifest\"\n-ANSWERS = ROOT / \"data/processed/vlm_answers/six\"\n+ROOT = Path(__file__).resolve().parents[4]\n+S1 = Path(\"/home/ubuntu/slocal2/stage2pilot_store/qwen4_answers_into_ptower\")\n+OUT = S1 / \"phase_six_answers\"\n+CACHE = Path(\"/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/efros_ptower/data/processed/stage1_features/p15ctl_coco_lr0.0001_foldA_seed42/all_gap.npz\")\n+MANIFEST = S1 / \"handoff/phase_manifest\"\n+ANSWERS = S1 / \"handoff\"\n Q = {\"touch\": 5, \"spread\": 3, \"motion\": 5, \"threads\": 4, \"open\": 6, \"other\": 4}\n PHASES = [\"anesthesia\", \"closure\", \"design\", \"dissection\", \"dressing\", \"hemostasis\", \"incision\", \"irrigation\"]\n ARMS = (\"A\", \"B\", \"C\", \"D\")\n",
+      "phase_six_iface.py": "--- handoff/phase_six_iface.py\n+++ tools/phase_six_iface.py\n@@ -22,8 +22,13 @@\n \n import phase_six_answers as A\n from phase_six_answers import IGNORE, PHASES, Q, TeCNO, scores\n-\n-OUT = A.ROOT / \"data/processed/phase_six_iface\"\n+from scipy import stats as scipy_stats\n+\n+OUT = A.S1 / \"run_out\"\n+HALF_CACHE = {\n+    \"H1\": Path(\"/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H1/all_gap.npz\"),\n+    \"H2\": Path(\"/home/ubuntu/slocal2/stage2pilot_store/T-2026-10-18-stage2-pilot-folda/cf_ptower/H2/all_gap.npz\"),\n+}\n HALF = {\"H1\": (\"01\", \"06\", \"11\", \"12\", \"15\"), \"H2\": (\"02\", \"03\", \"08\", \"13\", \"14\")}\n TEST = {\"04\", \"05\", \"07\"}\n SEEDS = (42, 123, 456, 789, 1024, 1, 2, 3, 4, 5)\n@@ -39,6 +44,14 @@\n NOCF = [(t, s, \"noCF\") for t in TYPES for s in SCOPES]\n CF = [(t, \"W1\", \"CF\") for t in LOGIT_TYPES]\n STACK = [(\"stack_lr\", \"W1\", \"noCF\"), (\"stack_lr\", \"W1\", \"CF\")]\n+ALL_CONFIGS = [\n+    (\"film\", \"W1\", \"noCF\"), (\"film\", \"W2\", \"noCF\"), (\"film\", \"W3\", \"noCF\"),\n+    (\"concat\", \"W1\", \"noCF\"), (\"concat\", \"W2\", \"noCF\"), (\"concat\", \"W3\", \"noCF\"),\n+    (\"branch\", \"W1\", \"noCF\"), (\"branch\", \"W1\", \"CF\"), (\"branch\", \"W2\", \"noCF\"), (\"branch\", \"W3\", \"noCF\"),\n+    (\"logit_corr\", \"W1\", \"noCF\"), (\"logit_corr\", \"W1\", \"CF\"), (\"logit_corr\", \"W2\", \"noCF\"), (\"logit_corr\", \"W3\", \"noCF\"),\n+    (\"stack_lr\", \"W1\", \"noCF\"), (\"stack_lr\", \"W1\", \"CF\"),\n+]\n+ALL_NN_CONFIGS = [c for c in ALL_CONFIGS if c[0] != \"stack_lr\"]\n \n \n def name(config):\n@@ -53,29 +66,62 @@\n \n # ---------------------------------------------------------------- data\n \n-def videos(parts, cache=A.CACHE):\n+def videos(parts, cache=A.CACHE, allow_test=False, access_log=None):\n     \"\"\"動画ごとの dict。x は feature、clip は frame ごとの clip の番号、raw は平均を取る前の 28 次元（答えの無い frame は全部 0）。\"\"\"\n+    if not allow_test and \"test\" in parts:\n+        raise RuntimeError(\"test split read blocked: allow_test=False\")\n     answers = {}\n-    for n in ([\"qwen4_6q_test.csv\"] if \"test\" in parts else []) + ([\"qwen4_6q_full.csv\"] if set(parts) - {\"test\"} else []):\n+    ans_files = ([\"qwen4_6q_test.csv\"] if \"test\" in parts else []) + ([\"qwen4_6q_full.csv\"] if set(parts) - {\"test\"} else [])\n+    for n in ans_files:\n+        if not allow_test and \"test\" in n:\n+            raise RuntimeError(f\"test answer file read blocked: {n}\")\n         for r in csv.DictReader(open(A.ANSWERS / n, encoding=\"utf-8-sig\")):\n+            if not allow_test and r[\"frame_id\"].split(\"_\")[0] in TEST:\n+                raise RuntimeError(f\"test frame in answer CSV blocked: {r['frame_id']}\")\n             answers[r[\"frame_id\"]] = np.concatenate([np.eye(k, dtype=np.float32)[int(r[q]) - 1] for q, k in Q.items()] + [np.ones(1, np.float32)])\n     with np.load(cache) as z:\n         row = {str(f): i for i, f in enumerate(z[\"frame_ids\"])}\n         features = z[\"features\"]\n     out = {}\n+    manifest_files = []\n+    loaded_videos = []\n+    loaded_frames = []\n     for part in parts:\n-        clips = json.loads((A.MANIFEST / f\"{part}.json\").read_text())[\"clips\"]\n+        mf = A.MANIFEST / f\"{part}.json\"\n+        if not allow_test and part == \"test\":\n+            raise RuntimeError(f\"test manifest read blocked: {mf}\")\n+        manifest_files.append(str(mf))\n+        clips = json.loads(mf.read_text())[\"clips\"]\n         out[part] = []\n         for video in sorted({c[\"video\"] for c in clips}):\n+            if not allow_test and video in TEST:\n+                raise RuntimeError(f\"test video read blocked: {video}\")\n             cs = sorted((c for c in clips if c[\"video\"] == video), key=lambda c: int(c[\"clip_id\"].split(\"_\")[1]))\n             fr = [f for c in cs for f in c[\"frames\"]]\n             ids = [f[\"frame\"] for f in fr]\n             assert all(f[\"phase\"] == \"disinfection\" for f in fr if f[\"frame\"] not in answers)\n+            loaded_videos.append(video)\n+            loaded_frames.extend(ids)\n             out[part].append({\n                 \"video\": video, \"ids\": ids, \"clip\": np.concatenate([np.full(len(c[\"frames\"]), i) for i, c in enumerate(cs)]),\n                 \"y\": np.array([PHASES.index(f[\"phase\"]) if f[\"phase\"] in PHASES else IGNORE for f in fr]),\n                 \"raw\": np.stack([answers.get(i, np.zeros(SIG, np.float32)) for i in ids]),\n                 \"x\": torch.from_numpy(np.stack([features[row[i]] for i in ids])).cuda()})\n+    log_path = access_log if access_log is not None else (OUT / \"access_log.jsonl\")\n+    log_path.parent.mkdir(parents=True, exist_ok=True)\n+    rec = {\n+        \"ts\": time.strftime(\"%Y-%m-%d %H:%M:%S %Z\"),\n+        \"parts\": list(parts),\n+        \"allow_test\": bool(allow_test),\n+        \"cache\": str(cache),\n+        \"answer_files\": [str(A.ANSWERS / n) for n in ans_files],\n+        \"manifest_files\": manifest_files,\n+        \"videos\": sorted(set(loaded_videos)),\n+        \"n_frames\": len(loaded_frames),\n+        \"n_test_frames\": sum(1 for fid in loaded_frames if fid.split(\"_\")[0] in TEST),\n+    }\n+    with log_path.open(\"a\", encoding=\"utf-8\") as fp:\n+        fp.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n     return out\n \n \n@@ -149,8 +195,8 @@\n         return\n     out.mkdir(parents=True, exist_ok=True)\n     seed_all(seed)\n-    cache = A.CACHE if kind == \"full\" else OUT / \"in\" / kind / \"all_gap.npz\"\n-    data = videos([\"train\", \"val\"], cache)\n+    cache = A.CACHE if kind == \"full\" else HALF_CACHE[kind]\n+    data = videos([\"train\", \"val\"], cache, allow_test=False)\n     assert not {v[\"video\"] for p in data.values() for v in p} & TEST\n     held = [] if kind == \"full\" else [v for v in data[\"train\"] if v[\"video\"] not in HALF[kind]]\n     train = [v for v in data[\"train\"] if kind == \"full\" or v[\"video\"] in HALF[kind]]\n@@ -236,8 +282,8 @@\n             last = [self.out.weight, self.out.bias]\n         else:\n             assert kind == \"logit_corr\"\n-            self.w_in, self.w_p, self.w_out = nn.Linear(SIG, 32), nn.Linear(c, 32, bias=False), nn.Linear(32, c, bias=False)\n-            last = [self.w_out.weight]\n+            self.w_in, self.w_p, self.w_out = nn.Linear(SIG, 32), nn.Linear(c, 32, bias=False), nn.Linear(32, c)\n+            last = [self.w_out.weight, self.w_out.bias]\n         if zero:\n             for p in last:\n                 nn.init.zeros_(p)\n@@ -268,6 +314,7 @@\n \n \n def set_scope(model, scope):\n+    model.train()\n     model.tower.eval()\n     for p in model.tower.parameters():\n         p.requires_grad_(False)\n@@ -415,8 +462,17 @@\n     return json.loads(f.read_text()) if f.exists() else {}\n \n \n-def jobs(stage, cf, seeds):\n-    configs = CF if cf else NOCF\n+def config_list(mode, only=None):\n+    if only:\n+        want = set(only)\n+        return [c for c in ALL_CONFIGS if name(c) in want]\n+    if mode == \"all\":\n+        return list(ALL_NN_CONFIGS)\n+    return list(CF if mode == \"cf\" else NOCF)\n+\n+\n+def jobs(stage, mode, seeds, only=None):\n+    configs = [c for c in config_list(mode, only) if c[0] != \"stack_lr\"]\n     if stage == \"lr\":\n         extra = {k: v.get(\"extra\", []) for k, v in picked().items()}\n         return [(c, a, m, 42) for c in configs for m in [*MULTS, *extra.get(name(c), [])] for a in PICK_ARMS]\n@@ -424,15 +480,25 @@\n     return [(c, a, choice[name(c)][\"mult\"], s) for c in configs for s in seeds for a in ARMS]\n \n \n-def pick(cf):\n+def pick_best_mult(mean_by_mult):\n+    mults = sorted(mean_by_mult)\n+    return max(mults, key=lambda m: (round(mean_by_mult[m], 4), -round(abs(np.log(m)), 9), -m))\n+\n+\n+def pick_best_c(mean_by_c):\n+    cs = sorted(mean_by_c)\n+    return max(cs, key=lambda c: (round(mean_by_c[c], 4), -round(abs(np.log(c / 0.01)), 9), -c))\n+\n+\n+def pick(mode):\n     \"\"\"config ごとに、seed 42 の val で learning rate の倍率を 1 つ選ぶ（empty・pred・shift 3 通りの平均、の 3 つの平均）。\"\"\"\n     choice, again = picked(), False\n-    for c in (CF if cf else NOCF):\n+    for c in config_list(mode):\n         old = choice.get(name(c), {})\n         mults = sorted({*MULTS, *old.get(\"extra\", [])})\n         v = {m: {a: json.loads((run_dir(c, a, m, 42) / \"metrics.json\").read_text())[\"val\"][\"macro_jaccard\"] for a in PICK_ARMS} for m in mults}\n         mean = {m: (v[m][\"empty\"] + v[m][\"pred\"] + np.mean([v[m][a] for a in SHIFTS])) / 3 for m in mults}\n-        best = max(mults, key=lambda m: (round(mean[m], 4), -abs(np.log(m))))   # 同点は 1 倍に近い方\n+        best = pick_best_mult(mean)   # 同点は 1 倍に近い方（1/3 と 3 が同じなら 1/3）\n         extra = list(old.get(\"extra\", []))\n         if not extra and best in (min(MULTS), max(MULTS)):   # 端なら外側に一水準足して選び直す（1 回だけ）\n             extra, again = [0.1 if best < 1 else 100.0], True\n@@ -446,22 +512,52 @@\n     \"\"\"stack_lr の C を config ごとに 1 つ（seed 42、train の leave-one-video-out、同点は 0.01 に近い方）。\"\"\"\n     v = {c: {a: stack_lovo(cf, a, 42, c, data) for a in PICK_ARMS} for c in CS}\n     mean = {c: (v[c][\"empty\"] + v[c][\"pred\"] + np.mean([v[c][a] for a in SHIFTS])) / 3 for c in CS}\n-    best = max(CS, key=lambda c: (round(mean[c], 4), -abs(np.log(c / 0.01))))\n+    best = pick_best_c(mean)\n     return {\"C\": best, \"mean_lovo\": {str(c): mean[c] for c in CS}, \"lovo\": {str(c): v[c] for c in CS}}\n \n \n-def select(cf, seeds, tag):\n+def stack_val_eval(cf, c_val, seeds, data):\n+    \"\"\"train で fit した stack_lr の val macro Jaccard（test を読まない、G4 要約用）。\"\"\"\n+    out = {}\n+    for s in seeds:\n+        full = full_logits(s)\n+        tr = oof_logits(s) if cf == \"CF\" else full\n+        for a in ARMS:\n+            x_tr = stack_inputs(data[\"train\"], tr, a)\n+            x_va = stack_inputs(data[\"val\"], full, a)\n+            prob = stack_fit_predict([(x_tr[v[\"video\"]], v[\"y\"]) for v in data[\"train\"]], x_va, c_val)\n+            out[f\"{a}_s{s}\"] = result(prob, data[\"val\"])[\"macro_jaccard\"]\n+    return out\n+\n+\n+def select(mode, seeds, tag, only=None):\n     \"\"\"test を見る前に、選んだ倍率・C・各 run の epoch を書く。\"\"\"\n-    data = videos([\"train\", \"val\"])\n+    data = videos([\"train\", \"val\"], allow_test=False)\n     choice, sel = picked(), {\"seeds\": list(seeds), \"configs\": {}}\n-    for c in (CF if cf else NOCF):\n-        m = choice[name(c)][\"mult\"]\n+    configs = list(ALL_CONFIGS) if mode == \"all\" else (CF + [STACK[1]] if mode == \"cf\" else NOCF + [STACK[0]])\n+    if only:\n+        want = set(only)\n+        configs = [c for c in configs if name(c) in want]\n+    base_sel_path = OUT / \"selection_all.json\"\n+    base_sel = json.loads(base_sel_path.read_text()) if (tag.endswith(\"recheck\") and base_sel_path.exists()) else None\n+    for c in configs:\n+        if c[0] == \"stack_lr\":\n+            if base_sel is not None and name(c) in base_sel[\"configs\"]:\n+                info = dict(base_sel[\"configs\"][name(c)])\n+            else:\n+                info = pick_c(c[2], data)\n+            info[\"val\"] = stack_val_eval(c[2], info[\"C\"], seeds, data)\n+            sel[\"configs\"][name(c)] = info\n+            continue\n+        m = base_sel[\"configs\"][name(c)][\"mult\"] if (base_sel is not None and name(c) in base_sel[\"configs\"]) else choice[name(c)][\"mult\"]\n         runs = {f\"{a}_s{s}\": json.loads((run_dir(c, a, m, s) / \"metrics.json\").read_text()) for a in ARMS for s in seeds}\n-        sel[\"configs\"][name(c)] = {\"mult\": m, \"lr_search\": choice[name(c)], \"epoch\": {k: r[\"epoch\"] for k, r in runs.items()},\n-                                   \"val\": {k: r[\"val\"][\"macro_jaccard\"] for k, r in runs.items()}, \"tower_val\": {k: r[\"tower_val\"] for k, r in runs.items()}}\n-    c = STACK[1 if cf else 0]\n-    old = OUT / f\"selection_{'CF' if cf else 'noCF'}.json\"\n-    sel[\"configs\"][name(c)] = json.loads(old.read_text())[\"configs\"][name(c)] if old.exists() else pick_c(c[2], data)   # 再確認でも同じ C\n+        sel[\"configs\"][name(c)] = {\n+            \"mult\": m,\n+            \"lr_search\": choice.get(name(c), {}),\n+            \"epoch\": {k: r[\"epoch\"] for k, r in runs.items()},\n+            \"val\": {k: r[\"val\"][\"macro_jaccard\"] for k, r in runs.items()},\n+            \"tower_val\": {k: r[\"tower_val\"] for k, r in runs.items()},\n+        }\n     sel[\"written\"] = time.strftime(\"%Y-%m-%d %H:%M:%S %Z\")\n     (OUT / f\"selection_{tag}.json\").write_text(json.dumps(sel, indent=1))\n     print(\"selection\", tag, {k: (v.get(\"mult\") or v.get(\"C\")) for k, v in sel[\"configs\"].items()})\n@@ -474,12 +570,15 @@\n     return r\n \n \n-def score(cf, tag, shard):\n+def score(mode, tag, shard):\n     \"\"\"selection_{tag}.json にある run だけを test に通す（1 run 1 回）。\"\"\"\n-    sel = json.loads((OUT / f\"selection_{tag}.json\").read_text())   # 無ければここで止まる\n+    sel_path = OUT / f\"selection_{tag}.json\"\n+    if not sel_path.exists():\n+        raise FileNotFoundError(f\"selection record missing: {sel_path}\")\n+    sel = json.loads(sel_path.read_text())   # 無ければここで止まる\n     i, n = shard\n     todo = [(k, a, s) for k in sel[\"configs\"] for s in sel[\"seeds\"] for a in ARMS]\n-    todo += [(\"tower\", \"empty\", s) for s in sel[\"seeds\"]] if not cf else []\n+    todo += [(\"tower\", \"empty\", s) for s in sel[\"seeds\"]] if mode in (\"all\", \"nocf\") else []\n     out = OUT / \"test\" / tag\n     out.mkdir(parents=True, exist_ok=True)\n     data = None\n@@ -488,9 +587,9 @@\n         if f.exists():\n             continue\n         if data is None:\n-            data = videos([\"test\"])[\"test\"]\n+            data = videos([\"test\"], allow_test=True)[\"test\"]\n             assert sum(len(v[\"ids\"]) for v in data) == 4265 and {v[\"video\"] for v in data} == TEST\n-            train = videos([\"train\", \"val\"])[\"train\"]\n+            train = videos([\"train\", \"val\"], allow_test=False)[\"train\"]\n         seed_all(s)\n         with torch.no_grad():\n             if k == \"tower\":\n@@ -515,13 +614,31 @@\n \n # ---------------------------------------------------------------- report\n \n-T95 = {10: 2.2622}\n-\n-\n def ci(d):\n     d = np.asarray(d, float)\n-    h = T95[len(d)] * d.std(ddof=1) / np.sqrt(len(d))\n-    return d.mean(), d.mean() - h, d.mean() + h\n+    tcrit = float(scipy_stats.t.ppf(0.975, len(d) - 1))\n+    h = tcrit * d.std(ddof=1) / np.sqrt(len(d))\n+    return float(d.mean()), float(d.mean() - h), float(d.mean() + h)\n+\n+\n+def judge_config(e, p, sh, h, pv_e, pv_p, pv_sh, vids):\n+    \"\"\"SPEC 5 章の 4 つの判定を 1 config 分計算する。\"\"\"\n+    d1 = ci(p - e)\n+    d2 = ci(p - sh)\n+    dh = ci(h - e)\n+    ds = ci(sh - e)\n+    v1 = [float((pv_p[v] - pv_e[v]).mean()) for v in vids]\n+    v2 = [float((pv_p[v] - pv_sh[v]).mean()) for v in vids]\n+    a_ok = (d1[1] > 0.0) and (d2[1] > 0.0)\n+    b_ok = all(x >= 0.0 for x in v1 + v2)\n+    return {\n+        \"d1\": d1, \"d2\": d2, \"dh\": dh, \"ds\": ds,\n+        \"v1\": dict(zip(vids, v1)), \"v2\": dict(zip(vids, v2)),\n+        \"a_ok\": bool(a_ok), \"b_ok\": bool(b_ok),\n+        \"candidate\": bool(a_ok and b_ok),\n+        \"hint_up\": bool(dh[1] > 0.0),\n+        \"shift_up\": bool(ds[1] > 0.0),\n+    }\n \n \n def report(tag):\n@@ -530,25 +647,26 @@\n     seeds, lines = sel[\"seeds\"], []\n     w = lines.append\n     w(f\"## 選択の記録（{tag}、test を見る前に決めたもの。{sel['written']}）\\n\")\n-    w(\"| config | 選ばれた倍率（stack_lr は C） | 学習前（epoch 0）が選ばれた run の数（10 seed 中）: empty / pred / shift25 / shift50 / shift75 / hint | 発散した run |\")\n-    w(\"|---|---|---|---|\")\n+    w(\"| config | 選ばれた倍率（stack_lr は C） | 端の追加 | 学習前（epoch 0）が選ばれた run の数（10 seed 中）: empty / pred / shift25 / shift50 / shift75 / hint | 発散した run |\")\n+    w(\"|---|---|---|---|---|\")\n     for k, c in sel[\"configs\"].items():\n         if \"C\" in c:\n-            w(f\"| {k} | C = {c['C']} | —（epoch は無い） | — |\")\n+            w(f\"| {k} | C = {c['C']} | — | —（epoch は無い） | — |\")\n             continue\n         zero = [sum(c[\"epoch\"][f\"{a}_s{s}\"] == 0 for s in seeds) for a in ARMS]\n         div = sum(json.loads((run_dir(tuple(k.rsplit('_', 2)), a, c[\"mult\"], s) / \"metrics.json\").read_text())[\"diverged\"] is not None for a in ARMS for s in seeds)\n-        w(f\"| {k} | ×{c['mult']:.3g} | {' / '.join(map(str, zero))} | {div} |\")\n+        ext = c.get(\"lr_search\", {}).get(\"extra\", [])\n+        w(f\"| {k} | ×{c['mult']:.3g} | {ext or 'なし'} | {' / '.join(map(str, zero))} | {div} |\")\n     w(\"\\n## val の macro Jaccard（選択に使った値。10 seed の平均）\\n\")\n     w(\"| config | tower 単独 | empty | pred | shift の平均 | hint | pred − empty | pred − shift |\")\n     w(\"|---|---|---|---|---|---|---|---|\")\n     for k, c in sel[\"configs\"].items():\n-        if \"C\" in c:\n+        if \"val\" not in c:\n             continue\n         v = {a: np.array([c[\"val\"][f\"{a}_s{s}\"] for s in seeds]) for a in ARMS}\n         sh = np.mean([v[a] for a in SHIFTS], 0)\n-        t = np.mean([c[\"tower_val\"][f\"empty_s{s}\"] for s in seeds])\n-        w(f\"| {k} | {t:.4f} | {v['empty'].mean():.4f} | {v['pred'].mean():.4f} | {sh.mean():.4f} | {v['hint'].mean():.4f} | {(v['pred'] - v['empty']).mean():+.4f} | {(v['pred'] - sh).mean():+.4f} |\")\n+        t_str = f\"{np.mean([c['tower_val'][f'empty_s{s}'] for s in seeds]):.4f}\" if \"tower_val\" in c else \"—\"\n+        w(f\"| {k} | {t_str} | {v['empty'].mean():.4f} | {v['pred'].mean():.4f} | {sh.mean():.4f} | {v['hint'].mean():.4f} | {(v['pred'] - v['empty']).mean():+.4f} | {(v['pred'] - sh).mean():+.4f} |\")\n     test = OUT / \"test\" / tag\n     if not test.exists():\n         w(\"\\n**test は採点していない。**\\n\")\n@@ -566,32 +684,51 @@\n     if (\"tower\", \"empty\", f\"s{seeds[0]}\") in R:\n         t = col(\"tower\", \"empty\", mj)\n         w(f\"tower 単独: {t.mean():.4f} ± {t.std(ddof=1):.4f}（accuracy {col('tower', 'empty', lambda r: r['accuracy']).mean():.4f}）\\n\")\n-    w(\"| config | empty | pred | shift の平均 | hint | d1 = pred − empty [95%] | d2 = pred − shift [95%] | (a) | 動画ごとの d1（04/05/07） | 動画ごとの d2（04/05/07） | (b) | 候補 |\")\n-    w(\"|---|---|---|---|---|---|---|---|---|---|---|---|\")\n-    cand = []\n+    w(\"| config | empty | pred | shift の平均 | hint | d1 = pred − empty [95%] | d2 = pred − shift [95%] | (a) | 動画ごとの d1（04/05/07） | 動画ごとの d2（04/05/07） | (b) | 候補 | hint↑ | shift↑ |\")\n+    w(\"|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\")\n+    cand, hint_up_list, shift_up_list, verdicts = [], [], [], {}\n     for k in sel[\"configs\"]:\n+        missing_any = any((k, a, f\"s{s}\") not in R for a in ARMS for s in seeds)\n+        if missing_any:\n+            verdicts[k] = {\"incomplete\": True}\n+            w(f\"| {k} | INCOMPLETE | — | — | — | — | — | — | — | — | — | — | — | — |\")\n+            continue\n         e, p, h = col(k, \"empty\", mj), col(k, \"pred\", mj), col(k, \"hint\", mj)\n         sh = np.mean([col(k, a, mj) for a in SHIFTS], 0)\n-        d1, d2 = ci(p - e), ci(p - sh)\n         pv = lambda a, v: col(k, a, lambda r: r[\"per_video\"][v][\"macro_jaccard\"])\n-        v1 = [float((pv(\"pred\", v) - pv(\"empty\", v)).mean()) for v in vids]\n-        v2 = [float((pv(\"pred\", v) - np.mean([pv(a, v) for a in SHIFTS], 0)).mean()) for v in vids]\n-        a_ok, b_ok = d1[1] > 0 and d2[1] > 0, all(x >= 0 for x in v1 + v2)\n-        cand += [k] if a_ok and b_ok else []\n-        w(f\"| {k} | {e.mean():.4f} | {p.mean():.4f} | {sh.mean():.4f} | {h.mean():.4f} | {d1[0]:+.4f} [{d1[1]:+.4f}, {d1[2]:+.4f}] | {d2[0]:+.4f} [{d2[1]:+.4f}, {d2[2]:+.4f}] | {'○' if a_ok else '×'} | \"\n-          f\"{' / '.join(f'{x:+.4f}' for x in v1)} | {' / '.join(f'{x:+.4f}' for x in v2)} | {'○' if b_ok else '×'} | {'**候補**' if a_ok and b_ok else '—'} |\")\n+        pv_e = {v: pv(\"empty\", v) for v in vids}\n+        pv_p = {v: pv(\"pred\", v) for v in vids}\n+        pv_sh = {v: np.mean([pv(a, v) for a in SHIFTS], 0) for v in vids}\n+        j = judge_config(e, p, sh, h, pv_e, pv_p, pv_sh, vids)\n+        verdicts[k] = j\n+        if j[\"candidate\"]:\n+            cand.append(k)\n+        if j[\"hint_up\"]:\n+            hint_up_list.append(k)\n+        if j[\"shift_up\"]:\n+            shift_up_list.append(k)\n+        d1, d2 = j[\"d1\"], j[\"d2\"]\n+        v1 = [j[\"v1\"][v] for v in vids]\n+        v2 = [j[\"v2\"][v] for v in vids]\n+        w(f\"| {k} | {e.mean():.4f} | {p.mean():.4f} | {sh.mean():.4f} | {h.mean():.4f} | {d1[0]:+.4f} [{d1[1]:+.4f}, {d1[2]:+.4f}] | {d2[0]:+.4f} [{d2[1]:+.4f}, {d2[2]:+.4f}] | {'○' if j['a_ok'] else '×'} | \"\n+          f\"{' / '.join(f'{x:+.4f}' for x in v1)} | {' / '.join(f'{x:+.4f}' for x in v2)} | {'○' if j['b_ok'] else '×'} | {'**候補**' if j['candidate'] else '—'} | {'○' if j['hint_up'] else '×'} | {'○' if j['shift_up'] else '×'} |\")\n     w(f\"\\n候補: {cand or 'なし'}\\n\")\n+    w(f\"hint が上がった: {hint_up_list or 'なし'}\\n\")\n+    w(f\"shift も上がった: {shift_up_list or 'なし'}\\n\")\n     w(\"## 副の metric（test、10 seed の平均）\\n\")\n     w(\"| config | arm | accuracy | 動画ごとの macro Jaccard の平均 | \" + \" | \".join(PHASES) + \" |\")\n     w(\"|---|---|---|---|\" + \"---|\" * len(PHASES))\n     for k in ([\"tower\"] if (\"tower\", \"empty\", f\"s{seeds[0]}\") in R else []) + list(sel[\"configs\"]):\n         for a in ((\"empty\",) if k == \"tower\" else (\"empty\", \"pred\", \"shift50\", \"hint\")):\n+            if any((k, a, f\"s{s}\") not in R for s in seeds):\n+                continue\n             acc = col(k, a, lambda r: r[\"accuracy\"]).mean()\n             pvm = col(k, a, lambda r: np.mean([r[\"per_video\"][v][\"macro_jaccard\"] for v in vids])).mean()\n             pc = [col(k, a, lambda r: r[\"per_class\"][c][\"jaccard\"]).mean() for c in PHASES]\n             w(f\"| {k} | {a} | {acc:.4f} | {pvm:.4f} | \" + \" | \".join(f\"{x:.3f}\" for x in pc) + \" |\")\n     (OUT / f\"report_{tag}.md\").write_text(\"\\n\".join(lines))\n-    (OUT / f\"candidates_{tag}.json\").write_text(json.dumps(cand))\n+    (OUT / f\"candidates_{tag}.json\").write_text(json.dumps(cand, indent=1))\n+    (OUT / f\"verdicts_{tag}.json\").write_text(json.dumps(verdicts, indent=1))\n     print(\"\\n\".join(lines))\n \n \n@@ -601,28 +738,32 @@\n     ap.add_argument(\"--stage\", choices=[\"lr\", \"seeds\"])\n     ap.add_argument(\"--shard\", default=\"0/1\")\n     ap.add_argument(\"--cf\", action=\"store_true\")\n+    ap.add_argument(\"--all\", action=\"store_true\")\n+    ap.add_argument(\"--configs\", default=\"\")\n     ap.add_argument(\"--recheck\", action=\"store_true\")\n     ap.add_argument(\"--kinds\", default=\"full\")\n     a = ap.parse_args()\n     shard = tuple(int(x) for x in a.shard.split(\"/\"))\n     seeds = RECHECK if a.recheck else SEEDS\n-    tag = (\"CF\" if a.cf else \"noCF\") + (\"_recheck\" if a.recheck else \"\")\n+    mode = \"all\" if a.all else (\"cf\" if a.cf else \"nocf\")\n+    only = [x.strip() for x in a.configs.split(\",\") if x.strip()] if a.configs else None\n+    tag = (\"all\" if a.all else (\"CF\" if a.cf else \"noCF\")) + (\"_recheck\" if a.recheck else \"\")\n     if a.action == \"tower\":\n         for kind, seed in [(k, s) for k in a.kinds.split(\",\") for s in seeds][shard[0]::shard[1]]:\n             train_tower(kind, seed)\n     elif a.action == \"work\":\n-        todo = [j for j in jobs(a.stage, a.cf, seeds)[shard[0]::shard[1]] if not (run_dir(*j) / \"metrics.json\").exists()]\n-        data = videos([\"train\", \"val\"]) if todo else None\n+        todo = [j for j in jobs(a.stage, mode, seeds, only)[shard[0]::shard[1]] if not (run_dir(*j) / \"metrics.json\").exists()]\n+        data = videos([\"train\", \"val\"], allow_test=False) if todo else None\n         for j in todo:\n             train_iface(*j, data)\n     elif a.action == \"pick\":\n-        print(\"AGAIN\" if pick(a.cf) else \"FIXED\")\n+        print(\"AGAIN\" if pick(mode) else \"FIXED\")\n     elif a.action == \"select\":\n-        select(a.cf, seeds, tag)\n+        select(mode, seeds, tag, only)\n     elif a.action == \"report\":\n         report(tag)\n     else:\n-        score(a.cf, tag, shard)\n+        score(mode, tag, shard)\n \n \n if __name__ == \"__main__\":\n"
+    }
+  },
+  "c": {
+    "zero_init_max_abs_diff": {
+      "film_W1": 0.0,
+      "film_W2": 0.0,
+      "film_W3": 0.0,
+      "concat_W1": 0.0,
+      "concat_W2": 0.0,
+      "concat_W3": 0.0,
+      "branch_W1": 0.0,
+      "branch_W2": 0.0,
+      "branch_W3": 0.0,
+      "logit_corr_W1": 0.0,
+      "logit_corr_W2": 0.0,
+      "logit_corr_W3": 0.0
+    },
+    "positive_control_no_zero_init_max_abs_diff": {
+      "film": 0.012279510498046875,
+      "concat": 0.024383075535297394,
+      "branch": 0.7470637559890747,
+      "logit_corr": 0.2956201732158661
+    },
+    "branch_info": {
+      "n_added_params": 4824,
+      "bias": {
+        "inp": true,
+        "layer_conv_dilated": true,
+        "layer_conv_1x1": true,
+        "out": true
+      },
+      "normalization": "none",
+      "dropout": "none"
+    }
+  },
+  "d": {
+    "spec_2_3_example_center_touch": [
+      0.0,
+      0.44,
+      0.44,
+      0.11,
+      0.0
+    ],
+    "clip_boundary_no_bleed": true,
+    "shift_stats": {
+      "shift25": {
+        "max_prop_diff": 0.0,
+        "same_pos_frames": 0,
+        "answered_frames": 11161
+      },
+      "shift50": {
+        "max_prop_diff": 0.0,
+        "same_pos_frames": 0,
+        "answered_frames": 11161
+      },
+      "shift75": {
+        "max_prop_diff": 0.0,
+        "same_pos_frames": 0,
+        "answered_frames": 11161
+      }
+    },
+    "positive_control_shift0_same_pos_ratio": 1.0,
+    "hint_head_max": 1.0,
+    "hint_tail_max": 0.0
+  },
+  "e_smoke": {
+    "concat_W1_empty": 0.0,
+    "film_W1_empty": 0.021154284477233887,
+    "branch_W1_empty": 0.06190751492977142,
+    "logit_corr_W1_empty": 0.026128515601158142,
+    "positive_control_concat_W1_pred": 0.010294124484062195
+  },
+  "unit_controls": {
+    "g_tie_1_3_vs_3": 0.3333333333333333,
+    "g_tie_c_0003_vs_003": 0.001,
+    "g_edge_lo_extra": [
+      0.1
+    ],
+    "g_edge_hi_extra": [
+      100.0
+    ],
+    "h_test_read_blocked": true,
+    "h_score_missing_selection_blocked": true,
+    "h_test_frame_injection_count": 1,
+    "j_one_video_negative_candidate": false,
+    "j_ci_lower_exact_zero_val": 0.0,
+    "j_ci_lower_exact_zero_candidate": false,
+    "k_synthetic_candidate_count": 1,
+    "l_epoch0_counter": {
+      "ep0": 1,
+      "ep1": 0
+    }
+  },
+  "access_log_check": {
+    "records": 1,
+    "max_test_frames": 0
+  }
+}

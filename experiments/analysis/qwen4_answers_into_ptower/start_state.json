@@ -1,0 +1,102 @@
+{
+  "git_head": "d23652ffd14817e0310a975b92e3087285362666",
+  "git_branch": "feat/qwen4-answers-into-ptower",
+  "python": "3.11.16 (main, Aug 14 2026, 15:35:36) [Clang 22.1.3 ]",
+  "torch": "2.1.2+cu118",
+  "cuda": "11.8",
+  "cudnn": 8700,
+  "numpy": "1.26.4",
+  "gpu_name": "NVIDIA RTX A6000",
+  "gpu_mem_bytes": 50899386368,
+  "data_file_count": 236179,
+  "data_listing_sha256": "23b9053f5a968b13594116f8f5624f650465f03a469901c7f8152a3b450ff852",
+  "store_entries": [
+    "T-2026-10-18-stage2-pilot-folda",
+    "T-2026-10-19-stage2-pilot-fix-epoch4-shuffle",
+    "T-2026-10-19-stage2-pilot-four-new-types",
+    "T-2026-10-31-grasp-pilot-probe",
+    "T-2026-11-01-grasp-pilot-g",
+    "T-2026-11-01-stage2-w23-andrew",
+    "T-2026-11-01-stage2-w23-bengio",
+    "T-2026-11-05-grasp-tower-rebuild",
+    "T-2026-11-06-dtower-batch-search",
+    "T-2026-11-06-dtower-step-profile",
+    "T-2026-11-06-tower-batch-probe",
+    "T-2026-11-07-dtower-rerun",
+    "T-2026-11-09-stage2-pd-w3-lowlr-andrew",
+    "T-2026-12-28-grasp-map-into-detector",
+    "T-2026-12-29-grasp-mask-passing-ways",
+    "T-2026-12-30-grasp-hand-only-control",
+    "dia_p2t_offline_test",
+    "grasp_hand_graph",
+    "grasp_hand_graph_t2p",
+    "grasp_hand_irn_hice_htt",
+    "grasp_hand_towers_tool15",
+    "grasp_tower_methods",
+    "gt_holder_det_rescore",
+    "hand_box_sam3_probe",
+    "hand_detector_prep",
+    "hand_mask_methods",
+    "ptower_offline_compare",
+    "qwen4_answers_into_ptower",
+    "reclass1_offline_ptower_folda",
+    "remeasure_vlm_reread_joint_arms_folda",
+    "thesis_p2t_film_test",
+    "vlm_caption_signal_pilot",
+    "vlm_frame_choice_answers"
+  ],
+  "handoff_hashes": {
+    "phase_manifest/test.json": {
+      "size": 465823,
+      "sha256": "f2077541feb0b3c98cdef34e7c1707b667c50316cf6f768f2a36f7da3dc6db4d"
+    },
+    "phase_manifest/train.json": {
+      "size": 1068981,
+      "sha256": "f8bee9f9b4651add6f692e4deb70c29bdfb6493cd85eca634446054acfe2b19d"
+    },
+    "phase_manifest/val.json": {
+      "size": 164386,
+      "sha256": "9f935375a093024a5124b873e243954d048d091c518534b7ee50079767309bd2"
+    },
+    "phase_six_answers.py": {
+      "size": 10753,
+      "sha256": "2ad3111b0fe01f51dde805ab20d3b7826b5ec2caae061d5c3c51d1a69414e1cc"
+    },
+    "phase_six_iface.py": {
+      "size": 30625,
+      "sha256": "126ed79801b8aee79537d994a413a6423f4a38942ac87eb8f006d3e00ee7c3e9"
+    },
+    "qwen4_6q_full.csv": {
+      "size": 256755,
+      "sha256": "c4007ddaeaf1f707e5b12422dbb7f67b661d9a12c8e7fdc0e8b4ace18eee9602"
+    },
+    "qwen4_6q_test.csv": {
+      "size": 98147,
+      "sha256": "4afc8b1aa25a577d8080d72aabf3a8152091fe2063d9306e90225648e5cc2cc9"
+    }
+  },
+  "existing_tool_hashes": {
+    "scripts/stage2pilot/dp_model.py": {
+      "size": 31999,
+      "sha256": "fd2094f935b738bbb746fcf1fec43f584e7d27d712a5436b46a55124971a605c"
+    },
+    "scripts/stage2pilot/crossfit_split.py": {
+      "size": 3956,
+      "sha256": "f01afc1e843e1b6058614d5732aa59ecc9d79178a8ff4e924e78791a94166e51"
+    },
+    "experiments/analysis/dia_t2p_offline_test/tools/to_train.py": {
+      "size": 9023,
+      "sha256": "873f96fabfb62cc6ec3d9bd33993a9b4ca31c0e6921d2c1219a4ecc09abe6418"
+    }
+  },
+  "venv_freeze_sha256": "fbea96add4e53cca6fc580e45ec163984e643be207a283a9a76dac8fd1df14b5",
+  "pytest_start_failed": [
+    "tests/test_engines.py::test_mmdet_trainer_eval_recipe_in_metrics",
+    "tests/test_fetch_task.py::test_rejects_unknown_file_name",
+    "tests/test_research_logger.py::test_log_run_idempotent",
+    "tests/test_research_logger.py::test_run_logging_invokes_log_run_on_finally",
+    "tests/test_research_logger.py::test_run_logging_no_double_post_on_normal_exit",
+    "tests/test_research_logger.py::test_run_logging_swallows_exception_in_user_block",
+    "tests/test_stage1_ptower_r3_dist.py::test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail"
+  ]
+}
