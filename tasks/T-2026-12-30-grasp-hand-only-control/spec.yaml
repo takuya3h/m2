@@ -1,0 +1,88 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-30-grasp-hand-only-control"
+  kind: analysis
+  title: "正解の mask で学習した interface に予測の mask を入れる形で、上がった分が把持の情報によるかを、手の mask だけの対照で確かめる。持つ手で score を直す処理を重ねた値も測る（andrew）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2026-12-29T20:10:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-28-grasp-map-into-detector
+    - T-2026-12-29-grasp-mask-passing-ways
+  amendments: []
+intent:
+  question: "正解の mask で学習した interface に予測の mask を入れる形で、手と持たれた術具の mask を使ったときの六クラスの検出は、手の mask だけを使ったときより高いか"
+  decision_at_stake: "提案手法の検出の上がり幅を、把持の情報の効果として論文に書けるかどうか（決めるのは利用者）"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（術具の公式の split と同じ。conventions#split）。学習は train の動画、評価は val の動画。test の動画の画像、注釈、予測は読まず、どのモデルにも通さない"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "scripts/train_t1b.py"
+      - "scripts/grasppilot/pd_grasp.py"
+      - "scripts/grasppilot/pd_grasp_model.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/t_run.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/gmd_model.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/gmd_common.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/b_maps.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/s0a.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/s3_stack.py"
+      - "experiments/analysis/grasp_mask_passing_ways/tools/gmp_eval.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+    - conventions#eval_recipe
+    - conventions#sigma
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/grasp_hand_only_control/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、材料の実在、前の契約の値の再現", gpu: true, est: "未測定"}
+    - {id: B, name: "正解の手の mask だけで interface を学習する（三本）", gpu: true, est: "未測定"}
+    - {id: C, name: "学習なしの評価（手の mask だけの対照、mask の種類を抜く対照、score を直す処理を重ねる）", gpu: true, est: "未測定"}
+    - {id: D, name: "集計、報告、PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "材料が在り、すべて零の mask を入れた val の mAP が検出塔だけの記録の値を小数第六位まで再現し、前の契約の G→P の値も seed ごとに再現する", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 2, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/grasp_hand_only_control/"
+  acceptance:
+    - "a: 開始状態と、材料の経路と hash と、在るか無いかが記録されている"
+    - "b: すべて零の mask で検出塔だけの値を再現し、前の契約の G→P の値を seed ごとに再現している"
+    - "c: 手だけの正解の mask が、契約 T-2026-12-28-grasp-map-into-detector の正解の mask の手の二枚と画素で一致し、術具の枚がすべて零である"
+    - "d: 三本の学習で、学習の前の値が検出塔だけと同じで、凍結した部分が前後で変わらず、設定の差が mask と seed だけである"
+    - "e: SPEC 三章の評価の条件すべての値が seed ごとに在る"
+    - "f: SPEC 五章の判定に、条件ごとの値と、満たしたかどうかが在る"
+    - "g: score を直す処理を重ねる前と後の値が、SPEC 四章の予測それぞれについて在る"
+    - "h: test の動画の画像、注釈、予測を読んでいない"
+    - "i: 読んだ材料、data、保存先の既存の中身、既存の仮想環境、既存の道具を変えていない。試験の失敗が増えていない。秘匿の値が出力に無い"
+    - "j: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew に本契約以外の compute プロセスがある場合（GPU の排他確保の常駐は除く。止めずに利用者に伝える）"
+    - "検出塔だけの値か、前の契約の G→P の値を再現しない場合"
+    - "保存先の空きが足りない場合"
+    - "実行基盤が、書き込み、移動、削除を拒む場合（回避せず、利用者に伝える）"
+    - "SPEC の定義に複数の読みがあり、値が変わる場合（両方の値を出せるなら出して並べ、出せないときだけ尋ねる）"
