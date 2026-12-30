@@ -53,3 +53,28 @@
 - `empty` W1 10 seed 検証（`empty_w1_10seed.json`）: `concat_W1_noCF` は全 10 seed で tower 単独と完全一致（`max_abs_delta = 0.0`）。`film_W1_noCF`（8/10 移動、平均差 +0.0072）、`branch_W1_noCF`（6/10、+0.0077）、`branch_W1_CF`（7/10、+0.0124）、`logit_corr_W1_noCF`（4/10、+0.0021）、`logit_corr_W1_CF`（8/10、+0.0126）。
 - test 未参照監査（`g3_access_audit.json`）: アクセス記録 45 件すべて `allow_test=false`、`parts=["train","val"]`、`qwen4_6q_full.csv`・`train.json`・`val.json` のみ、test 動画（04/05/07）および test フレーム参照 0 件、`S1/run_out/test/` 不在。
 - GPU 状態（G4 質問直前）: GPU 0 = 16 MiB (0%)、GPU 1 = 16 MiB (0%)、compute プロセス 0 件。
+
+### G4 利用者の回答（2026-12-31 04:37:00 JST / 2026-12-30T19:37:00Z）
+
+G3 選択記録 commit: `717e9235db55bdfde547c2d1b0f53c650e546c25`（push 完了後に質問）。
+
+利用者の回答（原文）:
+
+```
+進む
+
+補足（報告に書く）: test の crop の中心を決めたものは、bengio の記録を確かめられず、不明のまま採点に進んだ。
+```
+
+### Task D・E・F（2026-12-31 04:37〜05:11 JST）
+
+- **Task D（test 採点、GPU 0・1 の 2 並列、1m03s）**:
+  - `score --all --shard 0/2` / `1/2` 完了。test 採点件数: `970` 件（16 config × 6 条件 × 10 seed = 960 ＋ tower 単独 10 seed = 10）。
+  - 保存確率（`S1/run_out/test/all/*.npz`）と `handoff/phase_manifest/test.json` からの独立再計算（`task_d_recompute_check.json`）: 全 970 件で `max_mj_diff = 0.0`, `max_acc_diff = 0.0`, `max_pv_diff = 0.0`。陽性対照（1 フレーム予測反転）で `0.448334 -> 0.447299`（差 `0.001035`）の変化を確認。
+  - manifest から数えた test 動画ごとの工程数: 動画 `04` = 6 工程（1,329 枚）、動画 `05` = 7 工程（1,225 枚）、動画 `07` = 7 工程（1,711 枚）、合計 4,265 枚・8 工程。
+  - SPEC 5 章判定（`verdicts_all.json`・`candidates_all.json`）: **候補 0 件（なし）**、`hint が上がった` 12 件、`shift も上がった` 1 件（`concat_W1_noCF`）。`scipy.stats.t.ppf(0.975, 9)` と 4 桁丸め `2.2622` の全判定一致を確認。
+- **Task E（再確認）**: 候補 0 件のため未実施（「候補なし」として記録）。
+- **Task F（集計・整合チェック・pytest）**:
+  - `build_report.py` により `REPORT.md`（208 行）・`test_summary_all.json`・`verdicts_all.json`・`candidates_all.json`・`end_state_check.json` を自動生成。
+  - 終了時状態検証（`end_state_check.json`）: `data/`（236,179 件）・保存先既存項目・受け渡し 7 件・既存道具 3 件・`.venv` freeze hash すべて開始時と一致。repo 差分のフレーム別 CSV/npz 違反 0 件（陽性対照 CSV 1 件混入で 1 件検出）、秘匿値検出 0 件（陽性対照偽トークン 1 件混入で 1 件検出）。
+  - 終了時 `pytest -q --tb=no`: `7 failed, 1068 passed, 27 warnings`（30m52s）。失敗 7 件のテスト名は開始時と完全一致。

@@ -1,0 +1,90 @@
+result_version: 3
+task_id: "T-2026-12-30-qwen4-answers-into-ptower"
+status: pass
+host: "andrew"
+branch: "feat/qwen4-answers-into-ptower"
+pr: null
+merged: false
+
+gates:
+  - id: G1
+    verdict: pass
+    note: "受け渡し 7 件・材料 3 件・repo manifest 3 件すべて実在し sha256 が SPEC と完全一致。andrew .venv（Py 3.11.16 / torch 2.1.2+cu118）で全 5 type + TeCNO が決定性動作し、NN 4 種×3 scope 全 12 通りで学習前出力の max_abs_diff が 0.0、signal・shift・hint・empty W1 と全陽性対照が合格（task_a_checks.json, audit.md:27-37）。"
+  - id: G2
+    verdict: pass
+    note: "tower 単独 seed 42/123/456 の val macro Jaccard は 0.8628/0.8404/0.8537（平均 0.8523）で記録 0.8480 との差 0.0043（≤ 0.0145 かつ ≤ 0.0290）。full 10 seed 平均 0.8373±0.0351、H1/H2 計 20 本の学習動画と出力動画の重複はすべて 0 本（task_b_towers.json, audit.md:39-47）。"
+  - id: G3
+    verdict: pass
+    note: "全 16 config の選択記録（selection_all.json）を commit 717e9235 で commit・origin/feat/qwen4-answers-into-ptower へ push 完了。アクセス記録 45 件すべて allow_test=false・train/val のみで test 正解・test 答え・test フレーム参照 0 件、S1/run_out/test/ 不在（g3_access_audit.json, audit.md:49-55）。"
+  - id: G4
+    verdict: pass
+    note: "G3 push 後かつ GPU 0/1 とも compute 0 件（各 16 MiB）の状態で利用者へ質問し、2026-12-31 04:37:00 JST に「進む」（補足: test の crop の中心を決めたものは bengio の記録を確かめられず不明のまま採点に進んだ）の回答を得て Task D へ進んだ（audit.md:57-66）。"
+
+tests:
+  before_failed: 7
+  after_failed: 7
+  after_passed: 1068
+
+deviations:
+  - type: judgement
+    note: "利用者指示（2026-12-31 02:22:46 JST「GPU２つとも使ってくれ」）に従い、SPEC §0 の「GPU は andrew の 1 枚を使う」から make gpu-hold-stop GPUS=1 で GPU 1 の排他常駐（pid 3743600）を正規停止し、GPU 0 と GPU 1 の 2 枚（各 GPU 1 プロセス排他シャード 0/2・1/2）で Task C 残りと Task D を実行した（audit.md:51）。"
+  - type: environment
+    note: "同一 GPU 0 に 6 プロセス並列を載せると CUDA コンテキスト切替競合により 1 本 266.5 秒（単体 7.8 秒の 34 倍）へ遅延したため並列ジョブを中止し、1 GPU あたり 1 プロセスでの実行へ切り替えた（audit.md:42）。"
+
+issuer_defects: []
+
+positive_controls:
+  - judgement: "a 開始状態と材料の hash 照合"
+    breaking_input: "受け渡し phase_six_answers.py の写しの先頭 1 バイトを反転したファイルで sha256 を照合する"
+    observed: "期待 hash との不一致を検出（positive_control_1byte_flip_detected: true, task_a_checks.json）"
+  - judgement: "b script 変更差分の検出"
+    breaking_input: "無変更の同一ファイルどうしで unified_diff を計算する"
+    observed: "同一ファイルは差分 0 行、変更済み 2 ファイルは 20 行・445 行を出力（task_a_checks.json）"
+  - judgement: "c NN 4 種の学習前出力と tower 単独の一致"
+    breaking_input: "最後の層の零初期化を外した Iface（zero=False）で val 動画の forward を取る"
+    observed: "全 4 種で max_abs_diff > 0（film 0.0123, concat 0.0244, branch 0.7471, logit_corr 0.2956; zero=True は全 12 通り 0.0）"
+  - judgement: "d signal の shift 検査"
+    breaking_input: "ずらし量 k=0 のシフトで元と同じ位置に来るフレームの割合を測る"
+    observed: "同位置割合 1.0 を返した（shift25/50/75 実データ全 11,161 枚は同位置 0 枚・割合差 0.0）"
+  - judgement: "e empty の W1 で concat が動かないこと"
+    breaking_input: "concat W1 に零でない signal（pred）を入れて学習する"
+    observed: "出力差 0.0103 > 0 となり変化を検出（empty は全 10 seed で 0.0）"
+  - judgement: "f half tower の学習動画と出力動画の非重複"
+    breaking_input: "H1 学習動画 01 を出力動画一覧へ 1 本混ぜて重複検査へ渡す"
+    observed: "重複 1 本を返した（実 half tower 20 本はすべて 0 本、task_b_towers.json）"
+  - judgement: "g 選択の同点規則と端追加"
+    breaking_input: "1/3 と 3 が同点の作り物、および端（1/3 または 30）が最良の作り物を選択道具へ渡す"
+    observed: "同点で 1/3（C は 0.001 対 0.1 で 0.001）を返し、端最良で外側 [0.1] / [100.0] を追加（task_a_checks.json）"
+  - judgement: "h test 先読み遮断と選択記録必須"
+    breaking_input: "allow_test=False で test を読む、一覧に test フレーム 04_00003.jpg を 1 件混ぜる、選択記録の無い tag で score を呼ぶ"
+    observed: "allow_test=False は RuntimeError で停止、フレーム検査は 1 件検出、score は FileNotFoundError で停止（task_a_checks.json）"
+  - judgement: "i 保存確率からの独立再計算"
+    breaking_input: "保存確率の予測 1 フレームのクラスを書き換えた写しで macro Jaccard を再計算する"
+    observed: "0.448334 から 0.447299 へ変化（差 0.001035; 実 970 件はすべて差 0.0, task_d_recompute_check.json）"
+  - judgement: "j SPEC 5 章の候補判定"
+    breaking_input: "全体は (a) 通過だが動画 07 のみ平均負の作り物、および CI 下端がちょうど 0.0 の作り物を judge_config へ渡す"
+    observed: "どちらも candidate=False を返した（1 動画負は b_ok=False、下端 0.0 は a_ok=False, task_a_checks.json）"
+  - judgement: "k 再確認対象の候補抽出"
+    breaking_input: "(a)・(b) ともに満たす作り物 1 件を判定道具へ渡す"
+    observed: "候補件数 1 を返した（実測は 0 件・候補なし, task_a_checks.json）"
+  - judgement: "l 学習前（epoch 0）run 数の計数"
+    breaking_input: "epoch 0 の作り物 1 件と epoch 1 の作り物 1 件を計数処理へ渡す"
+    observed: "epoch 0 で 1、epoch 1 で 0 を返した（task_a_checks.json）"
+  - judgement: "m フレーム別 CSV 混入検査と秘匿値検査"
+    breaking_input: "変更一覧へ fake_frames.csv を 1 件混ぜる、および偽秘匿トークン 1 件を含む一時ファイルを走査する"
+    observed: "CSV 検査は 1 件検出、秘匿検査は 1 件検出（実変更は違反 0 件・秘匿 0 件, end_state_check.json）"
+  - judgement: "n PR が phase0 向け非 Draft で存在"
+    breaking_input: "gh pr view の応答の baseRefName / headRefName / isDraft を確認する"
+    observed: "PR 起票後に実測値を追記する"
+
+followups:
+  - "本契約は探索であり、関門の判定と設計の判断には使わない。次にどの入れ方と学習範囲を確かめるかは利用者が決める。"
+  - "seed の区間は、動画が変わったときの値の変わり方を表さない（Fold A の test は 3 本、val は 2 本）。"
+  - "test の crop の中心を決めたものは feifei で決められず、bengio の記録も確かめられず、不明のまま採点に進んだ。"
+
+unknowns:
+  - "VLM に見せた test の crop の中心を決めたもの（feifei に記録なく、bengio の記録も確かめられず不明のまま採点）"
+  - "feifei の 2026-12-29 実験および答え単独分類器で test 正解を使った計算回数（andrew からは数えられない）"
+
+commits:
+  - "717e9235"
