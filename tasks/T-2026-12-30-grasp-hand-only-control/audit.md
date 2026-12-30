@@ -44,3 +44,8 @@
 - `snapshot.sh` → 15 か所とも開始時と同じ。`materials.py end` → 57 件とも開始時と同じ hash
 - 試験は開始時と同じ分け方・同じ時間の上限で走らせた。通らない 7 件の名前は開始時と同じ（`$O/end/`）
 - `checks.py reads`・`checks.py secrets`、`make forbidden-check TASK=…` → `$O/records/`
+
+## E. PR
+
+- `git push -u origin feat/grasp-hand-only-control`、`gh pr create --base phase0` → https://github.com/takuya3h/m2/pull/360
+- `gh pr view` の応答: `{"baseRefName":"phase0","headRefName":"feat/grasp-hand-only-control","isDraft":false,"number":360,"state":"OPEN"}`
