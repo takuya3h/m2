@@ -1,0 +1,64 @@
+{
+ "task_id": "T-2026-12-30-grasp-hand-only-control",
+ "unofficial": true,
+ "cfg": "/home/ubuntu/slocal2/m2/configs/stage2pilot/pd_graspmap_pred5.py",
+ "cfg_sha256": "3e06cd4a8138743b54999bf21de4a8df4153efe229473db6f3db5af93d9d77d6",
+ "pred_view": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-12-30-grasp-hand-only-control/maps/view_Pt_val.json",
+ "det_ckpt_sha256": "30d199b15201cf3c03954852d8acc6fb58fe5349baef2fd200e877237ff682c4",
+ "mode": "pred",
+ "iface_state": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-12-28-grasp-map-into-detector/ckpt/G4_s42/best_t1b.pth",
+ "perturb": false,
+ "perturb_scale": 0.05,
+ "videos": [
+  "09",
+  "10"
+ ],
+ "load_report": {
+  "missing_from_ckpt": [
+   "phase_iface.weight"
+  ],
+  "unexpected_in_ckpt": []
+ },
+ "iface_state_keys": [
+  "phase_iface.weight"
+ ],
+ "iface_state_sha256": "c53e3f3cce79106d815f5b8296f85c1e2e958d6c3d8e39ed06de80c60f1f50e2",
+ "non_interface_digest": "4fed85166852cd54f07071a5b9ce57804828e95c23148db11bf7bf0afe08ce60",
+ "iface_weight": {
+  "iface_max_abs": 0.41988176107406616,
+  "iface_l2": 8.86925220489502
+ },
+ "eval_detection_mAP": 0.7307098471236242,
+ "metrics": {
+  "AP": 0.7307098471236242,
+  "AP50": 0.8547700834092731,
+  "per_class_ap": {
+   "Bipolar Forceps": 0.806649373182292,
+   "Electric Cautery": 0.964145781350763,
+   "Forceps": 0.35412355986336075,
+   "Gauze": 0.27558772007853377,
+   "Hook": 0.6404331917223011,
+   "Mouth Gag": 0.802083400500261,
+   "Needle Holders": 0.8488951391187782,
+   "Raspatory": 0.807270974869583,
+   "Retractor": NaN,
+   "Scalpel": 0.904979389858709,
+   "Scissors": 0.71376938808512,
+   "Skewer": 0.9426232922066256,
+   "Suction Cannula": 0.8354818977583577,
+   "Syringe": 0.5440878651217526,
+   "Tweezers": 0.7898068860142992
+  },
+  "n_images": 1515,
+  "target_AP": 0.8011221790477924,
+  "target_missing": [],
+  "control_AP": 0.675739976087863,
+  "control_missing": [],
+  "per_video_AP": {
+   "09": 0.7056653977363938,
+   "10": 0.6478849370930443
+  }
+ },
+ "saved_preds": "/home/ubuntu/slocal2/stage2pilot_store/T-2026-12-30-grasp-hand-only-control/preds/eval_P-tool_s42.json.gz",
+ "tool_task_id": "T-2026-10-31-grasp-pilot-probe"
+}

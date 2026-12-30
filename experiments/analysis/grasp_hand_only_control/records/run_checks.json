@@ -1,0 +1,223 @@
+{
+ "Gh_s42": {
+  "config_diff_beyond_mask_seed_place": {},
+  "keys_that_differ_from_G4_s123": [
+   "run_name",
+   "seed",
+   "stage2pilot.ckpt_dir",
+   "stage2pilot.grasp_pred_train",
+   "stage2pilot.grasp_pred_val",
+   "task_id"
+  ],
+  "control_lr_changed": [
+   "film_lr"
+  ],
+  "code_equal_to_G4": true,
+  "code_compared": [
+   "scripts/grasppilot/pd_grasp.py",
+   "scripts/grasppilot/pd_grasp_model.py",
+   "scripts/grasppilot/grasp_signals.py",
+   "scripts/train_t1b.py",
+   "configs/stage2pilot/pd_graspmap_pred5.py",
+   "experiments/analysis/grasp_map_into_detector/tools/t_run.py"
+  ],
+  "init_mAP": 0.7273450248398429,
+  "init_equals_detector_only": true,
+  "frozen_digest_same": true,
+  "iface_zero_at_init": true,
+  "iface_changed": true,
+  "added_parameters": [
+   "phase_iface.weight"
+  ],
+  "best_t1b_is_last_epoch": true,
+  "weight_abs_max_of_tool_channels": 0.0,
+  "start": "2026-12-29 20:57:21 UTC",
+  "end": "2026-12-29 22:42:30 UTC",
+  "exit_code": "0",
+  "ms_deform_attn_ext": true,
+  "gpu_memory": "[t_run] gpu_max_memory_allocated_MiB=6570 reserved_MiB=8036",
+  "epochs": [
+   {
+    "epoch": 0,
+    "six": 0.0,
+    "rest8": 0.0,
+    "AP": 0.0
+   },
+   {
+    "epoch": 1,
+    "six": 0.009137223471151312,
+    "rest8": 0.0017698815023405867,
+    "AP": 0.004927313774688247
+   },
+   {
+    "epoch": 2,
+    "six": 0.008120305540906037,
+    "rest8": 0.0019644571672268185,
+    "AP": 0.004602677898803753
+   },
+   {
+    "epoch": 3,
+    "six": 0.009741471418026393,
+    "rest8": 0.001418871854852899,
+    "AP": 0.004985700239070301
+   },
+   {
+    "epoch": 4,
+    "six": 0.00822282740274427,
+    "rest8": 0.0009846293587092436,
+    "AP": 0.004086714234724398
+   }
+  ],
+  "final_mAP": 0.7314317390745673,
+  "eval_Gh_AP_equals_final": true,
+  "weights_sha256": "a1ba671a7028402eccc79e30b7f3a1f6f50c76c66b4e4f8e3930a65d4087b8b2",
+  "ok": true
+ },
+ "Gh_s123": {
+  "config_diff_beyond_mask_seed_place": {},
+  "keys_that_differ_from_G4_s123": [
+   "run_name",
+   "stage2pilot.ckpt_dir",
+   "stage2pilot.grasp_pred_train",
+   "stage2pilot.grasp_pred_val",
+   "task_id"
+  ],
+  "control_lr_changed": [
+   "film_lr"
+  ],
+  "code_equal_to_G4": true,
+  "code_compared": [
+   "scripts/grasppilot/pd_grasp.py",
+   "scripts/grasppilot/pd_grasp_model.py",
+   "scripts/grasppilot/grasp_signals.py",
+   "scripts/train_t1b.py",
+   "configs/stage2pilot/pd_graspmap_pred5.py",
+   "experiments/analysis/grasp_map_into_detector/tools/t_run.py"
+  ],
+  "init_mAP": 0.7273450248398429,
+  "init_equals_detector_only": true,
+  "frozen_digest_same": true,
+  "iface_zero_at_init": true,
+  "iface_changed": true,
+  "added_parameters": [
+   "phase_iface.weight"
+  ],
+  "best_t1b_is_last_epoch": true,
+  "weight_abs_max_of_tool_channels": 0.0,
+  "start": "2026-12-29 20:57:21 UTC",
+  "end": "2026-12-29 22:44:40 UTC",
+  "exit_code": "0",
+  "ms_deform_attn_ext": true,
+  "gpu_memory": "[t_run] gpu_max_memory_allocated_MiB=6438 reserved_MiB=8216",
+  "epochs": [
+   {
+    "epoch": 0,
+    "six": 0.0,
+    "rest8": 0.0,
+    "AP": 0.0
+   },
+   {
+    "epoch": 1,
+    "six": 0.007015769543963879,
+    "rest8": 0.001374961721337109,
+    "AP": 0.0037924507881773595
+   },
+   {
+    "epoch": 2,
+    "six": 0.006945361652341608,
+    "rest8": 0.0017300052342075212,
+    "AP": 0.003965157984836543
+   },
+   {
+    "epoch": 3,
+    "six": 0.004888989822747103,
+    "rest8": 0.0010611210520219405,
+    "AP": 0.0027016362394756133
+   },
+   {
+    "epoch": 4,
+    "six": 0.008374949986128755,
+    "rest8": 0.0015000874685598964,
+    "AP": 0.004446457118946756
+   }
+  ],
+  "final_mAP": 0.7317914819587896,
+  "eval_Gh_AP_equals_final": true,
+  "weights_sha256": "57a5f1d11de7617133f5e731658220c0ac4624ccb9d626da466a086f323f8f8a",
+  "ok": true
+ },
+ "Gh_s456": {
+  "config_diff_beyond_mask_seed_place": {},
+  "keys_that_differ_from_G4_s123": [
+   "run_name",
+   "seed",
+   "stage2pilot.ckpt_dir",
+   "stage2pilot.grasp_pred_train",
+   "stage2pilot.grasp_pred_val",
+   "task_id"
+  ],
+  "control_lr_changed": [
+   "film_lr"
+  ],
+  "code_equal_to_G4": true,
+  "code_compared": [
+   "scripts/grasppilot/pd_grasp.py",
+   "scripts/grasppilot/pd_grasp_model.py",
+   "scripts/grasppilot/grasp_signals.py",
+   "scripts/train_t1b.py",
+   "configs/stage2pilot/pd_graspmap_pred5.py",
+   "experiments/analysis/grasp_map_into_detector/tools/t_run.py"
+  ],
+  "init_mAP": 0.7273450248398429,
+  "init_equals_detector_only": true,
+  "frozen_digest_same": true,
+  "iface_zero_at_init": true,
+  "iface_changed": true,
+  "added_parameters": [
+   "phase_iface.weight"
+  ],
+  "best_t1b_is_last_epoch": true,
+  "weight_abs_max_of_tool_channels": 0.0,
+  "start": "2026-12-29 22:42:31 UTC",
+  "end": "2026-12-30 00:26:06 UTC",
+  "exit_code": "0",
+  "ms_deform_attn_ext": true,
+  "gpu_memory": "[t_run] gpu_max_memory_allocated_MiB=6461 reserved_MiB=8432",
+  "epochs": [
+   {
+    "epoch": 0,
+    "six": 0.0,
+    "rest8": 0.0,
+    "AP": 0.0
+   },
+   {
+    "epoch": 1,
+    "six": 0.00888366265892504,
+    "rest8": 0.002036551026002087,
+    "AP": 0.004971027440112241
+   },
+   {
+    "epoch": 2,
+    "six": 0.006402951315154004,
+    "rest8": 0.002112685323494956,
+    "AP": 0.003951370748491834
+   },
+   {
+    "epoch": 3,
+    "six": 0.006983590424561981,
+    "rest8": 0.0018171745985783305,
+    "AP": 0.004031352809714228
+   },
+   {
+    "epoch": 4,
+    "six": 0.007600471000377751,
+    "rest8": 0.002220797998425672,
+    "AP": 0.004526372142119595
+   }
+  ],
+  "final_mAP": 0.7318713969819625,
+  "eval_Gh_AP_equals_final": true,
+  "weights_sha256": "263678bb3bd2d027076400fe0b4b4a62c013445a4cd699be4503899d4cf1610b",
+  "ok": true
+ }
+}

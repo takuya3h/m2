@@ -1,0 +1,37 @@
+{
+ "task_id": "T-2026-12-30-grasp-hand-only-control",
+ "rule": "G→P が Gh→Ph より 0.003 以上高く、同じ seed どうしの差が 3 つとも正",
+ "把持の効果と言ってよい": {
+  "mean": 0.005167556176834472,
+  "by_seed": [
+   0.004555382927665663,
+   0.005940544849252105,
+   0.005006740753585648
+  ],
+  "mean_ok": true,
+  "all_positive": true,
+  "ok": true
+ },
+ "controls": {
+  "all_positive": true,
+  "mean_enough_but_one_seed_negative": {
+   "mean": 0.0053,
+   "by_seed": [
+    0.008,
+    0.008,
+    -0.00010000000000000113
+   ],
+   "mean_ok": true,
+   "all_positive": false,
+   "ok": false
+  },
+  "exactly_0.003": true,
+  "mean_0.0029": false,
+  "expected": [
+   true,
+   false,
+   true,
+   false
+  ]
+ }
+}
