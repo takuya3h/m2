@@ -32,7 +32,7 @@
 | k | 再確認 | 候補 0 件のため「候補なし」と記録（1 件候補の作り物で対象 1 件） |
 | l | 報告の表 | 本書 3 章および `experiments/analysis/qwen4_answers_into_ptower/REPORT.md` に全表あり（ep0 計数 1/0 確認） |
 | m | 無変更・非混入 | `data/`・store 既存・受け渡し・既存道具・`.venv` 開始/終了一致。pytest 前後とも同一 7 fail / 1068 pass。CSV 0・秘匿 0（陽性対照各 1 検出） |
-| n | PR | 起票直後に更新（`7 送出` 参照） |
+| n | PR | PR #362（`base: phase0`, `head: feat/qwen4-answers-into-ptower`, `isDraft: false`, `https://github.com/takuya3h/m2/pull/362`） |
 
 ## 3 実測
 
@@ -92,5 +92,5 @@
 
 ## 7 送出
 
-- PR: 起票前（起票後に追記）
-- `make task-report`: 未実施（起票後に実施）
+- PR: `#362`（`https://github.com/takuya3h/m2/pull/362`、`baseRefName: phase0`、`headRefName: feat/qwen4-answers-into-ptower`、`isDraft: false`）
+- `make task-report`: 本 commit の push 直後に実行（終了コードは最終応答へ記載）

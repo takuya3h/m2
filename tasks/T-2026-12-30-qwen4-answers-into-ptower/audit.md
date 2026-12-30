@@ -78,3 +78,4 @@ G3 選択記録 commit: `717e9235db55bdfde547c2d1b0f53c650e546c25`（push 完了
   - `build_report.py` により `REPORT.md`（208 行）・`test_summary_all.json`・`verdicts_all.json`・`candidates_all.json`・`end_state_check.json` を自動生成。
   - 終了時状態検証（`end_state_check.json`）: `data/`（236,179 件）・保存先既存項目・受け渡し 7 件・既存道具 3 件・`.venv` freeze hash すべて開始時と一致。repo 差分のフレーム別 CSV/npz 違反 0 件（陽性対照 CSV 1 件混入で 1 件検出）、秘匿値検出 0 件（陽性対照偽トークン 1 件混入で 1 件検出）。
   - 終了時 `pytest -q --tb=no`: `7 failed, 1068 passed, 27 warnings`（30m52s）。失敗 7 件のテスト名は開始時と完全一致。
+- **PR 起票**: PR `#362`（`https://github.com/takuya3h/m2/pull/362`、`baseRefName: phase0`、`headRefName: feat/qwen4-answers-into-ptower`、`isDraft: false`、`headRefOid: 0a62a85dc7d3de783553f57c6c9d4421b245bf6e`）。

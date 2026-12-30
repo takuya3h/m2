@@ -3,7 +3,7 @@ task_id: "T-2026-12-30-qwen4-answers-into-ptower"
 status: pass
 host: "andrew"
 branch: "feat/qwen4-answers-into-ptower"
-pr: null
+pr: 362
 merged: false
 
 gates:
@@ -75,7 +75,7 @@ positive_controls:
     observed: "CSV 検査は 1 件検出、秘匿検査は 1 件検出（実変更は違反 0 件・秘匿 0 件, end_state_check.json）"
   - judgement: "n PR が phase0 向け非 Draft で存在"
     breaking_input: "gh pr view の応答の baseRefName / headRefName / isDraft を確認する"
-    observed: "PR 起票後に実測値を追記する"
+    observed: "PR #362 が存在（baseRefName: phase0, headRefName: feat/qwen4-answers-into-ptower, isDraft: false, headRefOid: 0a62a85dc7d3de783553f57c6c9d4421b245bf6e）"
 
 followups:
   - "本契約は探索であり、関門の判定と設計の判断には使わない。次にどの入れ方と学習範囲を確かめるかは利用者が決める。"
@@ -88,3 +88,4 @@ unknowns:
 
 commits:
   - "717e9235"
+  - "0a62a85d"
