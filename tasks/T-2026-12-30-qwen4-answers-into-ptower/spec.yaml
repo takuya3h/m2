@@ -1,0 +1,92 @@
+spec_version: 2
+meta:
+  task_id: "T-2026-12-30-qwen4-answers-into-ptower"
+  kind: analysis
+  title: "公開重みの VLM（Qwen4-35B-A3B）の六問の答えを offline の工程塔へ入れる方法を、塔と data と前処理と比べる相手を固定して比べる。入れ方五種類、学習範囲三種類、交差適合ありとなしの十六通り。Fold A の test で採点する探索（andrew）"
+  origin: claude-app
+  chat_url: ""
+  created_at: "2026-12-30T14:50:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-12-09-dia-t2p-offline-test-bengio
+    - T-2026-10-18-stage2-pilot-folda
+  amendments: []
+intent:
+  question: "公開重みの VLM が術野の画像に答えた六問の答えを offline の工程塔へ入れる方法と学習範囲を変えたとき、答えの中身が test の macro Jaccard を上げる組み合わせが在るか。上げたと言う条件は SPEC 五章のとおり"
+  decision_at_stake: "VLM の答えを工程塔へ入れる実験を、次にどの入れ方と学習範囲で確かめるか（決めるのは利用者）。探索であり、関門の判定と設計の判断には使わない"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（conventions#folds、conventions#split）。学習は train の動画、選択は val の動画、採点は test の動画。test の正解と test の答えは、選択の記録を commit した後の採点でだけ読む"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt", "data/splits/ego_test.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "scripts/stage2pilot/dp_model.py"
+      - "experiments/analysis/dia_t2p_offline_test/tools/to_train.py"
+      - "scripts/stage2pilot/crossfit_split.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+    - conventions#crossfit
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/qwen4_answers_into_ptower/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、受け渡しの file と材料の実在と hash、script の取り込み、学習前の一致と signal の検査", gpu: true, est: "未測定"}
+    - {id: B, name: "tower 単独と、train の半分で学習した tower の学習", gpu: true, est: "未測定"}
+    - {id: C, name: "十六通りの config の学習と、学習率と epoch の選択、選択の記録の commit", gpu: true, est: "未測定"}
+    - {id: D, name: "利用者が進むと答えた場合の、test の採点と判定", gpu: true, est: "未測定"}
+    - {id: E, name: "候補が在る場合の、新しい seed での再確認", gpu: true, est: "未測定"}
+    - {id: F, name: "集計、報告、PR", gpu: false, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "受け渡しの file と材料が在って hash が合い、script が andrew の仮想環境で動き、学習前の出力が全ての入れ方で tower 単独と一致する", on_fail: stop}
+    - {id: G2, after: B, check: "tower 単独の val の値が SPEC 二章の範囲に入り、train の半分で学習した tower の出力の動画が学習の動画と重ならない", on_fail: stop}
+    - {id: G3, after: C, check: "十六通りの選択の記録が commit され、その時点までに test の正解と test の答えを読んでいない", on_fail: stop}
+    - {id: G4, after: C, check: "選択の記録の commit の後に、利用者が test の採点へ進むと答えている。答えるまでは満たされない", on_fail: ask}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 1, runs: 1270}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/qwen4_answers_into_ptower/"
+  acceptance:
+    - "a: 開始状態と、受け渡しの file と材料の経路と hash と、在るか無いかが記録されている"
+    - "b: 仮想環境と GPU の記録と、script に加えた変更の一覧が在り、変更が経路と SPEC との食い違いの直しに限られている"
+    - "c: NN の入れ方四種類の全ての学習範囲で、学習前の出力が tower 単独と一致している"
+    - "d: signal の前処理、ずらした signal、正解から作った signal が SPEC 四章のとおりである"
+    - "e: signal がすべて零の実験条件の W1 で、concat は tower 単独と一致し、ほかの入れ方は動いた量が記録されている"
+    - "f: tower 単独と train の半分で学習した tower の val の値が在り、記録の値との差と、学習に使っていない動画での正解率が記録されている"
+    - "g: 十六通りの選択の記録が在り、その commit の後に利用者へ尋ねた記録と答えが在り、test の値の commit がその答えより後に在る"
+    - "h: 学習と選択の経路が test の正解と test の答えを読んでいない"
+    - "i: 採点へ進んだ場合に、全ての config と実験条件と seed の test の値が一度ずつ在り、保存した確率から別の道具で計算し直した値と一致する"
+    - "j: 採点へ進んだ場合に、SPEC 五章の判定が config ごとに在り、動画ごとの値が在る"
+    - "k: 採点へ進んだ場合に、候補が在れば再確認の値と判定が在り、無ければ候補なしと書かれている"
+    - "l: 報告に、test の正解を使った計算の一覧、学習前が選ばれた run の数、選ばれた倍率、正解から作った signal の値、工程ごとの値が在る"
+    - "m: data と保存先の既存の中身と受け渡しの file と既存の仮想環境と既存の道具を変えていない。試験の失敗が増えていない。秘匿の値が出力に無い。repo の差分にフレームごとの答えと確率が無い"
+    - "n: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "受け渡しの file が無い、または hash が SPEC と違う場合"
+    - "backbone の feature か、train の半分の backbone の feature が見つからない、または hash が記録と違う場合"
+    - "script が andrew の仮想環境で動かず、新しい依存か、経路と SPEC との食い違いの直しを超える書き換えが要る場合"
+    - "tower 単独の val の値が SPEC 二章の範囲を外れる場合"
+    - "学習か選択の経路が test の正解か test の答えを読むことが分かった場合"
+    - "andrew に本契約以外の compute プロセスがある場合（止めずに利用者に伝える。GPU の排他確保の常駐はここに数えず、手順書の GPU の待ちの道具が止める）"
+    - "実行基盤が、書き込み、移動、削除を拒む場合（回避せず、利用者に伝える）"
+    - "SPEC の定義に複数の読みがあり、値が変わる場合（両方の値を出せるなら出して並べ、出せないときだけ尋ねる）"
