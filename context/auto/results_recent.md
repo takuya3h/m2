@@ -6,8 +6,35 @@
 **このファイルは `tasks/*/result.yaml` から生成される。手で編集しない。**
 記述は要約せずに転記している。直したいときは各契約の `result.yaml` を直す。
 
-新しい順に 5 件を載せる（対を持つ契約は全 185 件）。
-ここに出ない 180 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+新しい順に 5 件を載せる（対を持つ契約は全 186 件）。
+ここに出ない 181 件は各契約の `tasks/<task_id>/result.yaml` と `context/auto/tasks_summary.csv` にある。**失われてはいない。**
+
+## T-2026-12-30-grasp-hand-only-control
+
+状態 `pass` / ホスト `andrew` / 起票 `360` / 様式 `v3`
+
+### ゲート
+
+- `G1` pass — 材料 57 件はすべて在り、記録の在るものは hash が一致した。すべて 0 の mask を入れた val の mAP は 0.7273450248398429 で記録と全桁一致し、G→P の値は seed 3 つとも前の契約の記録と差 0.0 だった
+
+### 起票者の誤り
+
+- `asserted_without_measuring` — SPEC 1.1 節は best_t1b.pth を val の mAP が最も高い epoch の重みだと書くが、scripts/train_t1b.py は --fixed-epochs のとき最後の epoch の重みを保存し、G4 も Gh もこれを付けている。G4 の 3 本とも中身は最後の epoch と同じだった。指示どおりに 1.2 節の確かめを行ったところ重みは 1 通りしか無く、値への影響は無かった
+
+### 逸脱
+
+- `judgement` — 採点（学習なし）は GPU 1 枚に 2〜4 本を並べた。学習は GPU 1 枚に 1 本で回し、seed 456 の学習の間に、もう 1 枚の GPU でほかの条件の採点を進めた
+- `environment` — 試験 test_two_gpus_give_the_one_gpu_gradient_over_an_uneven_tail は終わらないので、開始時も終了時も 90 秒で打ち切り、通らない 7 件に数えた。残りの試験と分けて走らせた
+- `judgement` — 利用者は GPU が埋まっていたらプロセスを kill するよう指示したが、在ったのは排他確保の常駐だけで、道具が止めた。ほかのプロセスは止めていない
+- `judgement` — W&B には送っていない。README と docs/experiment_log.md は、SPEC 6 章が出力先を限るので更新していない
+
+### 申し送り
+
+- 「把持の効果と言ってよい」の条件を満たした（G→P と Gh→Ph の差 +0.00517、seed 3 つとも正）。提案手法の検出の上がり幅を、把持の情報の効果として論文に書くかは利用者が決める
+
+### 断定できなかったこと
+
+- 別のフレームの手の mask（Gh→Ph-sh）でも 6 クラスが平均 +0.0045 上がる理由
 
 ## T-2026-12-29-grasp-mask-passing-ways
 
@@ -175,45 +202,4 @@
 - test の動画での値（どのモデルにも通していない）
 - 今の把持塔に重みの平均や仕上げを当てたときの値。このため、新しい把持塔との差のうち backbone の分と学習の終わり方の分は分けられない
 - bengio の仮想環境の中身の hash は、終わりに取り直していない。ファイルの数と、開始より後に変わったファイルが 0 であることだけを確かめた
-
-## T-2026-12-18-hand-merge-fix-and-detector-prep
-
-状態 `pass` / ホスト `andrew` / 起票 `348` / 様式 `v3`
-
-### ゲート
-
-- `G1` pass — 1.3 節の材料が在り、1.1 節の 4 つの sha256 の先頭 16 桁が一致。空き 1,183,562,649,600 B。本契約以外の compute 0 件（数え方の対照 0 件／6 件）。
-- `G2` pass — 直した併合の手が手だけの注釈と全行一致（train 27,726・val 4,918・test 13,676）。画像・術具の注釈・クラスは置いてある版と同じ。置いてある版を入れると train で 22,922 行が合わない。直す前の版では新しい試験が 5 件落ちる。
-- `G3` pass — RF-DETR L（batch 4）・D-FINE X（batch 8）・Relation-DETR Focal-L 800×1333（batch 1）・DINO Swin-L 5scale（batch 2）の 4 つとも 200 反復が落ちずに回り、loss は有限、val 1,515 枚の推論と評価の対照が働いた。飛ばしたモデルは無い。Relation-DETR Focal-L 1200×2000 は batch 1・fp16 でも GPU 1 枚に載らない。
-
-### 起票者の誤り
-
-- `self_contradiction` — 6.5 節は 5 章で見つけた、ずれたファイルを読む道具と設定のすべてに comment を足すよう求めるが、2 章は既存の experiments/ の中を変えることを禁じる。読む道具の一部は experiments/ に在り、指示どおり足すと禁止に触れて forbidden-check で止まる。
-- `asserted_without_measuring` — 3.4 節は存在しない動画の番号 99 では 0 件になることを対照にしたが、探す範囲に保存先と repo が入ることを見ていない。指示どおり探すと、SAM 3 の例の画像 99.jpg と、script・試験の中の文字列に当たり、保存先 1 件・repo 2 件になる。
-- `asserted_without_measuring` — 0.2 節の 6 は、重みの license が Apache-2.0 か MIT と分かる構成から最大のものを選ぶと書いたが、配布元に重みだけの license の記載が在るかを確かめていない。字面どおりに選ぶと Relation-DETR と DINO は条件を満たす重みが 1 つも無くなり、試走できない。
-
-### 逸脱
-
-- `spec_defect` — 6.5 節の注意の comment を、experiments/ の中の読み手には足さなかった（2 章が既存の experiments/ の変更を禁じるため）。REPORT 5.1 の一覧に載せた。
-- `spec_defect` — 0.2 節の 6 は重みごとの license で構成を選ぶが、Relation-DETR と DINO（mmdet）の重みには license の記載が無い。配布元の repo の license（Apache-2.0）で読んで選んだ。
-- `judgement` — D-FINE は、README が商用可と見なすべきでないと注記する Objects365 の重みを避けて COCO の X を使った。Relation-DETR は Objects365 で事前学習した Focal-L を使った（その repo に同じ注記は無い）。
-- `judgement` — Relation-DETR は、800×1333 の Focal-L の公開の重みを見落として Swin-L を先に試走した。parameter の数は Focal-L 229.9M、Swin-L 218.8M なので、規則どおり Focal-L を測り直して正とし、Swin-L は追加の材料として残した。
-- `judgement` — 試走の左右反転は、左右の label を入れ替える変換に差し替えた。200 反復は 200 × batch 枚の部分集合の 1 epoch で回し、学習の直後に自動で回る評価は 8 枚だけにした。
-- `judgement` — コード・重みの取得と新しい仮想環境の作成を段 A〜B と並行して始めた。2026-05 の 19 クラスの run が読んだ版の復元は SPEC に無い追加の測定である。
-- `environment` — .venv-dfine に公式の一覧に無い matplotlib を足し、faster-coco-eval を 1.6.6 にした。andrew の既定の LD_LIBRARY_PATH（CUDA 12.9）が在ると cu128 の torch の cuBLAS が落ちるため、新しい 2 つの環境のプロセスからだけ外した。
-- `environment` — cache を保存先に向ける前の動作の確認が、家の cache に matplotlib の font の一覧（38,177 B）を 1 つ作った。重み・コード・package の cache は保存先の下だけ。
-
-### 申し送り
-
-- 動画 17〜21 の手と把持の注釈は andrew の data・保存先・repo に見つからない。利用者の記憶にある注釈が別の台か外部に在るなら、場所を確かめてから学習のフレームを決める
-- 手だけを検出するモデルの実験の起票。正解は data/annotations/egosurgery_tool_hand/train.json・val.json。extra のフレームの人が描いた手の bounding box（train の動画 2,986 フレーム・7,897 個、data/raw/OpenSurgery_Dataset の 00_master_annotations/annotations_raw）を学習に足すか、Objects365 で事前学習した重みを使ってよいか、左右をどう決めるかは未決
-- 4 つのモデルとも、標準の左右反転は左右の label を入れ替えない。左右を含むクラスで学習するなら、入れ替える変換（experiments/analysis/hand_detector_prep/tools/hdp_flip.py）を使うか反転を切る
-- 術具と手の 19 クラスを使う契約は instances_{train,val,test}_handfix.json を読む。s2_hand.yaml などの既定の読み先は今も前のファイルのままである
-
-### 断定できなかったこと
-
-- ずれた手が過去の成果（手の特徴の 18 run、2026-05 の 19 クラスの 3 run、注釈の集計、工程塔の帰属の train 側）の値に与えた影響。やり直さない決定による
-- 開けなかったファイル（data 25、保存先 4,502、repo 3,904。重みなど）の中に、動画 16〜22 の注釈が在るかどうか
-- 公式の表に parameter の数が無い構成のうち、試走していないもの。D-FINE の backbone と、RF-DETR の COCO の前の段の事前学習のデータ
-- 複数の GPU での学習が andrew で動くか（手段を文書で確かめただけ）
 
