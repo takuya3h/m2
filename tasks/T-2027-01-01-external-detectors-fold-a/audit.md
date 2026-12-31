@@ -90,3 +90,4 @@
 - 06:03 の見回り: **lecun の GPU 2 枚を、この容器の外の誰かが使い始めていた**（使用メモリから見えている過程の分を引くと、GPU 0 に 5,219 MiB、GPU 1 に 12,135 MiB。`nvidia-smi` の過程の一覧には出ない）。始まりは 05:50 すぎで、自分の学習は 100 step あたり 50 → 170〜280 秒に遅くなった
   - 前の契約（T-2026-12-28-grasp-map-into-detector）で利用者が決めた扱い「空いたら再開」に合わせ、06:04 に自分の TinyFormer 2 本だけを一時停止した（`edf_guard.sh`。GPU ごとに、ほかの誰かの使用が 1,500 MiB 以上の間は SIGSTOP、空いたら SIGCONT。記録は lecun の `queue/guard_gpu*.txt`）。相手の過程には触れていない
   - D-FINE の全部の run を lecun から andrew の GPU 1（RF-DETR 1/3 倍の後）へ移した。D-FINE は GPU の記憶が 39 GiB 要り、ほかの使用と同居できない。D-FINE の本番の run は、まだ 1 本も始まっていない
+- 利用者の返事「lecun続行でよろしく」: 見張り（`edf_guard.sh`）を終え、TinyFormer 2 本を再開した。以後は、ほかの誰かが lecun を使っていても止めずに並走させる（時間の値は、並走の影響を含む）
