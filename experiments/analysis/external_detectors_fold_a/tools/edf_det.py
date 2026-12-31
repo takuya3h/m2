@@ -14,6 +14,7 @@ import importlib
 import json
 import math
 import os
+import random
 import runpy
 import shutil
 import sys
@@ -29,6 +30,7 @@ YML = {"dfine": "configs/dfine/custom/objects365/dfine_hgnetv2_l_obj2custom.yml"
 COCO_YML = {"dfine_l_coco": ("dfine", "configs/dfine/dfine_hgnetv2_l_coco.yml"), "dfine_l_obj2coco": ("dfine", "configs/dfine/objects365/dfine_hgnetv2_l_obj2coco.yml"),
             "tinyformer_l_pbm": ("tinyformer", "configs/tinyformer/tinyformer_dinov3_l_coco_pbm.yml"), "rfdetr_l": ("rfdetr", None)}
 PKG = {"dfine": "src", "tinyformer": "engine"}
+DFINE_EMA_WARMUPS = 1000
 RANK = int(os.environ.get("RANK", 0))
 BUFFER_OK = ("_kp_active_mask",)                                       # RF-DETR の keypoint 用の buffer。parameter ではなく、公開の重みに無い。検出では使わない
 HEAD = ("score_head", "denoising_class_embed", "class_embed")          # 分類の部分の parameter の名前
@@ -154,9 +156,22 @@ def ds_yaml(method, run, a):
     for rx, l, wd in opt:
         lines += [f"    - params: '{rx}'"] + ([f"      lr: {l * k!r}"] if l is not None else []) + ([f"      weight_decay: {wd}"] if wd is not None else [])
     lines += [f"  lr: {lr * k!r}"]
+    if method == "dfine":
+        lines += ["ema:", f"  warmups: {DFINE_EMA_WARMUPS}"]          # 利用者の決定（2027-01-01、spec.yaml の meta.amendments）。公式の obj2custom.yml は 0。decay 0.9999 は変えない
     for part, key in (("train", "train_dataloader"), ("val", "val_dataloader")):
-        lines += [f"{key}:", "  dataset:", "    img_folder: /", f"    ann_file: {C.ANN}/coco/{part}.json"]
+        lines += [f"{key}:", "  dataset:", "    img_folder: /", f"    ann_file: {small_train(run, a) if part == 'train' and a.debug_batch else C.ANN / f'coco/{part}.json'}"]
+        if part == "train" and a.debug_batch:
+            lines += [f"  total_batch_size: {a.debug_batch}"]
     return "\n".join(lines) + "\n"
+
+
+def small_train(run, a):
+    """道具の動作の確認だけに使う、学習の画像の少ない写し（--debug-batch）。本番では使わない。"""
+    d = C.load(C.ANN / "coco/train.json")
+    im = d["images"][:: len(d["images"]) // (a.debug_batch * 10)][: a.debug_batch * 10]
+    ids = {i["id"] for i in im}
+    C.write_json(run / "debug_train.json", {**d, "images": im, "annotations": [x for x in d["annotations"] if x["image_id"] in ids]}, indent=None)
+    return run / "debug_train.json"
 
 
 def ds_unwrap(m):
@@ -191,6 +206,7 @@ def train_ds(method, run, a, rec):
                           "epochs": state["cfg"].get("epochs", state["cfg"].get("epoches")), "yaml_all": state["cfg"]})
             rec.watch(m, opt)
         rec.trained = True
+        state["model"] = ds_unwrap(model)
         state["epoch"], t = epoch, time.time()
         r = tr0(*x, **k)
         state["raw"] = {n: v.detach().cpu().clone() for n, v in ds_unwrap(model).state_dict().items()} if RANK == 0 else None          # EMA を掛ける前の重み（記録だけ）
@@ -204,6 +220,19 @@ def train_ds(method, run, a, rec):
             rows.extend((int(i), o["labels"].cpu(), o["boxes"].cpu(), o["scores"].cpu()) for i, o in res.items())
             return up(res)
         evaluator.update = update
+        raw = {}
+        if method == "dfine" and rec.trained:           # EMA を掛ける前の重みの値（記録だけ。選択と判定に使わない）。学習の乱数を動かさない
+            t, st = time.time(), (torch.get_rng_state(), torch.cuda.get_rng_state(), np.random.get_state(), random.getstate())
+            q = ev0(state["model"], crit, post, loader, evaluator, *x, **k)[0]["coco_eval_bbox"]
+            torch.set_rng_state(st[0])
+            torch.cuda.set_rng_state(st[1])
+            np.random.set_state(st[2])
+            random.setstate(st[3])
+            raw = {"raw_mAP": q[0], "raw_AP50": q[1], "raw_eval_seconds": time.time() - t}
+            if RANK == 0:
+                (run / "pred").mkdir(exist_ok=True)
+                np.savez(run / f"pred/raw_ep{state['epoch']:03d}.npz", **pack(rows))
+            rows.clear()
         t = time.time()
         r = ev0(module, crit, post, loader, evaluator, *x, **k)
         del evaluator.update
@@ -214,7 +243,7 @@ def train_ds(method, run, a, rec):
             torch.distributed.all_gather_object(got, rows)
             rows = list({q[0]: q for g in got for q in g}.values())
         if RANK == 0:
-            rec.add(state["epoch"], r[0]["coco_eval_bbox"][0], {"trainer_AP50": r[0]["coco_eval_bbox"][1], "loss": state["loss"], "lr_end": state["lr"], "train_seconds": state["train_seconds"], "eval_seconds": time.time() - t, "ema_decay": k_decay(state["ema"])}, pack(rows),
+            rec.add(state["epoch"], r[0]["coco_eval_bbox"][0], {"trainer_AP50": r[0]["coco_eval_bbox"][1], **raw, "loss": state["loss"], "lr_end": state["lr"], "train_seconds": state["train_seconds"], "eval_seconds": time.time() - t, "ema_decay": k_decay(state["ema"])}, pack(rows),
                     {"ema": {"module": ds_unwrap(module).state_dict()}, "raw": state["raw"], "epoch": state["epoch"]})
         return r
 
@@ -434,6 +463,7 @@ def main():
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--micro", type=int, default=16)
     p.add_argument("--workers", type=int, default=2)          # RF-DETR だけ。公式の既定は 2。6 にしても速くならなかった（0.405 対 0.385 秒/step）
+    p.add_argument("--debug-batch", type=int, default=0)      # D-FINE と TinyFormer の道具の動作の確認だけ
     p.add_argument("--stop-after", type=int, default=0)
     p.add_argument("--resume", action="store_true")
     p = sp.add_parser("coco")

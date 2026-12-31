@@ -83,3 +83,7 @@
 
 - 順番待ち `edf_slot.sh`（GPU ごと。`setsid nohup`）、様子 `edf_status.sh`、始まりは 2027-01-01 04:10
 - RF-DETR 1/3 倍は 04:10 に 1 度始め、worker の数を試すために 2 回止めて 04:16 に始め直した（学習の設定は変えていない。止めた分は `$S/runs/trial_rfdetr_w{2,6}_third`）
+- 利用者の決定（04:35 ごろ）: **D-FINE の全部の run で EMA の warmup を 1000 にする**（`spec.yaml` の `meta.amendments` の 2 件目）。D-FINE の本番の run は、この時点で 1 本も始まっていなかった（止めた run は無い）
+  - `edf_det.py` が書く設定ファイルに `ema: warmups: 1000` を足した。EMA を掛ける前の重みの val の mAP を毎 epoch `history.json` の `raw_mAP` に書く（評価の前後で乱数の状態を戻し、学習に影響させない）。設定の照合に EMA の項目を足した
+  - 動作の確認: 40 枚・batch 4・2 epoch の写しで、EMA の設定（decay 0.9999、warmups 1000）と `raw_mAP` が書かれることを見た（`$S/runs/debug_dfine_raw`。値は成果に使わない）
+  - 本番と同じ設定の 1 epoch の試走 `trial_dfine_warm` は、lecun の GPU 1 で TinyFormer 1/3 倍が終わり次第行う（GPU の記憶が 38.9 GiB 要り、いま空いている GPU が無いため）。`edf_dfine_chain.sh` が、EMA の重みの mAP が 0.05 以上のときだけ本番の 3 本を始める

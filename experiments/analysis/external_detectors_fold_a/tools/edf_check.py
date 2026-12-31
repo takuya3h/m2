@@ -45,6 +45,7 @@ def check(s, i, mult, seed, weight, names):
         r["no_test_folder"] = not s["test_folder_exists"] and not t["run_test"]
         r["no_early_stopping"] = not t["early_stopping"]
         r["resolution"] = s["model_config"]["resolution"] == 704
+    r["ema"] = s["ema"]["decay"] == {"rfdetr": 0.993, "dfine": 0.9999, "tinyformer": 0.9999}[m] and s["ema"].get("warmups") == {"rfdetr": None, "dfine": 1000, "tinyformer": 1000}[m]          # D-FINE の 1000 は利用者の決定（meta.amendments）
     if m == "tinyformer":
         r["mosaic_0"] = next(o for o in s["yaml_all"]["train_dataloader"]["dataset"]["transforms"]["ops"] if o["type"] == "Mosaic")["probability"] == 0
     return r
