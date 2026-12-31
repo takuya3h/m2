@@ -1,0 +1,86 @@
+spec_version: 2
+meta:
+  task_id: "T-2027-01-01-external-detectors-fold-a"
+  kind: analysis
+  title: "RF-DETR、D-FINE、TinyFormer を Fold A の術具検出で学習し、今の検出塔と同じ採点で比べる（andrew）"
+  origin: claude-app
+  chat_url: "https://claude.ai/chat/7ebb767d-a312-5638-bee3-70a6a9cbe380"
+  created_at: "2027-01-01T00:00:00Z"
+  created_from:
+    runindex_commit: "036d6a60"
+    counts: {index: 2668, experiments: 1347, verdicts: 2067}
+  depends_on:
+    - T-2026-09-19-stage1-detector-towers-r2
+    - T-2026-12-18-hand-merge-fix-and-detector-prep
+    - T-2026-12-29-grasp-mask-passing-ways
+  amendments: []
+intent:
+  question: "公開の強い検出モデル三つを同じ注釈と同じ採点で学習したとき、術具検出の精度は、提案手法が使っている検出塔と、それに手と把持の mask を足した形より高いか"
+  decision_at_stake: "論文の比較の表に置く検出の先行手法の値と、手と把持の情報を足す検出モデルをどれにするか（決めるのは利用者）"
+  related:
+    backlog: []
+inputs:
+  data:
+    dataset: "EgoSurgery の Fold A（術具の公式の split と同じ。conventions#split）。学習は train の動画、評価は val の動画。test の動画の画像と注釈は読まず、どのモデルにも通さない。導入の確認にだけ COCO の val を使う"
+    split_files: ["data/splits/ego_train.txt", "data/splits/ego_val.txt"]
+  caches: []
+  code:
+    entrypoints:
+      - "scripts/eval_relation_detr_map.py"
+      - "experiments/analysis/grasp_map_into_detector/tools/gmd_eval.py"
+      - "experiments/analysis/hand_mask_methods/tools/hmm_det.py"
+contract:
+  inject_verbatim:
+    - conventions#prohibitions
+    - conventions#issuer_cautions
+    - conventions#env_p0
+    - conventions#folds
+    - conventions#split
+    - conventions#eval_recipe
+    - conventions#det_groups
+    - conventions#sigma
+  conventions_rev: "2d946b07"
+  prohibitions: [no_split_redefine, no_raw_write, no_frozen_change, no_estimated_values]
+  verbatim_forbidden: true
+  allow_write:
+    - "experiments/analysis/external_detectors_fold_a/"
+plan:
+  phases:
+    - {id: A, name: "開始状態、環境、重み、注釈の変換、採点の一致、COCO の val での導入の確認", gpu: true, est: "未測定"}
+    - {id: B, name: "短い試走（設定の到達、GPU の記憶、時間）", gpu: true, est: "未測定"}
+    - {id: C, name: "学習率の三水準（seed 四十二）", gpu: true, est: "未測定"}
+    - {id: D, name: "選んだ学習率での二つ目の seed と、COCO だけの重みから始める D-FINE", gpu: true, est: "未測定"}
+    - {id: E, name: "採点、集計、報告、PR", gpu: true, est: "未測定"}
+  gates:
+    - {id: G1, after: A, check: "共通の採点が検出塔の記録の値を小数第六位まで再現し、三つの手法とも公開の重みの COCO の val の値が公式の表の値と SPEC の幅の中で合い、注釈の変換の検査が通る", on_fail: ask}
+    - {id: G2, after: B, check: "三つの手法とも、SPEC の学習設定が実際に使われていることと、公開の重みが分類の部分以外に読み込まれたことが、記録で確かめられている", on_fail: stop}
+  env:
+    venv: ".venv"
+    preflight: [venv_active, gpu_free]
+  resources: {server: andrew, gpu: 2, runs: 0}
+outputs:
+  must_have: [REPORT.md, RESULT.md, result.yaml, audit.md]
+  destination: "experiments/analysis/external_detectors_fold_a/"
+  acceptance:
+    - "a: 開始状態と、環境、commit、重みの経路と hash が記録されている"
+    - "b: 共通の採点が検出塔の記録の値を再現し、注釈の変換でクラスと画像と座標が変わっていない"
+    - "c: 公開の重みの COCO の val の値が、公式の表の値と並べて記録されている"
+    - "d: 学習設定が SPEC のとおり使われ、公開の重みが読み込まれている"
+    - "e: SPEC 三章の学習がすべて終わっているか、終わらなかった理由が在る"
+    - "f: すべての run と比べる相手について、同じ採点の値が在る"
+    - "g: 学習率の選び方と SPEC 六章の判定に、値と結果が在る"
+    - "h: test の動画の画像と注釈を読んでいない"
+    - "i: 既存の data、保存先、仮想環境、道具を変えていない。試験の失敗が増えていない。秘匿の値が出力に無い"
+    - "j: PR が Draft でなく存在し、base が phase0、分岐が feat/ で始まる"
+  report_to: [notion_run_ledger]
+governance:
+  decisions_required: []
+  deviations_required: true
+  integrity: [no_fabrication, unknown_if_unmeasured]
+  escalate_if:
+    - "andrew に本契約以外の compute プロセスがある場合（GPU の排他確保の常駐は除く。止めずに利用者に伝える）"
+    - "検出塔の記録の値を共通の採点で再現しない場合"
+    - "TinyFormer の公開の重みが取れない場合（ほかの二つの手法は続ける）"
+    - "決めた batch の合計が GPU 二枚でも載らない場合（batch を減らして続けない）"
+    - "保存先の空きが足りない場合"
+    - "実行基盤が、書き込み、取得、導入を拒む場合（回避せず、利用者に伝える）"
