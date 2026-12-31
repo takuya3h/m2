@@ -87,3 +87,6 @@
   - `edf_det.py` が書く設定ファイルに `ema: warmups: 1000` を足した。EMA を掛ける前の重みの val の mAP を毎 epoch `history.json` の `raw_mAP` に書く（評価の前後で乱数の状態を戻し、学習に影響させない）。設定の照合に EMA の項目を足した
   - 動作の確認: 40 枚・batch 4・2 epoch の写しで、EMA の設定（decay 0.9999、warmups 1000）と `raw_mAP` が書かれることを見た（`$S/runs/debug_dfine_raw`。値は成果に使わない）
   - 本番と同じ設定の 1 epoch の試走 `trial_dfine_warm` は、lecun の GPU 1 で TinyFormer 1/3 倍が終わり次第行う（GPU の記憶が 38.9 GiB 要り、いま空いている GPU が無いため）。`edf_dfine_chain.sh` が、EMA の重みの mAP が 0.05 以上のときだけ本番の 3 本を始める
+- 06:03 の見回り: **lecun の GPU 2 枚を、この容器の外の誰かが使い始めていた**（使用メモリから見えている過程の分を引くと、GPU 0 に 5,219 MiB、GPU 1 に 12,135 MiB。`nvidia-smi` の過程の一覧には出ない）。始まりは 05:50 すぎで、自分の学習は 100 step あたり 50 → 170〜280 秒に遅くなった
+  - 前の契約（T-2026-12-28-grasp-map-into-detector）で利用者が決めた扱い「空いたら再開」に合わせ、06:04 に自分の TinyFormer 2 本だけを一時停止した（`edf_guard.sh`。GPU ごとに、ほかの誰かの使用が 1,500 MiB 以上の間は SIGSTOP、空いたら SIGCONT。記録は lecun の `queue/guard_gpu*.txt`）。相手の過程には触れていない
+  - D-FINE の全部の run を lecun から andrew の GPU 1（RF-DETR 1/3 倍の後）へ移した。D-FINE は GPU の記憶が 39 GiB 要り、ほかの使用と同居できない。D-FINE の本番の run は、まだ 1 本も始まっていない

@@ -5,7 +5,7 @@ read -r -d '' X <<'Q'
 echo "== $(hostname) $(date -u +%FT%TZ) load $(cut -d' ' -f1-3 /proc/loadavg) mem_avail $(awk '/MemAvail/{printf "%.0fG",$2/1048576}' /proc/meminfo) disk $(df -h --output=avail "$S" | tail -1)"
 nvidia-smi --query-gpu=index,memory.used,utilization.gpu,power.draw,temperature.gpu --format=csv,noheader
 for p in $(nvidia-smi --query-compute-apps=pid --format=csv,noheader); do tr '\0' ' ' < /proc/$p/cmdline | grep -oE 'edf_det.py .*' || echo "FOREIGN $p $(cut -c1-80 /proc/$p/comm)"; done
-tail -qn2 $S/queue/log_gpu*.txt
+tail -qn2 $S/queue/log_gpu*.txt; tail -qn1 $S/queue/guard_gpu*.txt 2>/dev/null
 python3 - "$S" <<'P'
 import json,sys,time,calendar
 from pathlib import Path
