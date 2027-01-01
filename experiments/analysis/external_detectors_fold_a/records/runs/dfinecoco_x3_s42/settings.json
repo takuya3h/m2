@@ -1,0 +1,453 @@
+{
+ "task_id": "T-2027-01-01-external-detectors-fold-a",
+ "method": "dfine",
+ "name": "dfinecoco_x3_s42",
+ "mult": 3.0,
+ "seed": 42,
+ "torch_initial_seed": 42,
+ "weight": "dfine_l_coco",
+ "weight_file": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/weights/dfine_l_coco.pth",
+ "weight_check": {
+  "tensors": 1173,
+  "equal": 1158,
+  "shape_differs_not_copied": [
+   "decoder.denoising_class_embed.weight",
+   "decoder.enc_score_head.weight",
+   "decoder.enc_score_head.bias",
+   "decoder.dec_score_head.0.weight",
+   "decoder.dec_score_head.0.bias",
+   "decoder.dec_score_head.1.weight",
+   "decoder.dec_score_head.1.bias",
+   "decoder.dec_score_head.2.weight",
+   "decoder.dec_score_head.2.bias",
+   "decoder.dec_score_head.3.weight",
+   "decoder.dec_score_head.3.bias",
+   "decoder.dec_score_head.4.weight",
+   "decoder.dec_score_head.4.bias",
+   "decoder.dec_score_head.5.weight",
+   "decoder.dec_score_head.5.bias"
+  ],
+  "file_only": [],
+  "outside_classification_not_loaded": [],
+  "pass": true
+ },
+ "optimizer": "AdamW",
+ "groups": [
+  {
+   "lr": 3.7500000000000003e-05,
+   "initial_lr": 3.7500000000000003e-05,
+   "weight_decay": 0.000125,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 75,
+   "parameters": 13482752,
+   "first": "backbone.stages.0.blocks.0.layers.0.conv.weight",
+   "last": "backbone.stages.3.blocks.0.aggregation.1.conv.weight"
+  },
+  {
+   "lr": 0.00075,
+   "initial_lr": 0.00075,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 220,
+   "parameters": 39936,
+   "first": "decoder.decoder.layers.0.norm1.weight",
+   "last": "encoder.pan_blocks.1.cv4.norm.bias"
+  },
+  {
+   "lr": 0.00075,
+   "initial_lr": 0.00075,
+   "weight_decay": 0.000125,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 274,
+   "parameters": 17562959,
+   "first": "decoder.decoder.layers.0.self_attn.in_proj_weight",
+   "last": "encoder.pan_blocks.1.cv4.conv.weight"
+  }
+ ],
+ "lr_scheduler": null,
+ "warmup": "0",
+ "batch_per_rank": 32,
+ "world_size": 1,
+ "batch_total": 32,
+ "accumulate": 1,
+ "drop_last": true,
+ "workers": 4,
+ "steps_per_epoch": 300,
+ "train_images": 9618,
+ "train_names_sha256": "7d6c5c5db4f80a889e8f6cba143333040b06bf1fbec276f0ad347fb5cca64062",
+ "train_ann": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/data/coco/train.json",
+ "transforms": [
+  "Compose(",
+  "      RandomPhotometricDistort(brightness=(0.875, 1.125), contrast=(0.5, 1.5), hue=(-0.05, 0.05), saturation=(0.5, 1.5), p=0.5)",
+  "      RandomZoomOut(p=0.5, fill=0, side_range=(1.0, 4.0))",
+  "      RandomIoUCrop(min_scale=0.3, max_scale=1, min_aspect_ratio=0.5, max_aspect_ratio=2, options=[0.0, 0.1, 0.3, 0.5, 0.7, 0.9, 1.0], trials=40, p=0.8)",
+  "      SanitizeBoundingBoxes(min_size=1, min_area=1.0, labels_getter=default)",
+  "      RandomHorizontalFlip(p=0.5)",
+  "      Resize(size=[640, 640], interpolation=InterpolationMode.BILINEAR, antialias=True)",
+  "      SanitizeBoundingBoxes(min_size=1, min_area=1.0, labels_getter=default)",
+  "      ConvertPILImage(dtype=float32, scale=True)",
+  "      ConvertBoxes(fmt=cxcywh, normalize=True)",
+  ")"
+ ],
+ "collate": {
+  "base_size": 640,
+  "scales": [
+   480,
+   512,
+   544,
+   576,
+   608,
+   640,
+   640,
+   640,
+   640,
+   800,
+   768,
+   736,
+   704,
+   672
+  ],
+  "stop_epoch": 30,
+  "ema_restart_decay": 0.9999,
+  "_epoch": 0
+ },
+ "max_norm": 0.1,
+ "scaler": true,
+ "ema": {
+  "decay": 0.9999,
+  "warmups": 1000,
+  "start": 0
+ },
+ "criterion": {
+  "weight_dict": {
+   "loss_vfl": 1,
+   "loss_bbox": 5,
+   "loss_giou": 2,
+   "loss_fgl": 0.15,
+   "loss_ddf": 1.5
+  },
+  "losses": [
+   "vfl",
+   "boxes",
+   "local"
+  ],
+  "matcher": "HungarianMatcher()",
+  "vars": {
+   "training": true,
+   "num_classes": 15,
+   "share_matched_indices": false,
+   "alpha": 0.75,
+   "gamma": 2.0,
+   "reg_max": 32
+  }
+ },
+ "parameters": 31110577,
+ "parameters_trainable": 31085647,
+ "class_head_shape": [
+  15,
+  256
+ ],
+ "eval_spatial_size": [
+  640,
+  640
+ ],
+ "epochs": 36,
+ "yaml_all": {
+  "task": "detection",
+  "evaluator": {
+   "type": "CocoEvaluator",
+   "iou_types": [
+    "bbox"
+   ]
+  },
+  "num_classes": 15,
+  "remap_mscoco_category": false,
+  "train_dataloader": {
+   "type": "DataLoader",
+   "dataset": {
+    "type": "CocoDetection",
+    "img_folder": "/",
+    "ann_file": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/data/coco/train.json",
+    "return_masks": false,
+    "transforms": {
+     "type": "Compose",
+     "ops": [
+      {
+       "type": "RandomPhotometricDistort",
+       "p": 0.5
+      },
+      {
+       "type": "RandomZoomOut",
+       "fill": 0
+      },
+      {
+       "type": "RandomIoUCrop",
+       "p": 0.8
+      },
+      {
+       "type": "SanitizeBoundingBoxes",
+       "min_size": 1
+      },
+      {
+       "type": "RandomHorizontalFlip"
+      },
+      {
+       "type": "Resize",
+       "size": [
+        640,
+        640
+       ]
+      },
+      {
+       "type": "SanitizeBoundingBoxes",
+       "min_size": 1
+      },
+      {
+       "type": "ConvertPILImage",
+       "dtype": "float32",
+       "scale": true
+      },
+      {
+       "type": "ConvertBoxes",
+       "fmt": "cxcywh",
+       "normalize": true
+      }
+     ],
+     "policy": {
+      "name": "stop_epoch",
+      "epoch": 30,
+      "ops": [
+       "RandomPhotometricDistort",
+       "RandomZoomOut",
+       "RandomIoUCrop"
+      ]
+     }
+    }
+   },
+   "shuffle": true,
+   "num_workers": 4,
+   "drop_last": true,
+   "collate_fn": {
+    "type": "BatchImageCollateFunction",
+    "base_size": 640,
+    "base_size_repeat": 4,
+    "stop_epoch": 30,
+    "ema_restart_decay": 0.9999
+   },
+   "total_batch_size": 32
+  },
+  "val_dataloader": {
+   "type": "DataLoader",
+   "dataset": {
+    "type": "CocoDetection",
+    "img_folder": "/",
+    "ann_file": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/data/coco/val.json",
+    "return_masks": false,
+    "transforms": {
+     "type": "Compose",
+     "ops": [
+      {
+       "type": "Resize",
+       "size": [
+        640,
+        640
+       ]
+      },
+      {
+       "type": "ConvertPILImage",
+       "dtype": "float32",
+       "scale": true
+      }
+     ]
+    }
+   },
+   "shuffle": false,
+   "num_workers": 4,
+   "drop_last": false,
+   "collate_fn": {
+    "type": "BatchImageCollateFunction"
+   },
+   "total_batch_size": 64
+  },
+  "print_freq": 100,
+  "output_dir": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/runs/dfinecoco_x3_s42/out",
+  "checkpoint_freq": 12,
+  "sync_bn": true,
+  "find_unused_parameters": false,
+  "use_amp": true,
+  "scaler": {
+   "type": "GradScaler",
+   "enabled": true
+  },
+  "use_ema": true,
+  "ema": {
+   "type": "ModelEMA",
+   "decay": 0.9999,
+   "warmups": 1000,
+   "start": 0
+  },
+  "use_wandb": false,
+  "project_name": "D-FINE",
+  "exp_name": "baseline",
+  "epochs": 36,
+  "clip_max_norm": 0.1,
+  "optimizer": {
+   "type": "AdamW",
+   "params": [
+    {
+     "params": "^(?=.*backbone)(?!.*norm|bn).*$",
+     "lr": 3.7500000000000003e-05
+    },
+    {
+     "params": "^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn)).*$",
+     "weight_decay": 0.0
+    }
+   ],
+   "lr": 0.00075,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "weight_decay": 0.000125
+  },
+  "lr_scheduler": {
+   "type": "MultiStepLR",
+   "milestones": [
+    500
+   ],
+   "gamma": 0.1
+  },
+  "lr_warmup_scheduler": {
+   "type": "LinearWarmup",
+   "warmup_duration": 0
+  },
+  "model": "DFINE",
+  "criterion": "DFINECriterion",
+  "postprocessor": "DFINEPostProcessor",
+  "use_focal_loss": true,
+  "eval_spatial_size": [
+   640,
+   640
+  ],
+  "DFINE": {
+   "backbone": "HGNetv2",
+   "encoder": "HybridEncoder",
+   "decoder": "DFINETransformer"
+  },
+  "HGNetv2": {
+   "pretrained": false,
+   "local_model_dir": "weight/hgnetv2/",
+   "name": "B4",
+   "return_idx": [
+    1,
+    2,
+    3
+   ],
+   "freeze_stem_only": true,
+   "freeze_at": 0,
+   "freeze_norm": true
+  },
+  "HybridEncoder": {
+   "in_channels": [
+    512,
+    1024,
+    2048
+   ],
+   "feat_strides": [
+    8,
+    16,
+    32
+   ],
+   "hidden_dim": 256,
+   "use_encoder_idx": [
+    2
+   ],
+   "num_encoder_layers": 1,
+   "nhead": 8,
+   "dim_feedforward": 1024,
+   "dropout": 0.0,
+   "enc_act": "gelu",
+   "expansion": 1.0,
+   "depth_mult": 1,
+   "act": "silu"
+  },
+  "DFINETransformer": {
+   "feat_channels": [
+    256,
+    256,
+    256
+   ],
+   "feat_strides": [
+    8,
+    16,
+    32
+   ],
+   "hidden_dim": 256,
+   "num_levels": 3,
+   "num_layers": 6,
+   "eval_idx": -1,
+   "num_queries": 300,
+   "num_denoising": 100,
+   "label_noise_ratio": 0.5,
+   "box_noise_scale": 1.0,
+   "reg_max": 32,
+   "reg_scale": 4,
+   "layer_scale": 1,
+   "num_points": [
+    3,
+    6,
+    3
+   ],
+   "cross_attn_method": "default",
+   "query_select_method": "default"
+  },
+  "DFINEPostProcessor": {
+   "num_top_queries": 300
+  },
+  "DFINECriterion": {
+   "weight_dict": {
+    "loss_vfl": 1,
+    "loss_bbox": 5,
+    "loss_giou": 2,
+    "loss_fgl": 0.15,
+    "loss_ddf": 1.5
+   },
+   "losses": [
+    "vfl",
+    "boxes",
+    "local"
+   ],
+   "alpha": 0.75,
+   "gamma": 2.0,
+   "reg_max": 32,
+   "matcher": {
+    "type": "HungarianMatcher",
+    "weight_dict": {
+     "cost_class": 2,
+     "cost_bbox": 5,
+     "cost_giou": 2
+    },
+    "alpha": 0.25,
+    "gamma": 2.0
+   }
+  },
+  "__include__": [
+   "/home/ubuntu/slocal2/stage2pilot_store/hand_detector_prep/src/D-FINE/configs/dfine/custom/objects365/dfine_hgnetv2_l_obj2custom.yml"
+  ],
+  "config": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/runs/dfinecoco_x3_s42/config.yml",
+  "tuning": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/weights/dfine_l_coco.pth",
+  "seed": 42,
+  "test_only": false,
+  "print_method": "builtin",
+  "print_rank": 0
+ }
+}

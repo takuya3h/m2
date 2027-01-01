@@ -12,7 +12,7 @@ import edf_rivals as R  # noqa: E402
 n = sys.argv[1]
 C.log_reads("tower_" + n)
 R.OWN.mkdir(exist_ok=True)
-os.environ.update(EGO_ROOT=str(C.RAW), EGO_ANN_DIR=str(C.ANN0), EVAL_DUMP_PREFIX=str(R.OWN / n), RELDETR_OUTPUT_DIR="/nonexistent-not-written")
+os.environ.update(EGO_ROOT=str(C.RAW), EGO_ANN_DIR=str(C.ANN0), EVAL_DUMP_PREFIX=str(R.OWN / n), RELDETR_OUTPUT_DIR="/nonexistent-not-written", RELDETR_EVIDENCE_DIR=str(R.OWN))          # EVIDENCE_DIR は終わりの検査の後に足した。無いと third_party の下の epoch_000.json を上書きする
 t = C.M / "experiments/analysis/dtower_rerun/tools/eval_dump.py"
 sys.argv = [str(t), "--checkpoint", str(R.CKPT[n]), "--split", "val", "--out", str(R.OWN / f"{n}.json")]
 sys.path[0] = str(t.parent)

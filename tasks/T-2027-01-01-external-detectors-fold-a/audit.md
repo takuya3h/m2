@@ -108,3 +108,13 @@
 - 23:35 ごろ、利用者の指示「lecun: GPU 1 の約 22 GB の確保けしてよい」: `edf_hold.py` を止めた。TinyFormer 3 倍 seed 123 は続いている
 - 1 月 2 日 01:52 に D-FINE 3 倍 seed 123、01:54 に RF-DETR 1 倍 seed 123 が、どちらも 1 回で終わった。続けて D-FINE の COCO だけの重みの seed 42（GPU 1）と seed 123（GPU 0）を始めた
 - 1 月 2 日 03:45、TinyFormer 3 倍 seed 123 が 1 回で終わった。lecun での学習はこれで全部（順番待ちを END で閉じた）
+
+## E. 採点・集計・終わりの検査（2027-01-02 05:25〜）
+
+- D-FINE の COCO だけの重みの 2 本は 05:23 と 05:24 に 1 回で終わった。14 本とも最後の epoch まで、1 回で終わった（`edf_final.py runs` → `$O/records/runs_check.json`）
+- `edf_collect.py score` → `$O/records/scores.json`、`judge` → `judgement.json`、`edf_final.py controls` → `score_controls.json`、`edf_check.py settings` → `settings_check.json`（14 本とも通った）、`edf_time.py` → `time_*.json`、重みを読まない対照 → `coco_controls.json`。表は `edf_report.py` → `$O/tables.md`、`edf_docs.py` → `$O/REPORT.md`。run ごとの設定と epoch ごとの値は `$O/records/runs/`
+- `edf_final.py reads` → 2 台で開いたファイル 27,793 件に動画 04・05・07 と test の材料は 0 件。test のフレームを 1 つ混ぜると 1 件
+- 試験 `run_tests.sh end/pytest` → 6 failed / 1069 passed。失敗の名前は開始時と同じ（`diff` の出力なし）
+- `snapshot.sh` → `$O/end/snapshot_end.txt`。開始時との違い: 新しい `.venv-tinyformer` の行と、`third_party` の hash。ほかの 13 か所は同じ
+  - **`third_party/Relation-DETR/per_class_coco_map/epoch_000.json` を上書きした**（2027-01-01 11:33 JST、`edf_tower.py` が動かした公式の評価の道具。`util/engine.py` 201〜204 行が `RELDETR_EVIDENCE_DIR` の無いとき作業場所へ書く）。版管理の外の出力で、元の中身は見つからない。`edf_tower.py` に `RELDETR_EVIDENCE_DIR` を足した（足した後は動かしていない）
+  - 1 回目の照合では `.venv-rfdetr` に 2 つの `.pyc`（03:45 に実行者の命令が作ったもの）が増えていた。消すと開始時と同じ hash に戻った
