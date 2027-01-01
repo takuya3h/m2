@@ -96,4 +96,7 @@
 - RF-DETR 1 倍（seed 42）は 11:16 に 1 回で終わった。採点に使うのは、保存した EMA の重みから fp32 で推論し直した予測（`edf_infer_done.sh`）。選んだ epoch（20 番目）で 0.738628、学習中の予測（bf16）の共通の採点は 0.738674、付属の評価は 0.739372
 - RF-DETR 1/3 倍（seed 42）は 11:53 に 1 回で終わった。最良は 27 番目の epoch（付属の評価 0.730033）
 - **D-FINE の試走 trial_dfine_warm（EMA の warmup 1000、本番と同じ設定の 1 epoch、andrew の GPU 1）**: `2027-01-01T03:00:05Z Andrew gpu1 DONE trial_dfine_warm OK 0.16433886095372668 0.16363518867928206 {'decay': 0.9999, 'warmups': 1000, 'start': 0}`。値は `$O/records/trial_dfine_warm.json`。基準（EMA の重みの mAP が 0.05 以上）を満たし、本番の 3 本が続けて始まった。設定の照合（EMA の項目を含む）も通った
-- 続く利用者の指示「22GBくらいのプロセス一個立ち上げてくれれば良い」に合わせ、確保を 21 GiB（使用の表示で約 22 GiB）に置き直した
+- 続く利用者の指示「22GBくらいのプロセス一個立ち上げてくれれば良い」に合わせ、確保を 20 GiB（使用の表示で 20,742 MiB ＝ 約 21.7 GB）に置き直した
+- 16:10 ごろ、利用者の指示「lecunのgpu1、埋めといて 計算はしなくて良い」: `edf_hold.py` を lecun の GPU 1 に置いた。記憶だけを確保して眠る（計算なし）。学習と推論のために約 4.5 GiB を残す。終わりに止める
+- D-FINE 1 倍は 15:27、RF-DETR 3 倍は 18:36 ごろ、どちらも 1 回で終わった。TinyFormer 1/3 倍は 13:16
+- **RF-DETR の学習率の選択**（`edf_collect.py select rfdetr` → `$O/records/selection_rfdetr.json`）: 共通の採点の mAP は 1/3 倍 0.729712、1 倍 0.738628、3 倍 0.712529 → **1 倍**（端ではない）。seed 123 を 1 倍で andrew の GPU 0 に始めた
