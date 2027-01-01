@@ -9,7 +9,7 @@ tail -qn2 $S/queue/log_gpu*.txt; tail -qn1 $S/queue/guard_gpu*.txt 2>/dev/null
 python3 - "$S" <<'P'
 import json,sys,time,calendar
 from pathlib import Path
-N={"rfdetr":100,"dfine":36,"tinyformer":68}
+N={"rfdetr":100,"dfine":36,"dfinecoco":36,"tinyformer":68}
 for d in sorted(Path(sys.argv[1],"runs").glob("*_s*")):
     if "fail" in d.name or "trial" in d.name: continue
     h=json.loads((d/"history.json").read_text()) if (d/"history.json").exists() else []

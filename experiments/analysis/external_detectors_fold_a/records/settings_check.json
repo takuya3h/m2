@@ -164,7 +164,7 @@
   }
  },
  "rfdetr_x1_s42": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "lr_main": true,
    "weight_decay": true,
@@ -186,7 +186,7 @@
    "no_early_stopping": true,
    "resolution": true,
    "ema": true,
-   "only_planned_differences": false
+   "only_planned_differences": true
   },
   "differs_from": "rfdetr_third_s42",
   "differences": [
@@ -248,12 +248,9 @@
    "/groups/9/lr",
    "/mult",
    "/train_config/lr",
-   "/train_config/lr_encoder",
-   "/transforms"
+   "/train_config/lr_encoder"
   ],
-  "differences_unexpected": [
-   "/transforms"
-  ],
+  "differences_unexpected": [],
   "input_shapes": {
    "16x3x736x736": 5553,
    "16x3x608x608": 5363,
@@ -391,7 +388,7 @@
   }
  },
  "rfdetr_x3_s42": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "lr_main": true,
    "weight_decay": true,
@@ -413,7 +410,7 @@
    "no_early_stopping": true,
    "resolution": true,
    "ema": true,
-   "only_planned_differences": false
+   "only_planned_differences": true
   },
   "differs_from": "rfdetr_third_s42",
   "differences": [
@@ -475,12 +472,9 @@
    "/groups/9/lr",
    "/mult",
    "/train_config/lr",
-   "/train_config/lr_encoder",
-   "/transforms"
+   "/train_config/lr_encoder"
   ],
-  "differences_unexpected": [
-   "/transforms"
-  ],
+  "differences_unexpected": [],
   "input_shapes": {
    "16x3x736x736": 5553,
    "16x3x608x608": 5363,
@@ -1055,7 +1049,7 @@
   }
  },
  "rfdetr_x1_s123": {
-  "pass": false,
+  "pass": true,
   "checks": {
    "lr_main": true,
    "weight_decay": true,
@@ -1077,7 +1071,7 @@
    "no_early_stopping": true,
    "resolution": true,
    "ema": true,
-   "only_planned_differences": false
+   "only_planned_differences": true
   },
   "differs_from": "rfdetr_third_s42",
   "differences": [
@@ -1142,26 +1136,23 @@
    "/torch_initial_seed",
    "/train_config/lr",
    "/train_config/lr_encoder",
-   "/train_config/seed",
-   "/transforms"
+   "/train_config/seed"
   ],
-  "differences_unexpected": [
-   "/transforms"
-  ],
+  "differences_unexpected": [],
   "input_shapes": {
-   "16x3x736x736": 2894,
-   "16x3x608x608": 2840,
-   "16x3x544x544": 2893,
-   "16x3x640x640": 2866,
-   "16x3x832x832": 2895,
-   "16x3x704x704": 2813,
-   "16x3x768x768": 2812,
-   "16x3x672x672": 2778,
-   "16x3x576x576": 2798,
-   "16x3x800x800": 2875,
-   "16x3x864x864": 2840
+   "16x3x736x736": 5553,
+   "16x3x608x608": 5363,
+   "16x3x544x544": 5495,
+   "16x3x640x640": 5507,
+   "16x3x832x832": 5458,
+   "16x3x704x704": 5413,
+   "16x3x768x768": 5526,
+   "16x3x672x672": 5483,
+   "16x3x576x576": 5341,
+   "16x3x800x800": 5524,
+   "16x3x864x864": 5537
   },
-  "optimizer_steps": 31304,
+  "optimizer_steps": 60200,
   "steps_per_epoch": 602,
   "host": "Andrew",
   "control_lr_x3_detected": true,
@@ -1285,19 +1276,312 @@
   }
  },
  "tinyformer_x3_s123": {
-  "pass": false,
-  "reason": "記録が無い"
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "mosaic_0": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "tinyformer_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/groups/3/initial_lr",
+   "/groups/3/lr",
+   "/lr_scheduler/base_lrs",
+   "/lr_scheduler/min_lrs",
+   "/mult",
+   "/seed",
+   "/torch_initial_seed",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr",
+   "/yaml_all/optimizer/params/1/lr",
+   "/yaml_all/seed"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "16x3x576x576": 2860,
+   "16x3x544x544": 2666,
+   "16x3x608x608": 2693,
+   "16x3x512x512": 2820,
+   "16x3x640x640": 13039,
+   "16x3x480x480": 2756,
+   "16x3x704x704": 2784,
+   "16x3x672x672": 2743,
+   "16x3x800x800": 2808,
+   "16x3x736x736": 2850,
+   "16x3x768x768": 2849
+  },
+  "optimizer_steps": 40849,
+  "steps_per_epoch": 601,
+  "host": "lecun",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.7500000000000003e-05,
+    0.0
+   ],
+   [
+    3.7500000000000003e-05,
+    0.000125
+   ],
+   [
+    0.0015,
+    0.0
+   ],
+   [
+    0.0015,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 11
+  }
  },
  "dfine_x3_s123": {
-  "pass": false,
-  "reason": "記録が無い"
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "dfine_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/mult",
+   "/seed",
+   "/torch_initial_seed",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr",
+   "/yaml_all/seed"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "32x3x480x480": 664,
+   "32x3x640x640": 4325,
+   "32x3x768x768": 639,
+   "32x3x576x576": 651,
+   "32x3x608x608": 681,
+   "32x3x704x704": 667,
+   "32x3x672x672": 617,
+   "32x3x736x736": 662,
+   "32x3x512x512": 647,
+   "32x3x544x544": 632,
+   "32x3x800x800": 615
+  },
+  "optimizer_steps": 10789,
+  "steps_per_epoch": 300,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.7500000000000003e-05,
+    0.000125
+   ],
+   [
+    0.00075,
+    0.0
+   ],
+   [
+    0.00075,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 15
+  }
  },
  "dfinecoco_x3_s42": {
-  "pass": false,
-  "reason": "記録が無い"
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "dfine_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/mult",
+   "/weight",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "32x3x800x800": 411,
+   "32x3x576x576": 390,
+   "32x3x480x480": 363,
+   "32x3x512x512": 379,
+   "32x3x640x640": 1558,
+   "32x3x704x704": 389,
+   "32x3x608x608": 406,
+   "32x3x768x768": 379,
+   "32x3x544x544": 403,
+   "32x3x736x736": 323,
+   "32x3x672x672": 399
+  },
+  "optimizer_steps": 5392,
+  "steps_per_epoch": 300,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.7500000000000003e-05,
+    0.000125
+   ],
+   [
+    0.00075,
+    0.0
+   ],
+   [
+    0.00075,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 15
+  }
  },
  "dfinecoco_x3_s123": {
-  "pass": false,
-  "reason": "記録が無い"
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "dfine_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/mult",
+   "/seed",
+   "/torch_initial_seed",
+   "/weight",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr",
+   "/yaml_all/seed"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "32x3x480x480": 399,
+   "32x3x640x640": 1536,
+   "32x3x768x768": 370,
+   "32x3x576x576": 374,
+   "32x3x608x608": 444,
+   "32x3x704x704": 403,
+   "32x3x672x672": 372,
+   "32x3x736x736": 405,
+   "32x3x512x512": 373,
+   "32x3x544x544": 362,
+   "32x3x800x800": 362
+  },
+  "optimizer_steps": 5392,
+  "steps_per_epoch": 300,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.7500000000000003e-05,
+    0.000125
+   ],
+   [
+    0.00075,
+    0.0
+   ],
+   [
+    0.00075,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 15
+  }
  }
 }

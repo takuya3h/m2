@@ -105,3 +105,6 @@
 - 22:03: D-FINE 3 倍は 32 epoch 目の時点で最良 0.7483（付属の評価）。最良の値は後から下がらず、1 倍 0.735706・1/3 倍 0.702548 を上回ることが決まったので、終わる前に D の 3 本（3 倍の seed 123、COCO だけの重みの seed 42・123）を順番待ちに入れた。選択の記録は 3 倍が終わってから共通の採点で作る
 - D-FINE 3 倍は 22:23 に 1 回で終わった。**D-FINE の学習率の選択**（`$O/records/selection_dfine.json`）: 1/3 倍 0.702548、1 倍 0.735706、3 倍 0.750199 → **3 倍（端の水準）**。C の 9 本の途中の表を `$O/INTERIM.md` に書いた
 - 設定の照合 `edf_check.py settings` → `$O/records/settings_check.json`。run どうしの違いが 3 章で変えた項目だけであることも見る
+- 23:35 ごろ、利用者の指示「lecun: GPU 1 の約 22 GB の確保けしてよい」: `edf_hold.py` を止めた。TinyFormer 3 倍 seed 123 は続いている
+- 1 月 2 日 01:52 に D-FINE 3 倍 seed 123、01:54 に RF-DETR 1 倍 seed 123 が、どちらも 1 回で終わった。続けて D-FINE の COCO だけの重みの seed 42（GPU 1）と seed 123（GPU 0）を始めた
+- 1 月 2 日 03:45、TinyFormer 3 倍 seed 123 が 1 回で終わった。lecun での学習はこれで全部（順番待ちを END で閉じた）

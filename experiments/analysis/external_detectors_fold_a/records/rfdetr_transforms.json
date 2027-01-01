@@ -1,0 +1,93 @@
+{
+ "train": {
+  "type": "Compose",
+  "transforms": [
+   {
+    "type": "RandomSelect",
+    "transform1": {
+     "type": "RandomChoice",
+     "transforms": [
+      {
+       "type": "Resize",
+       "size": [
+        864,
+        864
+       ]
+      }
+     ]
+    },
+    "transform2": {
+     "type": "Compose",
+     "transforms": [
+      {
+       "type": "RandomResize",
+       "sizes": [
+        400,
+        500,
+        600
+       ],
+       "max_size": null
+      },
+      {
+       "type": "RandomChoice",
+       "transforms": [
+        {
+         "type": "RandomSizedCrop",
+         "min_max_height": [
+          384,
+          600
+         ],
+         "size": [
+          864,
+          864
+         ],
+         "recompute_boxes_from_masks": true
+        }
+       ]
+      }
+     ]
+    },
+    "p": 0.5
+   },
+   {
+    "type": "RandomHorizontalFlip",
+    "p": 0.5,
+    "keypoint_flip_pairs": []
+   },
+   {
+    "type": "ToImage"
+   },
+   {
+    "type": "ToDtype",
+    "dtype": "dtype",
+    "scale": true
+   },
+   {
+    "type": "Normalize"
+   }
+  ]
+ },
+ "val": {
+  "type": "Compose",
+  "transforms": [
+   {
+    "type": "Resize",
+    "size": [
+     704,
+     704
+    ]
+   },
+   {
+    "type": "ToImage"
+   },
+   {
+    "type": "ToDtype",
+    "dtype": "dtype",
+    "scale": true
+   },
+   {
+    "type": "Normalize"
+   }
+  ]
+ }
+}

@@ -65,7 +65,7 @@ SKIP = ("/name", "/weight_check", "/yaml_all/output_dir", "/yaml_all/summary_dir
 
 def diff(a, b):
     """run どうしの設定の違い（置き場の名前を除く）。"""
-    x, y = flat(a), flat(b)
+    x, y = ({k: re.sub(r"0x[0-9a-f]+", "0x", str(v)) for k, v in flat(d).items()} for d in (a, b))          # オブジェクトの番地は設定ではない
     return sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k) and not any(q in k for q in SKIP))
 
 
