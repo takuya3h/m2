@@ -102,3 +102,6 @@
 - **RF-DETR の学習率の選択**（`edf_collect.py select rfdetr` → `$O/records/selection_rfdetr.json`）: 共通の採点の mAP は 1/3 倍 0.729712、1 倍 0.738628、3 倍 0.712529 → **1 倍**（端ではない）。seed 123 を 1 倍で andrew の GPU 0 に始めた
 - D-FINE 1/3 倍は 18:55、TinyFormer 3 倍は 20:02、TinyFormer 1 倍は 21:02、どれも 1 回で終わった。lecun の GPU 0 の TinyFormer 1 倍は 05:50 ごろから終わりまで、ほかの誰かの計算と並走した（1 epoch 約 1,080 秒。普段は約 340 秒）
 - **TinyFormer の学習率の選択**（`$O/records/selection_tinyformer.json`）: 1/3 倍 0.749369、1 倍 0.758762、3 倍 0.759177 → **3 倍（端の水準）**。1 倍との差は 0.000415。6 クラスの平均は 1 倍 0.7250、3 倍 0.7144（選択には使わない）。SPEC 8.1 のとおりそのまま進め、seed 123 を 3 倍で lecun の GPU 1 に始めた
+- 22:03: D-FINE 3 倍は 32 epoch 目の時点で最良 0.7483（付属の評価）。最良の値は後から下がらず、1 倍 0.735706・1/3 倍 0.702548 を上回ることが決まったので、終わる前に D の 3 本（3 倍の seed 123、COCO だけの重みの seed 42・123）を順番待ちに入れた。選択の記録は 3 倍が終わってから共通の採点で作る
+- D-FINE 3 倍は 22:23 に 1 回で終わった。**D-FINE の学習率の選択**（`$O/records/selection_dfine.json`）: 1/3 倍 0.702548、1 倍 0.735706、3 倍 0.750199 → **3 倍（端の水準）**。C の 9 本の途中の表を `$O/INTERIM.md` に書いた
+- 設定の照合 `edf_check.py settings` → `$O/records/settings_check.json`。run どうしの違いが 3 章で変えた項目だけであることも見る

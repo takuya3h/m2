@@ -3,6 +3,7 @@
     edf_check.py settings [run ...]     → records/settings_check.json（既定は 14 本。試走は名前を渡す → records/settings_trial.json）
 """
 import copy
+import re
 import sys
 from pathlib import Path
 
@@ -68,6 +69,12 @@ def diff(a, b):
     return sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k) and not any(q in k for q in SKIP))
 
 
+def unexpected(keys):
+    """3 章で変えた項目（学習率の倍率、seed、始める重み）から来る違いを除いた残り。"""
+    ok = re.compile(r"^/groups/\d+/(initial_)?lr$|^/mult$|^/seed$|^/torch_initial_seed$|^/weight$|^/yaml_all/optimizer/(lr|params/\d+/lr)$|^/yaml_all/seed$|^/lr_scheduler/(base|min)_lrs$|^/train_config/(lr|lr_encoder|seed)$")
+    return [k for k in keys if not ok.match(k)]
+
+
 def main(runs, out):
     import hashlib
     tr = C.load(C.S / "data/tower_loader_names.json")["train"]          # 試走の 1 回目だけは、絶対の経路の名前で要約値を取っていた
@@ -75,18 +82,20 @@ def main(runs, out):
     rec, base = {}, {}
     for run, mult, seed, weight in runs:
         d = find(run)
-        if d is None:
+        if d is None or not (d / "inputs.json").exists():
             rec[run] = {"pass": False, "reason": "記録が無い"}
             continue
         s, i = C.load(d / "settings.json"), C.load(d / "inputs.json")
         c = check(s, i, mult, seed, weight, names)
         base.setdefault(s["method"], (run, s))
+        df = diff(base[s["method"]][1], s)
+        c["only_planned_differences"] = not unexpected(df)
         wrong = copy.deepcopy(s)
         for g in wrong["groups"]:
             g["lr"], g["initial_lr"] = g["lr"] * 3, None if g["initial_lr"] is None else g["initial_lr"] * 3
-        rec[run] = {"pass": all(c.values()), "checks": c, "differs_from": base[s["method"]][0], "differences": diff(base[s["method"]][1], s), "input_shapes": i["shapes"], "optimizer_steps": i["steps"], "steps_per_epoch": s["steps_per_epoch"], "host": C.load(d / "command.json").get("host"),
+        rec[run] = {"pass": all(c.values()), "checks": c, "differs_from": base[s["method"]][0], "differences": df, "differences_unexpected": unexpected(df), "input_shapes": i["shapes"], "optimizer_steps": i["steps"], "steps_per_epoch": s["steps_per_epoch"], "host": C.load(d / "command.json").get("host"),
                     "control_lr_x3_detected": not all(check(wrong, i, mult, seed, weight, names).values()), "groups_lr_wd": sorted({(g["initial_lr"] or g["lr"], g["weight_decay"]) for g in s["groups"]}), "head_not_loaded_or_sliced": {k: len(v) for k, v in s["weight_check"].items() if isinstance(v, list) and v}}
-        print(run, rec[run]["pass"], [k for k, v in c.items() if not v], "control", rec[run]["control_lr_x3_detected"], rec[run]["differences"][:12])
+        print(run, rec[run]["pass"], [k for k, v in c.items() if not v], "control", rec[run]["control_lr_x3_detected"], rec[run]["differences_unexpected"])
     C.write_json(C.O / f"records/{out}", rec)
     print("すべて通った" if all(r["pass"] for r in rec.values()) else "通らないものが在る", len(rec))
 

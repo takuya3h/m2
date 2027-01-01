@@ -1,5 +1,5 @@
 {
- "note": "[名前, 学習率の倍率, seed, 重み]。C の 9 本。D の 5 本は、倍率を選んだ後に足す",
+ "note": "[名前, 学習率の倍率, seed, 重み]。C の 9 本と D の 5 本",
  "runs": [
   [
    "rfdetr_third_s42",
@@ -66,6 +66,24 @@
    3.0,
    123,
    "tinyformer_l_pbm"
+  ],
+  [
+   "dfine_x3_s123",
+   3.0,
+   123,
+   "dfine_l_obj2coco"
+  ],
+  [
+   "dfinecoco_x3_s42",
+   3.0,
+   42,
+   "dfine_l_coco"
+  ],
+  [
+   "dfinecoco_x3_s123",
+   3.0,
+   123,
+   "dfine_l_coco"
   ]
  ]
 }

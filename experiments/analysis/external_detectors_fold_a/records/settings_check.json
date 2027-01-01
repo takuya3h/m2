@@ -1,0 +1,1303 @@
+{
+ "rfdetr_third_s42": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "no_test_folder": true,
+   "no_early_stopping": true,
+   "resolution": true,
+   "ema": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "rfdetr_third_s42",
+  "differences": [],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "16x3x736x736": 5553,
+   "16x3x608x608": 5363,
+   "16x3x544x544": 5495,
+   "16x3x640x640": 5507,
+   "16x3x832x832": 5458,
+   "16x3x704x704": 5413,
+   "16x3x768x768": 5526,
+   "16x3x672x672": 5483,
+   "16x3x576x576": 5341,
+   "16x3x800x800": 5524,
+   "16x3x864x864": 5537
+  },
+  "optimizer_steps": 60200,
+  "steps_per_epoch": 602,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    1.0775213952204806e-06,
+    0.0
+   ],
+   [
+    1.3469017440256005e-06,
+    0.0
+   ],
+   [
+    1.3469017440256005e-06,
+    0.0001
+   ],
+   [
+    1.6836271800320007e-06,
+    0.0
+   ],
+   [
+    1.6836271800320007e-06,
+    0.0001
+   ],
+   [
+    2.1045339750400007e-06,
+    0.0
+   ],
+   [
+    2.1045339750400007e-06,
+    0.0001
+   ],
+   [
+    2.630667468800001e-06,
+    0.0
+   ],
+   [
+    2.630667468800001e-06,
+    0.0001
+   ],
+   [
+    3.288334336000001e-06,
+    0.0
+   ],
+   [
+    3.288334336000001e-06,
+    0.0001
+   ],
+   [
+    4.110417920000001e-06,
+    0.0
+   ],
+   [
+    4.110417920000001e-06,
+    0.0001
+   ],
+   [
+    5.1380224000000006e-06,
+    0.0
+   ],
+   [
+    5.1380224000000006e-06,
+    0.0001
+   ],
+   [
+    6.422528000000001e-06,
+    0.0
+   ],
+   [
+    6.422528000000001e-06,
+    0.0001
+   ],
+   [
+    8.02816e-06,
+    0.0
+   ],
+   [
+    8.02816e-06,
+    0.0001
+   ],
+   [
+    1.0035199999999998e-05,
+    0.0
+   ],
+   [
+    1.0035199999999998e-05,
+    0.0001
+   ],
+   [
+    1.2543999999999999e-05,
+    0.0
+   ],
+   [
+    1.2543999999999999e-05,
+    0.0001
+   ],
+   [
+    1.568e-05,
+    0.0
+   ],
+   [
+    1.568e-05,
+    0.0001
+   ],
+   [
+    2.3333333333333332e-05,
+    0.0001
+   ],
+   [
+    2.4499999999999996e-05,
+    0.0
+   ],
+   [
+    3.3333333333333335e-05,
+    0.0001
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "not_in_file": 1,
+   "shape_differs_first_rows_copied": 28
+  }
+ },
+ "rfdetr_x1_s42": {
+  "pass": false,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "no_test_folder": true,
+   "no_early_stopping": true,
+   "resolution": true,
+   "ema": true,
+   "only_planned_differences": false
+  },
+  "differs_from": "rfdetr_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/10/initial_lr",
+   "/groups/10/lr",
+   "/groups/11/initial_lr",
+   "/groups/11/lr",
+   "/groups/12/initial_lr",
+   "/groups/12/lr",
+   "/groups/13/initial_lr",
+   "/groups/13/lr",
+   "/groups/14/initial_lr",
+   "/groups/14/lr",
+   "/groups/15/initial_lr",
+   "/groups/15/lr",
+   "/groups/16/initial_lr",
+   "/groups/16/lr",
+   "/groups/17/initial_lr",
+   "/groups/17/lr",
+   "/groups/18/initial_lr",
+   "/groups/18/lr",
+   "/groups/19/initial_lr",
+   "/groups/19/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/groups/20/initial_lr",
+   "/groups/20/lr",
+   "/groups/21/initial_lr",
+   "/groups/21/lr",
+   "/groups/22/initial_lr",
+   "/groups/22/lr",
+   "/groups/23/initial_lr",
+   "/groups/23/lr",
+   "/groups/24/initial_lr",
+   "/groups/24/lr",
+   "/groups/25/initial_lr",
+   "/groups/25/lr",
+   "/groups/26/initial_lr",
+   "/groups/26/lr",
+   "/groups/27/initial_lr",
+   "/groups/27/lr",
+   "/groups/3/initial_lr",
+   "/groups/3/lr",
+   "/groups/4/initial_lr",
+   "/groups/4/lr",
+   "/groups/5/initial_lr",
+   "/groups/5/lr",
+   "/groups/6/initial_lr",
+   "/groups/6/lr",
+   "/groups/7/initial_lr",
+   "/groups/7/lr",
+   "/groups/8/initial_lr",
+   "/groups/8/lr",
+   "/groups/9/initial_lr",
+   "/groups/9/lr",
+   "/mult",
+   "/train_config/lr",
+   "/train_config/lr_encoder",
+   "/transforms"
+  ],
+  "differences_unexpected": [
+   "/transforms"
+  ],
+  "input_shapes": {
+   "16x3x736x736": 5553,
+   "16x3x608x608": 5363,
+   "16x3x544x544": 5495,
+   "16x3x640x640": 5507,
+   "16x3x832x832": 5458,
+   "16x3x704x704": 5413,
+   "16x3x768x768": 5526,
+   "16x3x672x672": 5483,
+   "16x3x576x576": 5341,
+   "16x3x800x800": 5524,
+   "16x3x864x864": 5537
+  },
+  "optimizer_steps": 60200,
+  "steps_per_epoch": 602,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.232564185661442e-06,
+    0.0
+   ],
+   [
+    4.040705232076802e-06,
+    0.0
+   ],
+   [
+    4.040705232076802e-06,
+    0.0001
+   ],
+   [
+    5.050881540096002e-06,
+    0.0
+   ],
+   [
+    5.050881540096002e-06,
+    0.0001
+   ],
+   [
+    6.313601925120002e-06,
+    0.0
+   ],
+   [
+    6.313601925120002e-06,
+    0.0001
+   ],
+   [
+    7.892002406400002e-06,
+    0.0
+   ],
+   [
+    7.892002406400002e-06,
+    0.0001
+   ],
+   [
+    9.865003008000004e-06,
+    0.0
+   ],
+   [
+    9.865003008000004e-06,
+    0.0001
+   ],
+   [
+    1.2331253760000003e-05,
+    0.0
+   ],
+   [
+    1.2331253760000003e-05,
+    0.0001
+   ],
+   [
+    1.54140672e-05,
+    0.0
+   ],
+   [
+    1.54140672e-05,
+    0.0001
+   ],
+   [
+    1.9267584000000005e-05,
+    0.0
+   ],
+   [
+    1.9267584000000005e-05,
+    0.0001
+   ],
+   [
+    2.408448e-05,
+    0.0
+   ],
+   [
+    2.408448e-05,
+    0.0001
+   ],
+   [
+    3.01056e-05,
+    0.0
+   ],
+   [
+    3.01056e-05,
+    0.0001
+   ],
+   [
+    3.7632e-05,
+    0.0
+   ],
+   [
+    3.7632e-05,
+    0.0001
+   ],
+   [
+    4.7040000000000004e-05,
+    0.0
+   ],
+   [
+    4.7040000000000004e-05,
+    0.0001
+   ],
+   [
+    7e-05,
+    0.0001
+   ],
+   [
+    7.349999999999998e-05,
+    0.0
+   ],
+   [
+    0.0001,
+    0.0001
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "not_in_file": 1,
+   "shape_differs_first_rows_copied": 28
+  }
+ },
+ "rfdetr_x3_s42": {
+  "pass": false,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "no_test_folder": true,
+   "no_early_stopping": true,
+   "resolution": true,
+   "ema": true,
+   "only_planned_differences": false
+  },
+  "differs_from": "rfdetr_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/10/initial_lr",
+   "/groups/10/lr",
+   "/groups/11/initial_lr",
+   "/groups/11/lr",
+   "/groups/12/initial_lr",
+   "/groups/12/lr",
+   "/groups/13/initial_lr",
+   "/groups/13/lr",
+   "/groups/14/initial_lr",
+   "/groups/14/lr",
+   "/groups/15/initial_lr",
+   "/groups/15/lr",
+   "/groups/16/initial_lr",
+   "/groups/16/lr",
+   "/groups/17/initial_lr",
+   "/groups/17/lr",
+   "/groups/18/initial_lr",
+   "/groups/18/lr",
+   "/groups/19/initial_lr",
+   "/groups/19/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/groups/20/initial_lr",
+   "/groups/20/lr",
+   "/groups/21/initial_lr",
+   "/groups/21/lr",
+   "/groups/22/initial_lr",
+   "/groups/22/lr",
+   "/groups/23/initial_lr",
+   "/groups/23/lr",
+   "/groups/24/initial_lr",
+   "/groups/24/lr",
+   "/groups/25/initial_lr",
+   "/groups/25/lr",
+   "/groups/26/initial_lr",
+   "/groups/26/lr",
+   "/groups/27/initial_lr",
+   "/groups/27/lr",
+   "/groups/3/initial_lr",
+   "/groups/3/lr",
+   "/groups/4/initial_lr",
+   "/groups/4/lr",
+   "/groups/5/initial_lr",
+   "/groups/5/lr",
+   "/groups/6/initial_lr",
+   "/groups/6/lr",
+   "/groups/7/initial_lr",
+   "/groups/7/lr",
+   "/groups/8/initial_lr",
+   "/groups/8/lr",
+   "/groups/9/initial_lr",
+   "/groups/9/lr",
+   "/mult",
+   "/train_config/lr",
+   "/train_config/lr_encoder",
+   "/transforms"
+  ],
+  "differences_unexpected": [
+   "/transforms"
+  ],
+  "input_shapes": {
+   "16x3x736x736": 5553,
+   "16x3x608x608": 5363,
+   "16x3x544x544": 5495,
+   "16x3x640x640": 5507,
+   "16x3x832x832": 5458,
+   "16x3x704x704": 5413,
+   "16x3x768x768": 5526,
+   "16x3x672x672": 5483,
+   "16x3x576x576": 5341,
+   "16x3x800x800": 5524,
+   "16x3x864x864": 5537
+  },
+  "optimizer_steps": 60200,
+  "steps_per_epoch": 602,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    9.697692556984328e-06,
+    0.0
+   ],
+   [
+    1.2122115696230406e-05,
+    0.0
+   ],
+   [
+    1.2122115696230406e-05,
+    0.0001
+   ],
+   [
+    1.5152644620288006e-05,
+    0.0
+   ],
+   [
+    1.5152644620288006e-05,
+    0.0001
+   ],
+   [
+    1.8940805775360008e-05,
+    0.0
+   ],
+   [
+    1.8940805775360008e-05,
+    0.0001
+   ],
+   [
+    2.3676007219200008e-05,
+    0.0
+   ],
+   [
+    2.3676007219200008e-05,
+    0.0001
+   ],
+   [
+    2.959500902400001e-05,
+    0.0
+   ],
+   [
+    2.959500902400001e-05,
+    0.0001
+   ],
+   [
+    3.6993761280000013e-05,
+    0.0
+   ],
+   [
+    3.6993761280000013e-05,
+    0.0001
+   ],
+   [
+    4.624220160000001e-05,
+    0.0
+   ],
+   [
+    4.624220160000001e-05,
+    0.0001
+   ],
+   [
+    5.780275200000001e-05,
+    0.0
+   ],
+   [
+    5.780275200000001e-05,
+    0.0001
+   ],
+   [
+    7.225344000000002e-05,
+    0.0
+   ],
+   [
+    7.225344000000002e-05,
+    0.0001
+   ],
+   [
+    9.03168e-05,
+    0.0
+   ],
+   [
+    9.03168e-05,
+    0.0001
+   ],
+   [
+    0.00011289600000000001,
+    0.0
+   ],
+   [
+    0.00011289600000000001,
+    0.0001
+   ],
+   [
+    0.00014112,
+    0.0
+   ],
+   [
+    0.00014112,
+    0.0001
+   ],
+   [
+    0.00021,
+    0.0001
+   ],
+   [
+    0.00022049999999999997,
+    0.0
+   ],
+   [
+    0.00030000000000000003,
+    0.0001
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "not_in_file": 1,
+   "shape_differs_first_rows_copied": 28
+  }
+ },
+ "dfine_third_s42": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "dfine_third_s42",
+  "differences": [],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "32x3x800x800": 632,
+   "32x3x576x576": 649,
+   "32x3x480x480": 625,
+   "32x3x512x512": 624,
+   "32x3x640x640": 4424,
+   "32x3x704x704": 639,
+   "32x3x608x608": 666,
+   "32x3x768x768": 621,
+   "32x3x544x544": 670,
+   "32x3x736x736": 594,
+   "32x3x672x672": 656
+  },
+  "optimizer_steps": 10790,
+  "steps_per_epoch": 300,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    4.166666666666667e-06,
+    0.000125
+   ],
+   [
+    8.333333333333333e-05,
+    0.0
+   ],
+   [
+    8.333333333333333e-05,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 15
+  }
+ },
+ "dfine_x1_s42": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "dfine_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/mult",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "32x3x800x800": 632,
+   "32x3x576x576": 649,
+   "32x3x480x480": 625,
+   "32x3x512x512": 624,
+   "32x3x640x640": 4424,
+   "32x3x704x704": 639,
+   "32x3x608x608": 666,
+   "32x3x768x768": 621,
+   "32x3x544x544": 670,
+   "32x3x736x736": 594,
+   "32x3x672x672": 656
+  },
+  "optimizer_steps": 10790,
+  "steps_per_epoch": 300,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    1.25e-05,
+    0.000125
+   ],
+   [
+    0.00025,
+    0.0
+   ],
+   [
+    0.00025,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 15
+  }
+ },
+ "dfine_x3_s42": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "dfine_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/mult",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "32x3x800x800": 632,
+   "32x3x576x576": 649,
+   "32x3x480x480": 625,
+   "32x3x512x512": 624,
+   "32x3x640x640": 4424,
+   "32x3x704x704": 639,
+   "32x3x608x608": 666,
+   "32x3x768x768": 621,
+   "32x3x544x544": 670,
+   "32x3x736x736": 594,
+   "32x3x672x672": 656
+  },
+  "optimizer_steps": 10788,
+  "steps_per_epoch": 300,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.7500000000000003e-05,
+    0.000125
+   ],
+   [
+    0.00075,
+    0.0
+   ],
+   [
+    0.00075,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 15
+  }
+ },
+ "tinyformer_third_s42": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "mosaic_0": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "tinyformer_third_s42",
+  "differences": [],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "16x3x608x608": 2716,
+   "16x3x768x768": 2900,
+   "16x3x704x704": 2758,
+   "16x3x640x640": 13152,
+   "16x3x480x480": 2776,
+   "16x3x544x544": 2749,
+   "16x3x672x672": 2837,
+   "16x3x576x576": 2749,
+   "16x3x800x800": 2749,
+   "16x3x512x512": 2762,
+   "16x3x736x736": 2720
+  },
+  "optimizer_steps": 40847,
+  "steps_per_epoch": 601,
+  "host": "lecun",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    4.166666666666667e-06,
+    0.0
+   ],
+   [
+    4.166666666666667e-06,
+    0.000125
+   ],
+   [
+    0.00016666666666666666,
+    0.0
+   ],
+   [
+    0.00016666666666666666,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 11
+  }
+ },
+ "tinyformer_x1_s42": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "mosaic_0": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "tinyformer_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/groups/3/initial_lr",
+   "/groups/3/lr",
+   "/lr_scheduler/base_lrs",
+   "/lr_scheduler/min_lrs",
+   "/mult",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr",
+   "/yaml_all/optimizer/params/1/lr"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "16x3x608x608": 2716,
+   "16x3x768x768": 2900,
+   "16x3x704x704": 2758,
+   "16x3x640x640": 13152,
+   "16x3x480x480": 2776,
+   "16x3x544x544": 2749,
+   "16x3x672x672": 2837,
+   "16x3x576x576": 2749,
+   "16x3x800x800": 2749,
+   "16x3x512x512": 2762,
+   "16x3x736x736": 2720
+  },
+  "optimizer_steps": 40848,
+  "steps_per_epoch": 601,
+  "host": "lecun",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    1.25e-05,
+    0.0
+   ],
+   [
+    1.25e-05,
+    0.000125
+   ],
+   [
+    0.0005,
+    0.0
+   ],
+   [
+    0.0005,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 11
+  }
+ },
+ "tinyformer_x3_s42": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "mosaic_0": true,
+   "only_planned_differences": true
+  },
+  "differs_from": "tinyformer_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/groups/3/initial_lr",
+   "/groups/3/lr",
+   "/lr_scheduler/base_lrs",
+   "/lr_scheduler/min_lrs",
+   "/mult",
+   "/yaml_all/optimizer/lr",
+   "/yaml_all/optimizer/params/0/lr",
+   "/yaml_all/optimizer/params/1/lr"
+  ],
+  "differences_unexpected": [],
+  "input_shapes": {
+   "16x3x608x608": 2716,
+   "16x3x768x768": 2900,
+   "16x3x704x704": 2758,
+   "16x3x640x640": 13152,
+   "16x3x480x480": 2776,
+   "16x3x544x544": 2749,
+   "16x3x672x672": 2837,
+   "16x3x576x576": 2749,
+   "16x3x800x800": 2749,
+   "16x3x512x512": 2762,
+   "16x3x736x736": 2720
+  },
+  "optimizer_steps": 40850,
+  "steps_per_epoch": 601,
+  "host": "lecun",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.7500000000000003e-05,
+    0.0
+   ],
+   [
+    3.7500000000000003e-05,
+    0.000125
+   ],
+   [
+    0.0015,
+    0.0
+   ],
+   [
+    0.0015,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 11
+  }
+ },
+ "rfdetr_x1_s123": {
+  "pass": false,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "no_test_folder": true,
+   "no_early_stopping": true,
+   "resolution": true,
+   "ema": true,
+   "only_planned_differences": false
+  },
+  "differs_from": "rfdetr_third_s42",
+  "differences": [
+   "/groups/0/initial_lr",
+   "/groups/0/lr",
+   "/groups/1/initial_lr",
+   "/groups/1/lr",
+   "/groups/10/initial_lr",
+   "/groups/10/lr",
+   "/groups/11/initial_lr",
+   "/groups/11/lr",
+   "/groups/12/initial_lr",
+   "/groups/12/lr",
+   "/groups/13/initial_lr",
+   "/groups/13/lr",
+   "/groups/14/initial_lr",
+   "/groups/14/lr",
+   "/groups/15/initial_lr",
+   "/groups/15/lr",
+   "/groups/16/initial_lr",
+   "/groups/16/lr",
+   "/groups/17/initial_lr",
+   "/groups/17/lr",
+   "/groups/18/initial_lr",
+   "/groups/18/lr",
+   "/groups/19/initial_lr",
+   "/groups/19/lr",
+   "/groups/2/initial_lr",
+   "/groups/2/lr",
+   "/groups/20/initial_lr",
+   "/groups/20/lr",
+   "/groups/21/initial_lr",
+   "/groups/21/lr",
+   "/groups/22/initial_lr",
+   "/groups/22/lr",
+   "/groups/23/initial_lr",
+   "/groups/23/lr",
+   "/groups/24/initial_lr",
+   "/groups/24/lr",
+   "/groups/25/initial_lr",
+   "/groups/25/lr",
+   "/groups/26/initial_lr",
+   "/groups/26/lr",
+   "/groups/27/initial_lr",
+   "/groups/27/lr",
+   "/groups/3/initial_lr",
+   "/groups/3/lr",
+   "/groups/4/initial_lr",
+   "/groups/4/lr",
+   "/groups/5/initial_lr",
+   "/groups/5/lr",
+   "/groups/6/initial_lr",
+   "/groups/6/lr",
+   "/groups/7/initial_lr",
+   "/groups/7/lr",
+   "/groups/8/initial_lr",
+   "/groups/8/lr",
+   "/groups/9/initial_lr",
+   "/groups/9/lr",
+   "/mult",
+   "/seed",
+   "/torch_initial_seed",
+   "/train_config/lr",
+   "/train_config/lr_encoder",
+   "/train_config/seed",
+   "/transforms"
+  ],
+  "differences_unexpected": [
+   "/transforms"
+  ],
+  "input_shapes": {
+   "16x3x736x736": 2894,
+   "16x3x608x608": 2840,
+   "16x3x544x544": 2893,
+   "16x3x640x640": 2866,
+   "16x3x832x832": 2895,
+   "16x3x704x704": 2813,
+   "16x3x768x768": 2812,
+   "16x3x672x672": 2778,
+   "16x3x576x576": 2798,
+   "16x3x800x800": 2875,
+   "16x3x864x864": 2840
+  },
+  "optimizer_steps": 31304,
+  "steps_per_epoch": 602,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.232564185661442e-06,
+    0.0
+   ],
+   [
+    4.040705232076802e-06,
+    0.0
+   ],
+   [
+    4.040705232076802e-06,
+    0.0001
+   ],
+   [
+    5.050881540096002e-06,
+    0.0
+   ],
+   [
+    5.050881540096002e-06,
+    0.0001
+   ],
+   [
+    6.313601925120002e-06,
+    0.0
+   ],
+   [
+    6.313601925120002e-06,
+    0.0001
+   ],
+   [
+    7.892002406400002e-06,
+    0.0
+   ],
+   [
+    7.892002406400002e-06,
+    0.0001
+   ],
+   [
+    9.865003008000004e-06,
+    0.0
+   ],
+   [
+    9.865003008000004e-06,
+    0.0001
+   ],
+   [
+    1.2331253760000003e-05,
+    0.0
+   ],
+   [
+    1.2331253760000003e-05,
+    0.0001
+   ],
+   [
+    1.54140672e-05,
+    0.0
+   ],
+   [
+    1.54140672e-05,
+    0.0001
+   ],
+   [
+    1.9267584000000005e-05,
+    0.0
+   ],
+   [
+    1.9267584000000005e-05,
+    0.0001
+   ],
+   [
+    2.408448e-05,
+    0.0
+   ],
+   [
+    2.408448e-05,
+    0.0001
+   ],
+   [
+    3.01056e-05,
+    0.0
+   ],
+   [
+    3.01056e-05,
+    0.0001
+   ],
+   [
+    3.7632e-05,
+    0.0
+   ],
+   [
+    3.7632e-05,
+    0.0001
+   ],
+   [
+    4.7040000000000004e-05,
+    0.0
+   ],
+   [
+    4.7040000000000004e-05,
+    0.0001
+   ],
+   [
+    7e-05,
+    0.0001
+   ],
+   [
+    7.349999999999998e-05,
+    0.0
+   ],
+   [
+    0.0001,
+    0.0001
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "not_in_file": 1,
+   "shape_differs_first_rows_copied": 28
+  }
+ },
+ "tinyformer_x3_s123": {
+  "pass": false,
+  "reason": "記録が無い"
+ },
+ "dfine_x3_s123": {
+  "pass": false,
+  "reason": "記録が無い"
+ },
+ "dfinecoco_x3_s42": {
+  "pass": false,
+  "reason": "記録が無い"
+ },
+ "dfinecoco_x3_s123": {
+  "pass": false,
+  "reason": "記録が無い"
+ }
+}
