@@ -1,0 +1,54 @@
+result_version: 3
+task_id: "T-2027-01-01-external-detectors-fold-a"
+status: partial   # 測定は 14 本とも完了し、判定の値は全部在る。third_party の下の評価の出力 1 件を上書きし、完了判定 i を満たせなかったので pass にしない
+host: "andrew"
+branch: "feat/external-detectors-fold-a"
+pr: 363
+merged: false
+
+gates:
+  - {id: G1, verdict: pass, note: "共通の採点は検出塔 seed 42 の記録 0.7273450248398429 を差 0.0 で再現した。COCO の val の AP は公式の表との差が RF-DETR +0.033、D-FINE -0.046、D-FINE（COCO だけ）-0.025、TinyFormer -0.003 点。変換した注釈は train 9,618 枚・32,272 個、val 1,515 枚・4,707 個で元と一致し、画像の名前は検出塔の DataLoader と一致した"}
+  - {id: G2, verdict: pass, note: "3 手法とも、実際の optimizer と DataLoader から書き出した学習率・weight decay・枚数・画像・epoch・数値精度が SPEC のとおりで、公開の重みは分類の部分以外がすべて読み込まれた。D-FINE の EMA の warmup は利用者の決定で 1000 にし、1 epoch の試走で EMA の重みの mAP が 0.1643 になることを本番の前に確かめた"}
+
+tests:
+  before_failed: 6
+  after_failed: 6
+  after_passed: 1069
+
+deviations:
+  - {type: judgement, note: "検出塔の予測 3 本を作るとき、third_party/Relation-DETR/per_class_coco_map/epoch_000.json（版管理の外の、評価の出力）を上書きした。RELDETR_EVIDENCE_DIR を渡していなかった実行者の過失で、元の中身は残っておらず戻せない。ソースは変わっていない。道具は直した"}
+  - {type: judgement, note: "利用者の指示で lecun の GPU 2 枚も使い、ssh をした（SPEC 7 章は andrew だけ）。1 つの手法の run は全部同じ台で回した。RF-DETR と D-FINE は andrew、TinyFormer は lecun"}
+  - {type: spec_defect, note: "利用者の決定で、D-FINE の全部の run の EMA の warmup を公式の 0 から 1000 に変えた。本番の学習を始める前に決め、meta.amendments に書いた"}
+  - {type: environment, note: "lecun をほかの誰かが同時に使い、TinyFormer 2 本が 3〜4 倍遅くなった。2 本を約 7 分止めて利用者に伝え、指示で再開した。利用者の指示で、GPU 1 の記憶を約 22 GB 確保する過程を一時置いた"}
+  - {type: judgement, note: "D-FINE の D の 3 本は、3 倍の run が 32 epoch 目のときに順番待ちへ入れた。その時点の最良の値で、選ばれる倍率が決まっていたため。選択の記録は終わってから共通の採点で作った"}
+  - {type: judgement, note: "採点には、保存した EMA の重みから fp32 で推論し直した予測を使った。付属の評価との差は最大 0.0015"}
+  - {type: judgement, note: "W&B には送っていない。README と docs/experiment_log.md は、契約の書き込みの範囲の外なので更新していない"}
+
+issuer_defects:
+  - {type: asserted_without_measuring, note: "SPEC 2.1 節は D-FINE の EMA を公式の設定のままとしたが、公式の obj2custom.yml は decay 0.9999・warmup 0 で、1 epoch が 300 更新の本データでは EMA が学習に追いつかない。1 epoch の試走の mAP は EMA 0.000007、掛ける前 0.2259 だった。指示どおり進めると、36 epoch の後でも学習の前の値が約 34% 残る重みで評価し、D-FINE を不利に測るところだった。利用者が warmup を 1000 に変えた"}
+  - {type: check_does_not_check, note: "完了判定 b は、正解を予測として入れると mAP が 1 になることを求めるが、注釈の番号が 0 から始まり、pycocotools は番号 0 の正解に当たった予測を当たっていないと数えるので 0.9986 になる。指示どおりでは、正しい変換と採点も不合格になる。番号を 1 ずつ足した写しでは 1.000000 になった"}
+
+positive_controls:
+  - {judgement: "a 重みの hash の照合", breaking_input: "1 バイト変えた写し", observed: "違う hash になった"}
+  - {judgement: "b 採点と注釈の変換", breaking_input: "正解のクラスの番号を 1 つずらす", observed: "mAP が 1.5e-07 になった。bounding box を 1 画素動かした写しと、名前を 1 つ除いた写しも検査が違いを出した"}
+  - {judgement: "c 導入の確認", breaking_input: "公開の重みを読まずに作ったモデル", observed: "COCO の val の AP が D-FINE と RF-DETR で 0.0、TinyFormer で 1.6 点になった"}
+  - {judgement: "d 学習設定の照合", breaking_input: "学習率を 3 倍にした写しと、在りもしない重みの経路", observed: "14 本とも照合が落ちた。3 手法とも FileNotFoundError になり、重みを読まないモデルでは読み込みの検査が落ちた"}
+  - {judgement: "e 学習の完走", breaking_input: "存在しない run の名前", observed: "0 件になった"}
+  - {judgement: "f 採点の値", breaking_input: "予測の score の並びを逆にする", observed: "4 手法とも mAP が 0.014〜0.019 になった"}
+  - {judgement: "g 判定の道具", breaking_input: "平均は足りて 1 つの seed だけ負の作り物", observed: "「差があると言えない」になった"}
+  - {judgement: "h test を読まない", breaking_input: "読んだファイルの一覧に test のフレームを 1 つ混ぜる", observed: "検査が 0 件から 1 件を返した"}
+  - {judgement: "i 変えていない", breaking_input: "新しい仮想環境と、上書きした 1 ファイル", observed: "一覧の照合が両方を違いとして出した。秘匿の検査は偽の文字列を 1 件検出した"}
+
+followups:
+  - "SPEC 6 章の規則では、RF-DETR（差の平均 +0.0088）、D-FINE（+0.0193）、TinyFormer（+0.0334）が「検出塔より高い」、D-FINE の COCO だけの重み（+0.0043）が「差があると言えない」になった。論文の表に置く値と、手と把持の情報を足す検出モデルは利用者が決める"
+  - "保存先の 171 GB と lecun の 123 GB（epoch ごとの EMA の重みを含む）の片付けは利用者が決める。選んだ epoch の重みは andrew に在る"
+
+unknowns:
+  - "上書きした epoch_000.json の元の中身"
+  - "D-FINE と TinyFormer が、3 倍より高い学習率でさらに上がるか（端の水準が選ばれた）"
+
+commits:
+  - "18a78646"
+  - "2a2be458"
+  - "2231f77e"
+  - "33ac0567"

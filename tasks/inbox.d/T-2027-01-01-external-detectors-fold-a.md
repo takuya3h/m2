@@ -1,0 +1,3 @@
+- [ ] 2027-01-02 [cc] 公開の検出モデル 3 つは、どれも検出塔より高い（Fold A の val、seed 2 つの mAP の差の平均: TinyFormer +0.0334、D-FINE +0.0193、RF-DETR +0.0088）。D-FINE を COCO だけの重みから始めると +0.0043 で「差があると言えない」。論文の表に置く値と、手と把持の情報を足す検出モデルは利用者が決める（`tasks/T-2027-01-01-external-detectors-fold-a/RESULT.md`）
+- [ ] 2027-01-02 [cc] D-FINE の公式の fine-tune の設定（EMA の decay 0.9999・warmup 0）は、1 epoch が 300 更新のデータでは EMA が追いつかない。利用者の決定で warmup 1000 にした
+- [ ] 2027-01-02 [cc] 注釈の番号 0 の正解は pycocotools が当たっても数えない。Fold A の val では動画 09 の Skewer 1 個が当たり、検出塔 seed 42 の mAP は 0.0014 低く出ている。過去の記録も同じ影響を受けている

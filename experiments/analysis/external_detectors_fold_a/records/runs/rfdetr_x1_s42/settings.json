@@ -1,0 +1,610 @@
+{
+ "task_id": "T-2027-01-01-external-detectors-fold-a",
+ "method": "rfdetr",
+ "name": "rfdetr_x1_s42",
+ "mult": 1.0,
+ "seed": 42,
+ "torch_initial_seed": 42,
+ "weight": "rfdetr_l",
+ "weight_file": "/home/ubuntu/slocal2/stage2pilot_store/hand_detector_prep/weights/rf-detr-large-2026.pth",
+ "weight_check": {
+  "tensors": 510,
+  "equal": 481,
+  "not_in_file": [
+   "_kp_active_mask"
+  ],
+  "shape_differs_first_rows_copied": [
+   "transformer.enc_out_class_embed.0.weight",
+   "transformer.enc_out_class_embed.0.bias",
+   "transformer.enc_out_class_embed.1.weight",
+   "transformer.enc_out_class_embed.1.bias",
+   "transformer.enc_out_class_embed.2.weight",
+   "transformer.enc_out_class_embed.2.bias",
+   "transformer.enc_out_class_embed.3.weight",
+   "transformer.enc_out_class_embed.3.bias",
+   "transformer.enc_out_class_embed.4.weight",
+   "transformer.enc_out_class_embed.4.bias",
+   "transformer.enc_out_class_embed.5.weight",
+   "transformer.enc_out_class_embed.5.bias",
+   "transformer.enc_out_class_embed.6.weight",
+   "transformer.enc_out_class_embed.6.bias",
+   "transformer.enc_out_class_embed.7.weight",
+   "transformer.enc_out_class_embed.7.bias",
+   "transformer.enc_out_class_embed.8.weight",
+   "transformer.enc_out_class_embed.8.bias",
+   "transformer.enc_out_class_embed.9.weight",
+   "transformer.enc_out_class_embed.9.bias",
+   "transformer.enc_out_class_embed.10.weight",
+   "transformer.enc_out_class_embed.10.bias",
+   "transformer.enc_out_class_embed.11.weight",
+   "transformer.enc_out_class_embed.11.bias",
+   "transformer.enc_out_class_embed.12.weight",
+   "transformer.enc_out_class_embed.12.bias",
+   "class_embed.weight",
+   "class_embed.bias"
+  ],
+  "file_only": [],
+  "outside_classification_not_loaded": [],
+  "pass": true
+ },
+ "optimizer": "AdamW",
+ "groups": [
+  {
+   "lr": 0.0001,
+   "initial_lr": 0.0001,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 192,
+   "parameters": 5234952,
+   "first": "transformer.enc_output.0.weight",
+   "last": "backbone.0.projector.stages.0.1.bias"
+  },
+  {
+   "lr": 3.232564185661442e-06,
+   "initial_lr": 3.232564185661442e-06,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 5,
+   "parameters": 1039872,
+   "first": "backbone.0.encoder.encoder.embeddings.cls_token",
+   "last": "backbone.0.encoder.encoder.embeddings.patch_embeddings.projection.bias"
+  },
+  {
+   "lr": 4.040705232076802e-06,
+   "initial_lr": 4.040705232076802e-06,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.0.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.0.mlp.fc2.bias"
+  },
+  {
+   "lr": 4.040705232076802e-06,
+   "initial_lr": 4.040705232076802e-06,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.0.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.0.layer_scale2.lambda1"
+  },
+  {
+   "lr": 5.050881540096002e-06,
+   "initial_lr": 5.050881540096002e-06,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.1.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.1.mlp.fc2.bias"
+  },
+  {
+   "lr": 5.050881540096002e-06,
+   "initial_lr": 5.050881540096002e-06,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.1.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.1.layer_scale2.lambda1"
+  },
+  {
+   "lr": 6.313601925120002e-06,
+   "initial_lr": 6.313601925120002e-06,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.2.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.2.mlp.fc2.bias"
+  },
+  {
+   "lr": 6.313601925120002e-06,
+   "initial_lr": 6.313601925120002e-06,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.2.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.2.layer_scale2.lambda1"
+  },
+  {
+   "lr": 7.892002406400002e-06,
+   "initial_lr": 7.892002406400002e-06,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.3.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.3.mlp.fc2.bias"
+  },
+  {
+   "lr": 7.892002406400002e-06,
+   "initial_lr": 7.892002406400002e-06,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.3.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.3.layer_scale2.lambda1"
+  },
+  {
+   "lr": 9.865003008000004e-06,
+   "initial_lr": 9.865003008000004e-06,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.4.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.4.mlp.fc2.bias"
+  },
+  {
+   "lr": 9.865003008000004e-06,
+   "initial_lr": 9.865003008000004e-06,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.4.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.4.layer_scale2.lambda1"
+  },
+  {
+   "lr": 1.2331253760000003e-05,
+   "initial_lr": 1.2331253760000003e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.5.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.5.mlp.fc2.bias"
+  },
+  {
+   "lr": 1.2331253760000003e-05,
+   "initial_lr": 1.2331253760000003e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.5.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.5.layer_scale2.lambda1"
+  },
+  {
+   "lr": 1.54140672e-05,
+   "initial_lr": 1.54140672e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.6.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.6.mlp.fc2.bias"
+  },
+  {
+   "lr": 1.54140672e-05,
+   "initial_lr": 1.54140672e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.6.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.6.layer_scale2.lambda1"
+  },
+  {
+   "lr": 1.9267584000000005e-05,
+   "initial_lr": 1.9267584000000005e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.7.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.7.mlp.fc2.bias"
+  },
+  {
+   "lr": 1.9267584000000005e-05,
+   "initial_lr": 1.9267584000000005e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.7.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.7.layer_scale2.lambda1"
+  },
+  {
+   "lr": 2.408448e-05,
+   "initial_lr": 2.408448e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.8.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.8.mlp.fc2.bias"
+  },
+  {
+   "lr": 2.408448e-05,
+   "initial_lr": 2.408448e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.8.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.8.layer_scale2.lambda1"
+  },
+  {
+   "lr": 3.01056e-05,
+   "initial_lr": 3.01056e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.9.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.9.mlp.fc2.bias"
+  },
+  {
+   "lr": 3.01056e-05,
+   "initial_lr": 3.01056e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.9.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.9.layer_scale2.lambda1"
+  },
+  {
+   "lr": 3.7632e-05,
+   "initial_lr": 3.7632e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.10.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.10.mlp.fc2.bias"
+  },
+  {
+   "lr": 3.7632e-05,
+   "initial_lr": 3.7632e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.10.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.10.layer_scale2.lambda1"
+  },
+  {
+   "lr": 4.7040000000000004e-05,
+   "initial_lr": 4.7040000000000004e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 10,
+   "parameters": 4992,
+   "first": "backbone.0.encoder.encoder.encoder.layer.11.norm1.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.11.mlp.fc2.bias"
+  },
+  {
+   "lr": 4.7040000000000004e-05,
+   "initial_lr": 4.7040000000000004e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 8,
+   "parameters": 1770240,
+   "first": "backbone.0.encoder.encoder.encoder.layer.11.attention.attention.query.weight",
+   "last": "backbone.0.encoder.encoder.encoder.layer.11.layer_scale2.lambda1"
+  },
+  {
+   "lr": 7.349999999999998e-05,
+   "initial_lr": 7.349999999999998e-05,
+   "weight_decay": 0.0,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 2,
+   "parameters": 768,
+   "first": "backbone.0.encoder.encoder.layernorm.weight",
+   "last": "backbone.0.encoder.encoder.layernorm.bias"
+  },
+  {
+   "lr": 7e-05,
+   "initial_lr": 7e-05,
+   "weight_decay": 0.0001,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "tensors": 94,
+   "parameters": 6084992,
+   "first": "transformer.decoder.layers.0.self_attn.in_proj_weight",
+   "last": "transformer.decoder.ref_point_head.layers.1.bias"
+  }
+ ],
+ "batch_per_rank": 16,
+ "world_size": 1,
+ "accumulate": 1,
+ "batch_total": 16,
+ "drop_last": true,
+ "workers": 2,
+ "steps_per_epoch": 602,
+ "train_images": 9618,
+ "train_loader_items": 9632,
+ "train_names_sha256": "7d6c5c5db4f80a889e8f6cba143333040b06bf1fbec276f0ad347fb5cca64062",
+ "transforms": [
+  "<rfdetr.datasets._torchvision.Compose object at 0x73a231e9cc90>"
+ ],
+ "cat2label": {
+  "0": 0,
+  "1": 1,
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 5,
+  "6": 6,
+  "7": 7,
+  "8": 8,
+  "9": 9,
+  "10": 10,
+  "11": 11,
+  "12": 12,
+  "13": 13,
+  "14": 14
+ },
+ "precision": "bf16-mixed",
+ "max_norm": 0.1,
+ "epochs": 100,
+ "ema": {
+  "decay": 0.993,
+  "tau": 100,
+  "use": true
+ },
+ "parameters": 33663368,
+ "parameters_trainable": 33663368,
+ "class_head_shape": [
+  16,
+  256
+ ],
+ "train_config": {
+  "lr": 0.0001,
+  "lr_encoder": 0.00015,
+  "batch_size": 16,
+  "grad_accum_steps": 1,
+  "eval_batch_size": null,
+  "pad_targets_to": null,
+  "auto_batch_target_effective": 16,
+  "auto_batch_max_targets_per_image": 100,
+  "auto_batch_ema_headroom": 0.7,
+  "epochs": 100,
+  "resume": null,
+  "ema_decay": 0.993,
+  "ema_tau": 100,
+  "checkpoint_interval": 10,
+  "skip_best_epochs": 0,
+  "smooth_alpha": 0.0,
+  "warmup_epochs": 0.0,
+  "lr_vit_layer_decay": 0.8,
+  "lr_component_decay": 0.7,
+  "drop_path": 0.0,
+  "cls_loss_coef": 1.0,
+  "keypoint_flip_pairs": [],
+  "keypoint_l1_loss_coef": 0.0,
+  "keypoint_findable_loss_coef": 0.0,
+  "keypoint_visible_loss_coef": 0.0,
+  "keypoint_nll_loss_coef": 0.0,
+  "keypoint_oks_sigmas": null,
+  "dataset_file": "roboflow",
+  "square_resize_div_64": true,
+  "dataset_dir": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/data/rfdetr",
+  "output_dir": "/home/ubuntu/slocal2/stage2pilot_store/T-2027-01-01-external-detectors-fold-a/runs/rfdetr_x1_s42/out",
+  "multi_scale": "per-batch",
+  "expanded_scales": true,
+  "use_ema": true,
+  "ema_update_interval": 1,
+  "eval_base_model": false,
+  "num_workers": 2,
+  "weight_decay": 0.0001,
+  "amp_dtype": "auto",
+  "best_model_metric": "map",
+  "early_stopping": false,
+  "early_stopping_patience": 10,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "progress_bar": null,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "project": null,
+  "run": null,
+  "class_names": null,
+  "run_test": false,
+  "eval_max_dets": 500,
+  "eval_interval": 1,
+  "log_per_class_metrics": false,
+  "min_class_support": 0,
+  "class_agnostic_eval": false,
+  "eval_backend": "vernier",
+  "eval_masks_head_resolution": false,
+  "aug_config": null,
+  "scale_jitter": true,
+  "skip_unreadable_images": false,
+  "augmentation_backend": "cpu",
+  "save_dataset_grids": false,
+  "notes": null,
+  "accelerator": "auto",
+  "clip_max_norm": 0.1,
+  "seed": 42,
+  "sync_bn": false,
+  "strategy": "auto",
+  "devices": 1,
+  "num_nodes": 1,
+  "fp16_eval": false,
+  "lr_scheduler": "step",
+  "lr_scheduler_kwargs": {},
+  "lr_scheduler_interval": "step",
+  "lr_scheduler_monitor": "val/loss",
+  "optimizer": "adamw",
+  "optimizer_kwargs": {},
+  "dont_save_weights": false,
+  "train_log_sync_dist": false,
+  "train_log_on_step": false,
+  "compact_train_metrics": true,
+  "compute_train_metrics": false,
+  "num_sanity_val_steps": 0,
+  "compute_val_loss": "auto",
+  "compute_test_loss": true,
+  "pin_memory": null,
+  "persistent_workers": null,
+  "prefetch_factor": null,
+  "pack_targets": true
+ },
+ "model_config": {
+  "encoder": "dinov2_windowed_small",
+  "out_feature_indexes": [
+   3,
+   6,
+   9,
+   12
+  ],
+  "dec_layers": 4,
+  "two_stage": true,
+  "projector_scale": [
+   "P4"
+  ],
+  "hidden_dim": 256,
+  "patch_size": 16,
+  "num_windows": 2,
+  "sa_nheads": 8,
+  "ca_nheads": 16,
+  "dec_n_points": 2,
+  "dim_feedforward": 2048,
+  "num_queries": 300,
+  "num_select": 300,
+  "postprocess_trace_alpha": 0.2,
+  "bbox_reparam": true,
+  "lite_refpoint_refine": true,
+  "layer_norm": true,
+  "amp": true,
+  "num_channels": 3,
+  "num_classes": 15,
+  "pretrain_weights": "/home/ubuntu/slocal2/stage2pilot_store/hand_detector_prep/weights/rf-detr-large-2026.pth",
+  "device": "cuda",
+  "resolution": 704,
+  "group_detr": 13,
+  "gradient_checkpointing": false,
+  "compile": false,
+  "cuda_graphs": false,
+  "fused_optimizer": true,
+  "positional_encoding_size": 44,
+  "ia_bce_loss": true,
+  "segmentation_head": false,
+  "use_grouppose_keypoints": false,
+  "keypoint_cross_attn": true,
+  "inter_instance_kp_attn": false,
+  "grouppose_keypoint_dim_downscale": 1,
+  "dual_projector": false,
+  "dual_projector_kp_only": false,
+  "num_keypoints_per_class": [],
+  "num_decoder_registers": 0,
+  "mask_downsample_ratio": 4,
+  "backbone_lora": false,
+  "freeze_encoder": false,
+  "license": "Apache-2.0",
+  "model_name": "RFDETRLarge"
+ },
+ "test_folder_exists": false
+}

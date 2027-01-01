@@ -1,0 +1,289 @@
+{
+ "trial_rfdetr": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "no_test_folder": true,
+   "no_early_stopping": true,
+   "resolution": true,
+   "ema": true
+  },
+  "differs_from": "trial_rfdetr",
+  "differences": [],
+  "input_shapes": {
+   "16x3x736x736": 54,
+   "16x3x608x608": 50,
+   "16x3x544x544": 58,
+   "16x3x640x640": 62,
+   "16x3x832x832": 51,
+   "16x3x704x704": 54,
+   "16x3x768x768": 58,
+   "16x3x672x672": 53,
+   "16x3x576x576": 61,
+   "16x3x800x800": 53,
+   "16x3x864x864": 48
+  },
+  "optimizer_steps": 602,
+  "steps_per_epoch": 602,
+  "host": null,
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    3.232564185661442e-06,
+    0.0
+   ],
+   [
+    4.040705232076802e-06,
+    0.0
+   ],
+   [
+    4.040705232076802e-06,
+    0.0001
+   ],
+   [
+    5.050881540096002e-06,
+    0.0
+   ],
+   [
+    5.050881540096002e-06,
+    0.0001
+   ],
+   [
+    6.313601925120002e-06,
+    0.0
+   ],
+   [
+    6.313601925120002e-06,
+    0.0001
+   ],
+   [
+    7.892002406400002e-06,
+    0.0
+   ],
+   [
+    7.892002406400002e-06,
+    0.0001
+   ],
+   [
+    9.865003008000004e-06,
+    0.0
+   ],
+   [
+    9.865003008000004e-06,
+    0.0001
+   ],
+   [
+    1.2331253760000003e-05,
+    0.0
+   ],
+   [
+    1.2331253760000003e-05,
+    0.0001
+   ],
+   [
+    1.54140672e-05,
+    0.0
+   ],
+   [
+    1.54140672e-05,
+    0.0001
+   ],
+   [
+    1.9267584000000005e-05,
+    0.0
+   ],
+   [
+    1.9267584000000005e-05,
+    0.0001
+   ],
+   [
+    2.408448e-05,
+    0.0
+   ],
+   [
+    2.408448e-05,
+    0.0001
+   ],
+   [
+    3.01056e-05,
+    0.0
+   ],
+   [
+    3.01056e-05,
+    0.0001
+   ],
+   [
+    3.7632e-05,
+    0.0
+   ],
+   [
+    3.7632e-05,
+    0.0001
+   ],
+   [
+    4.7040000000000004e-05,
+    0.0
+   ],
+   [
+    4.7040000000000004e-05,
+    0.0001
+   ],
+   [
+    7e-05,
+    0.0001
+   ],
+   [
+    7.349999999999998e-05,
+    0.0
+   ],
+   [
+    0.0001,
+    0.0001
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "not_in_file": 1,
+   "shape_differs_first_rows_copied": 28
+  }
+ },
+ "trial_dfine_warm": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true
+  },
+  "differs_from": "trial_dfine_warm",
+  "differences": [],
+  "input_shapes": {
+   "32x3x800x800": 26,
+   "32x3x576x576": 23,
+   "32x3x480x480": 14,
+   "32x3x512x512": 25,
+   "32x3x640x640": 80,
+   "32x3x704x704": 26,
+   "32x3x608x608": 19,
+   "32x3x768x768": 24,
+   "32x3x544x544": 22,
+   "32x3x736x736": 15,
+   "32x3x672x672": 26
+  },
+  "optimizer_steps": 292,
+  "steps_per_epoch": 300,
+  "host": "Andrew",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    1.25e-05,
+    0.000125
+   ],
+   [
+    0.00025,
+    0.0
+   ],
+   [
+    0.00025,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 15
+  }
+ },
+ "trial_tinyformer": {
+  "pass": true,
+  "checks": {
+   "lr_main": true,
+   "weight_decay": true,
+   "batch_total": true,
+   "accumulate_1": true,
+   "world_size_1": true,
+   "train_images": true,
+   "train_names": true,
+   "epochs": true,
+   "seed": true,
+   "weight": true,
+   "weight_loaded": true,
+   "class_head": true,
+   "amp": true,
+   "input_square_batch": true,
+   "base_input_seen": true,
+   "lr_backbone": true,
+   "augment_stop": true,
+   "eval_input": true,
+   "ema": true,
+   "mosaic_0": true
+  },
+  "differs_from": "trial_tinyformer",
+  "differences": [],
+  "input_shapes": {
+   "16x3x608x608": 62,
+   "16x3x768x768": 49,
+   "16x3x704x704": 47,
+   "16x3x640x640": 129,
+   "16x3x480x480": 48,
+   "16x3x544x544": 46,
+   "16x3x672x672": 49,
+   "16x3x576x576": 50,
+   "16x3x800x800": 46,
+   "16x3x512x512": 39,
+   "16x3x736x736": 36
+  },
+  "optimizer_steps": 593,
+  "steps_per_epoch": 601,
+  "host": "lecun",
+  "control_lr_x3_detected": true,
+  "groups_lr_wd": [
+   [
+    1.25e-05,
+    0.0
+   ],
+   [
+    1.25e-05,
+    0.000125
+   ],
+   [
+    0.0005,
+    0.0
+   ],
+   [
+    0.0005,
+    0.000125
+   ]
+  ],
+  "head_not_loaded_or_sliced": {
+   "shape_differs_not_copied": 11
+  }
+ }
+}
