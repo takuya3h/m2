@@ -118,3 +118,9 @@
 - `snapshot.sh` → `$O/end/snapshot_end.txt`。開始時との違い: 新しい `.venv-tinyformer` の行と、`third_party` の hash。ほかの 13 か所は同じ
   - **`third_party/Relation-DETR/per_class_coco_map/epoch_000.json` を上書きした**（2027-01-01 11:33 JST、`edf_tower.py` が動かした公式の評価の道具。`util/engine.py` 201〜204 行が `RELDETR_EVIDENCE_DIR` の無いとき作業場所へ書く）。版管理の外の出力で、元の中身は見つからない。`edf_tower.py` に `RELDETR_EVIDENCE_DIR` を足した（足した後は動かしていない）
   - 1 回目の照合では `.venv-rfdetr` に 2 つの `.pyc`（03:45 に実行者の命令が作ったもの）が増えていた。消すと開始時と同じ hash に戻った
+
+## F. 送出
+
+- `make task-validate` → `OK`、0 failed。`make forbidden-check` → status pass、violations 0。秘匿の検査（`edf_final.py secrets`）→ 419 ファイルに 0 件、偽の文字列は 1 件検出
+- PR: https://github.com/takuya3h/m2/pull/363 。応答は `baseRefName: phase0`、`headRefName: feat/external-detectors-fold-a`、`isDraft: false`、`state: OPEN`
+- lecun と andrew に、本契約の過程は残っていない

@@ -31,7 +31,7 @@ RF-DETR L、D-FINE L、TinyFormer L を Fold A の術具検出で学習し、検
 | g | 済 | 1 節と 3 節 | 平均は足りて 1 つの seed だけ負の作り物は「差があると言えない」 |
 | h | 済 | 2 台で開いたファイル 27,793 件に、動画 04・05・07 は 0 件 | test のフレームを 1 つ混ぜると 1 件 |
 | i | **一部満たさない** | `third_party/Relation-DETR/per_class_coco_map/epoch_000.json`（版管理の外の、評価の出力）1 件を上書きした。`data/`、保存先、既存の仮想環境、`scripts/`、`configs/` など残り 13 か所は開始時と同じ。試験の失敗の名前は開始時と同じ 6 件。秘匿の値は 0 件 | 新しい `.venv-tinyformer` は一覧の違いとして出た。偽の文字列は 1 件検出した |
-| j | PRSTATE | PRTEXT | PR の応答の base、head、Draft の欄 |
+| j | 済 | takuya3h/m2#363（OPEN、Draft でない、base `phase0`、head `feat/external-detectors-fold-a`） | PR の応答の base、head、Draft の欄 |
 
 ## 3 実測
 
@@ -100,4 +100,5 @@ RF-DETR L、D-FINE L、TinyFormer L を Fold A の術具検出で学習し、検
 
 ## 7 送出
 
-SENDTEXT
+- PR: takuya3h/m2#363。`gh pr create` の終了コード 0
+- 台帳への報告（`make task-report`）は、この記録を commit した後に送る。結果は最後の応答で伝える
