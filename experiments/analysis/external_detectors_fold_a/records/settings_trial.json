@@ -20,7 +20,8 @@
    "lr_backbone": true,
    "no_test_folder": true,
    "no_early_stopping": true,
-   "resolution": true
+   "resolution": true,
+   "ema": true
   },
   "differs_from": "trial_rfdetr",
   "differences": [],
@@ -160,7 +161,7 @@
    "shape_differs_first_rows_copied": 28
   }
  },
- "trial_dfine": {
+ "trial_dfine_warm": {
   "pass": true,
   "checks": {
    "lr_main": true,
@@ -180,9 +181,10 @@
    "base_input_seen": true,
    "lr_backbone": true,
    "augment_stop": true,
-   "eval_input": true
+   "eval_input": true,
+   "ema": true
   },
-  "differs_from": "trial_dfine",
+  "differs_from": "trial_dfine_warm",
   "differences": [],
   "input_shapes": {
    "32x3x800x800": 26,
@@ -197,9 +199,9 @@
    "32x3x736x736": 15,
    "32x3x672x672": 26
   },
-  "optimizer_steps": 291,
+  "optimizer_steps": 292,
   "steps_per_epoch": 300,
-  "host": null,
+  "host": "Andrew",
   "control_lr_x3_detected": true,
   "groups_lr_wd": [
    [
@@ -240,6 +242,7 @@
    "lr_backbone": true,
    "augment_stop": true,
    "eval_input": true,
+   "ema": true,
    "mosaic_0": true
   },
   "differs_from": "trial_tinyformer",

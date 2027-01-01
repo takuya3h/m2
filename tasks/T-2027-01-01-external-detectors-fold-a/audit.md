@@ -94,3 +94,5 @@
 - 09:03 の見回り: lecun の GPU 1 は 08:45 ごろに空いた（説明できない使用なし、100 step が 53 秒に戻った）。GPU 0 はまだ使われている。TinyFormer 3 倍を GPU 0 から GPU 1（1/3 倍の後）の順番待ちへ移した
 - 比べる相手: 足りなかった検出塔の予測 3 本（seed 456、学習設定を探索した検出塔 seed 42・123）を `edf_tower.py`（前の契約の `eval_dump.py` を変えずに動かす）で作った。相手の 10 本とも、共通の採点の値は記録と差 0.0（`$O/records/rivals.json`）
 - RF-DETR 1 倍（seed 42）は 11:16 に 1 回で終わった。採点に使うのは、保存した EMA の重みから fp32 で推論し直した予測（`edf_infer_done.sh`）。選んだ epoch（20 番目）で 0.738628、学習中の予測（bf16）の共通の採点は 0.738674、付属の評価は 0.739372
+- RF-DETR 1/3 倍（seed 42）は 11:53 に 1 回で終わった。最良は 27 番目の epoch（付属の評価 0.730033）
+- **D-FINE の試走 trial_dfine_warm（EMA の warmup 1000、本番と同じ設定の 1 epoch、andrew の GPU 1）**: `2027-01-01T03:00:05Z Andrew gpu1 DONE trial_dfine_warm OK 0.16433886095372668 0.16363518867928206 {'decay': 0.9999, 'warmups': 1000, 'start': 0}`。値は `$O/records/trial_dfine_warm.json`。基準（EMA の重みの mAP が 0.05 以上）を満たし、本番の 3 本が続けて始まった。設定の照合（EMA の項目を含む）も通った
