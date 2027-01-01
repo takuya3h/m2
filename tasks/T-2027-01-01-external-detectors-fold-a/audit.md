@@ -91,3 +91,6 @@
   - 前の契約（T-2026-12-28-grasp-map-into-detector）で利用者が決めた扱い「空いたら再開」に合わせ、06:04 に自分の TinyFormer 2 本だけを一時停止した（`edf_guard.sh`。GPU ごとに、ほかの誰かの使用が 1,500 MiB 以上の間は SIGSTOP、空いたら SIGCONT。記録は lecun の `queue/guard_gpu*.txt`）。相手の過程には触れていない
   - D-FINE の全部の run を lecun から andrew の GPU 1（RF-DETR 1/3 倍の後）へ移した。D-FINE は GPU の記憶が 39 GiB 要り、ほかの使用と同居できない。D-FINE の本番の run は、まだ 1 本も始まっていない
 - 利用者の返事「lecun続行でよろしく」: 見張り（`edf_guard.sh`）を終え、TinyFormer 2 本を再開した。以後は、ほかの誰かが lecun を使っていても止めずに並走させる（時間の値は、並走の影響を含む）
+- 09:03 の見回り: lecun の GPU 1 は 08:45 ごろに空いた（説明できない使用なし、100 step が 53 秒に戻った）。GPU 0 はまだ使われている。TinyFormer 3 倍を GPU 0 から GPU 1（1/3 倍の後）の順番待ちへ移した
+- 比べる相手: 足りなかった検出塔の予測 3 本（seed 456、学習設定を探索した検出塔 seed 42・123）を `edf_tower.py`（前の契約の `eval_dump.py` を変えずに動かす）で作った。相手の 10 本とも、共通の採点の値は記録と差 0.0（`$O/records/rivals.json`）
+- RF-DETR 1 倍（seed 42）は 11:16 に 1 回で終わった。採点に使うのは、保存した EMA の重みから fp32 で推論し直した予測（`edf_infer_done.sh`）。選んだ epoch（20 番目）で 0.738628、学習中の予測（bf16）の共通の採点は 0.738674、付属の評価は 0.739372
