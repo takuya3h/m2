@@ -100,3 +100,5 @@
 - 16:10 ごろ、利用者の指示「lecunのgpu1、埋めといて 計算はしなくて良い」: `edf_hold.py` を lecun の GPU 1 に置いた。記憶だけを確保して眠る（計算なし）。学習と推論のために約 4.5 GiB を残す。終わりに止める
 - D-FINE 1 倍は 15:27、RF-DETR 3 倍は 18:36 ごろ、どちらも 1 回で終わった。TinyFormer 1/3 倍は 13:16
 - **RF-DETR の学習率の選択**（`edf_collect.py select rfdetr` → `$O/records/selection_rfdetr.json`）: 共通の採点の mAP は 1/3 倍 0.729712、1 倍 0.738628、3 倍 0.712529 → **1 倍**（端ではない）。seed 123 を 1 倍で andrew の GPU 0 に始めた
+- D-FINE 1/3 倍は 18:55、TinyFormer 3 倍は 20:02、TinyFormer 1 倍は 21:02、どれも 1 回で終わった。lecun の GPU 0 の TinyFormer 1 倍は 05:50 ごろから終わりまで、ほかの誰かの計算と並走した（1 epoch 約 1,080 秒。普段は約 340 秒）
+- **TinyFormer の学習率の選択**（`$O/records/selection_tinyformer.json`）: 1/3 倍 0.749369、1 倍 0.758762、3 倍 0.759177 → **3 倍（端の水準）**。1 倍との差は 0.000415。6 クラスの平均は 1 倍 0.7250、3 倍 0.7144（選択には使わない）。SPEC 8.1 のとおりそのまま進め、seed 123 を 3 倍で lecun の GPU 1 に始めた
